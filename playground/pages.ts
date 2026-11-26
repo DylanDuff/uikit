@@ -9,6 +9,7 @@ import UiNumberInput from "@uikit/components/UiNumberInput.vue"
 import UiSliderInput from "@uikit/components/UiSliderInput.vue"
 import UiChip from "@uikit/components/UiChip.vue"
 import UiProgress from "@uikit/components/UiProgress.vue"
+import UiAvatar from "@uikit/components/UiAvatar.vue"
 import UiStatusDot from "@uikit/components/UiStatusDot.vue"
 import UiOtpInput from "@uikit/components/UiOtpInput.vue"
 import UiRadioGroup from "@uikit/components/UiRadioGroup.vue"
@@ -24,6 +25,7 @@ import { sliderInputMeta } from "@uikit/components/slider-input.meta"
 import { segmentsMeta } from "@uikit/components/segments.meta"
 import { chipMeta } from "@uikit/components/chip.meta"
 import { progressMeta } from "@uikit/components/progress.meta"
+import { avatarMeta } from "@uikit/components/avatar.meta"
 import { statusDotMeta } from "@uikit/components/status-dot.meta"
 import { otpInputMeta } from "@uikit/components/otp-input.meta"
 import type { ComponentMeta } from "@uikit/components/meta"
@@ -35,6 +37,7 @@ import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
 import SegmentsSection from "./sections/SegmentsSection.vue"
+import AvatarStackSection from "./sections/AvatarStackSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
@@ -108,6 +111,8 @@ export const pages: CanvasPage[] = [
       componentSection("Status dot", UiStatusDot, statusDotMeta, 944, 1632),
       componentSection("Chip", UiChip, chipMeta, 0, 2090),
       componentSection("Progress", UiProgress, progressMeta, 1018, 2090),
+      componentSection("Avatar", UiAvatar, avatarMeta, 0, 2500),
+      { id: "avatar-stack", title: "Avatar stack", x: 660, y: 2500, component: AvatarStackSection },
       // Popover, select menu and combobox list share one popup layer (popup.css).
       { id: "popups", title: "Popups", x: 1072, y: 300, component: PopupsSection },
     ],

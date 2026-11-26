@@ -14,6 +14,8 @@ const label = props.meta.label ?? props.meta.name.charAt(0).toUpperCase() + prop
 const labelled = props.meta.labelled ?? true
 const state = useSectionState()
 const preset = computed(() => props.meta.states[state.value] ?? {})
+/** The state's props, plus an aria-label for previews shown without a visible label. */
+const instanceProps = computed(() => ({ ...preset.value.props, ...(labelled ? {} : { "aria-label": label }) }))
 const grid = ref<HTMLElement>()
 
 // Instances remount on every state change (keyed below), so a state that
@@ -39,10 +41,9 @@ watch(state, pressAll, { flush: "post" })
       <div v-for="variant in meta.variants" :key="variant" class="variant-grid-cell">
         <component
           :is="component"
-          v-bind="preset.props"
+          v-bind="instanceProps"
           :variant="variant"
           :size="size"
-          :aria-label="labelled ? undefined : label"
         >
           <template v-if="preset.asLink" #render="{ props: renderProps }">
             <a v-bind="renderProps" href="#">{{ label }}</a>
