@@ -26,6 +26,7 @@
 @import "./components/segments.css" layer(uikit.components);
 @import "./components/chip.css" layer(uikit.components);
 @import "./components/progress.css" layer(uikit.components);
+@import "./components/avatar.css" layer(uikit.components);
 @import "./components/popup.css" layer(uikit.components);
 
 /*

@@ -93,6 +93,9 @@ const pairs = [
   // Chips: a hue's 800 text on its 100 tint; neutral chips on tertiary.
   ...["blue", "red", "lime", "yellow", "cyan", "rose"].map((hue) => [`${hue}-800`, `${hue}-100`, AA, true]),
   ["text", "surface-tertiary", AA, true],
+  // Avatar initials: a hue's 800 on its 200; neutral 700 on 200.
+  ...["blue", "red", "lime", "yellow", "cyan", "rose"].map((hue) => [`${hue}-800`, `${hue}-200`, AA, true]),
+  ["neutral-700", "neutral-200", AA, true],
   ["focus-ring", "surface", NON_TEXT, true],
   ["text-subtle", "surface", NON_TEXT, false],
   ["text-placeholder", "surface", NON_TEXT, false],
