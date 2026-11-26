@@ -17,7 +17,7 @@ Page tabs float top-left (Foundations / Components; the current page is in the U
 
 ## Section states
 
-A section whose registry entry lists `states` shows a dropdown in its header. Choosing one puts **every component in the section** into that state. The states come from the component's meta (`states` in `src/components/<name>.meta.ts`), each a `StatePreset`:
+A section whose registry entry lists `states` shows a dropdown in its header. Header dropdowns stay hidden until the pointer is over the section or focus is inside it (always visible on touch screens). Choosing one puts **every component in the section** into that state. The states come from the component's meta (`states` in `src/components/<name>.meta.ts`), each a `StatePreset`:
 
 | Field | Effect |
 | --- | --- |

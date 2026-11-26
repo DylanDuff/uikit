@@ -61,6 +61,15 @@
 .canvas-section-controls {
   display: flex;
   gap: var(--ui-gap-xs);
+  transition: opacity var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+/* Pickers appear while the pointer is over the section or focus is inside
+   it (tabbing in still reveals them). Touch screens keep them visible. */
+@media (hover: hover) {
+  .canvas-section:not(:hover, :focus-within) .canvas-section-controls {
+    opacity: 0;
+  }
 }
 
 .canvas-section-title {
