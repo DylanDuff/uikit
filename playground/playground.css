@@ -183,12 +183,16 @@
   gap: var(--ui-space-4) var(--ui-space-6);
 }
 
-/* Fill-width components (slider, input, select) need a cell width to fill. */
-.variant-grid-cell:has(> :is(.ui-slider-field, .ui-control-field)) {
+/* Fill-width components (slider, input, select, progress) need a cell width to fill. */
+.variant-grid-cell:has(> :is(.ui-slider-field, .ui-control-field, .ui-progress)) {
   inline-size: 13rem;
 }
 
-.variant-grid-cell > :is(.ui-slider-field, .ui-control-field) {
+.variant-grid-cell:has(> .ui-progress) {
+  inline-size: 16rem;
+}
+
+.variant-grid-cell > :is(.ui-slider-field, .ui-control-field, .ui-progress) {
   inline-size: 100%;
 }
 
