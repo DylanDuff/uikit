@@ -1,4 +1,6 @@
 <script setup lang="ts" generic="Option extends string">
+import UiIcon from "@uikit/components/UiIcon.vue"
+
 /*
  * Compact dropdown: the current option as a label with a chevron. A native
  * <select> underneath keeps keyboard and screen-reader support, and its
@@ -13,8 +15,6 @@ const selected = defineModel<Option>({ required: true })
     <select v-model="selected" :aria-label="label">
       <option v-for="option in options" :key="option" :value="option">{{ option }}</option>
     </select>
-    <svg class="playground-select-chevron" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
+    <UiIcon class="playground-select-chevron" name="chevron-down" />
   </span>
 </template>

@@ -6,14 +6,20 @@ import type { IconName } from "@uikit/components/icons"
 /*
  * Segmented row of small buttons; the selected one is raised. With
  * `icons`, each option shows only its icon (the option name becomes the
- * button's accessible label and tooltip).
+ * button's accessible label and tooltip). `vertical` stacks the options
+ * as a full-width list (page list).
  */
-defineProps<{ options: readonly Option[]; label: string; icons?: Record<Option, IconName> }>()
+defineProps<{ options: readonly Option[]; label: string; icons?: Record<Option, IconName>; vertical?: boolean }>()
 const selected = defineModel<Option>({ required: true })
 </script>
 
 <template>
-  <div class="playground-row playground-row-tight" role="group" :aria-label="label">
+  <div
+    class="playground-row playground-row-tight"
+    :class="{ 'playground-row-vertical': vertical }"
+    role="group"
+    :aria-label="label"
+  >
     <UiButton
       v-for="option in options"
       :key="option"

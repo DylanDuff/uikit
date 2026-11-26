@@ -4,7 +4,7 @@ import OptionSwitcher from "../OptionSwitcher.vue"
 import { useCanvas, type CanvasCamera } from "./controller"
 
 /*
- * Page tabs. Each page keeps its own camera: leaving a page saves the
+ * Page list, stacked vertically. Each page keeps its own camera: leaving a page saves the
  * view, returning restores it, and a first visit fits the page.
  */
 const props = defineProps<{ pages: readonly { id: string; title: string }[] }>()
@@ -37,5 +37,5 @@ async function switchTo(id: string) {
 </script>
 
 <template>
-  <OptionSwitcher v-model="current" :options="pages.map((entry) => entry.title)" label="Pages" />
+  <OptionSwitcher v-model="current" :options="pages.map((entry) => entry.title)" label="Pages" vertical />
 </template>

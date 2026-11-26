@@ -13,7 +13,7 @@
 | `Shift+0` | Zoom to 100% |
 | `=` / `-` | Zoom in / out |
 
-Page tabs float top-left (Foundations / Inputs / Blocks / Layouts; the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Bottom-centre, the primary colour inkwells: one swatch per palette hue (its 600 solid); picking one points the accent aliases at that hue, so every showcased component's primary colour follows it (see [Accent source](#accent-source)). Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
+The page list floats top-left as a vertical list (Foundations / Inputs / Blocks / Layouts / Icons; the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Bottom-centre, the primary colour inkwells: one swatch per palette hue (its 600 solid); picking one points the accent aliases at that hue, so every showcased component's primary colour follows it (see [Accent source](#accent-source)). Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
 
 ## Section states
 
@@ -35,13 +35,14 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/controller.ts` | `CanvasController` type, `useCanvas()` for overlays |
 | `canvas/CanvasSection.vue` | Framed section at fixed world coordinates; header (title + state picker) stays a constant screen size |
 | `canvas/sectionState.ts` | Section header controls: `controls: { name: options[] }` in `pages.ts` become dropdowns; read with `useSectionControl(name)` (`useSectionState()` = the component `state` control) |
-| `OptionSwitcher.vue` | Segmented button group; with `icons`, icon-only (theme switch) |
+| `OptionSwitcher.vue` | Segmented button group; with `icons`, icon-only (theme switch); with `vertical`, a stacked full-width list (page list) |
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
 | `canvas/CanvasToolbar.vue` | Floating toolbar pill; `position` is `top-start`, `bottom-start`, `bottom-center` or `bottom-end` |
 | `canvas/CanvasZoomControls.vue` | Zoom buttons for the bottom-right toolbar |
-| `pages.ts` | Pages (Foundations, Inputs, Blocks, Layouts), each with its sections: id, title, x, y, content component, controls |
-| `canvas/CanvasPages.vue` | Page tabs (top-left); saves each page's camera when leaving and restores it on return, fitting on first visit |
+| `pages.ts` | Pages (Foundations, Inputs, Blocks, Layouts, Icons), each with its sections: id, title, x, y, content component, controls |
+| `canvas/CanvasPages.vue` | Page list (top-left, vertical); saves each page's camera when leaving and restores it on return, fitting on first visit |
 | `sections/*Section.vue` | Section content |
+| `sections/IconsSection.vue` | Icons page: every entry in `src/components/icons.ts` at 2x with its name; new icons appear automatically (see [icons](components/icon.md)) |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
 | `sections/SpacingSection.vue`, `RadiusSection.vue` | Scales from `tokens.json`, plus semantic roles measured live via `useMeasuredTokens.ts` |
 | `sections/PaletteSection.vue` | Neutral plus every hue in `tokens.json` as shade ramps (new hues appear automatically). Accent has no ramp of its own; the hue it references is tagged `accent` |

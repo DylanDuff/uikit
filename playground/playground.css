@@ -139,6 +139,39 @@
 }
 
 /* Section content ------------------------------------------------------- */
+/* Icons section: each icon at 2x on a tile, named underneath. */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 7rem);
+  gap: var(--ui-gap-md);
+}
+
+.icon-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ui-gap-sm);
+  margin: 0;
+}
+
+.icon-tile-glyph {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  color: var(--ui-text);
+  background: var(--ui-surface-muted);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-card);
+  --ui-icon-size: 2rem;
+}
+
+.icon-tile-name {
+  font: var(--ui-type-caption-1-regular);
+  color: var(--ui-text-muted);
+  text-align: center;
+}
+
 .playground-row {
   display: flex;
   flex-wrap: wrap;
@@ -149,6 +182,17 @@
 .playground-row-tight {
   flex-wrap: nowrap;
   gap: var(--ui-space-1);
+}
+
+/* Stacked option list (page list): full-width, start-aligned buttons. */
+.playground-row-vertical {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.125rem;
+}
+
+.playground-row-vertical > .ui-button {
+  justify-content: flex-start;
 }
 
 .playground-select {
