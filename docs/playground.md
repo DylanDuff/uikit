@@ -13,7 +13,7 @@
 | `Shift+0` | Zoom to 100% |
 | `=` / `-` | Zoom in / out |
 
-The toolbar has the same zoom controls and the light/dark switch. Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
+Two floating toolbars, icon-only (custom 16px icons in `playground/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
 
 ## Section states
 
@@ -35,9 +35,11 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/controller.ts` | `CanvasController` type, `useCanvas()` for overlays |
 | `canvas/CanvasSection.vue` | Framed section at fixed world coordinates; header (title + state picker) stays a constant screen size |
 | `canvas/sectionState.ts` | Section header controls: `controls: { name: options[] }` in `sections.ts` become dropdowns; read with `useSectionControl(name)` (`useSectionState()` = the component `state` control) |
-| `OptionSwitcher.vue` | Segmented button group (theme switch) |
+| `OptionSwitcher.vue` | Segmented button group; with `icons`, icon-only (theme switch) |
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
-| `canvas/CanvasToolbar.vue` | Zoom + theme overlay |
+| `canvas/CanvasToolbar.vue` | Floating toolbar pill pinned to a bottom corner (`position="start" | "end"`) |
+| `canvas/CanvasZoomControls.vue` | Zoom buttons for the bottom-right toolbar |
+| `icons.ts`, `Icon.vue` | Custom toolbar icons: 16px grid, 1.5px round strokes, `currentColor` |
 | `sections.ts` | Registry: id, title, x, y, content component |
 | `sections/*Section.vue` | Section content |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |

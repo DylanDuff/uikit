@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import CanvasSection from "./canvas/CanvasSection.vue"
 import CanvasToolbar from "./canvas/CanvasToolbar.vue"
+import CanvasZoomControls from "./canvas/CanvasZoomControls.vue"
 import CanvasViewport from "./canvas/CanvasViewport.vue"
 import { sections } from "./sections"
+import ThemeSwitcher from "./ThemeSwitcher.vue"
 </script>
 
 <template>
@@ -11,7 +13,12 @@ import { sections } from "./sections"
       <component :is="section.component" />
     </CanvasSection>
     <template #overlay>
-      <CanvasToolbar />
+      <CanvasToolbar position="start" label="Theme">
+        <ThemeSwitcher />
+      </CanvasToolbar>
+      <CanvasToolbar position="end" label="Zoom">
+        <CanvasZoomControls />
+      </CanvasToolbar>
     </template>
   </CanvasViewport>
 </template>

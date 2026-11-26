@@ -11,5 +11,5 @@ watchEffect(() => {
 </script>
 
 <template>
-  <OptionSwitcher v-model="theme" :options="themes" label="Theme" />
+  <OptionSwitcher v-model="theme" :options="themes" :icons="{ light: 'sun', dark: 'moon' }" label="Theme" />
 </template>

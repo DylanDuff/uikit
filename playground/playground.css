@@ -78,13 +78,11 @@
 .canvas-toolbar {
   z-index: 1;
   position: absolute;
-  top: var(--ui-space-3);
-  left: 50%;
-  translate: -50% 0;
+  bottom: var(--ui-space-3);
   display: flex;
   align-items: center;
-  gap: var(--ui-space-4);
-  padding: var(--ui-space-1) var(--ui-space-1) var(--ui-space-1) var(--ui-space-4);
+  gap: 0.125rem;
+  padding: var(--ui-space-1);
   background: var(--ui-surface-raised);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-card);
@@ -92,8 +90,24 @@
   cursor: auto;
 }
 
-.canvas-toolbar-title {
-  font-size: var(--ui-font-size-body-2);
+.canvas-toolbar[data-position="start"] {
+  left: var(--ui-space-3);
+}
+
+.canvas-toolbar[data-position="end"] {
+  right: var(--ui-space-3);
+}
+
+/* Square icon-only buttons (playground only). */
+.ui-button.playground-icon-button {
+  --ui-button-padding: 0;
+  inline-size: var(--ui-button-height);
+}
+
+.playground-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex-shrink: 0;
 }
 
 .canvas-toolbar-percent {
