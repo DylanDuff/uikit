@@ -45,6 +45,7 @@ import AvatarStackSection from "./sections/AvatarStackSection.vue"
 import TableSection from "./sections/TableSection.vue"
 import PromptSection from "./sections/PromptSection.vue"
 import CodeSection from "./sections/CodeSection.vue"
+import SidebarSection from "./sections/SidebarSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
@@ -142,6 +143,15 @@ export const pages: CanvasPage[] = [
       },
       componentSection("Accordion", UiAccordion, accordionMeta, 882, 892),
       { id: "code", title: "Code block", x: 2170, y: 892, component: CodeSection },
+      // App navigation in a small app frame.
+      {
+        id: "sidebar",
+        title: "Sidebar",
+        x: 2503,
+        y: 0,
+        component: SidebarSection,
+        controls: { variant: ["sidebar", "inset"], width: ["expanded", "collapsed"] },
+      },
     ],
   },
 ]
