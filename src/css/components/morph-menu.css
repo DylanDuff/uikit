@@ -1,0 +1,276 @@
+/*
+ * Morph menu (UiMorphMenu): a floating pill that springs open into the
+ * menu's panel.
+ *   .ui-morph-menu            [data-side="bottom|top"] [data-theme]; takes the pill's space
+ *     .ui-morph-menu-surface  the morphing card (UI SDK Collapsible): [data-open] [data-morph="press"]
+ *       .ui-morph-menu-dock   #start buttons + .ui-morph-menu-toggle-space; fades when open
+ *       .ui-morph-menu-toggle the UiMenuToggle, pinned to the pill's end corner
+ *       .ui-morph-menu-panel  (CollapsiblePanel) [data-starting-style] [data-ending-style]
+ *         .ui-morph-menu-links > .ui-morph-menu-item (--ui-morph-menu-order)
+ *           .ui-morph-menu-link [aria-current] (.ui-morph-menu-number)
+ *         .ui-morph-menu-title (also an item: the row beside the toggle)
+ *
+ * Geometry: the component measures the dock and panel and sets
+ * --ui-morph-menu-dock-width/-height and --ui-morph-menu-panel-width/-height
+ * on the root. The surface is anchored to the side's edge, centred, and
+ * transitions between those two sizes.
+ *
+ * Motion (opening / closing):
+ *   1. press: the pill squeezes --ui-morph-menu-press shorter over
+ *      --ui-morph-menu-press-open / -close (closing also snaps to the pill's
+ *      width here, so the panel collapses quickly);
+ *   2. the spring (--ui-ease-spring) carries it to the new size over
+ *      --ui-morph-menu-open / -close;
+ *   3. the dock blurs, shrinks and fades out at once, and back in after a
+ *      short delay; the panel's rows rise in from the anchored edge, the
+ *      nearest first (--ui-morph-menu-stagger apart), and drop out together.
+ * Reduced motion: the reset makes every step instant; delays are removed here.
+ *
+ * Nested radius: the pill is round (--ui-morph-menu-radius = half the item
+ * size plus the dock inset); the toggle and dock buttons are concentric
+ * inside it (radius − dock inset) and the panel's rows too (radius −
+ * panel inset).
+ */
+.ui-morph-menu {
+  --ui-morph-menu-item-size: var(--ui-control-height-lg);
+  --ui-morph-menu-dock-inset: var(--ui-space-1);
+  --ui-morph-menu-panel-inset: var(--ui-space-2);
+  --ui-morph-menu-panel-max-width: 16.75rem;
+  --ui-morph-menu-radius: calc(var(--ui-morph-menu-item-size) / 2 + var(--ui-morph-menu-dock-inset));
+  --ui-morph-menu-dock-radius: calc(var(--ui-morph-menu-radius) - var(--ui-morph-menu-dock-inset));
+  --ui-morph-menu-nested-radius: calc(var(--ui-morph-menu-radius) - var(--ui-morph-menu-panel-inset));
+  --ui-morph-menu-bg: var(--ui-popup-bg);
+  --ui-morph-menu-ring: var(--ui-popup-border);
+  --ui-morph-menu-shadow: var(--ui-shadow-popup);
+  --ui-morph-menu-press: calc(var(--ui-space-1) * 1.5);
+  --ui-morph-menu-press-open: 50ms;
+  --ui-morph-menu-press-close: 80ms;
+  --ui-morph-menu-open: 300ms;
+  --ui-morph-menu-close: 420ms;
+  --ui-morph-menu-stagger: 15ms;
+  --ui-morph-menu-rise: var(--ui-space-6);
+  /* 1 rises from below (docked at the bottom), -1 drops from above. */
+  --ui-morph-menu-sign: 1;
+
+  position: relative;
+  display: inline-block;
+  inline-size: var(--ui-morph-menu-dock-width, auto);
+  block-size: var(--ui-morph-menu-dock-height, calc(var(--ui-morph-menu-item-size) + var(--ui-morph-menu-dock-inset) * 2));
+  vertical-align: top;
+  color: var(--ui-text);
+  font-size: var(--ui-font-size-body);
+  line-height: var(--ui-line-height-body);
+}
+
+.ui-morph-menu[data-side="top"] {
+  --ui-morph-menu-sign: -1;
+}
+
+/* Surface ----------------------------------------------------------------- */
+.ui-morph-menu-surface {
+  --ui-morph-menu-spring: var(--ui-morph-menu-close);
+
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-end: 0;
+  /* Physical, so it centres the same way in RTL. */
+  left: 50%;
+  z-index: var(--ui-z-dropdown);
+  inline-size: var(--ui-morph-menu-dock-width);
+  block-size: var(--ui-morph-menu-dock-height);
+  overflow: hidden;
+  border-radius: var(--ui-morph-menu-radius);
+  background: var(--ui-morph-menu-bg);
+  box-shadow:
+    0 0 0 1px var(--ui-morph-menu-ring),
+    var(--ui-morph-menu-shadow);
+  translate: -50% 0;
+  transition-property: inline-size, block-size;
+  transition-duration: var(--ui-morph-menu-spring);
+  transition-timing-function: var(--ui-ease-spring);
+}
+
+.ui-morph-menu[data-side="top"] .ui-morph-menu-surface {
+  inset-block: 0 auto;
+}
+
+.ui-morph-menu-surface[data-open] {
+  --ui-morph-menu-spring: var(--ui-morph-menu-open);
+
+  inline-size: var(--ui-morph-menu-panel-width, var(--ui-morph-menu-panel-max-width));
+  block-size: var(--ui-morph-menu-panel-height, auto);
+}
+
+/* The press before each spring: a slightly shorter pill, eased. */
+.ui-morph-menu-surface[data-morph="press"] {
+  inline-size: var(--ui-morph-menu-dock-width);
+  block-size: calc(var(--ui-morph-menu-dock-height) - var(--ui-morph-menu-press));
+  transition-duration: var(--ui-morph-menu-press-close);
+  transition-timing-function: var(--ui-ease-in-out);
+}
+
+.ui-morph-menu-surface[data-morph="press"][data-open] {
+  transition-duration: var(--ui-morph-menu-press-open);
+}
+
+/* Dock -------------------------------------------------------------------- */
+.ui-morph-menu-dock {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: center;
+  padding: var(--ui-morph-menu-dock-inset);
+  /* Back in after the panel has gone. */
+  transition:
+    opacity var(--ui-duration-normal) var(--ui-ease-out) var(--ui-duration-fast),
+    scale var(--ui-duration-normal) var(--ui-ease-out) var(--ui-duration-fast),
+    filter var(--ui-duration-normal) var(--ui-ease-out) var(--ui-duration-fast);
+}
+
+.ui-morph-menu[data-side="top"] .ui-morph-menu-dock {
+  inset-block: 0 auto;
+}
+
+.ui-morph-menu-dock > .ui-button {
+  --ui-button-radius: var(--ui-morph-menu-dock-radius);
+}
+
+.ui-morph-menu-surface[data-open] .ui-morph-menu-dock {
+  opacity: 0;
+  scale: 0.8;
+  filter: blur(8px);
+  transition-duration: var(--ui-duration-fast);
+  transition-delay: 0s;
+}
+
+.ui-morph-menu-toggle-space {
+  flex-shrink: 0;
+  inline-size: var(--ui-morph-menu-item-size);
+  block-size: var(--ui-morph-menu-item-size);
+}
+
+/* The toggle stays in the end corner and rides the growing edge. */
+.ui-morph-menu-toggle {
+  --ui-button-radius: var(--ui-morph-menu-dock-radius);
+
+  position: absolute;
+  z-index: 1;
+  inset-block-end: var(--ui-morph-menu-dock-inset);
+  inset-inline-end: var(--ui-morph-menu-dock-inset);
+}
+
+.ui-morph-menu[data-side="top"] .ui-morph-menu-toggle {
+  inset-block: var(--ui-morph-menu-dock-inset) auto;
+}
+
+/* Panel ------------------------------------------------------------------- */
+.ui-morph-menu-panel {
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-end: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-1);
+  inline-size: min(var(--ui-morph-menu-panel-max-width), 100vw - var(--ui-space-8));
+  padding: var(--ui-morph-menu-panel-inset);
+  padding-block-end: var(--ui-morph-menu-dock-inset);
+  translate: -50% 0;
+}
+
+.ui-morph-menu[data-side="top"] .ui-morph-menu-panel {
+  inset-block: 0 auto;
+  flex-direction: column-reverse;
+  padding-block: var(--ui-morph-menu-dock-inset) var(--ui-morph-menu-panel-inset);
+}
+
+.ui-morph-menu-links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-morph-menu-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ui-gap-md);
+  inline-size: 100%;
+  block-size: var(--ui-morph-menu-item-size);
+  padding-inline: var(--ui-space-3);
+  border: 0;
+  border-radius: var(--ui-morph-menu-nested-radius);
+  background: none;
+  color: var(--ui-text);
+  font: var(--ui-type-body-medium);
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-duration-fast) var(--ui-ease-out),
+    scale var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.ui-morph-menu-link:hover,
+.ui-morph-menu-link[aria-current] {
+  background: var(--ui-surface-hover);
+}
+
+.ui-morph-menu-link:active {
+  scale: 0.97;
+}
+
+.ui-morph-menu-link:focus-visible {
+  outline: 2px solid var(--ui-focus-ring);
+  outline-offset: -2px;
+}
+
+.ui-morph-menu-number {
+  min-inline-size: 1.25rem;
+  color: var(--ui-text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* The row beside the toggle: the menu's name. */
+.ui-morph-menu-title {
+  --ui-morph-menu-order: 0;
+
+  display: flex;
+  align-items: center;
+  block-size: var(--ui-morph-menu-item-size);
+  margin: 0;
+  padding-inline: var(--ui-space-3);
+  color: var(--ui-text-muted);
+  font: var(--ui-type-caption-1-medium);
+}
+
+/* Rows: rise in from the anchored edge, nearest first; out together. */
+.ui-morph-menu-item {
+  transition:
+    opacity var(--ui-duration-normal) var(--ui-ease-out),
+    translate var(--ui-duration-normal) var(--ui-ease-out),
+    filter var(--ui-duration-normal) var(--ui-ease-out);
+  transition-delay: calc(80ms + var(--ui-morph-menu-order) * var(--ui-morph-menu-stagger));
+}
+
+.ui-morph-menu-panel:is([data-starting-style], [data-ending-style]) .ui-morph-menu-item {
+  opacity: 0;
+  translate: 0 calc(var(--ui-morph-menu-rise) * var(--ui-morph-menu-sign));
+  filter: blur(4px);
+}
+
+.ui-morph-menu-panel[data-ending-style] .ui-morph-menu-item {
+  transition-duration: 100ms;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-morph-menu-dock,
+  .ui-morph-menu-item {
+    transition-delay: 0s;
+  }
+}

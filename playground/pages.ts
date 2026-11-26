@@ -60,6 +60,7 @@ import BrowserSection from "./sections/BrowserSection.vue"
 import AppShellSection from "./sections/AppShellSection.vue"
 import SiteHeaderSection from "./sections/SiteHeaderSection.vue"
 import OffCanvasSection from "./sections/OffCanvasSection.vue"
+import MorphMenuSection from "./sections/MorphMenuSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
@@ -205,6 +206,14 @@ export const pages: CanvasPage[] = [
         y: 0,
         component: OffCanvasSection,
         controls: { side: ["end", "start"], variant: ["panel", "floating"] },
+      },
+      {
+        id: "morph-menu",
+        title: "Morph menu",
+        x: 3190,
+        y: 0,
+        component: MorphMenuSection,
+        controls: { side: ["bottom", "top"], theme: ["dark", "page"], toggle: [...menuToggleMeta.variants] },
       },
     ],
   },

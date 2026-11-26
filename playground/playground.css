@@ -799,3 +799,28 @@
   margin-inline: auto;
   padding: var(--ui-space-8) var(--ui-inset-card) var(--ui-space-16);
 }
+
+/* SampleSite's morph menu strip (SampleDock): sticky, no height, the pill
+ * centred and hanging off it (above at the bottom, below at the top). */
+.sample-dock {
+  position: sticky;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  block-size: 0;
+}
+
+.sample-dock[data-side="bottom"] {
+  inset-block-end: var(--ui-space-6);
+  align-items: flex-end;
+}
+
+/* Over the header's band: (its 4rem − the 52px pill) / 2 from the top. */
+.sample-dock[data-side="top"] {
+  inset-block-start: 0;
+  align-items: flex-start;
+}
+
+.sample-dock[data-side="top"] > .ui-morph-menu {
+  margin-block-start: calc((var(--ui-site-header-height, 4rem) - var(--ui-control-height-lg) - var(--ui-space-2)) / 2);
+}

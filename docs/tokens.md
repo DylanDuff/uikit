@@ -48,7 +48,7 @@ To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm tokens`, c
 | Type | `--ui-font-{sans,mono}`, `--ui-weight-{regular,medium,semibold,bold}`, per style `--ui-font-size-*`, `--ui-line-height-*`, `--ui-tracking-*`, `--ui-type-*-{weight}` (generated, see Typography) |
 | Space | `--ui-space-{0,1,2,3,4,5,6,8,10,12,16,20,24}` = n × 4px, plus `--ui-space-px` (generated) |
 | Radius | `--ui-radius-{none,xs,sm,md,lg,xl,2xl,3xl,full}` = 0/2/4/8/12/16/20/24px/pill (generated) |
-| Motion | `--ui-duration-{fast,normal,slow}`, `--ui-ease-{out,in-out}` |
+| Motion | `--ui-duration-{fast,normal,slow}`, `--ui-ease-{out,in-out}`, `--ui-ease-spring` (a `linear()` spring, bounce 0.14, settled at 100%; `node scripts/spring.mjs`) |
 | Elevation | `--ui-shadow-{sm,md,lg}`; control depth `--ui-shadow-control`, `-pressed`, `-subtle`, `-none` (five layers each, so they animate) |
 | Z-index | `--ui-z-{dropdown,overlay,modal,toast,tooltip}` |
 
@@ -165,6 +165,7 @@ CSS has no functions yet, so each container writes the formula once, as a knob i
 | `.ui-accordion[data-variant="contained"]` | (inline) | card − space-1 | items |
 | `.ui-sidebar[data-variant="inset"]` | `--ui-sidebar-nested-radius` | sidebar radius − inset − 1px | the collapse toggle, header/footer controls (e.g. a workspace switcher) |
 | `.ui-offcanvas[data-variant="floating"]` | `--ui-offcanvas-nested-radius` | `--ui-offcanvas-outer-radius` − gutter (unset: panel radius) | the card itself |
+| `.ui-morph-menu` | `--ui-morph-menu-dock-radius`, `--ui-morph-menu-nested-radius` | pill radius − dock inset; pill radius − panel inset | the toggle and dock buttons; the panel's rows |
 | `.ui-app-shell[data-framed][data-variant="inset"]` | `--ui-app-shell-frame-radius` | card + gutter + 1px (outward) | the shell's own corners |
 | `.ui-code` | (inline) | card − space-1 − 1px | `.ui-code-copy` |
 | `.ui-color-picker-panel` | (inline) | popup − panel inset − 1px | the area's top corners |
