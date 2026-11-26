@@ -96,6 +96,40 @@
   --ui-shadow-md: 0 4px 12px oklch(0% 0 0 / 0.08), 0 1px 3px oklch(0% 0 0 / 0.06);
   --ui-shadow-lg: 0 12px 32px oklch(0% 0 0 / 0.12), 0 2px 6px oklch(0% 0 0 / 0.06);
 
+  /*
+   * Control depth: makes solid controls look lit from above. A 1px top
+   * highlight plus a soft inner glow read as a subtle top-down gradient; a
+   * darker inner bottom band and two drop shadows give weight. All control
+   * shadows have the same five layers so they animate into each other.
+   */
+  --ui-shadow-control:
+    inset 0 1px 0 oklch(100% 0 0 / 0.2),
+    inset 0 10px 14px -10px oklch(100% 0 0 / 0.3),
+    inset 0 -2px 0 oklch(0% 0 0 / 0.08),
+    0 1px 2px oklch(0% 0 0 / 0.16),
+    0 2px 6px -2px oklch(0% 0 0 / 0.12);
+  /* Pressed: light dims, the bottom band thins, the lift collapses. */
+  --ui-shadow-control-pressed:
+    inset 0 1px 0 oklch(100% 0 0 / 0.08),
+    inset 0 10px 14px -10px oklch(100% 0 0 / 0.1),
+    inset 0 -1px 0 oklch(0% 0 0 / 0.04),
+    0 0 1px oklch(0% 0 0 / 0.16),
+    0 1px 2px -2px oklch(0% 0 0 / 0.12);
+  /* For light (surface-coloured) controls: highlight and weight only. */
+  --ui-shadow-control-subtle:
+    inset 0 1px 0 oklch(100% 0 0 / 0.5),
+    inset 0 10px 14px -10px oklch(100% 0 0 / 0),
+    inset 0 -2px 0 oklch(0% 0 0 / 0.03),
+    0 1px 2px oklch(0% 0 0 / 0.07),
+    0 2px 6px -2px oklch(0% 0 0 / 0.06);
+  /* No shadow, in the same five-layer shape (`none` can't sit in a list). */
+  --ui-shadow-control-none:
+    0 0 transparent,
+    0 0 transparent,
+    0 0 transparent,
+    0 0 transparent,
+    0 0 transparent;
+
   /* Layering */
   --ui-z-dropdown: 1000;
   --ui-z-overlay: 1100;

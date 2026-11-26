@@ -54,6 +54,9 @@
   --ui-border-strong: var(--ui-neutral-300);
   --ui-border-hover: var(--ui-neutral-400);
 
+  /* Depth: mix into a fill for a darker rim. Mix in oklab, not oklch (black has hue 0, which skews oklch hues): color-mix(in oklab, <fill>, var(--ui-shade) 15%). */
+  --ui-shade: var(--ui-black);
+
   /* Accent */
   --ui-accent: var(--ui-accent-600);
   --ui-accent-hover: var(--ui-accent-700);
