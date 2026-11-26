@@ -97,6 +97,87 @@
   --ui-control-font-size: var(--ui-font-size-headline);
 }
 
+/* Textarea --------------------------------------------------------------
+ * The control surface at any height. It resizes vertically only, by the
+ * kit's grip (.ui-textarea-grip: round-capped diagonals, like the native
+ * handle) rather than the browser's. With [data-auto-resize] it grows with
+ * its text between the min and max heights, then scrolls; no grip.
+ * Knobs: --ui-textarea-min-height, --ui-textarea-max-height.
+ */
+.ui-textarea-frame {
+  position: relative;
+}
+
+.ui-textarea {
+  --ui-textarea-min-height: 5.5rem;
+  --ui-textarea-max-height: 15rem;
+
+  display: block;
+  block-size: auto;
+  min-block-size: var(--ui-textarea-min-height);
+  padding-block: var(--ui-space-2);
+  line-height: var(--ui-line-height-body);
+  resize: none;
+}
+
+.ui-textarea[data-auto-resize] {
+  max-block-size: var(--ui-textarea-max-height);
+}
+
+.ui-textarea::placeholder {
+  color: var(--ui-text-placeholder);
+}
+
+.ui-textarea[data-size="sm"] {
+  --ui-textarea-min-height: 4.5rem;
+
+  padding-block: var(--ui-space-1);
+  line-height: var(--ui-line-height-caption-1);
+}
+
+.ui-textarea[data-size="lg"] {
+  --ui-textarea-min-height: 7rem;
+
+  padding-block: var(--ui-space-3);
+  line-height: var(--ui-line-height-headline);
+}
+
+/* The grip sits in the corner, inside the rim; vertical drag only. */
+/* Drawn in the rim's colour, as part of the frame. */
+.ui-textarea-grip {
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline-end: 2px;
+  display: grid;
+  place-items: center;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  color: var(--ui-border);
+  cursor: ns-resize;
+  touch-action: none;
+  transition: color var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.ui-textarea-grip .ui-icon {
+  --ui-icon-size: 0.625rem;
+}
+
+@media (hover: hover) {
+  .ui-textarea-grip:hover {
+    color: var(--ui-border-strong);
+  }
+}
+
+/* No resizing while it can't change. */
+.ui-textarea-frame:has(.ui-textarea:is([data-disabled], [data-readonly])) .ui-textarea-grip {
+  display: none;
+}
+
+/* RTL: the grip follows the inline end, so mirror its diagonals. */
+.ui-textarea-grip:dir(rtl) .ui-icon {
+  scale: -1 1;
+}
+
 /* Select trigger ------------------------------------------------------- */
 .ui-select-trigger {
   justify-content: space-between;
