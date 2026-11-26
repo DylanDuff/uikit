@@ -1,18 +1,18 @@
 <script setup lang="ts">
+import type { PropType } from "vue"
 import { Button } from "@ui-sdk/vue/button"
+import { buttonMeta, type ButtonSize, type ButtonVariant } from "./button.meta"
 
 /*
  * Thin wrapper over UI SDK's Button. Behaviour (pending, disabled, link
  * rendering, a11y) comes from UI SDK; this adds only styling hooks.
  * All other props, attrs and @click fall through to Button.
+ * Variants/sizes are declared in button.meta.ts.
  */
-withDefaults(
-  defineProps<{
-    variant?: "primary" | "secondary" | "ghost" | "danger"
-    size?: "sm" | "md" | "lg"
-  }>(),
-  { variant: "primary", size: "md" }
-)
+defineProps({
+  variant: { type: String as PropType<ButtonVariant>, default: buttonMeta.defaults.variant },
+  size: { type: String as PropType<ButtonSize>, default: buttonMeta.defaults.size },
+})
 </script>
 
 <template>
