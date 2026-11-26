@@ -9,20 +9,26 @@
  * Light values are Tailwind v4's OKLCH palette (MIT). Dark values are
  * generated: lightness from darkLightness, chroma = the hue's peak light
  * chroma × darkChroma, hue from the same light stop, clamped to sRGB.
+ * Dark solids (600) sit at 64%: the lightest level where sRGB still allows
+ * vivid colour while dark text on them stays AA.
  */
 
 export const stops = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"]
 
 /** Dark-theme lightness per stop (0..1). 50 = #121212 page background. */
 export const darkLightness = {
-  50: 0.182, 100: 0.225, 200: 0.27, 300: 0.33, 400: 0.52, 500: 0.7,
-  600: 0.72, 700: 0.78, 800: 0.86, 900: 0.92, 950: 0.97,
+  50: 0.182, 100: 0.225, 200: 0.27, 300: 0.33, 400: 0.52, 500: 0.62,
+  600: 0.64, 700: 0.69, 800: 0.8, 900: 0.9, 950: 0.97,
 }
 
-/** Dark-theme chroma per stop, as a share of the hue's peak light chroma. */
+/**
+ * Dark-theme chroma per stop, as a share of the hue's peak light chroma.
+ * Values above 1 mean "as saturated as sRGB allows at this lightness"
+ * (the generator clamps to gamut), so 400-800 stay vivid, not pastel.
+ */
 export const darkChroma = {
-  50: 0.1, 100: 0.15, 200: 0.22, 300: 0.32, 400: 0.6, 500: 0.8,
-  600: 0.9, 700: 0.82, 800: 0.6, 900: 0.35, 950: 0.12,
+  50: 0.1, 100: 0.15, 200: 0.22, 300: 0.4, 400: 1.5, 500: 1.5,
+  600: 1.5, 700: 1.5, 800: 1.5, 900: 0.35, 950: 0.12,
 }
 
 /**

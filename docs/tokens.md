@@ -21,16 +21,18 @@ Light values are Tailwind v4's OKLCH palette (MIT, as used by [BoardUI](https://
 | 50 | page background tint | 18.2% (`#121212`) | 0.1 |
 | 100 | muted surface | 22.5% | 0.15 |
 | 200 | tertiary surface, border | 27% | 0.22 |
-| 300 | strong border, disabled text | 33% | 0.32 |
-| 400 | subtle text, placeholder, hover border | 52% | 0.6 |
-| 500 | muted text, focus ring | 70% | 0.8 |
-| 600 | solid fill | 72% | 0.9 |
-| 700 | solid hover, danger text | 78% | 0.82 |
-| 800 | status text | 86% | 0.6 |
-| 900 | strong text | 92% | 0.35 |
+| 300 | strong border, disabled text | 33% | 0.4 |
+| 400 | subtle text, placeholder, hover border | 52% | max (gamut) |
+| 500 | muted text, focus ring | 62% | max |
+| 600 | solid fill | 64% | max |
+| 700 | solid hover, danger text | 69% | max |
+| 800 | status text | 80% | max |
+| 900 | strong text | 90% | 0.35 |
 | 950 | strongest text | 97% | 0.12 |
 
-Dark hue = the same light stop's hue (Tailwind hues drift along a scale), then chroma is clamped into sRGB. Dark solids are therefore **lighter and softer**, and take dark text (`--ui-text-on-accent` flips to ink). Dark surfaces stay close to neutral.
+"max" means a factor above 1, so the generator clamps to the most chroma sRGB allows at that lightness. Dark solids sit at 64% because that is about as light as you can go while sRGB still allows vivid colour and dark text on top stays AA. At 72%, blue can only reach a pastel `#73a2ff`; at 64% it's `#4a85ff`.
+
+Dark hue = the same light stop's hue (Tailwind hues drift along a scale), then chroma is clamped into sRGB. Dark solids are therefore **mid-tone and vivid**, and take dark text (`--ui-text-on-accent` flips to ink). Dark surfaces stay close to neutral.
 
 To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm palette`, check the playground in dark mode, then run `pnpm check:contrast`.
 
