@@ -1,0 +1,9 @@
+/*
+ * Entry point. Layer order is declared once here so consumers can always
+ * override kit styles by writing unlayered CSS or a later layer.
+ */
+@layer uikit.tokens, uikit.base, uikit.components;
+
+@import "./tokens/primitives.css" layer(uikit.tokens);
+@import "./tokens/semantic.css" layer(uikit.tokens);
+@import "./base/reset.css" layer(uikit.base);
