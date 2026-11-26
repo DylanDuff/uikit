@@ -27,13 +27,15 @@
   --ui-text: light-dark(var(--ui-neutral-900), var(--ui-neutral-50));
   --ui-text-muted: light-dark(var(--ui-neutral-600), var(--ui-neutral-400));
   --ui-text-subtle: var(--ui-neutral-500);
-  --ui-text-on-accent: var(--ui-neutral-0);
+  /* Fill/text pairs below are AA (>= 4.5:1) in both themes; recheck on change. */
+  --ui-text-on-accent: light-dark(var(--ui-neutral-0), var(--ui-neutral-950));
+  --ui-text-on-danger: var(--ui-neutral-0);
 
   --ui-border: light-dark(var(--ui-neutral-200), var(--ui-neutral-800));
   --ui-border-strong: light-dark(var(--ui-neutral-300), var(--ui-neutral-700));
 
-  --ui-accent: light-dark(var(--ui-accent-500), var(--ui-accent-400));
-  --ui-accent-hover: light-dark(var(--ui-accent-600), var(--ui-accent-300));
+  --ui-accent: light-dark(var(--ui-accent-600), var(--ui-accent-400));
+  --ui-accent-hover: light-dark(var(--ui-accent-700), var(--ui-accent-300));
   --ui-focus-ring: light-dark(var(--ui-accent-400), var(--ui-accent-300));
 
   --ui-danger: var(--ui-red-500);

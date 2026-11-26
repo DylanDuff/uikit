@@ -23,6 +23,7 @@
   --ui-accent-400: oklch(68% 0.15 255);
   --ui-accent-500: oklch(58% 0.19 255);
   --ui-accent-600: oklch(50% 0.19 255);
+  --ui-accent-700: oklch(45% 0.18 255);
 
   /* Status */
   --ui-red-500: oklch(58% 0.2 25);

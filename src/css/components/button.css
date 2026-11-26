@@ -71,6 +71,7 @@
 
 .ui-button[data-variant="danger"] {
   --ui-button-bg: var(--ui-danger);
+  --ui-button-text: var(--ui-text-on-danger);
   --ui-button-bg-hover: oklch(from var(--ui-danger) calc(l - 0.06) c h);
 }
 
