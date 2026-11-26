@@ -37,7 +37,7 @@ The only input is `--ui-inkwell-color`. Everything else is derived from it, so a
 | `--ui-inkwell-size` / `--ui-inkwell-target` | bead / hit-target size (per `data-size`) |
 | `--ui-inkwell-light` / `--ui-inkwell-deep` | colour mixed 22% toward `--ui-white` / 6% toward `--ui-shade` |
 | `--ui-inkwell-fill` | glossy (after macOS window buttons): a mostly solid body, slightly deeper at the top, with a soft `light` glow pooled at the bottom. Flat: the colour |
-| `--ui-inkwell-rim` | glossy: inset rim light tinted with the colour, brightest along the top edge (65% white), then the bottom (50%). Flat: a 1px rim 15% toward `--ui-shade` (the solid-control rule) |
+| `--ui-inkwell-rim` | glossy: inset rim light tinted with the colour, brightest along the top edge (55% white), then the bottom (42%), each a thin 1px-blurred line. Flat: a 1px rim 15% toward `--ui-shade` (the solid-control rule) |
 | `--ui-inkwell-lift` | small drop shadow (none for flat) |
 
 States: `[data-checked]` draws a 2px ring in the swatch's own colour; `[data-disabled]` dims to 40%; hover scales the bead 1.1 (not when disabled or read only).
