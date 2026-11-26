@@ -18,6 +18,7 @@ import UiRadioGroup from "@uikit/components/UiRadioGroup.vue"
 import UiSelect from "@uikit/components/UiSelect.vue"
 import UiSlider from "@uikit/components/UiSlider.vue"
 import UiSwitch from "@uikit/components/UiSwitch.vue"
+import UiInkwellGroup from "@uikit/components/UiInkwellGroup.vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { checkboxMeta } from "@uikit/components/checkbox.meta"
 import { comboboxMeta } from "@uikit/components/combobox.meta"
@@ -37,6 +38,7 @@ import { radioMeta } from "@uikit/components/radio.meta"
 import { selectMeta } from "@uikit/components/select.meta"
 import { sliderMeta } from "@uikit/components/slider.meta"
 import { switchMeta } from "@uikit/components/switch.meta"
+import { inkwellMeta } from "@uikit/components/inkwell.meta"
 import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
@@ -102,6 +104,7 @@ export const pages: CanvasPage[] = [
       componentSection("Checkbox", UiCheckbox, checkboxMeta, 1191, 0),
       componentSection("Slider", UiSlider, sliderMeta, 0, 492),
       componentSection("Radio", UiRadioGroup, radioMeta, 1611, 0),
+      componentSection("Inkwell", UiInkwellGroup, inkwellMeta, 2496, 0),
       componentSection("Input", UiInput, inputMeta, 624, 492),
       componentSection("Select", UiSelect, selectMeta, 1248, 492),
       componentSection("Combobox", UiCombobox, comboboxMeta, 1872, 492),
