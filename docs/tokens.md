@@ -164,6 +164,7 @@ CSS has no functions yet, so each container writes the formula once, as a knob i
 | `.ui-segments` | (inline) | segments − inset | `.ui-segment`, the indicator |
 | `.ui-accordion[data-variant="contained"]` | (inline) | card − space-1 | items |
 | `.ui-sidebar[data-variant="inset"]` | `--ui-sidebar-nested-radius` | sidebar radius − inset − 1px | the collapse toggle, header/footer controls (e.g. a workspace switcher) |
+| `.ui-offcanvas[data-variant="floating"]` | `--ui-offcanvas-nested-radius` | `--ui-offcanvas-outer-radius` − gutter (unset: panel radius) | the card itself |
 | `.ui-app-shell[data-framed][data-variant="inset"]` | `--ui-app-shell-frame-radius` | card + gutter + 1px (outward) | the shell's own corners |
 | `.ui-code` | (inline) | card − space-1 − 1px | `.ui-code-copy` |
 | `.ui-color-picker-panel` | (inline) | popup − panel inset − 1px | the area's top corners |

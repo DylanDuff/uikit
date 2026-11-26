@@ -34,7 +34,7 @@ const links: NavLink[] = [
 | Slot | Holds |
 | --- | --- |
 | `#brand` | the logo, at the start |
-| `#actions` | always shown at the end (Log in, a `UiOffCanvas` menu button) |
+| `#actions` | always shown in the last column, also when there are no links (Log in, a `UiOffCanvas` menu button) |
 | `#cta` | the call to action after the actions; hidden until absorbed when `absorb` is set |
 
 Links with `href` render `<a>`, others a button; `@select` gets the value of either. They share `LinkOrButton.vue` with the sidebar and the off-canvas menu.
