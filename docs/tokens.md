@@ -62,6 +62,7 @@ Components consume these colour tokens, never primitive colours.
 | `--ui-surface-hover` | neutral-100 | neutral-700 / 60% | background/primary/hover |
 | `--ui-surface-active` | neutral-200 | neutral-800 | background/primary/active |
 | `--ui-surface-disabled` | neutral-100 | neutral-800 | background/primary/disabled |
+| `--ui-handle` | neutral-0 | neutral-100 | *(ours)* slider thumbs, switch knobs |
 | `--ui-text` | neutral-950 | neutral-50 | text/primary |
 | `--ui-text-muted` | neutral-500 | neutral-400 *(deviation)* | text/secondary |
 | `--ui-text-subtle` | neutral-400 | neutral-600 | text/tertiary |

@@ -39,4 +39,4 @@ pnpm add github:DylanDuff/uikit
 - [Architecture](docs/architecture.md): layers, wrapping UI SDK components, cascade layers, theming, adding a component
 - [Tokens](docs/tokens.md): token reference
 - [Playground](docs/playground.md): canvas controls and adding sections
-- Components: [Button](docs/components/button.md)
+- Components: [Button](docs/components/button.md), [Slider](docs/components/slider.md)
