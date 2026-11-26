@@ -60,7 +60,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Overlays (toolbar) must live outside `.canvas-stage`; the stage's scroll is forced to 0 (focus would otherwise scroll it and shift everything inside).
 - Panzoom applies its start transform in a `setTimeout` after construction: pass initial position via `startScale/startX/startY`, never call `pan()` straight after creating it.
 - Token sections (palette, typography, spacing, radius) read `src/tokens/tokens.json`; semantic spacing/radius role values are measured from the rendered CSS (`useMeasuredTokens`), never re-typed.
-- Playground CSS (`playground.css`) is not part of the kit.
+- Playground CSS (`playground.css`) is not part of the kit. Playground controls that a kit component covers use that component (e.g. the tint editor uses UiSelect, UiSlider, UiCodeBlock); `OptionSelect` is only the section-header picker.
 
 ## Docs
 

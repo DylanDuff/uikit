@@ -45,7 +45,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
 | `sections/SpacingSection.vue`, `RadiusSection.vue` | Scales from `tokens.json`, plus semantic roles measured live via `useMeasuredTokens.ts` |
 | `sections/PaletteSection.vue` | Primitive colour scales as shade ramps. Its ramp list mirrors `src/css/tokens/primitives.css`; add a ramp there when adding a hue |
-| `TintControls.vue` | Live editor for the neutral tint knobs (writes `:root` inline styles, prints a CSS snippet). Not persisted |
+| `TintControls.vue` | Live editor for the neutral tint knobs, built from kit components (`UiSelect`, `UiSlider`, `UiButton`, `UiCodeBlock` for the copyable CSS). Writes `:root` inline styles. Not persisted |
 | `VariantGrid.vue` | Every size × variant from a component's meta, in the section's state |
 
 ## Adding a section

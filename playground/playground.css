@@ -229,27 +229,8 @@
   border-bottom: 1px solid var(--ui-border);
 }
 
-.tint-control {
-  display: grid;
-  gap: var(--ui-space-1);
-  font-size: var(--ui-font-size-caption-1);
-  color: var(--ui-text-muted);
-}
-
-.tint-control input[type="range"] {
-  accent-color: var(--ui-accent);
-}
-
 .tint-snippet {
   grid-column: 1 / -1;
-  margin: 0;
-  padding: var(--ui-space-3);
-  border-radius: var(--ui-radius-control);
-  background: var(--ui-surface-muted);
-  font-family: var(--ui-font-mono);
-  font-size: var(--ui-font-size-caption-1);
-  color: var(--ui-text);
-  user-select: text;
 }
 
 .palette-ramp {

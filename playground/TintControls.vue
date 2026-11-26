@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { computed, ref, watchEffect } from "vue"
 import UiButton from "@uikit/components/UiButton.vue"
-import OptionSelect from "./OptionSelect.vue"
+import UiCodeBlock from "@uikit/components/UiCodeBlock.vue"
+import UiSelect from "@uikit/components/UiSelect.vue"
+import UiSlider from "@uikit/components/UiSlider.vue"
 
 /*
- * Live editor for the neutral tint knobs in primitives.css. Writes them to
- * :root inline styles and prints the CSS to paste into a project.
+ * Live editor for the neutral tint knobs in primitives.css, built from the
+ * kit's own controls. Writes them to :root inline styles and shows the CSS
+ * to paste into a project (copyable).
  */
 // Hue varies along a Tailwind scale, so sources name a specific stop.
 const sources = ["accent-500", "yellow-300", "yellow-600", "red-400", "lime-500", "blue-500"] as const
@@ -55,22 +58,31 @@ function reset() {
 
 <template>
   <div class="tint-controls">
-    <label class="tint-control">
-      <span>Tint hue from</span>
-      <OptionSelect v-model="source" :options="sources" label="Tint hue source" />
-    </label>
-    <label class="tint-control">
-      <span>Tint strength <code>{{ chroma.toFixed(4) }}</code></span>
-      <input v-model.number="chroma" type="range" min="0" max="0.03" step="0.0005" />
-    </label>
-    <label class="tint-control">
-      <span>Base lightness <code>{{ lightness }}%</code></span>
-      <input v-model.number="lightness" type="range" min="94" max="100" step="0.1" />
-    </label>
+    <UiSelect v-model:value="source" :items="[...sources]" size="sm">Tint hue from</UiSelect>
+    <UiSlider
+      v-model:value="chroma"
+      :min="0"
+      :max="0.03"
+      :step="0.0005"
+      :format="{ maximumFractionDigits: 4 }"
+      size="sm"
+    >
+      Tint strength
+    </UiSlider>
+    <UiSlider
+      v-model:value="lightness"
+      :min="94"
+      :max="100"
+      :step="0.1"
+      :format="{ style: 'unit', unit: 'percent', maximumFractionDigits: 1 }"
+      size="sm"
+    >
+      Base lightness
+    </UiSlider>
     <div class="playground-row playground-row-tight">
       <UiButton variant="secondary" size="sm" @click="warmPreset">Warm ivory</UiButton>
       <UiButton variant="ghost" size="sm" @click="reset">Reset</UiButton>
     </div>
-    <pre class="tint-snippet"><code>{{ snippet }}</code></pre>
+    <UiCodeBlock :code="snippet" language="css" filename="Neutral tint" :line-numbers="false" class="tint-snippet" />
   </div>
 </template>
