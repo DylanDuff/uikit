@@ -1,10 +1,25 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
-import { Listbox, ListboxItem, ListboxItemIcon, ListboxItemIndicator } from "@ui-sdk/vue/listbox"
+import {
+  Listbox,
+  ListboxGroup,
+  ListboxGroupLabel,
+  ListboxItem,
+  ListboxItemIcon,
+  ListboxItemIndicator,
+  ListboxSeparator,
+} from "@ui-sdk/vue/listbox"
+import PopupItemContent from "@uikit/components/PopupItemContent.vue"
 import UiButton from "@uikit/components/UiButton.vue"
 import UiIcon from "@uikit/components/UiIcon.vue"
 import { comboboxMeta } from "@uikit/components/combobox.meta"
-import { normalizeOptions, type ListOption } from "@uikit/components/options"
+import {
+  flattenOptions,
+  isSeparatorSegment,
+  toSegments,
+  type ListEntry,
+  type ListSegment,
+} from "@uikit/components/options"
 import { selectMeta } from "@uikit/components/select.meta"
 
 /*
@@ -12,25 +27,38 @@ import { selectMeta } from "@uikit/components/select.meta"
  * Real popups live in the browser's top layer, which can't sit inline on
  * the canvas or zoom with it, so each preview pairs its trigger (shown in
  * its open state) with an inline UI SDK Listbox styled with the same popup
- * classes: arrow keys, highlight and selection behave as in the real list.
+ * classes and item content: arrow keys, highlight, selection, segments.
  * Change popup.css or --ui-popup-* and every popup changes together.
  */
-const roles = normalizeOptions(selectMeta.states.selected.props.items as ListOption[])
-const frameworks = normalizeOptions(comboboxMeta.states.selected.props.items as ListOption[])
+const parts = { icon: ListboxItemIcon, text: "span", indicator: ListboxItemIndicator }
 
-// Select: choosing an item shows it in the trigger.
+const roleEntries = selectMeta.states.selected.props.items as ListEntry[]
+const roleSegments = toSegments(roleEntries)
 const role = ref("editor")
-const roleLabel = computed(() => roles.find((option) => option.value === role.value)?.label)
+const roleLabel = computed(() => flattenOptions(roleEntries).find((option) => option.value === role.value)?.label)
 
-// Combobox: typing filters (contains, case-insensitive); choosing fills the input.
+const frameworkEntries = comboboxMeta.states.selected.props.items as ListEntry[]
 const query = ref("")
 const framework = ref<string | null>(null)
-const matches = computed(() => {
+
+/** Filter within segments (case-insensitive contains), dropping empty groups and stray dividers. */
+const frameworkSegments = computed(() => {
   const text = query.value.trim().toLowerCase()
-  return frameworks.filter((option) => option.label.toLowerCase().includes(text))
+  const kept = toSegments(frameworkEntries)
+    .map((segment) =>
+      isSeparatorSegment(segment)
+        ? segment
+        : { ...segment, items: segment.items.filter((option) => option.label.toLowerCase().includes(text)) }
+    )
+    .filter((segment) => isSeparatorSegment(segment) || segment.items.length > 0)
+  return kept.filter(
+    (segment, index) =>
+      !isSeparatorSegment(segment) || (index > 0 && index < kept.length - 1 && !isSeparatorSegment(kept[index + 1]))
+  ) as ListSegment[]
 })
+
 watch(framework, (value) => {
-  const chosen = frameworks.find((option) => option.value === value)
+  const chosen = flattenOptions(frameworkEntries).find((option) => option.value === value)
   if (chosen) {
     query.value = chosen.label
   }
@@ -42,10 +70,13 @@ function highlight(label: string) {
   const start = text ? label.toLowerCase().indexOf(text.toLowerCase()) : -1
   return start < 0
     ? { before: label, match: "", after: "" }
-    : { before: label.slice(0, start), match: label.slice(start, start + text.length), after: label.slice(start + text.length) }
+    : {
+        before: label.slice(0, start),
+        match: label.slice(start, start + text.length),
+        after: label.slice(start + text.length),
+      }
 }
 
-// Popover: its buttons work; Copy link confirms in place.
 const copied = ref(false)
 </script>
 
@@ -58,18 +89,21 @@ const copied = ref(false)
         <UiIcon name="chevron-down" class="ui-select-chevron" />
       </div>
       <Listbox v-model:value="role" aria-label="Role" class="ui-popup ui-popup-list popup-preview" data-static>
-        <ListboxItem
-          v-for="option in roles"
-          :key="option.value"
-          :value="option.value"
-          :disabled="option.disabled"
-          class="ui-popup-item"
-        >
-          <ListboxItemIcon v-if="option.icon" class="ui-popup-item-icon"><UiIcon :name="option.icon" /></ListboxItemIcon>
-          <span class="ui-popup-item-text">{{ option.label }}</span>
-          <kbd v-if="option.shortcut" class="ui-popup-item-shortcut">{{ option.shortcut }}</kbd>
-          <ListboxItemIndicator class="ui-popup-item-indicator"><UiIcon name="check" /></ListboxItemIndicator>
-        </ListboxItem>
+        <template v-for="(segment, index) in roleSegments" :key="index">
+          <ListboxSeparator v-if="isSeparatorSegment(segment)" class="ui-popup-separator" />
+          <ListboxGroup v-else class="ui-popup-group">
+            <ListboxGroupLabel v-if="segment.label" class="ui-popup-group-label">{{ segment.label }}</ListboxGroupLabel>
+            <ListboxItem
+              v-for="option in segment.items"
+              :key="option.value"
+              :value="option.value"
+              :disabled="option.disabled"
+              class="ui-popup-item"
+            >
+              <PopupItemContent :option="option" :parts="parts" />
+            </ListboxItem>
+          </ListboxGroup>
+        </template>
       </Listbox>
     </div>
 
@@ -80,20 +114,25 @@ const copied = ref(false)
         <span class="ui-combobox-trigger" data-open aria-hidden="true"><UiIcon name="chevron-down" /></span>
       </div>
       <div class="ui-popup ui-popup-list popup-preview" data-static>
-        <Listbox v-if="matches.length" v-model:value="framework" aria-label="Frameworks">
-          <ListboxItem
-            v-for="option in matches"
-            :key="option.value"
-            :value="option.value"
-            :disabled="option.disabled"
-            class="ui-popup-item"
-          >
-            <span class="ui-popup-item-text">
-              {{ highlight(option.label).before }}<mark>{{ highlight(option.label).match }}</mark
-              >{{ highlight(option.label).after }}
-            </span>
-            <ListboxItemIndicator class="ui-popup-item-indicator"><UiIcon name="check" /></ListboxItemIndicator>
-          </ListboxItem>
+        <Listbox v-if="frameworkSegments.length" v-model:value="framework" aria-label="Frameworks">
+          <template v-for="(segment, index) in frameworkSegments" :key="index">
+            <ListboxSeparator v-if="isSeparatorSegment(segment)" class="ui-popup-separator" />
+            <ListboxGroup v-else class="ui-popup-group">
+              <ListboxGroupLabel v-if="segment.label" class="ui-popup-group-label">{{ segment.label }}</ListboxGroupLabel>
+              <ListboxItem
+                v-for="option in segment.items"
+                :key="option.value"
+                :value="option.value"
+                :disabled="option.disabled"
+                class="ui-popup-item"
+              >
+                <PopupItemContent :option="option" :parts="parts">
+                  {{ highlight(option.label).before }}<mark>{{ highlight(option.label).match }}</mark
+                  >{{ highlight(option.label).after }}
+                </PopupItemContent>
+              </ListboxItem>
+            </ListboxGroup>
+          </template>
         </Listbox>
         <div v-else class="ui-popup-empty" data-empty>No results</div>
       </div>

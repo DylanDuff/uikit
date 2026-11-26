@@ -1,11 +1,26 @@
 import { defineMeta } from "./meta"
+import type { ListEntry } from "./options"
 
-const frameworks = [
-  { value: "nuxt", label: "Nuxt" },
-  { value: "next", label: "Next.js" },
-  { value: "sveltekit", label: "SvelteKit" },
-  { value: "astro", label: "Astro" },
-  { value: "remix", label: "Remix", disabled: true },
+const frameworks: ListEntry[] = [
+  { type: "group", label: "Vue", items: [{ value: "nuxt", label: "Nuxt" }] },
+  { type: "separator" },
+  {
+    type: "group",
+    label: "React",
+    items: [
+      { value: "next", label: "Next.js" },
+      { value: "remix", label: "Remix", disabled: true },
+    ],
+  },
+  { type: "separator" },
+  {
+    type: "group",
+    label: "Other",
+    items: [
+      { value: "sveltekit", label: "SvelteKit" },
+      { value: "astro", label: "Astro" },
+    ],
+  },
 ]
 
 export const comboboxMeta = defineMeta({

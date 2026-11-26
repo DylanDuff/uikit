@@ -4,6 +4,8 @@ import {
   Combobox,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxGroupLabel,
   ComboboxInput,
   ComboboxItem,
   ComboboxItemIcon,
@@ -11,11 +13,13 @@ import {
   ComboboxItemText,
   ComboboxLabel,
   ComboboxList,
+  ComboboxSeparator,
   ComboboxTrigger,
 } from "@ui-sdk/vue/combobox"
 import { Field, FieldDescription, FieldError } from "@ui-sdk/vue/field"
 import { comboboxMeta, type ComboboxSize, type ComboboxVariant } from "./combobox.meta"
-import { normalizeOptions, type ListOption, type NormalizedOption } from "./options"
+import { isSeparatorSegment, toSegments, type ListEntry, type ListSegment } from "./options"
+import PopupItemContent from "./PopupItemContent.vue"
 import UiIcon from "./UiIcon.vue"
 
 /*
@@ -32,7 +36,8 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps({
   variant: { type: String as PropType<ComboboxVariant>, default: comboboxMeta.defaults.variant },
   size: { type: String as PropType<ComboboxSize>, default: comboboxMeta.defaults.size },
-  items: { type: Array as PropType<ListOption[]>, required: true },
+  /** Options, `{ type: "separator" }` dividers and `{ type: "group", label?, items }` segments. */
+  items: { type: Array as PropType<ListEntry[]>, required: true },
   placeholder: { type: String, default: undefined },
   /** Shown when nothing matches the typed text. */
   emptyText: { type: String, default: "No results" },
@@ -41,7 +46,8 @@ const props = defineProps({
   error: { type: String, default: undefined },
 })
 
-const options = computed(() => normalizeOptions(props.items))
+const segments = computed(() => toSegments(props.items))
+const parts = { icon: ComboboxItemIcon, text: ComboboxItemText, indicator: ComboboxItemIndicator }
 
 // Anchor the list to the whole frame (input + chevron), not just the input.
 const frame = ref<HTMLElement>()
@@ -49,7 +55,7 @@ const frame = ref<HTMLElement>()
 
 <template>
   <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid">
-    <Combobox auto-highlight v-bind="$attrs" :items="options">
+    <Combobox auto-highlight v-bind="$attrs" :items="segments">
       <!-- ComboboxLabel (not FieldLabel) names the input; the Field still wires description and error. -->
       <ComboboxLabel v-if="$slots.default" class="ui-field-label"><slot /></ComboboxLabel>
       <div ref="frame" class="ui-control ui-combobox-control" :data-variant="variant" :data-size="size">
@@ -62,21 +68,22 @@ const frame = ref<HTMLElement>()
         <ComboboxEmpty class="ui-popup-empty">{{ emptyText }}</ComboboxEmpty>
         <!-- Render from the list's state so it follows the filtered collection. -->
         <ComboboxList v-slot="{ state }">
-          <ComboboxItem
-            v-for="option in state.items as NormalizedOption[]"
-            :key="option.value"
-            :value="option.value"
-            :label="option.label"
-            :disabled="option.disabled"
-            class="ui-popup-item"
-          >
-            <ComboboxItemIcon v-if="option.icon" class="ui-popup-item-icon"><UiIcon :name="option.icon" /></ComboboxItemIcon>
-            <ComboboxItemText class="ui-popup-item-text">{{ option.label }}</ComboboxItemText>
-            <kbd v-if="option.shortcut" class="ui-popup-item-shortcut">{{ option.shortcut }}</kbd>
-            <ComboboxItemIndicator class="ui-popup-item-indicator">
-              <UiIcon name="check" />
-            </ComboboxItemIndicator>
-          </ComboboxItem>
+          <template v-for="(segment, index) in state.items as ListSegment[]" :key="index">
+            <ComboboxSeparator v-if="isSeparatorSegment(segment)" class="ui-popup-separator" />
+            <ComboboxGroup v-else class="ui-popup-group">
+              <ComboboxGroupLabel v-if="segment.label" class="ui-popup-group-label">{{ segment.label }}</ComboboxGroupLabel>
+              <ComboboxItem
+                v-for="option in segment.items"
+                :key="option.value"
+                :value="option.value"
+                :label="option.label"
+                :disabled="option.disabled"
+                class="ui-popup-item"
+              >
+                <PopupItemContent :option="option" :parts="parts" />
+              </ComboboxItem>
+            </ComboboxGroup>
+          </template>
         </ComboboxList>
       </ComboboxContent>
     </Combobox>

@@ -4,16 +4,22 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/vue/fie
 import {
   Select,
   SelectContent,
+  SelectGroup,
+  SelectGroupLabel,
   SelectItem,
   SelectItemIcon,
   SelectItemIndicator,
   SelectItemText,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "@ui-sdk/vue/select"
-import { normalizeOptions, type ListOption } from "./options"
+import { isSeparatorSegment, toSegments, type ListEntry } from "./options"
+import PopupItemContent from "./PopupItemContent.vue"
 import { selectMeta, type SelectSize, type SelectVariant } from "./select.meta"
 import UiIcon from "./UiIcon.vue"
+
+const parts = { icon: SelectItemIcon, text: SelectItemText, indicator: SelectItemIndicator }
 
 /*
  * A dropdown: UI SDK's Select in a Field. The trigger looks like an input
@@ -22,45 +28,48 @@ import UiIcon from "./UiIcon.vue"
  * The default slot is the label.
  * Other attrs (value, defaultValue, v-model:value, placeholder, disabled,
  * readOnly, required, name, multiple…) go to Select. Items may carry an
- * `icon` (before the label) and a `shortcut` (on the right).
+ * `icon` (before the label) and a `shortcut` (on the right), and be split
+ * into segments with separators and labelled groups.
  */
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
   variant: { type: String as PropType<SelectVariant>, default: selectMeta.defaults.variant },
   size: { type: String as PropType<SelectSize>, default: selectMeta.defaults.size },
-  items: { type: Array as PropType<ListOption[]>, required: true },
+  /** Options, `{ type: "separator" }` dividers and `{ type: "group", label?, items }` segments. */
+  items: { type: Array as PropType<ListEntry[]>, required: true },
   description: { type: String, default: undefined },
   invalid: { type: Boolean, default: undefined },
   error: { type: String, default: undefined },
 })
 
-const options = computed(() => normalizeOptions(props.items))
+const segments = computed(() => toSegments(props.items))
 </script>
 
 <template>
   <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid">
     <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
-    <Select v-bind="$attrs" :items="options">
+    <Select v-bind="$attrs" :items="segments">
       <SelectTrigger class="ui-control ui-select-trigger" :data-variant="variant" :data-size="size">
         <SelectValue class="ui-select-value" />
         <UiIcon name="chevron-down" class="ui-select-chevron" />
       </SelectTrigger>
       <SelectContent class="ui-popup ui-popup-list" :side-offset="4" :data-size="size">
-        <SelectItem
-          v-for="option in options"
-          :key="option.value"
-          :value="option.value"
-          :disabled="option.disabled"
-          class="ui-popup-item"
-        >
-          <SelectItemIcon v-if="option.icon" class="ui-popup-item-icon"><UiIcon :name="option.icon" /></SelectItemIcon>
-          <SelectItemText class="ui-popup-item-text">{{ option.label }}</SelectItemText>
-          <kbd v-if="option.shortcut" class="ui-popup-item-shortcut">{{ option.shortcut }}</kbd>
-          <SelectItemIndicator class="ui-popup-item-indicator">
-            <UiIcon name="check" />
-          </SelectItemIndicator>
-        </SelectItem>
+        <template v-for="(segment, index) in segments" :key="index">
+          <SelectSeparator v-if="isSeparatorSegment(segment)" class="ui-popup-separator" />
+          <SelectGroup v-else class="ui-popup-group">
+            <SelectGroupLabel v-if="segment.label" class="ui-popup-group-label">{{ segment.label }}</SelectGroupLabel>
+            <SelectItem
+              v-for="option in segment.items"
+              :key="option.value"
+              :value="option.value"
+              :disabled="option.disabled"
+              class="ui-popup-item"
+            >
+              <PopupItemContent :option="option" :parts="parts" />
+            </SelectItem>
+          </SelectGroup>
+        </template>
       </SelectContent>
     </Select>
     <FieldDescription v-if="description">{{ description }}</FieldDescription>

@@ -1,11 +1,13 @@
 import { defineMeta } from "./meta"
+import type { ListEntry } from "./options"
 
-const roles = [
+const roles: ListEntry[] = [
   { value: "viewer", label: "Viewer", icon: "eye", shortcut: "⌘1" },
   { value: "editor", label: "Editor", icon: "pencil", shortcut: "⌘2" },
   { value: "admin", label: "Admin", icon: "shield", shortcut: "⌘3" },
-  { value: "owner", label: "Owner", icon: "key", shortcut: "⌘4", disabled: true },
-] as const
+  { type: "separator" },
+  { type: "group", label: "Restricted", items: [{ value: "owner", label: "Owner", icon: "key", shortcut: "⌘4", disabled: true }] },
+]
 
 export const selectMeta = defineMeta({
   name: "select",

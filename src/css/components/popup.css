@@ -11,7 +11,8 @@
  *     .ui-popup-item-shortcut  trailing keyboard shortcut (<kbd>)
  *     .ui-popup-item-indicator the selected check (last)
  *   .ui-popup-empty          "no results" / loading row
- *   .ui-popup-separator, .ui-popup-group-label
+ *   .ui-popup-group          a segment of items (optional .ui-popup-group-label heading)
+ *   .ui-popup-separator      a divider between segments
  *   .ui-popup-panel          free content (popover): title, description, body
  *
  * UI SDK renders popup content in the browser's top layer and sets
@@ -81,8 +82,10 @@
  * Nested corners: the first and last items' outer corners follow the
  * popup's curve, so their radius is the popup radius minus what sits
  * between them (inset padding + 1px border). Middle items keep
- * --ui-popup-item-radius. Selected by class, so separators, group labels
- * and the empty row don't count.
+ * --ui-popup-item-radius. Only items that really touch an edge count: the
+ * first item of the first segment with no heading above it, and the last
+ * item of the last segment. Selected by class, so separators, group labels
+ * and the empty row don't count; flat lists (no groups) work the same.
  */
 .ui-popup {
   --ui-popup-nested-radius: max(
@@ -91,12 +94,17 @@
   );
 }
 
-.ui-popup-item:nth-child(1 of .ui-popup-item) {
+.ui-popup-item:nth-child(1 of .ui-popup-item):not(
+    .ui-popup-group-label ~ .ui-popup-item,
+    .ui-popup-group:not(:nth-child(1 of .ui-popup-group, .ui-popup-separator)) > .ui-popup-item
+  ) {
   border-start-start-radius: var(--ui-popup-nested-radius);
   border-start-end-radius: var(--ui-popup-nested-radius);
 }
 
-.ui-popup-item:nth-last-child(1 of .ui-popup-item) {
+.ui-popup-item:nth-last-child(1 of .ui-popup-item):not(
+    .ui-popup-group:not(:nth-last-child(1 of .ui-popup-group, .ui-popup-separator)) > .ui-popup-item
+  ) {
   border-end-start-radius: var(--ui-popup-nested-radius);
   border-end-end-radius: var(--ui-popup-nested-radius);
 }
@@ -188,8 +196,12 @@
   background: var(--ui-border);
 }
 
+.ui-popup-group {
+  display: grid;
+}
+
 .ui-popup-group-label {
-  padding: var(--ui-space-1) var(--ui-space-2) 0;
+  padding: var(--ui-space-1) var(--ui-space-2) var(--ui-space-1);
   color: var(--ui-text-subtle);
   font-size: var(--ui-font-size-caption-1);
 }
