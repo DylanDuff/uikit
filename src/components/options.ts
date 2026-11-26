@@ -6,6 +6,9 @@ import type { IconName } from "./icons"
  * label), description (muted, after it), keyboard shortcut (on the right:
  * display text like "⌘K", or keys like "mod+k" where the list runs them,
  * as in the command palette) and keywords (extra words search matches).
+ * Segmented controls and tabs also read `iconOnly` (show only the icon;
+ * the label becomes its hidden accessible name) and `badge` (a count or
+ * short label in a chip after the label).
  */
 export type ListOption =
   | string
@@ -17,6 +20,8 @@ export type ListOption =
       description?: string
       shortcut?: string
       keywords?: string[]
+      iconOnly?: boolean
+      badge?: string | number
     }
 
 /** A divider between segments. */
@@ -42,6 +47,8 @@ export interface NormalizedOption {
   description?: string
   shortcut?: string
   keywords?: string[]
+  iconOnly?: boolean
+  badge?: string | number
 }
 
 export interface NormalizedGroup {

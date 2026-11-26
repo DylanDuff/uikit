@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, type PropType } from "vue"
-import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab, TabsTabIcon } from "@ui-sdk/vue/tabs"
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/vue/tabs"
 import { normalizeOptions, type ListOption } from "./options"
 import { segmentsMeta, type SegmentSize, type SegmentVariant } from "./segments.meta"
-import UiIcon from "./UiIcon.vue"
+import SegmentContent from "./SegmentContent.vue"
 
 /*
  * A tab bar with optional panels: UI SDK's Tabs, styled by the shared
  * segments core (segments.css) with items at their natural width. `items`
- * takes list options: strings or { value, label, icon?, disabled? }. A
+ * takes list options: strings or { value, label, icon?, iconOnly?, badge?,
+ * disabled? }; icons are aria-hidden like UI SDK's TabsTabIcon. A
  * panel renders for each item that has a slot named after its value
  * (`<template #account>…</template>`); with none it's a bare tab bar.
  * `aria-label` names the list. Other attrs (defaultValue, v-model:value,
@@ -36,9 +37,9 @@ const options = computed(() => normalizeOptions(props.items))
         :value="option.value"
         :disabled="option.disabled"
         class="ui-segment"
+        :data-icon-only="option.iconOnly && option.icon ? '' : undefined"
       >
-        <TabsTabIcon v-if="option.icon"><UiIcon :name="option.icon" /></TabsTabIcon>
-        <span>{{ option.label }}</span>
+        <SegmentContent :option="option" />
       </TabsTab>
       <TabsIndicator class="ui-segment-indicator" />
     </TabsList>
