@@ -10,6 +10,7 @@ import UiSliderInput from "@uikit/components/UiSliderInput.vue"
 import UiChip from "@uikit/components/UiChip.vue"
 import UiProgress from "@uikit/components/UiProgress.vue"
 import UiAvatar from "@uikit/components/UiAvatar.vue"
+import UiTextarea from "@uikit/components/UiTextarea.vue"
 import UiStatusDot from "@uikit/components/UiStatusDot.vue"
 import UiOtpInput from "@uikit/components/UiOtpInput.vue"
 import UiRadioGroup from "@uikit/components/UiRadioGroup.vue"
@@ -26,6 +27,7 @@ import { segmentsMeta } from "@uikit/components/segments.meta"
 import { chipMeta } from "@uikit/components/chip.meta"
 import { progressMeta } from "@uikit/components/progress.meta"
 import { avatarMeta } from "@uikit/components/avatar.meta"
+import { textareaMeta } from "@uikit/components/textarea.meta"
 import { statusDotMeta } from "@uikit/components/status-dot.meta"
 import { otpInputMeta } from "@uikit/components/otp-input.meta"
 import type { ComponentMeta } from "@uikit/components/meta"
@@ -97,6 +99,7 @@ export const pages: CanvasPage[] = [
       componentSection("Input", UiInput, inputMeta, 0, 816),
       componentSection("Select", UiSelect, selectMeta, 624, 816),
       componentSection("Combobox", UiCombobox, comboboxMeta, 1248, 816),
+      componentSection("Textarea", UiTextarea, textareaMeta, 2296, 816),
       componentSection("OTP input", UiOtpInput, otpInputMeta, 0, 1224),
       componentSection("Number input", UiNumberInput, numberInputMeta, 832, 1224),
       componentSection("Slider input", UiSliderInput, sliderInputMeta, 1440, 1224),
