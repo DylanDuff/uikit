@@ -1,15 +1,25 @@
 import type { Component } from "vue"
 import type { SectionControls } from "./canvas/sectionState"
 import tokens from "@uikit/tokens/tokens.json"
+import UiButton from "@uikit/components/UiButton.vue"
+import UiCheckbox from "@uikit/components/UiCheckbox.vue"
+import UiInput from "@uikit/components/UiInput.vue"
+import UiRadioGroup from "@uikit/components/UiRadioGroup.vue"
+import UiSelect from "@uikit/components/UiSelect.vue"
+import UiSlider from "@uikit/components/UiSlider.vue"
+import UiSwitch from "@uikit/components/UiSwitch.vue"
 import { buttonMeta } from "@uikit/components/button.meta"
+import { checkboxMeta } from "@uikit/components/checkbox.meta"
+import { inputMeta } from "@uikit/components/input.meta"
+import type { ComponentMeta } from "@uikit/components/meta"
+import { radioMeta } from "@uikit/components/radio.meta"
+import { selectMeta } from "@uikit/components/select.meta"
 import { sliderMeta } from "@uikit/components/slider.meta"
 import { switchMeta } from "@uikit/components/switch.meta"
-import ButtonSection from "./sections/ButtonSection.vue"
+import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
-import SliderSection from "./sections/SliderSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
-import SwitchSection from "./sections/SwitchSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
 
 /*
@@ -24,6 +34,8 @@ export interface CanvasSectionEntry {
   x: number
   y: number
   component: Component
+  /** Props for `component`. */
+  props?: Record<string, unknown>
   /** Header dropdowns: `state` for component previews (a meta's state keys), or any named axis. */
   controls?: SectionControls
 }
@@ -56,30 +68,32 @@ export const pages: CanvasPage[] = [
     id: "components",
     title: "Components",
     sections: [
-      {
-        id: "button",
-        title: "Button",
-        x: 0,
-        y: 0,
-        component: ButtonSection,
-        controls: { state: Object.keys(buttonMeta.states) },
-      },
-      {
-        id: "switch",
-        title: "Switch",
-        x: 624,
-        y: 0,
-        component: SwitchSection,
-        controls: { state: Object.keys(switchMeta.states) },
-      },
-      {
-        id: "slider",
-        title: "Slider",
-        x: 0,
-        y: 336,
-        component: SliderSection,
-        controls: { state: Object.keys(sliderMeta.states) },
-      },
+      componentSection("Button", UiButton, buttonMeta, 0, 0),
+      componentSection("Switch", UiSwitch, switchMeta, 624, 0),
+      componentSection("Checkbox", UiCheckbox, checkboxMeta, 1032, 0),
+      componentSection("Slider", UiSlider, sliderMeta, 0, 336),
+      componentSection("Radio", UiRadioGroup, radioMeta, 624, 336),
+      componentSection("Input", UiInput, inputMeta, 0, 816),
+      componentSection("Select", UiSelect, selectMeta, 624, 816),
     ],
   },
 ]
+
+/** A kit component section: every variant × size from its meta, with a state picker. */
+function componentSection(
+  title: string,
+  component: Component,
+  meta: ComponentMeta,
+  x: number,
+  y: number
+): CanvasSectionEntry {
+  return {
+    id: meta.name,
+    title,
+    x,
+    y,
+    component: VariantGrid,
+    props: { component, meta },
+    controls: { state: Object.keys(meta.states) },
+  }
+}

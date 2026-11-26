@@ -26,7 +26,7 @@ watch(pageId, (id) => history.replaceState(null, "", `#${id}`), { immediate: tru
       :y="section.y"
       :controls="section.controls"
     >
-      <component :is="section.component" />
+      <component :is="section.component" v-bind="section.props" />
     </CanvasSection>
     <template #overlay>
       <CanvasToolbar position="top-start" label="Pages">
