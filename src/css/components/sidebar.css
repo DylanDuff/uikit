@@ -10,7 +10,8 @@
  * Collapsed: the width eases to --ui-sidebar-rail-width and only icons
  * show; labels become the items' aria-label/title.
  * Knobs: --ui-sidebar-width, --ui-sidebar-rail-width, --ui-sidebar-bg,
- * --ui-sidebar-item-height.
+ * --ui-sidebar-item-height, --ui-sidebar-radius and --ui-sidebar-margin
+ * (inset); --ui-sidebar-nested-radius is for controls in its corners.
  */
 .ui-sidebar {
   --ui-sidebar-width: 15rem;
@@ -18,6 +19,12 @@
   --ui-sidebar-bg: var(--ui-surface-muted);
   --ui-sidebar-item-height: 2rem;
   --ui-sidebar-inset: var(--ui-space-2);
+  /* Inset variant: the card's radius and its margin from the edges. */
+  --ui-sidebar-radius: var(--ui-radius-panel);
+  --ui-sidebar-margin: var(--ui-space-2);
+  /* Controls in the header and footer corners (the toggle, a workspace
+   * switcher): nested in the card's corners when inset. */
+  --ui-sidebar-nested-radius: var(--ui-radius-control);
   --ui-sidebar-duration: var(--ui-duration-normal);
 
   box-sizing: border-box;
@@ -39,10 +46,12 @@
 }
 
 .ui-sidebar[data-variant="inset"] {
-  margin: var(--ui-space-2);
-  block-size: calc(100% - var(--ui-space-2) * 2);
+  --ui-sidebar-nested-radius: calc(var(--ui-sidebar-radius) - var(--ui-sidebar-inset) - 1px);
+
+  margin: var(--ui-sidebar-margin);
+  block-size: calc(100% - var(--ui-sidebar-margin) * 2);
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-card);
+  border-radius: var(--ui-sidebar-radius);
   box-shadow: var(--ui-shadow-xs);
 }
 
@@ -81,7 +90,7 @@
   block-size: var(--ui-sidebar-item-height);
   padding: 0;
   border: 0;
-  border-radius: var(--ui-radius-control);
+  border-radius: var(--ui-sidebar-nested-radius);
   background: none;
   color: var(--ui-text-muted);
   cursor: pointer;

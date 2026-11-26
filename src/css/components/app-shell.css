@@ -11,13 +11,19 @@
  * A sidebar pinned to a theme ([data-theme]) paints itself. In an inset
  * shell the backdrop takes that theme too (it's the sidebar's surface),
  * while the page card returns to the page's theme (--ui-scheme).
- * Knobs: --ui-app-shell-bg, --ui-app-shell-page-bg, --ui-app-shell-gutter
+ * Nested radius: the inset card (and a floating sidebar beside it) uses
+ * --ui-app-shell-card-radius. [data-framed] gives the shell its own border
+ * and corners for previews and embeds; inset, those corners are the card's
+ * radius plus the gutter, so the curves stay concentric.
+ * Knobs: --ui-app-shell-card-radius, --ui-app-shell-bg, --ui-app-shell-page-bg, --ui-app-shell-gutter
  * (the inset card's margin), --ui-app-shell-header-height.
  */
 .ui-app-shell {
   --ui-app-shell-bg: var(--ui-surface);
   --ui-app-shell-page-bg: var(--ui-surface);
   --ui-app-shell-gutter: var(--ui-space-2);
+  --ui-app-shell-card-radius: var(--ui-radius-panel);
+  --ui-app-shell-frame-radius: var(--ui-radius-panel);
   --ui-app-shell-header-height: 3.5rem;
 
   box-sizing: border-box;
@@ -72,8 +78,25 @@
   margin: var(--ui-app-shell-gutter);
   overflow: hidden;
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-card);
+  border-radius: var(--ui-app-shell-card-radius);
   box-shadow: var(--ui-shadow-xs);
+}
+
+/* A floating sidebar matches the card: same radius, same gutter. */
+.ui-app-shell[data-variant="inset"] > .ui-sidebar[data-variant="inset"] {
+  --ui-sidebar-radius: var(--ui-app-shell-card-radius);
+  --ui-sidebar-margin: var(--ui-app-shell-gutter);
+}
+
+/* Framed: a border and corners of its own, concentric with the inset card
+ * (outer radius = card radius + gutter + the frame's 1px border). */
+.ui-app-shell[data-framed] {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-app-shell-frame-radius);
+}
+
+.ui-app-shell[data-framed][data-variant="inset"] {
+  --ui-app-shell-frame-radius: calc(var(--ui-app-shell-card-radius) + var(--ui-app-shell-gutter) + 1px);
 }
 
 /* Beside a sidebar the card only needs the gutter on its other sides. */

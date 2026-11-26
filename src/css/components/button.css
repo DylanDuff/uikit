@@ -32,7 +32,7 @@
   height: var(--ui-button-height);
   padding-inline: var(--ui-button-padding);
   border: 1px solid var(--ui-button-border);
-  border-radius: var(--ui-radius-control);
+  border-radius: var(--ui-button-radius, var(--ui-radius-control));
   background: var(--ui-button-bg);
   background-clip: padding-box;
   box-shadow: var(--ui-button-shadow), var(--ui-button-ring);

@@ -59,7 +59,7 @@ const title = computed(() => flat(items).find((item) => item.value === current.v
 
 <template>
   <div class="sample-app">
-    <UiAppShell :variant="shell">
+    <UiAppShell :variant="shell" framed>
       <template #sidebar>
         <UiSidebar
           v-model:collapsed="collapsed"

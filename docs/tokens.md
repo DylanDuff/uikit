@@ -151,6 +151,26 @@ Components should prefer these roles (`semantic.css`) over raw steps:
 | `--ui-radius-chip` / `-control` / `-card` / `-panel` / `-pill` | sm / md / lg / xl / full (4 / 8 / 12 / 16px / pill) |
 | `--ui-control-height-{sm,md,lg}` | 28 / 36 / 44px, shared by buttons, inputs and select triggers |
 
+### Nested radius
+
+When a rounded surface sits inside another near its corner, the curves stay concentric: **inner radius = outer radius − the gap between their edges** (padding plus any border). Equivalently, a frame drawn around content takes outer = inner + gap. Only corners that face the container's corners count (a popup's first and last items, a button at a toolbar's end), not items in the middle of a list.
+
+CSS has no functions yet, so each container writes the formula once, as a knob its corner children read:
+
+| Container | Knob | Formula | Read by |
+| --- | --- | --- | --- |
+| `.ui-control` | `--ui-control-nested-radius` | control − space-1 − 1px rim | `.ui-control-button`, the colour picker trigger's swatch button |
+| `.ui-popup` | `--ui-popup-nested-radius` | popup − inset − 1px | first and last `.ui-popup-item` corners |
+| `.ui-segments` | (inline) | segments − inset | `.ui-segment`, the indicator |
+| `.ui-accordion[data-variant="contained"]` | (inline) | card − space-1 | items |
+| `.ui-sidebar[data-variant="inset"]` | `--ui-sidebar-nested-radius` | sidebar radius − inset − 1px | the collapse toggle, header/footer controls (e.g. a workspace switcher) |
+| `.ui-app-shell[data-framed][data-variant="inset"]` | `--ui-app-shell-frame-radius` | card + gutter + 1px (outward) | the shell's own corners |
+| `.ui-code` | (inline) | card − space-1 − 1px | `.ui-code-copy` |
+| `.ui-color-picker-panel` | (inline) | popup − panel inset − 1px | the area's top corners |
+| `.canvas-toolbar` (playground) | `--ui-button-radius` | card − space-1 − 1px | toolbar buttons |
+
+`UiButton` reads `--ui-button-radius` (default `--ui-radius-control`), so a container can nest the buttons it holds by setting it. A new container: write the formula from its own radius and inset knobs (so they stay in sync when the knobs change), name it `--ui-<name>-nested-radius` when children in other files read it, and add a row here.
+
 ## Semantic (`semantic.css`)
 
 Components consume these colour tokens, never palette stops.

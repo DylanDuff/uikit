@@ -96,6 +96,8 @@
   border-radius: var(--ui-radius-card);
   box-shadow: var(--ui-shadow-md);
   cursor: auto;
+  /* Nested radius: buttons sit space-1 inside the 1px rim. */
+  --ui-button-radius: calc(var(--ui-radius-card) - var(--ui-space-1) - 1px);
 }
 
 .canvas-toolbar[data-position="top-start"] {
@@ -520,9 +522,6 @@
 .sample-app {
   inline-size: 52rem;
   block-size: 36rem;
-  overflow: hidden;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-card);
 }
 
 .sample-app-title {
@@ -552,7 +551,7 @@
   min-inline-size: 0;
   padding: var(--ui-space-1);
   border: 0;
-  border-radius: var(--ui-radius-control);
+  border-radius: var(--ui-sidebar-nested-radius);
   background: none;
   color: var(--ui-text);
   font: inherit;
