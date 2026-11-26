@@ -1,0 +1,39 @@
+# App shell
+
+`src/components/UiAppShell.vue` lays out an app: a sidebar beside the page, where the page has an optional header bar over content that scrolls on its own. CSS: `src/css/components/app-shell.css`. Playground: Layouts → App shell (and Blocks → Sidebar, which uses it too; both render `playground/sections/SampleApp.vue`).
+
+```vue
+<UiAppShell variant="inset" style="block-size: 100dvh">
+  <template #sidebar>
+    <UiSidebar v-model:collapsed="rail" :items="nav" :current="route.name" toggle />
+  </template>
+  <template #header>
+    <h1 class="ui-text-headline-semibold">{{ title }}</h1>
+    <UiButton size="sm">New Item</UiButton>
+  </template>
+  <RouterView />
+</UiAppShell>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `sidebar` (the sidebar sits flush at the edge with its rule, the page fills the rest) or `inset` (the page is a rounded card on the sidebar's muted backdrop) | `sidebar` |
+
+| Slot | Holds |
+| --- | --- |
+| `#sidebar` | usually a `UiSidebar`; anything else works |
+| `#header` | a bar over the page (title, actions); left out, there's no bar |
+| default | the page; it scrolls inside the shell |
+
+**Presets:**
+- **Sidebar:** `variant="sidebar"` with a `UiSidebar variant="sidebar"`.
+- **Sidebar with a rounded content container:** `variant="inset"` with a `UiSidebar variant="sidebar"`. The shell takes the muted backdrop and the sidebar drops its rule and background onto it, so only the page reads as a card.
+- **Floating sidebar and page:** `variant="inset"` with a `UiSidebar variant="inset"`. Both are cards on the backdrop (Blocks → Sidebar, inset).
+
+**Sizing:** the shell fills its container (`block-size: 100%`). Give it `100dvh` for a full-window app, or size the frame around it. The header doesn't scroll; the content does.
+
+**Look:**
+- **Page:** `--ui-surface`. The header bar is `--ui-app-shell-header-height` (3.5rem) tall, with `--ui-inset-card` side padding and a hairline under it.
+- **Inset:** the card sits `--ui-app-shell-gutter` (`--ui-space-2`) from the edges (not on the sidebar side), with `--ui-radius-card`, a border and `--ui-shadow-xs`.
+
+**Hooks:** `.ui-app-shell` (`[data-variant]`), `.ui-app-shell-main`, `.ui-app-shell-header` and `.ui-app-shell-content`. Knobs: `--ui-app-shell-bg`, `--ui-app-shell-page-bg`, `--ui-app-shell-gutter` and `--ui-app-shell-header-height`.
