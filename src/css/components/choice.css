@@ -1,0 +1,152 @@
+/*
+ * Checkbox and radio: small "choice" controls that share one box. UI SDK
+ * renders each as a button with an Indicator inside. State attributes:
+ *   [data-checked] / [data-unchecked] / [data-indeterminate] (checkbox)
+ *   [data-disabled] [data-readonly] [data-required] [data-invalid]
+ * Variants and sizes come from the wrapper: [data-variant], [data-size].
+ *
+ * Look: unchecked is a slightly recessed box on the raised surface; checked
+ * is a flat fill with a rim one shade darker and a white mark (no button
+ * lighting, like the switch track).
+ */
+.ui-checkbox,
+.ui-radio {
+  --ui-choice-size: 1rem;
+  --ui-choice-on: var(--ui-accent);
+  --ui-choice-mark: var(--ui-text-on-accent);
+  --ui-choice-rim: var(--ui-border-strong);
+  --ui-choice-bg: var(--ui-surface-raised);
+  --ui-choice-ring: 0 0 transparent;
+  /* Line height of the label beside it, so the box centres on its first line. */
+  --ui-choice-line: var(--ui-line-height-body);
+
+  position: relative;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--ui-choice-size);
+  block-size: var(--ui-choice-size);
+  margin-block: calc((var(--ui-choice-line) - var(--ui-choice-size)) / 2);
+  padding: 0;
+  border: 1px solid var(--ui-choice-rim);
+  background: var(--ui-choice-bg);
+  background-clip: padding-box;
+  color: var(--ui-choice-mark);
+  box-shadow:
+    inset 0 1px 2px color-mix(in oklab, var(--ui-shade) 8%, transparent),
+    var(--ui-choice-ring);
+  cursor: pointer;
+  transition:
+    background-color var(--ui-duration-fast) var(--ui-ease-out),
+    border-color var(--ui-duration-fast) var(--ui-ease-out),
+    box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.ui-checkbox {
+  border-radius: var(--ui-radius-xs);
+}
+
+.ui-radio {
+  border-radius: var(--ui-radius-pill);
+}
+
+.ui-checkbox:is([data-checked], [data-indeterminate]),
+.ui-radio[data-checked] {
+  --ui-choice-bg: var(--ui-choice-on);
+  --ui-choice-rim: color-mix(in oklab, var(--ui-choice-on), var(--ui-shade) 15%);
+}
+
+@media (hover: hover) {
+  .ui-checkbox:hover:not([data-checked], [data-indeterminate], [data-disabled], [data-readonly]),
+  .ui-radio:hover:not([data-checked], [data-disabled], [data-readonly]) {
+    --ui-choice-rim: var(--ui-border-hover);
+  }
+}
+
+.ui-checkbox:focus-visible,
+.ui-radio:focus-visible {
+  outline: none;
+  --ui-choice-ring: 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+}
+
+.ui-field[data-invalid] :is(.ui-checkbox, .ui-radio),
+:is(.ui-checkbox, .ui-radio)[data-invalid] {
+  --ui-choice-rim: var(--ui-danger);
+  --ui-choice-ring: 0 0 0 3px
+    light-dark(
+      color-mix(in oklch, var(--ui-danger) 20%, transparent),
+      color-mix(in oklch, var(--ui-danger) 40%, transparent)
+    );
+}
+
+:is(.ui-checkbox, .ui-radio)[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:is(.ui-checkbox, .ui-radio)[data-readonly] {
+  cursor: default;
+}
+
+/* Mark: the checkbox's tick/dash, the radio's dot. Pops in on check. */
+.ui-choice-indicator {
+  display: grid;
+  place-items: center;
+  transition:
+    scale var(--ui-duration-fast) var(--ui-ease-out),
+    opacity var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.ui-choice-indicator:is([data-starting-style], [data-ending-style]) {
+  scale: 0.5;
+  opacity: 0;
+}
+
+.ui-checkbox .ui-icon {
+  --ui-icon-size: calc(var(--ui-choice-size) * 0.8);
+  stroke-width: 2.25;
+}
+
+.ui-radio .ui-choice-indicator {
+  inline-size: calc(var(--ui-choice-size) * 0.4);
+  block-size: calc(var(--ui-choice-size) * 0.4);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-choice-mark);
+}
+
+/* Variants */
+:is(.ui-checkbox, .ui-radio)[data-variant="neutral"] {
+  --ui-choice-on: var(--ui-text);
+  --ui-choice-mark: var(--ui-surface);
+}
+
+/* Sizes (box + the label line it aligns to) */
+:is(.ui-checkbox, .ui-radio)[data-size="sm"] {
+  --ui-choice-size: 0.875rem;
+  --ui-choice-line: var(--ui-line-height-caption-1);
+}
+
+:is(.ui-checkbox, .ui-radio)[data-size="lg"] {
+  --ui-choice-size: 1.25rem;
+  --ui-choice-line: var(--ui-line-height-headline);
+}
+
+/* Radio group layout */
+.ui-radio-group {
+  display: grid;
+  gap: var(--ui-gap-sm);
+}
+
+.ui-choice-option {
+  cursor: pointer;
+}
+
+.ui-choice-label {
+  color: var(--ui-text);
+  font-size: var(--ui-field-label-size);
+}
+
+.ui-choice-field[data-disabled] .ui-choice-label,
+.ui-radio-group[data-disabled] .ui-choice-label {
+  opacity: 0.5;
+}
