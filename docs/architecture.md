@@ -41,6 +41,10 @@ Colour tokens are written once with `light-dark()`. The active theme is set by `
 
 - default: `light` (the OS preference is deliberately ignored)
 - `[data-theme="dark"]` on any ancestor switches that subtree to dark; `[data-theme="light"]` switches back
+- so a part of the page can pin a theme whatever the page's, e.g. `UiSidebar theme="dark"` on a light page
+- `--ui-scheme` names the theme of the nearest `[data-theme]` (or `:root`). A part whose ancestor switched `color-scheme` some other way returns to the page's theme with `color-scheme: var(--ui-scheme)` (the inset app shell's page card does this)
+
+Subtree themes need **native** `light-dark()`. A build that targets browsers without it (before Chrome/Edge 123, Firefox 120, Safari 17.5) makes Lightning CSS (Vite's CSS minifier) polyfill it with variables that resolve where each token is declared, at `:root`, so every subtree follows the page's theme. Keep the CSS target at or above those versions (`build.cssTarget` in `vite.config.ts`).
 
 ## Adding a component
 

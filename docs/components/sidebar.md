@@ -31,6 +31,7 @@ const nav: SidebarEntry[] = [
 | `variant` | `sidebar` (full-height panel with an edge rule) or `inset` (a floating card) | `sidebar` |
 | `toggle` | a collapse button in the header ("Collapse Sidebar" / "Expand Sidebar", with `aria-expanded`) | `false` |
 | `label` | the navigation landmark's name | `"Main"` |
+| `theme` | `light` or `dark`: pins the sidebar to that theme's tokens (`data-theme`) whatever the page's, e.g. a dark sidebar on a light page. Left out, it follows the page | |
 | `v-model:collapsed` | the icon-rail state | `false` |
 
 **Items** (`SidebarItem`): `value`, `label`, `icon?`, `href?` (renders an `<a>`, otherwise a button, through the shared `LinkOrButton.vue`), `badge?` (a count or short tag), `shortcut?` (display text), `disabled?` and `items?` (a nested list). `@select` gets the value of any item pressed; links also navigate. Groups and separators go through `toSegments` from `options.ts`, the same segmentation as the popup lists.

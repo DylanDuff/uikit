@@ -8,6 +8,9 @@
  * Inset: the shell takes the sidebar's muted backdrop and the page becomes
  * a rounded card on it; a flush sidebar (data-variant="sidebar") drops its
  * rule and background so it reads as part of the backdrop.
+ * A sidebar pinned to a theme ([data-theme]) paints itself. In an inset
+ * shell the backdrop takes that theme too (it's the sidebar's surface),
+ * while the page card returns to the page's theme (--ui-scheme).
  * Knobs: --ui-app-shell-bg, --ui-app-shell-page-bg, --ui-app-shell-gutter
  * (the inset card's margin), --ui-app-shell-header-height.
  */
@@ -37,6 +40,9 @@
   min-inline-size: 0;
   min-block-size: 0;
   background: var(--ui-app-shell-page-bg);
+  /* The page's own theme, even when the inset backdrop follows the sidebar's. */
+  color-scheme: var(--ui-scheme);
+  color: var(--ui-text);
 }
 
 .ui-app-shell-header {
@@ -73,6 +79,14 @@
 /* Beside a sidebar the card only needs the gutter on its other sides. */
 .ui-app-shell[data-variant="inset"] > .ui-sidebar + .ui-app-shell-main {
   margin-inline-start: 0;
+}
+
+.ui-app-shell[data-variant="inset"]:has(> .ui-sidebar[data-theme="dark"]) {
+  color-scheme: dark;
+}
+
+.ui-app-shell[data-variant="inset"]:has(> .ui-sidebar[data-theme="light"]) {
+  color-scheme: light;
 }
 
 .ui-app-shell[data-variant="inset"] > .ui-sidebar[data-variant="sidebar"] {

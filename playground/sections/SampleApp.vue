@@ -16,6 +16,8 @@ import { samplePortraits } from "@uikit/components/avatar.meta"
 defineProps({
   shell: { type: String as PropType<"sidebar" | "inset">, default: "sidebar" },
   sidebar: { type: String as PropType<"sidebar" | "inset">, default: "sidebar" },
+  /** "page" follows the page's theme; light or dark pins the sidebar. */
+  sidebarTheme: { type: String, default: "page" },
 })
 
 const collapsed = defineModel<boolean>("collapsed", { default: false })
@@ -64,6 +66,7 @@ const title = computed(() => flat(items).find((item) => item.value === current.v
           :items="items"
           :current="current"
           :variant="sidebar"
+          :theme="sidebarTheme === 'page' ? undefined : (sidebarTheme as 'light' | 'dark')"
           toggle
           @select="(value: string) => (current = value)"
         >

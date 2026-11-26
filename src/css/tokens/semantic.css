@@ -7,20 +7,30 @@
  * (raised surfaces get lighter in dark), the handle, and danger text.
  *
  * Light by default (the OS preference is deliberately ignored); opt into
- * dark with [data-theme="dark"] on any ancestor. Light values follow
+ * dark with [data-theme="dark"] on any ancestor (a subtree can pin either
+ * theme the same way, e.g. a dark sidebar on a light page). --ui-scheme
+ * names the theme set by the nearest [data-theme] (or :root), so a part
+ * whose ancestor switched color-scheme without [data-theme] can return to
+ * it with `color-scheme: var(--ui-scheme)`. Light values follow
  * BoardUI's mapping; deviations are listed in docs/tokens.md.
  *
  * After changing anything here, run `pnpm check:contrast`.
  */
 :root {
+  --ui-scheme: light;
+
   color-scheme: light;
 }
 
 [data-theme="light"] {
+  --ui-scheme: light;
+
   color-scheme: light;
 }
 
 [data-theme="dark"] {
+  --ui-scheme: dark;
+
   color-scheme: dark;
 }
 
