@@ -10,15 +10,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@ui-sdk/vue/select"
+import { normalizeOptions, type ListOption } from "./options"
 import { selectMeta, type SelectSize, type SelectVariant } from "./select.meta"
 import UiIcon from "./UiIcon.vue"
-
-export type SelectOption = string | { value: string; label: string; disabled?: boolean }
 
 /*
  * A dropdown: UI SDK's Select in a Field. The trigger looks like an input
  * (shared .ui-control styles) with a chevron; the list pops up in the top
- * layer with a check on the selected item. The default slot is the label.
+ * layer (shared popup.css list styles) with a check on the selected item.
+ * The default slot is the label.
  * Other attrs (value, defaultValue, v-model:value, placeholder, disabled,
  * readOnly, required, name, multiple…) go to Select.
  */
@@ -27,15 +27,13 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps({
   variant: { type: String as PropType<SelectVariant>, default: selectMeta.defaults.variant },
   size: { type: String as PropType<SelectSize>, default: selectMeta.defaults.size },
-  items: { type: Array as PropType<SelectOption[]>, required: true },
+  items: { type: Array as PropType<ListOption[]>, required: true },
   description: { type: String, default: undefined },
   invalid: { type: Boolean, default: undefined },
   error: { type: String, default: undefined },
 })
 
-const options = computed(() =>
-  props.items.map((item) => (typeof item === "string" ? { value: item, label: item, disabled: false } : item))
-)
+const options = computed(() => normalizeOptions(props.items))
 </script>
 
 <template>
@@ -46,16 +44,16 @@ const options = computed(() =>
         <SelectValue class="ui-select-value" />
         <UiIcon name="chevron-down" class="ui-select-chevron" />
       </SelectTrigger>
-      <SelectContent class="ui-select-content" :side-offset="4" :data-size="size">
+      <SelectContent class="ui-popup ui-popup-list" :side-offset="4" :data-size="size">
         <SelectItem
           v-for="option in options"
           :key="option.value"
           :value="option.value"
           :disabled="option.disabled"
-          class="ui-select-item"
+          class="ui-popup-item"
         >
           <SelectItemText>{{ option.label }}</SelectItemText>
-          <SelectItemIndicator class="ui-select-item-indicator">
+          <SelectItemIndicator class="ui-popup-item-indicator">
             <UiIcon name="check" />
           </SelectItemIndicator>
         </SelectItem>

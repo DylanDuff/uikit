@@ -25,7 +25,8 @@
 }
 
 .ui-field [data-slot="field-label"],
-.ui-field [data-slot="field-legend"] {
+.ui-field [data-slot="field-legend"],
+.ui-field .ui-field-label {
   padding: 0;
   color: var(--ui-text);
   font-size: var(--ui-field-label-size);

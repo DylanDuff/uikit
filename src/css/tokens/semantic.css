@@ -87,6 +87,14 @@
   --ui-inset-panel: var(--ui-space-8);
   --ui-inset-section: var(--ui-space-12);
 
+  /* Popups (popover, select menu, combobox list) share one surface; see popup.css. */
+  --ui-popup-bg: var(--ui-surface-raised);
+  --ui-popup-border: var(--ui-border);
+  --ui-popup-radius: var(--ui-radius-card);
+  --ui-popup-shadow: var(--ui-shadow-lg);
+  --ui-popup-inset: var(--ui-space-1);
+  --ui-popup-item-highlight: var(--ui-surface-hover);
+
   /* Control heights: buttons, inputs, select triggers share them per size. */
   --ui-control-height-sm: 1.75rem;
   --ui-control-height-md: 2.25rem;
