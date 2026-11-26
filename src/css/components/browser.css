@@ -1,19 +1,23 @@
 /*
- * Browser frame: a window around content. The toolbar is a three-column
- * grid (controls | address | balance) so the address stays centred
- * whatever sits on the left.
- *   .ui-browser           the window: rim, card radius, soft shadow
- *   .ui-browser-toolbar   muted strip: .ui-browser-lights, .ui-browser-nav, .ui-browser-address
- *   .ui-browser-light     [data-light="close|minimize|zoom"]
- *   .ui-browser-page      the content area (the page's own surface)
+ * Browser frame: a window around content. The toolbar sits on the
+ * window's own surface: traffic lights and a back / forward capsule at the
+ * start, a centred address capsule (list icon, host, reload), and a capsule
+ * of share / new tab / tabs at the end. It's a three-column grid
+ * (start | address | end) so the address stays centred.
+ *   .ui-browser            the window: rim, card radius, soft shadow; [data-minimal]
+ *   .ui-browser-toolbar    .ui-browser-start / .ui-browser-address / .ui-browser-end
+ *   .ui-browser-capsule    the bordered pill groups (nav, address, actions)
+ *   .ui-browser-light      [data-light="close|minimize|zoom"]
+ *   .ui-browser-page       the content area
  * The traffic lights are the one place this uses hue stops directly
  * (red / yellow / lime 500): they picture a real window.
  * Knobs: --ui-browser-toolbar-height, --ui-browser-address-width,
- * --ui-browser-page-bg.
+ * --ui-browser-capsule-height, --ui-browser-page-bg.
  */
 .ui-browser {
-  --ui-browser-toolbar-height: 2.75rem;
-  --ui-browser-address-width: 26rem;
+  --ui-browser-toolbar-height: 3.5rem;
+  --ui-browser-capsule-height: 2.25rem;
+  --ui-browser-address-width: 30rem;
   --ui-browser-page-bg: var(--ui-surface);
 
   display: grid;
@@ -22,7 +26,7 @@
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-card);
+  border-radius: var(--ui-radius-panel);
   background: var(--ui-browser-page-bg);
   box-shadow: var(--ui-shadow-md);
 }
@@ -33,17 +37,22 @@
   align-items: center;
   gap: var(--ui-gap-md);
   block-size: var(--ui-browser-toolbar-height);
-  padding-inline: var(--ui-space-3);
+  padding-inline: var(--ui-space-4);
   border-block-end: 1px solid var(--ui-border);
-  background: var(--ui-surface-muted);
-  color: var(--ui-text-subtle);
+  background: var(--ui-surface-raised);
+  color: var(--ui-text);
   user-select: none;
 }
 
-.ui-browser-controls {
+.ui-browser-start {
   display: flex;
   align-items: center;
-  gap: var(--ui-space-4);
+  gap: var(--ui-space-5);
+}
+
+.ui-browser-end {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .ui-browser-lights {
@@ -71,42 +80,49 @@
   --ui-browser-light: var(--ui-lime-500);
 }
 
-.ui-browser-nav {
-  display: flex;
-  gap: var(--ui-space-2);
-}
-
-.ui-browser-address {
+/* Capsules: bordered pills holding the toolbar's icons. */
+.ui-browser-capsule {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--ui-space-1);
-  min-inline-size: 0;
-  block-size: 1.75rem;
+  gap: var(--ui-space-4);
+  block-size: var(--ui-browser-capsule-height);
   padding-inline: var(--ui-space-3);
-  border-radius: var(--ui-radius-control);
-  background: var(--ui-surface-selected);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-surface-raised);
   box-shadow: var(--ui-shadow-xs);
-  font-size: var(--ui-font-size-caption-1);
-  white-space: nowrap;
 }
 
-.ui-browser-lock {
-  --ui-icon-size: 0.75rem;
-
+.ui-browser-capsule .ui-icon {
   flex-shrink: 0;
 }
 
-.ui-browser-host {
-  overflow: hidden;
-  color: var(--ui-text);
-  text-overflow: ellipsis;
+.ui-browser-nav {
+  gap: var(--ui-space-2);
 }
 
-.ui-browser-path {
-  overflow: hidden;
+.ui-browser-divider {
+  inline-size: 1px;
+  block-size: 1rem;
+  background: var(--ui-border);
+}
+
+.ui-browser-dim {
   color: var(--ui-text-subtle);
+}
+
+.ui-browser-address {
+  justify-content: space-between;
+  min-inline-size: 0;
+}
+
+.ui-browser-host {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: center;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ui-browser-page {
