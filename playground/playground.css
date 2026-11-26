@@ -391,27 +391,52 @@
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: var(--ui-gap-md);
-}
-
-.popup-column > .ui-field {
-  inline-size: 100%;
-}
-
-.popup-column > .ui-popup-list {
-  inline-size: 100%;
+  /* The 4px gap between a trigger and its popup, as in the real thing. */
+  gap: var(--ui-space-1);
 }
 
 .popup-column-title {
+  margin-block-end: var(--ui-gap-sm);
   font: var(--ui-type-caption-1-regular);
   color: var(--ui-text-subtle);
 }
 
+.popup-column > :is(.ui-control, .ui-popup-list) {
+  inline-size: 100%;
+}
+
+/* Popover previews sit a little further from their trigger (8px offset). */
+.popup-column > .ui-popup-panel {
+  margin-block-start: var(--ui-space-1);
+}
+
+/* Triggers are shown open but aren't interactive themselves. */
+.popup-preview-trigger {
+  pointer-events: none;
+}
+
+.popup-preview-trigger:has(input) {
+  pointer-events: auto;
+}
+
+/* Inline Listboxes highlight on focus; mirror a real list's hover too. */
+.popup-preview .ui-popup-item:not([data-disabled]):hover {
+  background: var(--ui-popup-item-highlight);
+}
+
 /*
- * Popups render in the top layer at screen size, but UI SDK measures
- * --anchor-width from the trigger's on-screen (zoomed) size. Undo the
- * canvas zoom so lists keep their natural width at any zoom level.
+ * Live popups render in the browser's top layer, outside the zoomed world,
+ * so on their own they'd stay screen-size while everything else scales.
+ * Scale them by the canvas zoom around --transform-origin (UI SDK sets it
+ * to the point where the popup meets its trigger, so it stays attached).
+ * `transform` composes with the `scale` used by the open/close motion.
+ * Lists also undo the zoom baked into --anchor-width (measured from the
+ * zoomed trigger), so after scaling they match the trigger exactly.
  */
+.canvas .ui-popup:not([data-static]) {
+  transform: scale(var(--canvas-scale, 1));
+}
+
 .canvas .ui-popup-list:not([data-static]) {
   min-inline-size: calc(var(--anchor-width, 12rem) / var(--canvas-scale, 1));
 }

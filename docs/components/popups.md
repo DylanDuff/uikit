@@ -33,6 +33,10 @@ UI SDK renders popup content in the browser's top layer, so it is never clipped 
 
 ## Playground
 
-The Components page has a **Popups** section: each column has a live component (opens the real top-layer popup) above static specimens rendered with the same classes (`[data-static]`), so all popups sit side by side and zoom with the canvas.
+The Components page has a **Popups** section of working, always-open previews, one per popup type. Real popups live in the browser's top layer, which can't sit inline on the canvas or zoom with it, so each preview pairs its trigger (shown in its open state) with inline content styled by the same popup classes (`[data-static]`):
 
-On the canvas, UI SDK measures `--anchor-width` from the trigger's zoomed on-screen size while the popup itself renders at screen size. `playground.css` divides by `--canvas-scale` so lists keep their natural width at any zoom; outside the canvas this doesn't apply.
+- **Select menu:** an inline UI SDK `Listbox` (arrow keys, highlight, selection); choosing an item updates the trigger.
+- **Combobox:** a real input in the combobox frame over an inline `Listbox`; typing filters (case-insensitive contains, match marked) and choosing fills the input; "No results" when nothing matches.
+- **Popover:** the panel with working action buttons.
+
+The live components (with real top-layer popups) are in the Select and Combobox variant sections. On the canvas those popups are scaled by the zoom around `--transform-origin` (the point where the popup meets its trigger), so they stay proportional to their trigger. `--anchor-width` is divided by `--canvas-scale` because UI SDK measures it from the zoomed trigger. Outside the canvas none of this applies.
