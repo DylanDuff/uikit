@@ -21,6 +21,7 @@
 @import "./components/switch.css" layer(uikit.components);
 @import "./components/choice.css" layer(uikit.components);
 @import "./components/control.css" layer(uikit.components);
+@import "./components/otp.css" layer(uikit.components);
 @import "./components/popup.css" layer(uikit.components);
 
 /*

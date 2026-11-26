@@ -19,6 +19,8 @@ export interface StatePreset {
 export interface ComponentMeta<Variant extends string = string, Size extends string = string> {
   /** Matches the `ui-<name>` class and `src/css/components/<name>.css`. */
   name: string
+  /** Label text for playground previews; defaults to the capitalised name. */
+  label?: string
   variants: readonly Variant[]
   sizes: readonly Size[]
   defaults: { variant: Variant; size: Size }
