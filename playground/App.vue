@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
+import AccentInkwells from "./AccentInkwells.vue"
 import CanvasPages from "./canvas/CanvasPages.vue"
 import CanvasSection from "./canvas/CanvasSection.vue"
 import CanvasToolbar from "./canvas/CanvasToolbar.vue"
@@ -34,6 +35,9 @@ watch(pageId, (id) => history.replaceState(null, "", `#${id}`), { immediate: tru
       </CanvasToolbar>
       <CanvasToolbar position="bottom-start" label="Theme">
         <ThemeSwitcher />
+      </CanvasToolbar>
+      <CanvasToolbar position="bottom-center" label="Primary colour">
+        <AccentInkwells />
       </CanvasToolbar>
       <CanvasToolbar position="bottom-end" label="Zoom">
         <CanvasZoomControls />

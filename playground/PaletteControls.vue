@@ -4,11 +4,14 @@ import UiButton from "@uikit/components/UiButton.vue"
 import UiCodeBlock from "@uikit/components/UiCodeBlock.vue"
 import UiSelect from "@uikit/components/UiSelect.vue"
 import UiSlider from "@uikit/components/UiSlider.vue"
+import { accentDeclarations, accentHue, accentHues, defaultAccentHue } from "./accent"
 
 /*
- * Live editor for the neutral tint knobs in primitives.css, built from the
- * kit's own controls. Writes them to :root inline styles and shows the CSS
- * to paste into a project (copyable).
+ * Live editor for the Colour section, built from the kit's own controls:
+ * which scale the accent aliases reference (shared with the inkwell
+ * toolbar, see accent.ts) and the neutral tint knobs in primitives.css.
+ * Writes them to :root inline styles and shows the CSS to paste into a
+ * project (copyable).
  */
 // Hue varies along a Tailwind scale, so sources name a specific stop.
 const sources = ["accent-500", "yellow-300", "yellow-600", "red-400", "lime-500", "blue-500"] as const
@@ -26,12 +29,16 @@ const declarations = computed(() => ({
 }))
 
 const snippet = computed(() => {
-  const changed =
+  const tinted =
     chroma.value !== defaults.chroma || lightness.value !== defaults.lightness || source.value !== defaults.source
-  if (!changed) {
-    return "/* defaults: pure grey neutrals, white base */"
+  const changed = {
+    ...(accentHue.value !== defaultAccentHue ? accentDeclarations(accentHue.value) : {}),
+    ...(tinted ? declarations.value : {}),
   }
-  const lines = Object.entries(declarations.value).map(([name, value]) => `  ${name}: ${value};`)
+  const lines = Object.entries(changed).map(([name, value]) => `  ${name}: ${value};`)
+  if (!lines.length) {
+    return "/* defaults: blue accent, pure grey neutrals, white base */"
+  }
   return `:root {\n${lines.join("\n")}\n}`
 })
 
@@ -50,6 +57,7 @@ function warmPreset() {
 }
 
 function reset() {
+  accentHue.value = defaultAccentHue
   source.value = "accent-500"
   chroma.value = defaults.chroma
   lightness.value = defaults.lightness
@@ -57,7 +65,8 @@ function reset() {
 </script>
 
 <template>
-  <div class="tint-controls">
+  <div class="palette-controls">
+    <UiSelect v-model:value="accentHue" :items="accentHues" size="sm">Accent From</UiSelect>
     <UiSelect v-model:value="source" :items="[...sources]" size="sm">Tint Hue From</UiSelect>
     <UiSlider
       v-model:value="chroma"
@@ -83,6 +92,6 @@ function reset() {
       <UiButton variant="secondary" size="sm" @click="warmPreset">Warm Ivory</UiButton>
       <UiButton variant="ghost" size="sm" @click="reset">Reset</UiButton>
     </div>
-    <UiCodeBlock :code="snippet" language="css" filename="Neutral tint" :line-numbers="false" class="tint-snippet" />
+    <UiCodeBlock :code="snippet" language="css" filename="Colour" :line-numbers="false" class="palette-snippet" />
   </div>
 </template>

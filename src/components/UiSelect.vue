@@ -41,6 +41,8 @@ const props = defineProps({
   description: { type: String, default: undefined },
   invalid: { type: Boolean, default: undefined },
   error: { type: String, default: undefined },
+  /** Names the trigger when there's no visible label (Select itself renders no element). */
+  ariaLabel: { type: String, default: undefined },
 })
 
 const segments = computed(() => toSegments(props.items))
@@ -50,7 +52,9 @@ const segments = computed(() => toSegments(props.items))
   <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid">
     <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
     <Select v-bind="$attrs" :items="segments">
-      <SelectTrigger class="ui-control ui-select-trigger" :data-variant="variant" :data-size="size">
+      <SelectTrigger
+        class="ui-control ui-select-trigger"
+        :aria-label="ariaLabel" :data-variant="variant" :data-size="size">
         <SelectValue class="ui-select-value" />
         <UiIcon name="chevron-down" class="ui-select-chevron" />
       </SelectTrigger>

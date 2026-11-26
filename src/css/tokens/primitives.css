@@ -35,8 +35,10 @@
   );
 
   /*
-   * Accent ramp: every interactive colour reads from this. Re-tint the kit
-   * by pointing it at another hue's scale (it switches with the theme).
+   * Accent: not a scale of its own but a reference to one of the palette's
+   * hue scales, stop for stop. Every interactive colour reads from these.
+   * Re-tint the kit by pointing them at another hue (they switch with the
+   * theme); the playground's Colour section and inkwell toolbar do this.
    */
   --ui-accent-50: var(--ui-blue-50);
   --ui-accent-100: var(--ui-blue-100);

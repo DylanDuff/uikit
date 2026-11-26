@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import tokens from "@uikit/tokens/tokens.json"
-import TintControls from "../TintControls.vue"
+import { accentHue } from "../accent"
+import PaletteControls from "../PaletteControls.vue"
 
 /*
  * Colour scales as shade ramps, read from the generated tokens.json, so
@@ -8,7 +9,8 @@ import TintControls from "../TintControls.vue"
  * they show the dark scales in dark mode and follow the neutral tint.
  */
 const { palette } = tokens
-const ramps = ["neutral", "accent", ...Object.keys(palette.hues)].map((name) => ({ name, stops: palette.stops }))
+// Accent is not its own ramp: it aliases one of these (tagged below).
+const ramps = ["neutral", ...Object.keys(palette.hues)].map((name) => ({ name, stops: palette.stops }))
 
 // Pure ends (never tinted) around the tintable page white.
 const baseShades = [
@@ -20,7 +22,7 @@ const baseShades = [
 
 <template>
   <div class="palette">
-    <TintControls />
+    <PaletteControls />
     <div class="palette-ramp">
       <code class="palette-name">base</code>
       <div class="palette-shades">
@@ -31,7 +33,10 @@ const baseShades = [
       </div>
     </div>
     <div v-for="ramp in ramps" :key="ramp.name" class="palette-ramp">
-      <code class="palette-name">{{ ramp.name }}</code>
+      <code class="palette-name">
+        {{ ramp.name }}
+        <span v-if="ramp.name === accentHue" class="palette-tag">accent</span>
+      </code>
       <div class="palette-shades">
         <div v-for="stop in ramp.stops" :key="stop" class="palette-shade" :title="`--ui-${ramp.name}-${stop}`">
           <span class="palette-chip" :style="{ background: `var(--ui-${ramp.name}-${stop})` }" />

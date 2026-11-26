@@ -16,7 +16,7 @@
 | `variant`, `size` | as input | `outline`, `md` |
 | `description`, `invalid`, `error` | as on every field | |
 
-The default slot is the label. Other attrs go to `Select`: `value`, `defaultValue`, `v-model:value`, `placeholder`, `disabled`, `readOnly`, `required`, `name`, `multiple`, `modal`, `presentation` (`"auto"` turns it into a bottom sheet on small touch screens).
+The default slot is the label; without one, pass `aria-label` (it names the trigger, since `Select` renders no element). Other attrs go to `Select`: `value`, `defaultValue`, `v-model:value`, `placeholder`, `disabled`, `readOnly`, `required`, `name`, `multiple`, `modal`, `presentation` (`"auto"` turns it into a bottom sheet on small touch screens).
 
 **Behaviour (from UI SDK):** a button trigger. Arrow keys, typeahead, Enter and Escape work. Disabled items are skipped. The list opens in the browser's top layer and flips away from viewport edges.
 

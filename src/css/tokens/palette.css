@@ -92,4 +92,16 @@
   --ui-rose-800: light-dark(oklch(45.5% 0.188 13.697), oklch(80% 0.1161 13.697));
   --ui-rose-900: light-dark(oklch(41% 0.159 10.272), oklch(90% 0.0532 10.272));
   --ui-rose-950: light-dark(oklch(27.1% 0.105 12.094), oklch(97% 0.0149 12.094));
+
+  --ui-purple-50: light-dark(oklch(97.7% 0.014 308.299), oklch(18.2% 0.0288 308.299));
+  --ui-purple-100: light-dark(oklch(94.6% 0.033 307.174), oklch(22.5% 0.0432 307.174));
+  --ui-purple-200: light-dark(oklch(90.2% 0.063 306.703), oklch(27% 0.0634 306.703));
+  --ui-purple-300: light-dark(oklch(82.7% 0.119 306.383), oklch(33% 0.1152 306.383));
+  --ui-purple-400: light-dark(oklch(71.4% 0.203 305.504), oklch(48% 0.2488 305.504));
+  --ui-purple-500: light-dark(oklch(62.7% 0.265 303.9), oklch(52% 0.2718 303.9));
+  --ui-purple-600: light-dark(oklch(55.8% 0.288 302.321), oklch(55% 0.29 302.321));
+  --ui-purple-700: light-dark(oklch(49.6% 0.265 301.924), oklch(57% 0.2876 301.924));
+  --ui-purple-800: light-dark(oklch(43.8% 0.218 303.724), oklch(80% 0.1242 303.724));
+  --ui-purple-900: light-dark(oklch(38.1% 0.176 304.987), oklch(90% 0.0605 304.987));
+  --ui-purple-950: light-dark(oklch(29.1% 0.149 302.717), oklch(97% 0.0171 302.717));
 }

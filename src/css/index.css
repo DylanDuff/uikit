@@ -24,6 +24,7 @@
 @import "./components/otp.css" layer(uikit.components);
 @import "./components/slider-input.css" layer(uikit.components);
 @import "./components/segments.css" layer(uikit.components);
+@import "./components/inkwell.css" layer(uikit.components);
 @import "./components/chip.css" layer(uikit.components);
 @import "./components/progress.css" layer(uikit.components);
 @import "./components/avatar.css" layer(uikit.components);
@@ -34,6 +35,7 @@
 @import "./components/code.css" layer(uikit.components);
 @import "./components/sidebar.css" layer(uikit.components);
 @import "./components/browser.css" layer(uikit.components);
+@import "./components/color-picker.css" layer(uikit.components);
 @import "./components/app-shell.css" layer(uikit.components);
 @import "./components/site-header.css" layer(uikit.components);
 @import "./components/offcanvas.css" layer(uikit.components);

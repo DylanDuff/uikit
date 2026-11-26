@@ -3,6 +3,7 @@ import type { SectionControls } from "./canvas/sectionState"
 import tokens from "@uikit/tokens/tokens.json"
 import UiButton from "@uikit/components/UiButton.vue"
 import UiCheckbox from "@uikit/components/UiCheckbox.vue"
+import UiColorPicker from "@uikit/components/UiColorPicker.vue"
 import UiCombobox from "@uikit/components/UiCombobox.vue"
 import UiInput from "@uikit/components/UiInput.vue"
 import UiNumberInput from "@uikit/components/UiNumberInput.vue"
@@ -18,8 +19,10 @@ import UiRadioGroup from "@uikit/components/UiRadioGroup.vue"
 import UiSelect from "@uikit/components/UiSelect.vue"
 import UiSlider from "@uikit/components/UiSlider.vue"
 import UiSwitch from "@uikit/components/UiSwitch.vue"
+import UiInkwellGroup from "@uikit/components/UiInkwellGroup.vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { checkboxMeta } from "@uikit/components/checkbox.meta"
+import { colorPickerMeta } from "@uikit/components/color-picker.meta"
 import { comboboxMeta } from "@uikit/components/combobox.meta"
 import { inputMeta } from "@uikit/components/input.meta"
 import { numberInputMeta } from "@uikit/components/number-input.meta"
@@ -37,6 +40,7 @@ import { radioMeta } from "@uikit/components/radio.meta"
 import { selectMeta } from "@uikit/components/select.meta"
 import { sliderMeta } from "@uikit/components/slider.meta"
 import { switchMeta } from "@uikit/components/switch.meta"
+import { inkwellMeta } from "@uikit/components/inkwell.meta"
 import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
@@ -106,6 +110,7 @@ export const pages: CanvasPage[] = [
       componentSection("Checkbox", UiCheckbox, checkboxMeta, 1191, 0),
       componentSection("Slider", UiSlider, sliderMeta, 0, 492),
       componentSection("Radio", UiRadioGroup, radioMeta, 1611, 0),
+      componentSection("Inkwell", UiInkwellGroup, inkwellMeta, 2496, 0),
       componentSection("Input", UiInput, inputMeta, 624, 492),
       componentSection("Select", UiSelect, selectMeta, 1248, 492),
       componentSection("Combobox", UiCombobox, comboboxMeta, 1872, 492),
@@ -113,6 +118,7 @@ export const pages: CanvasPage[] = [
       componentSection("OTP input", UiOtpInput, otpInputMeta, 624, 966),
       componentSection("Number input", UiNumberInput, numberInputMeta, 1456, 966),
       componentSection("Slider input", UiSliderInput, sliderInputMeta, 2080, 966),
+      componentSection("Colour picker", UiColorPicker, colorPickerMeta, 2936, 966),
       // Segmented control and tabs share one look and meta: one section, a behaviour picker.
       {
         id: "segments",
