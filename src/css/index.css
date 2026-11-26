@@ -1,9 +1,23 @@
 /*
  * Entry point. Layer order is declared once here so consumers can always
  * override kit styles by writing unlayered CSS or a later layer.
+ *
+ * `ui-sdk` must come first: UI SDK injects a little behavioural CSS
+ * (hiding closed popups etc.) into that layer at runtime.
  */
-@layer uikit.tokens, uikit.base, uikit.components;
+@layer ui-sdk, uikit.tokens, uikit.base, uikit.components;
 
 @import "./tokens/primitives.css" layer(uikit.tokens);
 @import "./tokens/semantic.css" layer(uikit.tokens);
 @import "./base/reset.css" layer(uikit.base);
+@import "./components/button.css" layer(uikit.components);
+
+/*
+ * UI SDK only injects its CSS after hydration; this keeps closed content
+ * hidden in server-rendered HTML until then. Copied from UI SDK's docs.
+ */
+@layer ui-sdk {
+  :where([data-slot][hidden]:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
