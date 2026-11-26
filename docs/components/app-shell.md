@@ -28,6 +28,7 @@
 **Presets:**
 - **Sidebar:** `variant="sidebar"` with a `UiSidebar variant="sidebar"`.
 - **Sidebar with a rounded content container:** `variant="inset"` with a `UiSidebar variant="sidebar"`. The shell takes the muted backdrop and the sidebar drops its rule and background onto it, so only the page reads as a card.
+- **Dark sidebar on a light page:** either preset with `UiSidebar theme="dark"`. In the inset shell the backdrop takes the sidebar's theme too, since it reads as the sidebar's surface, while the page card returns to the page's theme (`color-scheme: var(--ui-scheme)`). On a dark page nothing changes. Playground: the App shell and Sidebar sections' theme picker.
 - **Floating sidebar and page:** `variant="inset"` with a `UiSidebar variant="inset"`. Both are cards on the backdrop (Blocks → Sidebar, inset).
 
 **Sizing:** the shell fills its container (`block-size: 100%`). Give it `100dvh` for a full-window app, or size the frame around it. The header doesn't scroll; the content does.
@@ -35,5 +36,7 @@
 **Look:**
 - **Page:** `--ui-surface`. The header bar is `--ui-app-shell-header-height` (3.5rem) tall, with `--ui-inset-card` side padding and a hairline under it.
 - **Inset:** the card sits `--ui-app-shell-gutter` (`--ui-space-2`) from the edges (not on the sidebar side), with `--ui-radius-card`, a border and `--ui-shadow-xs`.
+
+**Theme:** `.ui-app-shell-main` always takes the page's theme (`--ui-scheme`) and sets its own text colour, so an inset shell can switch its backdrop with `:has(> .ui-sidebar[data-theme])` without darkening the page.
 
 **Hooks:** `.ui-app-shell` (`[data-variant]`), `.ui-app-shell-main`, `.ui-app-shell-header` and `.ui-app-shell-content`. Knobs: `--ui-app-shell-bg`, `--ui-app-shell-page-bg`, `--ui-app-shell-gutter` and `--ui-app-shell-header-height`.
