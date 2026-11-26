@@ -201,6 +201,10 @@
   inline-size: 16rem;
 }
 
+.variant-grid-cell:has(> .ui-accordion) {
+  inline-size: 22rem;
+}
+
 .variant-grid-cell > :is(.ui-slider-field, .ui-control-field, .ui-progress) {
   inline-size: 100%;
 }

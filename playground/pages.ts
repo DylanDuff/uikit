@@ -11,6 +11,7 @@ import UiChip from "@uikit/components/UiChip.vue"
 import UiProgress from "@uikit/components/UiProgress.vue"
 import UiAvatar from "@uikit/components/UiAvatar.vue"
 import UiTextarea from "@uikit/components/UiTextarea.vue"
+import UiAccordion from "@uikit/components/UiAccordion.vue"
 import UiStatusDot from "@uikit/components/UiStatusDot.vue"
 import UiOtpInput from "@uikit/components/UiOtpInput.vue"
 import UiRadioGroup from "@uikit/components/UiRadioGroup.vue"
@@ -28,6 +29,7 @@ import { chipMeta } from "@uikit/components/chip.meta"
 import { progressMeta } from "@uikit/components/progress.meta"
 import { avatarMeta } from "@uikit/components/avatar.meta"
 import { textareaMeta } from "@uikit/components/textarea.meta"
+import { accordionMeta } from "@uikit/components/accordion.meta"
 import { statusDotMeta } from "@uikit/components/status-dot.meta"
 import { otpInputMeta } from "@uikit/components/otp-input.meta"
 import type { ComponentMeta } from "@uikit/components/meta"
@@ -118,6 +120,7 @@ export const pages: CanvasPage[] = [
       componentSection("Progress", UiProgress, progressMeta, 1018, 2090),
       componentSection("Avatar", UiAvatar, avatarMeta, 0, 2500),
       { id: "avatar-stack", title: "Avatar stack", x: 660, y: 2500, component: AvatarStackSection },
+      componentSection("Accordion", UiAccordion, accordionMeta, 2028, 2876),
       // Token input and command palette share the popup list layer.
       { id: "prompt", title: "Token input & command", x: 882, y: 2876, component: PromptSection },
       // Tables holding other components; pickers set variant, density and stripes on all of them.
