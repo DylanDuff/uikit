@@ -12,6 +12,10 @@ export default defineConfig({
     },
   },
   build: {
+    // Browsers with native light-dark(). Older targets make the minifier
+    // polyfill it with variables resolved at :root, which breaks themes
+    // pinned on a subtree ([data-theme] below the root).
+    cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"],
     outDir: fileURLToPath(new URL("./dist/playground", import.meta.url)),
     emptyOutDir: true,
   },
