@@ -1,0 +1,115 @@
+/*
+ * Browser frame: a window around content. The toolbar is a three-column
+ * grid (controls | address | balance) so the address stays centred
+ * whatever sits on the left.
+ *   .ui-browser           the window: rim, card radius, soft shadow
+ *   .ui-browser-toolbar   muted strip: .ui-browser-lights, .ui-browser-nav, .ui-browser-address
+ *   .ui-browser-light     [data-light="close|minimize|zoom"]
+ *   .ui-browser-page      the content area (the page's own surface)
+ * The traffic lights are the one place this uses hue stops directly
+ * (red / yellow / lime 500): they picture a real window.
+ * Knobs: --ui-browser-toolbar-height, --ui-browser-address-width,
+ * --ui-browser-page-bg.
+ */
+.ui-browser {
+  --ui-browser-toolbar-height: 2.75rem;
+  --ui-browser-address-width: 26rem;
+  --ui-browser-page-bg: var(--ui-surface);
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-browser-page-bg);
+  box-shadow: var(--ui-shadow-md);
+}
+
+.ui-browser-toolbar {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, var(--ui-browser-address-width)) 1fr;
+  align-items: center;
+  gap: var(--ui-gap-md);
+  block-size: var(--ui-browser-toolbar-height);
+  padding-inline: var(--ui-space-3);
+  border-block-end: 1px solid var(--ui-border);
+  background: var(--ui-surface-muted);
+  color: var(--ui-text-subtle);
+  user-select: none;
+}
+
+.ui-browser-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+}
+
+.ui-browser-lights {
+  display: flex;
+  gap: var(--ui-space-2);
+}
+
+.ui-browser-light {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 50%;
+  background: var(--ui-browser-light);
+  box-shadow: inset 0 0 0 0.5px color-mix(in oklab, var(--ui-shade) 15%, transparent);
+}
+
+.ui-browser-light[data-light="close"] {
+  --ui-browser-light: var(--ui-red-500);
+}
+
+.ui-browser-light[data-light="minimize"] {
+  --ui-browser-light: var(--ui-yellow-400);
+}
+
+.ui-browser-light[data-light="zoom"] {
+  --ui-browser-light: var(--ui-lime-500);
+}
+
+.ui-browser-nav {
+  display: flex;
+  gap: var(--ui-space-2);
+}
+
+.ui-browser-address {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-1);
+  min-inline-size: 0;
+  block-size: 1.75rem;
+  padding-inline: var(--ui-space-3);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-surface-selected);
+  box-shadow: var(--ui-shadow-xs);
+  font-size: var(--ui-font-size-caption-1);
+  white-space: nowrap;
+}
+
+.ui-browser-lock {
+  --ui-icon-size: 0.75rem;
+
+  flex-shrink: 0;
+}
+
+.ui-browser-host {
+  overflow: hidden;
+  color: var(--ui-text);
+  text-overflow: ellipsis;
+}
+
+.ui-browser-path {
+  overflow: hidden;
+  color: var(--ui-text-subtle);
+  text-overflow: ellipsis;
+}
+
+.ui-browser-page {
+  min-block-size: 0;
+  overflow: auto;
+}
