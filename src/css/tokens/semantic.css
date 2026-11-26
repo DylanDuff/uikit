@@ -2,11 +2,12 @@
  * Semantic tokens: what components consume. Theming happens here only.
  *
  * Every colour token is defined once with light-dark(light, dark); the
- * active `color-scheme` picks the value. Default follows the OS; force a
- * theme with [data-theme="light" | "dark"] on any ancestor.
+ * active `color-scheme` picks the value. Light by default (the OS
+ * preference is deliberately ignored); opt into dark with
+ * [data-theme="dark"] on any ancestor.
  */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 [data-theme="light"] {
