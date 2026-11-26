@@ -18,6 +18,7 @@
 | Prop | Values | Default |
 | --- | --- | --- |
 | `variant` | `sidebar` (the sidebar sits flush at the edge with its rule, the page fills the rest) or `inset` (the page is a rounded card on the sidebar's muted backdrop) | `sidebar` |
+| `framed` | a border and corners of its own, for previews and embeds. Inset, the corners are concentric with the card: card radius + gutter + 1px (see Nested radius in [tokens](../tokens.md)) | `false` |
 
 | Slot | Holds |
 | --- | --- |
@@ -35,8 +36,8 @@
 
 **Look:**
 - **Page:** `--ui-surface`. The header bar is `--ui-app-shell-header-height` (3.5rem) tall, with `--ui-inset-card` side padding and a hairline under it.
-- **Inset:** the card sits `--ui-app-shell-gutter` (`--ui-space-2`) from the edges (not on the sidebar side), with `--ui-radius-card`, a border and `--ui-shadow-xs`.
+- **Inset:** the card sits `--ui-app-shell-gutter` (`--ui-space-2`) from the edges (not on the sidebar side), with `--ui-app-shell-card-radius` (`--ui-radius-panel`), a border and `--ui-shadow-xs`. A floating sidebar (`UiSidebar variant="inset"`) takes the same radius and gutter.
 
 **Theme:** `.ui-app-shell-main` always takes the page's theme (`--ui-scheme`) and sets its own text colour, so an inset shell can switch its backdrop with `:has(> .ui-sidebar[data-theme])` without darkening the page.
 
-**Hooks:** `.ui-app-shell` (`[data-variant]`), `.ui-app-shell-main`, `.ui-app-shell-header` and `.ui-app-shell-content`. Knobs: `--ui-app-shell-bg`, `--ui-app-shell-page-bg`, `--ui-app-shell-gutter` and `--ui-app-shell-header-height`.
+**Hooks:** `.ui-app-shell` (`[data-variant]`, `[data-framed]`), `.ui-app-shell-main`, `.ui-app-shell-header` and `.ui-app-shell-content`. Knobs: `--ui-app-shell-card-radius`, `--ui-app-shell-frame-radius`, `--ui-app-shell-bg`, `--ui-app-shell-page-bg`, `--ui-app-shell-gutter` and `--ui-app-shell-header-height`.
