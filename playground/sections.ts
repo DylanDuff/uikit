@@ -1,4 +1,5 @@
 import type { Component } from "vue"
+import tokens from "@uikit/tokens/tokens.json"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { sliderMeta } from "@uikit/components/slider.meta"
 import { switchMeta } from "@uikit/components/switch.meta"
@@ -27,7 +28,14 @@ export interface CanvasSectionEntry {
 
 export const sections: CanvasSectionEntry[] = [
   { id: "palette", title: "Colour palette", x: 0, y: 0, component: PaletteSection },
-  { id: "typography", title: "Typography", x: 0, y: 864, component: TypographySection },
+  {
+    id: "typography",
+    title: "Typography",
+    x: 0,
+    y: 864,
+    component: TypographySection,
+    states: Object.keys(tokens.typography.weights),
+  },
   { id: "spacing", title: "Spacing", x: 1560, y: 696, component: SpacingSection },
   { id: "radius", title: "Radius", x: 1560, y: 300, component: RadiusSection },
   {

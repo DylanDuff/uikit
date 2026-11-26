@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import tokens from "@uikit/tokens/tokens.json"
+import { useSectionState } from "../canvas/sectionState"
 
 /*
- * Every type style × weight, rendered with its generated
- * .ui-text-{style}-{weight} class. Metrics and purposes come from
- * tokens.json (generated with the CSS, so they can't drift).
+ * Every type style in the weight chosen in the section header dropdown,
+ * rendered with its generated .ui-text-{style}-{weight} class. Metrics and
+ * purposes come from tokens.json (generated with the CSS, so they can't
+ * drift).
  */
 const styles = Object.entries(tokens.typography.styles)
-const weights = Object.entries(tokens.typography.weights)
+const weight = useSectionState()
+const weightValue = (name: string) => tokens.typography.weights[name as keyof typeof tokens.typography.weights]
 </script>
 
 <template>
@@ -16,14 +19,11 @@ const weights = Object.entries(tokens.typography.weights)
       <div class="type-style-info">
         <code class="type-style-name">{{ name }}</code>
         <span class="type-style-metrics">
-          {{ style.size.px }}/{{ style.lineHeight.px }}px · {{ style.tracking }}
+          {{ style.size.px }}/{{ style.lineHeight.px }}px · {{ style.tracking }} · {{ weightValue(weight) }}
         </span>
         <span class="type-style-purpose">{{ style.purpose }}</span>
       </div>
-      <div v-for="[weight, value] in weights" :key="weight" class="type-sample">
-        <span :class="`ui-text-${name}-${weight}`">Quick fox</span>
-        <code class="type-sample-label">{{ weight }} · {{ value }}</code>
-      </div>
+      <span :class="`ui-text-${name}-${weight}`">The quick brown fox jumps</span>
     </div>
   </div>
 </template>

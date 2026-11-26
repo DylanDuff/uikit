@@ -251,7 +251,7 @@
 /* Typography ------------------------------------------------------------ */
 .type-styles {
   display: grid;
-  grid-template-columns: 16rem repeat(4, auto);
+  grid-template-columns: 16rem auto;
   column-gap: var(--ui-space-10);
 }
 
@@ -259,7 +259,7 @@
   display: grid;
   grid-template-columns: subgrid;
   grid-column: 1 / -1;
-  align-items: end;
+  align-items: center;
   padding-block: var(--ui-gap-lg);
   border-top: 1px solid var(--ui-border);
 }
@@ -280,8 +280,7 @@
 }
 
 .type-style-metrics,
-.type-style-purpose,
-.type-sample-label {
+.type-style-purpose {
   font: var(--ui-type-caption-1-regular);
   letter-spacing: var(--ui-tracking-caption-1);
   color: var(--ui-text-muted);
@@ -289,12 +288,9 @@
 
 .type-style-purpose {
   color: var(--ui-text-subtle);
-  white-space: normal;
 }
 
-.type-sample {
-  display: grid;
-  gap: var(--ui-gap-xs);
+.type-style > :last-child {
   white-space: nowrap;
 }
 
