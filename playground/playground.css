@@ -455,3 +455,10 @@
   display: grid;
   gap: var(--ui-gap-sm);
 }
+
+/* Table section: the examples stacked, at a readable width. */
+.table-examples {
+  display: grid;
+  gap: var(--ui-space-10);
+  inline-size: 46rem;
+}

@@ -38,6 +38,7 @@ import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
 import SegmentsSection from "./sections/SegmentsSection.vue"
 import AvatarStackSection from "./sections/AvatarStackSection.vue"
+import TableSection from "./sections/TableSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
@@ -113,6 +114,15 @@ export const pages: CanvasPage[] = [
       componentSection("Progress", UiProgress, progressMeta, 1018, 2090),
       componentSection("Avatar", UiAvatar, avatarMeta, 0, 2500),
       { id: "avatar-stack", title: "Avatar stack", x: 660, y: 2500, component: AvatarStackSection },
+      // Tables holding other components; pickers set variant, density and stripes on all of them.
+      {
+        id: "tables",
+        title: "Table",
+        x: 0,
+        y: 2876,
+        component: TableSection,
+        controls: { variant: ["card", "plain"], density: ["comfortable", "default", "compact"], stripes: ["off", "on"] },
+      },
       // Popover, select menu and combobox list share one popup layer (popup.css).
       { id: "popups", title: "Popups", x: 1072, y: 300, component: PopupsSection },
     ],
