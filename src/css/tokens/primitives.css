@@ -14,33 +14,37 @@
   --ui-black: oklch(0% 0 0);
 
   /*
-   * Neutral tint. Every neutral stop, and the base "white" surfaces use,
-   * takes the hue of --ui-tint at chroma --ui-tint-chroma (0 = pure grey).
-   * --ui-base is the page white: --ui-base-lightness below 100% gives an
-   * off-white. Warm off-white example:
-   *   --ui-tint: var(--ui-yellow-600);
-   *   --ui-tint-chroma: 0.008;
-   *   --ui-base-lightness: 98.5%;
+   * Neutral tint. Every neutral stop 50-950, and the base "white" surfaces
+   * use, takes the hue of --ui-tint (0 chroma = pure grey). Strength peaks
+   * at --ui-tint-chroma on 200/300 and tapers per stop (weights below,
+   * modelled on Anthropic's warm greys). --ui-base is the page white;
+   * --ui-base-lightness below 100% gives an off-white. --ui-neutral-0 and
+   * --ui-white stay pure white. Warm ivory (close to anthropic.com):
+   *   --ui-tint: var(--ui-yellow-300);
+   *   --ui-tint-chroma: 0.0135;
+   *   --ui-base-lightness: 98.2%;
    * Override these on :root (they resolve there, so setting them on a
    * subtree has no effect on the neutrals).
    */
   --ui-tint: var(--ui-accent-500);
   --ui-tint-chroma: 0;
   --ui-base-lightness: 100%;
-  --ui-base: oklch(from var(--ui-tint) var(--ui-base-lightness) var(--ui-tint-chroma) h);
+  --ui-base: oklch(from var(--ui-tint) var(--ui-base-lightness) calc(var(--ui-tint-chroma) * 0.4) h);
 
-  --ui-neutral-50: oklch(from var(--ui-tint) 98.5% var(--ui-tint-chroma) h);
-  --ui-neutral-100: oklch(from var(--ui-tint) 97% var(--ui-tint-chroma) h);
-  --ui-neutral-200: oklch(from var(--ui-tint) 92.2% var(--ui-tint-chroma) h);
-  --ui-neutral-300: oklch(from var(--ui-tint) 87% var(--ui-tint-chroma) h);
-  --ui-neutral-400: oklch(from var(--ui-tint) 70.8% var(--ui-tint-chroma) h);
-  --ui-neutral-500: oklch(from var(--ui-tint) 55.6% var(--ui-tint-chroma) h);
-  --ui-neutral-600: oklch(from var(--ui-tint) 43.9% var(--ui-tint-chroma) h);
-  --ui-neutral-700: oklch(from var(--ui-tint) 37.1% var(--ui-tint-chroma) h);
-  --ui-neutral-800: oklch(from var(--ui-tint) 26.9% var(--ui-tint-chroma) h);
-  --ui-neutral-900: oklch(from var(--ui-tint) 20.5% var(--ui-tint-chroma) h);
-  --ui-neutral-925: oklch(from var(--ui-tint) 18.22% var(--ui-tint-chroma) h);
-  --ui-neutral-950: oklch(from var(--ui-tint) 14.5% var(--ui-tint-chroma) h);
+  /* Pure white, never tinted. */
+  --ui-neutral-0: var(--ui-white);
+  --ui-neutral-50: oklch(from var(--ui-tint) 98.5% calc(var(--ui-tint-chroma) * 0.4) h);
+  --ui-neutral-100: oklch(from var(--ui-tint) 97% calc(var(--ui-tint-chroma) * 0.7) h);
+  --ui-neutral-200: oklch(from var(--ui-tint) 92.2% calc(var(--ui-tint-chroma) * 1) h);
+  --ui-neutral-300: oklch(from var(--ui-tint) 87% calc(var(--ui-tint-chroma) * 1) h);
+  --ui-neutral-400: oklch(from var(--ui-tint) 70.8% calc(var(--ui-tint-chroma) * 0.95) h);
+  --ui-neutral-500: oklch(from var(--ui-tint) 55.6% calc(var(--ui-tint-chroma) * 0.75) h);
+  --ui-neutral-600: oklch(from var(--ui-tint) 43.9% calc(var(--ui-tint-chroma) * 0.5) h);
+  --ui-neutral-700: oklch(from var(--ui-tint) 37.1% calc(var(--ui-tint-chroma) * 0.38) h);
+  --ui-neutral-800: oklch(from var(--ui-tint) 26.9% calc(var(--ui-tint-chroma) * 0.27) h);
+  --ui-neutral-900: oklch(from var(--ui-tint) 20.5% calc(var(--ui-tint-chroma) * 0.19) h);
+  --ui-neutral-925: oklch(from var(--ui-tint) 18.22% calc(var(--ui-tint-chroma) * 0.17) h);
+  --ui-neutral-950: oklch(from var(--ui-tint) 14.5% calc(var(--ui-tint-chroma) * 0.15) h);
 
   --ui-blue-50: oklch(97% 0.014 254.604);
   --ui-blue-100: oklch(93.2% 0.032 255.585);
