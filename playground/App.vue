@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import ButtonSection from "./sections/ButtonSection.vue"
-import ThemeSwitcher from "./ThemeSwitcher.vue"
-import TokenSection from "./sections/TokenSection.vue"
+import CanvasSection from "./canvas/CanvasSection.vue"
+import CanvasToolbar from "./canvas/CanvasToolbar.vue"
+import CanvasViewport from "./canvas/CanvasViewport.vue"
+import { sections } from "./sections"
 </script>
 
 <template>
-  <main class="playground">
-    <header class="playground-header">
-      <h1>uikit</h1>
-      <ThemeSwitcher />
-    </header>
-    <TokenSection />
-    <ButtonSection />
-  </main>
+  <CanvasViewport>
+    <CanvasSection v-for="section in sections" :key="section.id" :title="section.title" :x="section.x" :y="section.y">
+      <component :is="section.component" />
+    </CanvasSection>
+    <template #overlay>
+      <CanvasToolbar />
+    </template>
+  </CanvasViewport>
 </template>

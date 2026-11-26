@@ -1,0 +1,190 @@
+<script setup lang="ts">
+import Panzoom, { type PanzoomEventDetail, type PanzoomObject } from "@panzoom/panzoom"
+import { onBeforeUnmount, onMounted, provide, readonly, ref } from "vue"
+import { canvasKey } from "./controller"
+
+/*
+ * Pseudo-infinite canvas. Panzoom transforms the world layer
+ * (`scale(s) translate(x, y)`, origin 0 0, so x/y are world units).
+ * Input follows Figma:
+ *   trackpad scroll / mouse wheel  pan
+ *   pinch, ctrl/cmd + wheel        zoom toward the cursor
+ *   drag on empty canvas           pan
+ *   Shift+1 fit, Shift+0 100%, = / - zoom in/out
+ * Anything inside `.canvas-no-pan` (section bodies, overlays) never starts a pan.
+ */
+const minScale = 0.1
+const maxScale = 4
+const zoomStep = 1.25
+const fitPadding = 64
+
+const viewport = ref<HTMLElement>()
+const world = ref<HTMLElement>()
+const scale = ref(1)
+const offset = ref({ x: 0, y: 0 })
+
+let panzoom: PanzoomObject | undefined
+
+const clampScale = (value: number) => Math.min(maxScale, Math.max(minScale, value))
+
+function viewportCentre() {
+  const rect = viewport.value!.getBoundingClientRect()
+  return { clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }
+}
+
+function zoomTo(target: number) {
+  panzoom?.zoomToPoint(clampScale(target), viewportCentre(), { animate: true })
+}
+
+/** The transform that fits every section in view, or undefined if empty. */
+function fitTransform() {
+  const sections = [...world.value!.children] as HTMLElement[]
+  if (sections.length === 0) {
+    return undefined
+  }
+  const left = Math.min(...sections.map((section) => section.offsetLeft))
+  const top = Math.min(...sections.map((section) => section.offsetTop))
+  const right = Math.max(...sections.map((section) => section.offsetLeft + section.offsetWidth))
+  const bottom = Math.max(...sections.map((section) => section.offsetTop + section.offsetHeight))
+  const { clientWidth, clientHeight } = viewport.value!
+
+  const fitted = clampScale(
+    Math.min(
+      (clientWidth - fitPadding * 2) / (right - left),
+      (clientHeight - fitPadding * 2) / (bottom - top),
+      1
+    )
+  )
+  // Screen = scale * (world + translate), so centre the bounds:
+  return {
+    scale: fitted,
+    x: clientWidth / (2 * fitted) - (left + right) / 2,
+    y: clientHeight / (2 * fitted) - (top + bottom) / 2,
+  }
+}
+
+function fit(animate = true) {
+  const target = fitTransform()
+  if (!panzoom || !target) {
+    return
+  }
+  panzoom.zoom(target.scale, { animate })
+  panzoom.pan(target.x, target.y, { animate, force: true })
+}
+
+const controller = {
+  scale: readonly(scale),
+  zoomIn: () => zoomTo(scale.value * zoomStep),
+  zoomOut: () => zoomTo(scale.value / zoomStep),
+  zoomTo,
+  fit,
+}
+provide(canvasKey, controller)
+
+function onWheel(event: WheelEvent) {
+  event.preventDefault()
+  if (!panzoom) {
+    return
+  }
+  if (event.ctrlKey || event.metaKey) {
+    // Trackpad pinch arrives as ctrl+wheel with small deltas; clamp so a
+    // mouse wheel notch doesn't jump too far.
+    const delta = Math.max(-25, Math.min(25, event.deltaY))
+    panzoom.zoomToPoint(clampScale(panzoom.getScale() * Math.exp(-delta * 0.01)), event)
+    return
+  }
+  const current = panzoom.getScale()
+  panzoom.pan(-event.deltaX / current, -event.deltaY / current, { relative: true })
+}
+
+// Safari reports trackpad pinch as non-standard gesture events, not ctrl+wheel.
+interface GestureEvent extends UIEvent {
+  scale: number
+  clientX: number
+  clientY: number
+}
+let gestureStartScale = 1
+
+function onGestureStart(event: Event) {
+  event.preventDefault()
+  gestureStartScale = panzoom?.getScale() ?? 1
+}
+
+function onGestureChange(event: Event) {
+  event.preventDefault()
+  const gesture = event as GestureEvent
+  panzoom?.zoomToPoint(clampScale(gestureStartScale * gesture.scale), gesture)
+}
+
+function onKeydown(event: KeyboardEvent) {
+  const typing = event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]")
+  if (typing || event.metaKey || event.ctrlKey) {
+    return
+  }
+  const shortcuts: Record<string, () => void> = {
+    "Shift+Digit1": () => fit(),
+    "Shift+Digit0": () => zoomTo(1),
+    Equal: controller.zoomIn,
+    Minus: controller.zoomOut,
+  }
+  const action = shortcuts[`${event.shiftKey ? "Shift+" : ""}${event.code}`]
+  if (action) {
+    event.preventDefault()
+    action()
+  }
+}
+
+function onChange(event: Event) {
+  const { scale: nextScale, x, y } = (event as CustomEvent<PanzoomEventDetail>).detail
+  scale.value = nextScale
+  offset.value = { x, y }
+}
+
+onMounted(() => {
+  // Start already fitted: Panzoom applies its start pan in a setTimeout
+  // after construction, so a fit() called here would be overwritten.
+  const initial = fitTransform()
+  panzoom = Panzoom(world.value!, {
+    startScale: initial?.scale ?? 1,
+    startX: initial?.x ?? 0,
+    startY: initial?.y ?? 0,
+    canvas: true,
+    origin: "0 0",
+    minScale,
+    maxScale,
+    cursor: "grab",
+    excludeClass: "canvas-no-pan",
+  })
+  world.value!.addEventListener("panzoomchange", onChange)
+  viewport.value!.addEventListener("wheel", onWheel, { passive: false })
+  viewport.value!.addEventListener("gesturestart", onGestureStart)
+  viewport.value!.addEventListener("gesturechange", onGestureChange)
+  window.addEventListener("keydown", onKeydown)
+})
+
+onBeforeUnmount(() => {
+  panzoom?.destroy()
+  world.value?.removeEventListener("panzoomchange", onChange)
+  viewport.value?.removeEventListener("wheel", onWheel)
+  viewport.value?.removeEventListener("gesturestart", onGestureStart)
+  viewport.value?.removeEventListener("gesturechange", onGestureChange)
+  window.removeEventListener("keydown", onKeydown)
+})
+</script>
+
+<template>
+  <div
+    ref="viewport"
+    class="canvas"
+    :style="{
+      '--canvas-scale': scale,
+      '--canvas-x': `${offset.x * scale}px`,
+      '--canvas-y': `${offset.y * scale}px`,
+    }"
+  >
+    <div ref="world" class="canvas-world">
+      <slot />
+    </div>
+    <slot name="overlay" />
+  </div>
+</template>

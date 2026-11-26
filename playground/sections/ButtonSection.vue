@@ -1,20 +1,14 @@
 <script setup lang="ts">
 import UiButton from "@uikit/components/UiButton.vue"
-import PlaygroundSection from "../PlaygroundSection.vue"
-
-const variants = ["primary", "secondary", "ghost", "danger"] as const
-const sizes = ["sm", "md", "lg"] as const
+import { buttonMeta } from "@uikit/components/button.meta"
+import VariantGrid from "../VariantGrid.vue"
 
 const wait = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds))
 </script>
 
 <template>
-  <PlaygroundSection title="Button">
-    <div v-for="size in sizes" :key="size" class="playground-row">
-      <UiButton v-for="variant in variants" :key="variant" :variant="variant" :size="size">
-        {{ variant }} {{ size }}
-      </UiButton>
-    </div>
+  <div class="playground-stack">
+    <VariantGrid :component="UiButton" :meta="buttonMeta" />
 
     <div class="playground-row">
       <UiButton pending-announcement="Saving" @click="() => wait(1500)">Pending (click me)</UiButton>
@@ -26,5 +20,5 @@ const wait = (milliseconds: number) => new Promise((resolve) => setTimeout(resol
         </template>
       </UiButton>
     </div>
-  </PlaygroundSection>
+  </div>
 </template>

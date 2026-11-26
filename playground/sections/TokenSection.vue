@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import PlaygroundSection from "../PlaygroundSection.vue"
-
 const colourTokens = [
   "surface",
   "surface-muted",
@@ -10,6 +8,8 @@ const colourTokens = [
   "text",
   "text-muted",
   "text-subtle",
+  "text-on-accent",
+  "text-on-danger",
   "border",
   "border-strong",
   "accent",
@@ -22,12 +22,10 @@ const colourTokens = [
 </script>
 
 <template>
-  <PlaygroundSection title="Semantic colours">
-    <ul class="playground-swatches">
-      <li v-for="token in colourTokens" :key="token" class="playground-swatch">
-        <span class="playground-swatch-chip" :style="{ background: `var(--ui-${token})` }" />
-        <code>--ui-{{ token }}</code>
-      </li>
-    </ul>
-  </PlaygroundSection>
+  <ul class="playground-swatches">
+    <li v-for="token in colourTokens" :key="token" class="playground-swatch">
+      <span class="playground-swatch-chip" :style="{ background: `var(--ui-${token})` }" />
+      <code>--ui-{{ token }}</code>
+    </li>
+  </ul>
 </template>

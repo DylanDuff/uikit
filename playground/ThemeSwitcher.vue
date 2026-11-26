@@ -2,19 +2,13 @@
 import { ref, watchEffect } from "vue"
 import UiButton from "@uikit/components/UiButton.vue"
 
-type Theme = "system" | "light" | "dark"
+type Theme = "light" | "dark"
 
-const themes: Theme[] = ["system", "light", "dark"]
-const theme = ref<Theme>("system")
+const themes: Theme[] = ["light", "dark"]
+const theme = ref<Theme>("light")
 
-// "system" removes the attribute so color-scheme falls back to the OS.
 watchEffect(() => {
-  const root = document.documentElement
-  if (theme.value === "system") {
-    root.removeAttribute("data-theme")
-  } else {
-    root.dataset.theme = theme.value
-  }
+  document.documentElement.dataset.theme = theme.value
 })
 </script>
 
