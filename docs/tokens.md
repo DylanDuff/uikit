@@ -149,6 +149,7 @@ Components should prefer these roles (`semantic.css`) over raw steps:
 | `--ui-gap-{xs,sm,md,lg,xl}` | space 1 / 2 / 3 / 4 / 6 (4–24px), between siblings |
 | `--ui-inset-control` / `-card` / `-panel` / `-section` | space 3 / 6 / 8 / 12 (12–48px), padding inside containers |
 | `--ui-radius-chip` / `-control` / `-card` / `-panel` / `-pill` | sm / md / lg / xl / full (4 / 8 / 12 / 16px / pill) |
+| `--ui-control-height-{sm,md,lg}` | 28 / 36 / 44px, shared by buttons, inputs and select triggers |
 
 ## Semantic (`semantic.css`)
 
