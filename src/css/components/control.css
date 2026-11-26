@@ -7,6 +7,8 @@
  * Sizes use the shared --ui-control-height-* and type styles.
  */
 .ui-control {
+  /* Nested radius: edge buttons sit space-1 inside the 1px rim. */
+  --ui-control-nested-radius: calc(var(--ui-radius-control) - var(--ui-space-1) - 1px);
   --ui-control-bg: var(--ui-surface-raised);
   --ui-control-rim: var(--ui-border);
   --ui-control-rim-hover: var(--ui-border-strong);
@@ -239,7 +241,7 @@
   block-size: calc(var(--ui-control-height) - var(--ui-space-2) - 2px);
   padding: 0;
   border: 0;
-  border-radius: var(--ui-radius-chip);
+  border-radius: var(--ui-control-nested-radius);
   background: none;
   color: var(--ui-text-muted);
   cursor: pointer;

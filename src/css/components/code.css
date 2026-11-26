@@ -40,6 +40,7 @@
   line-height: var(--ui-line-height-caption-1);
 }
 
+/* Top-end corner: nests in the card's (header end padding and block gap are space-1, plus the rim). */
 .ui-code-copy {
   display: grid;
   place-items: center;
@@ -48,7 +49,7 @@
   margin-inline-start: auto;
   padding: 0;
   border: 0;
-  border-radius: var(--ui-radius-chip);
+  border-radius: calc(var(--ui-radius-card) - var(--ui-space-1) - 1px);
   background: none;
   color: var(--ui-text-muted);
   cursor: pointer;

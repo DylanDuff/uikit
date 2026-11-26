@@ -52,8 +52,11 @@
 .ui-color-picker-area {
   position: relative;
   aspect-ratio: 1;
-  /* Bleed to the panel edge with a smaller radius, like Figma. */
+  /* Bleeds to the panel's top: those corners nest in the panel's (popup
+   * radius minus inset and rim); the lower ones keep the chip radius. */
   border-radius: var(--ui-radius-chip);
+  border-start-start-radius: calc(var(--ui-popup-radius) - var(--ui-color-picker-inset) - 1px);
+  border-start-end-radius: calc(var(--ui-popup-radius) - var(--ui-color-picker-inset) - 1px);
   background: var(--color-area-background);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-shade) 10%, transparent);
   cursor: crosshair;
@@ -225,7 +228,7 @@
   block-size: calc(var(--ui-control-height) - var(--ui-space-2) - 2px);
   padding: 0;
   border: 0;
-  border-radius: var(--ui-radius-chip);
+  border-radius: var(--ui-control-nested-radius);
   background: none;
   cursor: pointer;
 }
