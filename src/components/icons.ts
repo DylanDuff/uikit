@@ -17,6 +17,9 @@ export const icons = {
   dash: { paths: ["M4.5 8h7"] },
   "chevron-down": { paths: ["M4.5 6.25 8 9.75l3.5-3.5"] },
   "chevron-up": { paths: ["M4.5 9.75 8 6.25l3.5 3.5"] },
+  // Input pieces: prefix icon and clear button.
+  search: { paths: ["m10.25 10.25 3.5 3.5"], circles: [[7, 7, 4.5]] },
+  x: { paths: ["m4.5 4.5 7 7", "m11.5 4.5-7 7"] },
   // Menu item icons.
   eye: {
     paths: ["M1.75 8S4 3.75 8 3.75 14.25 8 14.25 8 12 12.25 8 12.25 1.75 8 1.75 8Z"],
