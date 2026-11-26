@@ -133,7 +133,7 @@ export const pages: CanvasPage[] = [
         controls: { behaviour: ["segmented control", "tabs"], state: Object.keys(segmentsMeta.states) },
       },
       // Token input and command palette share the popup list layer.
-      { id: "prompt", title: "Token input & command", x: 943, y: 1604, component: PromptSection },
+      { id: "prompt", title: "Token input & command", x: 0, y: 2062, component: PromptSection },
     ],
   },
   {
