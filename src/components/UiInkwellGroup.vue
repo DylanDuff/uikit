@@ -2,7 +2,7 @@
 import { useId, type PropType } from "vue"
 import { FieldLegend, FieldSet } from "@ui-sdk/vue/field"
 import { Radio, RadioGroup } from "@ui-sdk/vue/radio"
-import { inkwellMeta, type InkwellSize, type InkwellVariant } from "./inkwell.meta"
+import { inkwellMeta, type InkwellShape, type InkwellSize, type InkwellVariant } from "./inkwell.meta"
 
 export interface InkwellOption {
   value: string
@@ -17,6 +17,7 @@ export interface InkwellOption {
  * Pick one colour from a row of swatches ("inkwells"): UI SDK's RadioGroup,
  * so it has one tab stop, arrow keys and form support. Each swatch is a
  * Radio whose fill comes from `--ui-inkwell-color`; inkwell.css shades it.
+ * `shape` (round | square) is independent of the glossy/flat variant.
  * The default slot is the legend; without one, pass aria-label. Other
  * attrs (defaultValue, v-model:value, disabled, readOnly, name, loop,
  * @value-change…) go to RadioGroup.
@@ -27,6 +28,7 @@ defineProps({
   items: { type: Array as PropType<InkwellOption[]>, required: true },
   variant: { type: String as PropType<InkwellVariant>, default: inkwellMeta.defaults.variant },
   size: { type: String as PropType<InkwellSize>, default: inkwellMeta.defaults.size },
+  shape: { type: String as PropType<InkwellShape>, default: "round" },
 })
 
 const id = useId()
@@ -48,6 +50,7 @@ const id = useId()
         class="ui-inkwell"
         :data-variant="variant"
         :data-size="size"
+        :data-shape="shape"
         :style="{ '--ui-inkwell-color': item.color ?? item.value }"
         :aria-label="item.label ?? item.value"
         :title="item.label ?? item.value"

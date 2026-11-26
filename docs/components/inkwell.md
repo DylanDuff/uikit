@@ -22,6 +22,7 @@ const accent = ref("blue")
 | --- | --- | --- |
 | `items` | `InkwellOption[]`: `{ value, color?, label?, disabled? }`. `color` is any CSS colour and defaults to `value`, so plain colour strings work; `label` (accessible name and tooltip) defaults to `value` | required |
 | `variant` | `glossy` (lit bead), `flat` | `glossy` |
+| `shape` | `round`, `square` (chip radius `--ui-radius-chip`); independent of `variant`, so both work glossy or flat | `round` |
 | `size` | `sm` / `md` / `lg`: bead 16 / 20 / 24px in a 24 / 28 / 32px target | `md` |
 
 The default slot is the legend; without one, pass `aria-label`. Other attrs (`v-model:value`, `defaultValue`, `disabled`, `readOnly`, `name`, `loop`, `@value-change`) go to `RadioGroup`.

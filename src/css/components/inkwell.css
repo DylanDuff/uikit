@@ -2,7 +2,8 @@
  * Inkwell: a colour swatch you pick. UI SDK renders each as a radio
  * button; the bead is its ::before. State attributes:
  *   [data-checked] [data-disabled] [data-readonly]
- * Variants: glossy (default; a lit bead), flat. Sizes: sm / md / lg
+ * Variants: glossy (default; a lit bead), flat. Shapes ([data-shape]):
+ * round (default), square (chip radius). Sizes: sm / md / lg
  * (bead 16 / 20 / 24px inside a 24 / 28 / 32px target).
  *
  * The only input is --ui-inkwell-color (any CSS colour). Every shade is
@@ -67,6 +68,15 @@
   --ui-inkwell-fill: var(--ui-inkwell-color);
   --ui-inkwell-rim: inset 0 0 0 1px color-mix(in oklab, var(--ui-inkwell-color), var(--ui-shade) 15%);
   --ui-inkwell-lift: 0 0 transparent;
+}
+
+/* Square: chip radius on the bead, and a matching (slightly larger) radius on the selection ring around it. */
+.ui-inkwell[data-shape="square"] {
+  border-radius: calc(var(--ui-radius-chip) + (var(--ui-inkwell-target) - var(--ui-inkwell-size)) / 2);
+}
+
+.ui-inkwell[data-shape="square"]::before {
+  border-radius: var(--ui-radius-chip);
 }
 
 .ui-inkwell[data-size="sm"] {
