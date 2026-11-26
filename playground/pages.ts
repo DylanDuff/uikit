@@ -57,12 +57,14 @@ import OffCanvasSection from "./sections/OffCanvasSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
+import IconsSection from "./sections/IconsSection.vue"
 
 /*
  * Canvas pages, like Figma pages: each page is its own canvas of sections
  * placed at fixed world coordinates (px at 100% zoom). Foundations holds
  * the token primitives; Inputs and Blocks hold components; Layouts holds
- * page-level presets (app shells, site headers, menus). Add a section by
+ * page-level presets (app shells, site headers, menus); Icons shows the
+ * kit's icon set. Add a section by
  * creating sections/<Name>Section.vue and placing it on a page here.
  */
 export interface CanvasSectionEntry {
@@ -198,6 +200,11 @@ export const pages: CanvasPage[] = [
         controls: { side: ["end", "start"], variant: ["panel", "floating"] },
       },
     ],
+  },
+  {
+    id: "icons",
+    title: "Icons",
+    sections: [{ id: "icons", title: "Icons", x: 0, y: 0, component: IconsSection }],
   },
 ]
 

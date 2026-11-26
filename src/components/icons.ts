@@ -1,7 +1,9 @@
 /*
  * The kit's icon set, drawn on a 16px grid: 1.5px strokes with round caps
  * and joins, no fills, so icons inherit `currentColor`. Used by components
- * (check, dash, chevron) and the playground toolbars. Render with UiIcon.
+ * (check, dash, chevron) and the playground. This is the single source for every icon: edit a drawing
+ * here and it changes everywhere; the playground Icons page shows them all.
+ * Render with UiIcon.
  */
 export interface IconShape {
   /** Stroked path data. */
