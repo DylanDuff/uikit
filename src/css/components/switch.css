@@ -12,14 +12,14 @@
  */
 .ui-switch-field {
   display: grid;
-  gap: var(--ui-space-1);
+  gap: var(--ui-gap-xs);
 }
 
 .ui-switch-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ui-space-3);
+  gap: var(--ui-gap-md);
 }
 
 .ui-switch-text {
@@ -73,7 +73,7 @@
   block-size: calc(var(--ui-switch-thumb-size) + var(--ui-switch-inset) * 2 + 2px);
   padding: var(--ui-switch-inset);
   border: 1px solid var(--ui-switch-rim);
-  border-radius: var(--ui-radius-full);
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-switch-track);
   background-clip: padding-box;
   box-shadow: var(--ui-switch-shadow), var(--ui-switch-ring);
@@ -93,7 +93,7 @@
   display: block;
   inline-size: var(--ui-switch-thumb-size);
   block-size: var(--ui-switch-thumb-size);
-  border-radius: var(--ui-radius-full);
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-switch-thumb);
   box-shadow: var(--ui-shadow-control-subtle);
   transition:

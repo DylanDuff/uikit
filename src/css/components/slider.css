@@ -21,7 +21,7 @@
   --ui-slider-font-size: var(--ui-text-sm);
 
   display: grid;
-  gap: var(--ui-space-1);
+  gap: var(--ui-gap-xs);
   font-size: var(--ui-slider-font-size);
 }
 
@@ -29,7 +29,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--ui-space-3);
+  gap: var(--ui-gap-md);
 }
 
 .ui-slider [data-slot="field-label"] {
@@ -54,12 +54,12 @@
 .ui-slider [data-slot="slider-track"] {
   inline-size: 100%;
   block-size: var(--ui-slider-track-size);
-  border-radius: var(--ui-radius-full);
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-slider-track);
 }
 
 .ui-slider [data-slot="slider-indicator"] {
-  border-radius: var(--ui-radius-full);
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-slider-fill);
 }
 
@@ -67,7 +67,7 @@
   inline-size: var(--ui-slider-thumb-size);
   block-size: var(--ui-slider-thumb-size);
   border: 1px solid var(--ui-slider-thumb-border);
-  border-radius: var(--ui-radius-full);
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-slider-thumb);
   box-shadow: var(--ui-shadow-sm);
   transition:

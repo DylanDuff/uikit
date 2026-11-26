@@ -28,11 +28,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ui-space-2);
+  gap: var(--ui-gap-sm);
   height: var(--ui-button-height);
   padding-inline: var(--ui-button-padding);
   border: 1px solid var(--ui-button-border);
-  border-radius: var(--ui-radius-md);
+  border-radius: var(--ui-radius-control);
   background: var(--ui-button-bg);
   background-clip: padding-box;
   box-shadow: var(--ui-button-shadow), var(--ui-button-ring);
@@ -139,7 +139,7 @@
   height: 1em;
   border: 2px solid currentColor;
   border-right-color: transparent;
-  border-radius: var(--ui-radius-full);
+  border-radius: var(--ui-radius-pill);
   animation: ui-button-spin 0.7s linear infinite;
 }
 
