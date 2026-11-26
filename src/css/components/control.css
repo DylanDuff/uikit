@@ -1,0 +1,185 @@
+/*
+ * Text-like controls: the input and the select (dropdown) trigger share one
+ * surface. State: [data-disabled] [data-readonly] [aria-invalid="true"]
+ * (set by the Field), [data-open] on an open select trigger,
+ * [data-filled] / [data-placeholder]. Variants: outline (default), filled.
+ * Sizes use the shared --ui-control-height-* and type styles.
+ */
+.ui-control {
+  --ui-control-bg: var(--ui-surface-raised);
+  --ui-control-rim: var(--ui-border-strong);
+  --ui-control-rim-hover: var(--ui-border-hover);
+  --ui-control-ring: 0 0 transparent;
+  --ui-control-height: var(--ui-control-height-md);
+  --ui-control-font-size: var(--ui-font-size-body);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ui-gap-sm);
+  inline-size: 100%;
+  min-inline-size: 12rem;
+  block-size: var(--ui-control-height);
+  margin: 0;
+  padding-inline: var(--ui-inset-control);
+  border: 1px solid var(--ui-control-rim);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-control-bg);
+  background-clip: padding-box;
+  color: var(--ui-text);
+  font: inherit;
+  font-size: var(--ui-control-font-size);
+  text-align: start;
+  /* Slightly recessed: the opposite of a button's lift. */
+  box-shadow:
+    inset 0 1px 2px color-mix(in oklab, var(--ui-shade) 6%, transparent),
+    var(--ui-control-ring);
+  outline: none;
+  transition:
+    background-color var(--ui-duration-fast) var(--ui-ease-out),
+    border-color var(--ui-duration-fast) var(--ui-ease-out),
+    box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.ui-input::placeholder,
+.ui-select-trigger[data-placeholder] .ui-select-value {
+  color: var(--ui-text-placeholder);
+}
+
+@media (hover: hover) {
+  .ui-control:hover:not([data-disabled], [data-readonly], :focus-visible, [data-open]) {
+    --ui-control-rim: var(--ui-control-rim-hover);
+  }
+}
+
+.ui-control:focus-visible,
+.ui-control[data-open] {
+  --ui-control-rim: var(--ui-focus-ring);
+  --ui-control-ring: 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+}
+
+.ui-control[aria-invalid="true"] {
+  --ui-control-rim: var(--ui-danger);
+  --ui-control-ring: 0 0 0 3px
+    light-dark(
+      color-mix(in oklch, var(--ui-danger) 20%, transparent),
+      color-mix(in oklch, var(--ui-danger) 40%, transparent)
+    );
+}
+
+.ui-control[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-control[data-readonly] {
+  --ui-control-bg: var(--ui-surface-muted);
+}
+
+/* Variants */
+.ui-control[data-variant="filled"] {
+  --ui-control-bg: var(--ui-surface-muted);
+  --ui-control-rim: transparent;
+  --ui-control-rim-hover: var(--ui-border);
+}
+
+/* Sizes */
+.ui-control[data-size="sm"] {
+  --ui-control-height: var(--ui-control-height-sm);
+  --ui-control-font-size: var(--ui-font-size-caption-1);
+}
+
+.ui-control[data-size="lg"] {
+  --ui-control-height: var(--ui-control-height-lg);
+  --ui-control-font-size: var(--ui-font-size-headline);
+}
+
+/* Select trigger ------------------------------------------------------- */
+.ui-select-trigger {
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.ui-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-select-chevron {
+  color: var(--ui-text-muted);
+  transition: rotate var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.ui-select-trigger[data-open] .ui-select-chevron {
+  rotate: 180deg;
+}
+
+/* Select list (top layer popup) ----------------------------------------- */
+.ui-select-content {
+  box-sizing: border-box;
+  min-inline-size: var(--anchor-width);
+  max-block-size: min(20rem, var(--available-height));
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--ui-space-1);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-surface-raised);
+  color: var(--ui-text);
+  font-size: var(--ui-font-size-body);
+  box-shadow: var(--ui-shadow-lg);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--ui-duration-fast) var(--ui-ease-out),
+    scale var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.ui-select-content:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.ui-select-content[data-size="sm"] {
+  font-size: var(--ui-font-size-caption-1);
+}
+
+.ui-select-content[data-size="lg"] {
+  font-size: var(--ui-font-size-headline);
+}
+
+.ui-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-gap-md);
+  padding: var(--ui-space-1) var(--ui-space-2);
+  border-radius: var(--ui-radius-chip);
+  outline: none;
+  cursor: default;
+  user-select: none;
+}
+
+.ui-select-item[data-highlighted] {
+  background: var(--ui-surface-hover);
+}
+
+.ui-select-item[data-disabled] {
+  color: var(--ui-text-disabled);
+}
+
+.ui-select-item-indicator {
+  display: grid;
+  color: var(--ui-accent);
+}
+
+.ui-select-item-indicator .ui-icon {
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-select-content,
+  .ui-select-chevron {
+    transition: none;
+  }
+}

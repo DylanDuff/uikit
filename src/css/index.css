@@ -14,9 +14,13 @@
 @import "./fonts.css";
 @import "./base/reset.css" layer(uikit.base);
 @import "./base/typography.css" layer(uikit.base);
+@import "./components/icon.css" layer(uikit.components);
+@import "./components/field.css" layer(uikit.components);
 @import "./components/button.css" layer(uikit.components);
 @import "./components/slider.css" layer(uikit.components);
 @import "./components/switch.css" layer(uikit.components);
+@import "./components/choice.css" layer(uikit.components);
+@import "./components/control.css" layer(uikit.components);
 
 /*
  * UI SDK only injects its CSS after hydration; this keeps closed content
