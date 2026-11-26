@@ -110,8 +110,8 @@ const copied = ref(false)
     <div class="popup-column">
       <code class="popup-column-title">combobox</code>
       <div class="ui-control ui-combobox-control popup-preview-trigger" data-variant="outline" data-size="md">
-        <input v-model="query" class="ui-combobox-input" placeholder="Search frameworks…" aria-label="Framework" />
-        <span class="ui-combobox-trigger" data-open aria-hidden="true"><UiIcon name="chevron-down" /></span>
+        <input v-model="query" class="ui-control-input" placeholder="Search frameworks…" aria-label="Framework" />
+        <span class="ui-control-button ui-combobox-trigger" data-open aria-hidden="true"><UiIcon name="chevron-down" /></span>
       </div>
       <div class="ui-popup ui-popup-list popup-preview" data-static>
         <Listbox v-if="frameworkSegments.length" v-model:value="framework" aria-label="Frameworks">

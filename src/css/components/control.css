@@ -125,13 +125,18 @@
   }
 }
 
-/* Combobox: a bare input and a chevron button inside one .ui-control frame. */
-.ui-combobox-control {
-  padding-inline-end: var(--ui-space-1);
-}
-
-.ui-combobox-input {
+/*
+ * Composite controls: a bare input and small icon buttons inside one
+ * .ui-control frame (combobox, number input). The frame takes focus,
+ * invalid and disabled states from its children (see :has() above).
+ *   .ui-control-input   the bare text input; fills the free space
+ *   .ui-control-button  a square icon button sized to the frame
+ */
+/* Zero base width: the input's intrinsic width (its `size`, ~20 characters)
+   would otherwise push the frame wider than its field. */
+.ui-control-input {
   flex: 1;
+  inline-size: 0;
   min-inline-size: 0;
   block-size: 100%;
   padding: 0;
@@ -142,11 +147,12 @@
   outline: none;
 }
 
-.ui-combobox-input::placeholder {
+.ui-control-input::placeholder {
   color: var(--ui-text-placeholder);
 }
 
-.ui-combobox-trigger {
+.ui-control-button {
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   inline-size: calc(var(--ui-control-height) - var(--ui-space-2) - 2px);
@@ -157,12 +163,29 @@
   background: none;
   color: var(--ui-text-muted);
   cursor: pointer;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease-out);
 }
 
 @media (hover: hover) {
-  .ui-combobox-trigger:hover {
+  .ui-control-button:hover:not([data-disabled]) {
     background: var(--ui-surface-hover);
+    color: var(--ui-text);
   }
+}
+
+.ui-control-button:active:not([data-disabled]) {
+  background: var(--ui-surface-active);
+}
+
+/* A stepper at its bound (or a disabled field) can't act. */
+.ui-control-button[data-disabled] {
+  color: var(--ui-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Combobox: input + chevron. */
+.ui-combobox-control {
+  padding-inline-end: var(--ui-space-1);
 }
 
 .ui-combobox-trigger .ui-icon {

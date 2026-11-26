@@ -59,8 +59,8 @@ const frame = ref<HTMLElement>()
       <!-- ComboboxLabel (not FieldLabel) names the input; the Field still wires description and error. -->
       <ComboboxLabel v-if="$slots.default" class="ui-field-label"><slot /></ComboboxLabel>
       <div ref="frame" class="ui-control ui-combobox-control" :data-variant="variant" :data-size="size">
-        <ComboboxInput class="ui-combobox-input" :placeholder="placeholder" />
-        <ComboboxTrigger class="ui-combobox-trigger" aria-label="Show options">
+        <ComboboxInput class="ui-control-input" :placeholder="placeholder" />
+        <ComboboxTrigger class="ui-control-button ui-combobox-trigger" aria-label="Show options">
           <UiIcon name="chevron-down" />
         </ComboboxTrigger>
       </div>
