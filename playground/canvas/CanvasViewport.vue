@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Panzoom, { type PanzoomEventDetail, type PanzoomObject } from "@panzoom/panzoom"
 import { onBeforeUnmount, onMounted, provide, readonly, ref } from "vue"
-import { canvasKey } from "./controller"
+import { canvasKey, type CanvasCamera } from "./controller"
 
 /*
  * Pseudo-infinite canvas. Panzoom transforms the world layer
@@ -72,12 +72,23 @@ function fit(animate = true) {
   panzoom.pan(target.x, target.y, { animate, force: true })
 }
 
+function camera(): CanvasCamera {
+  return { scale: panzoom?.getScale() ?? 1, ...(panzoom?.getPan() ?? { x: 0, y: 0 }) }
+}
+
+function setCamera(target: CanvasCamera) {
+  panzoom?.zoom(target.scale, { animate: false })
+  panzoom?.pan(target.x, target.y, { animate: false, force: true })
+}
+
 const controller = {
   scale: readonly(scale),
   zoomIn: () => zoomTo(scale.value * zoomStep),
   zoomOut: () => zoomTo(scale.value / zoomStep),
   zoomTo,
   fit,
+  camera,
+  setCamera,
 }
 provide(canvasKey, controller)
 

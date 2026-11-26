@@ -1,6 +1,6 @@
 <script setup lang="ts">
-/* A floating toolbar pill pinned to a bottom corner of the canvas. */
-defineProps<{ position: "start" | "end"; label: string }>()
+/* A floating toolbar pill pinned to a corner of the canvas. */
+defineProps<{ position: "top-start" | "bottom-start" | "bottom-end"; label: string }>()
 </script>
 
 <template>

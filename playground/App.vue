@@ -1,22 +1,41 @@
 <script setup lang="ts">
+import { computed, ref, watch } from "vue"
+import CanvasPages from "./canvas/CanvasPages.vue"
 import CanvasSection from "./canvas/CanvasSection.vue"
 import CanvasToolbar from "./canvas/CanvasToolbar.vue"
-import CanvasZoomControls from "./canvas/CanvasZoomControls.vue"
 import CanvasViewport from "./canvas/CanvasViewport.vue"
-import { sections } from "./sections"
+import CanvasZoomControls from "./canvas/CanvasZoomControls.vue"
+import { pages } from "./pages"
 import ThemeSwitcher from "./ThemeSwitcher.vue"
+
+// The current page lives in the URL hash so a reload stays on it.
+const pageFromHash = () => pages.find((page) => `#${page.id}` === location.hash)?.id ?? pages[0].id
+const pageId = ref(pageFromHash())
+const page = computed(() => pages.find((entry) => entry.id === pageId.value)!)
+
+watch(pageId, (id) => history.replaceState(null, "", `#${id}`), { immediate: true })
 </script>
 
 <template>
   <CanvasViewport>
-    <CanvasSection v-for="section in sections" :key="section.id" :title="section.title" :x="section.x" :y="section.y" :controls="section.controls">
+    <CanvasSection
+      v-for="section in page.sections"
+      :key="`${page.id}/${section.id}`"
+      :title="section.title"
+      :x="section.x"
+      :y="section.y"
+      :controls="section.controls"
+    >
       <component :is="section.component" />
     </CanvasSection>
     <template #overlay>
-      <CanvasToolbar position="start" label="Theme">
+      <CanvasToolbar position="top-start" label="Pages">
+        <CanvasPages v-model="pageId" :pages="pages" />
+      </CanvasToolbar>
+      <CanvasToolbar position="bottom-start" label="Theme">
         <ThemeSwitcher />
       </CanvasToolbar>
-      <CanvasToolbar position="end" label="Zoom">
+      <CanvasToolbar position="bottom-end" label="Zoom">
         <CanvasZoomControls />
       </CanvasToolbar>
     </template>

@@ -78,7 +78,6 @@
 .canvas-toolbar {
   z-index: 1;
   position: absolute;
-  bottom: var(--ui-space-3);
   display: flex;
   align-items: center;
   gap: 0.125rem;
@@ -90,11 +89,18 @@
   cursor: auto;
 }
 
-.canvas-toolbar[data-position="start"] {
+.canvas-toolbar[data-position="top-start"] {
+  top: var(--ui-space-3);
   left: var(--ui-space-3);
 }
 
-.canvas-toolbar[data-position="end"] {
+.canvas-toolbar[data-position="bottom-start"] {
+  bottom: var(--ui-space-3);
+  left: var(--ui-space-3);
+}
+
+.canvas-toolbar[data-position="bottom-end"] {
+  bottom: var(--ui-space-3);
   right: var(--ui-space-3);
 }
 

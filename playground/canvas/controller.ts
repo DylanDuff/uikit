@@ -1,5 +1,12 @@
 import { inject, type InjectionKey, type Ref } from "vue"
 
+/** A saved view: Panzoom scale and world-space pan. */
+export interface CanvasCamera {
+  scale: number
+  x: number
+  y: number
+}
+
 /** What the canvas viewport exposes to overlays such as the toolbar. */
 export interface CanvasController {
   scale: Readonly<Ref<number>>
@@ -9,6 +16,9 @@ export interface CanvasController {
   zoomTo: (scale: number) => void
   /** Fit every section into view. */
   fit: (animate?: boolean) => void
+  /** Current view, e.g. to restore when returning to a page. */
+  camera: () => CanvasCamera
+  setCamera: (camera: CanvasCamera) => void
 }
 
 export const canvasKey: InjectionKey<CanvasController> = Symbol("canvas")
