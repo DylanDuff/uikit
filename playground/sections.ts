@@ -1,9 +1,11 @@
 import type { Component } from "vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { sliderMeta } from "@uikit/components/slider.meta"
+import { switchMeta } from "@uikit/components/switch.meta"
 import ButtonSection from "./sections/ButtonSection.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import SliderSection from "./sections/SliderSection.vue"
+import SwitchSection from "./sections/SwitchSection.vue"
 
 /*
  * Canvas layout. Each entry is one Figma-style section at fixed world
@@ -37,5 +39,13 @@ export const sections: CanvasSectionEntry[] = [
     y: 336,
     component: SliderSection,
     states: Object.keys(sliderMeta.states),
+  },
+  {
+    id: "switch",
+    title: "Switch",
+    x: 1560,
+    y: 0,
+    component: SwitchSection,
+    states: Object.keys(switchMeta.states),
   },
 ]
