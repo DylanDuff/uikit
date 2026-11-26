@@ -43,6 +43,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Preview states (default, pending, disabled, …) are `StatePreset`s in the meta's `states`; the section header picker applies one to every component in the section. Don't hand-build per-state demo rows.
 - Anything inside `.canvas-no-pan` never starts a drag-pan (section bodies, toolbar).
 - Panzoom applies its start transform in a `setTimeout` after construction: pass initial position via `startScale/startX/startY`, never call `pan()` straight after creating it.
+- `PaletteSection.vue` lists the primitive scales by hand; keep it in step with `primitives.css` when adding or removing a hue.
 - Playground CSS (`playground.css`) is not part of the kit.
 
 ## Docs

@@ -1,7 +1,7 @@
 import type { Component } from "vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import ButtonSection from "./sections/ButtonSection.vue"
-import TokenSection from "./sections/TokenSection.vue"
+import PaletteSection from "./sections/PaletteSection.vue"
 
 /*
  * Canvas layout. Each entry is one Figma-style section at fixed world
@@ -19,7 +19,7 @@ export interface CanvasSectionEntry {
 }
 
 export const sections: CanvasSectionEntry[] = [
-  { id: "tokens", title: "Semantic colours", x: 0, y: 0, component: TokenSection },
+  { id: "palette", title: "Colour palette", x: 0, y: 0, component: PaletteSection },
   {
     id: "button",
     title: "Button",

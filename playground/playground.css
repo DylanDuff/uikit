@@ -159,26 +159,40 @@
   color: var(--ui-text-subtle);
 }
 
-.playground-swatches {
-  list-style: none;
-  padding: 0;
+.palette {
   display: grid;
-  grid-template-columns: repeat(4, 16rem);
-  gap: var(--ui-space-3);
+  gap: var(--ui-space-4);
 }
 
-.playground-swatch {
-  display: flex;
+.palette-ramp {
+  display: grid;
+  grid-template-columns: 4.5rem auto;
   align-items: center;
-  gap: var(--ui-space-3);
+  gap: var(--ui-space-4);
+}
+
+.palette-name {
   font-size: var(--ui-text-sm);
   color: var(--ui-text-muted);
 }
 
-.playground-swatch-chip {
-  width: 2rem;
-  height: 2rem;
-  border-radius: var(--ui-radius-md);
-  border: 1px solid var(--ui-border);
-  flex-shrink: 0;
+.palette-shades {
+  display: flex;
+  gap: var(--ui-space-1);
+}
+
+.palette-shade {
+  display: grid;
+  justify-items: center;
+  gap: var(--ui-space-1);
+  font-size: var(--ui-text-xs);
+  color: var(--ui-text-subtle);
+}
+
+.palette-chip {
+  width: 3.5rem;
+  height: 2.5rem;
+  border-radius: var(--ui-radius-sm);
+  /* Hairline so the lightest/darkest stops stay visible on the surface. */
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ui-text) 8%, transparent);
 }

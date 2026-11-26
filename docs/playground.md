@@ -40,6 +40,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/CanvasToolbar.vue` | Zoom + theme overlay |
 | `sections.ts` | Registry: id, title, x, y, content component |
 | `sections/*Section.vue` | Section content |
+| `sections/PaletteSection.vue` | Primitive colour scales as shade ramps. Its ramp list mirrors `src/css/tokens/primitives.css`; add a ramp there when adding a hue |
 | `VariantGrid.vue` | Every size × variant from a component's meta, in the section's state |
 
 ## Adding a section
