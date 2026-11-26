@@ -21,6 +21,13 @@ export const icons = {
   "chevrons-up-down": { paths: ["M5.5 6 8 3.5 10.5 6", "M5.5 10 8 12.5 10.5 10"] },
   // Textarea resize grip: two diagonals with round (capsule) caps.
   "resize-grip": { paths: ["M12.5 5.5 5.5 12.5", "M12.5 9.5 9.5 12.5"] },
+  // Code block copy button.
+  copy: {
+    paths: [
+      "M5.75 5.25V3.5c0-.97.78-1.75 1.75-1.75h5c.97 0 1.75.78 1.75 1.75v5c0 .97-.78 1.75-1.75 1.75h-1.75",
+      "M3.5 5.75h5c.97 0 1.75.78 1.75 1.75v5c0 .97-.78 1.75-1.75 1.75h-5c-.97 0-1.75-.78-1.75-1.75v-5c0-.97.78-1.75 1.75-1.75Z",
+    ],
+  },
   // Token and command items.
   file: { paths: ["M4.25 1.75h4.5l3 3v9.5h-7.5Z", "M8.75 1.75v3h3"] },
   user: { paths: ["M3 14.25c.5-2.75 2.5-4.25 5-4.25s4.5 1.5 5 4.25"], circles: [[8, 5.25, 2.75]] },
