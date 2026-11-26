@@ -101,27 +101,36 @@
    * highlight plus a soft inner glow read as a subtle top-down gradient; a
    * darker inner bottom band and two drop shadows give weight. All control
    * shadows have the same five layers so they animate into each other.
+   *
+   * Each layer is light-dark(): dark-mode solids are lighter (vivid
+   * mid-tones) and sit on a near-black page, so the highlight must be
+   * stronger to show on the fill and the shadows much deeper to show on
+   * the page.
    */
   --ui-shadow-control:
-    inset 0 1px 0 oklch(100% 0 0 / 0.2),
-    inset 0 10px 14px -10px oklch(100% 0 0 / 0.3),
-    inset 0 -2px 0 oklch(0% 0 0 / 0.08),
-    0 1px 2px oklch(0% 0 0 / 0.16),
-    0 2px 6px -2px oklch(0% 0 0 / 0.12);
+    inset 0 1px 0 light-dark(oklch(100% 0 0 / 0.2), oklch(100% 0 0 / 0.5)),
+    inset 0 10px 14px -10px light-dark(oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0.45)),
+    inset 0 -2px 0 light-dark(oklch(0% 0 0 / 0.08), oklch(0% 0 0 / 0.22)),
+    0 1px 2px light-dark(oklch(0% 0 0 / 0.16), oklch(0% 0 0 / 0.6)),
+    0 2px 6px -2px light-dark(oklch(0% 0 0 / 0.12), oklch(0% 0 0 / 0.5));
   /* Pressed: light dims, the bottom band thins, the lift collapses. */
   --ui-shadow-control-pressed:
-    inset 0 1px 0 oklch(100% 0 0 / 0.08),
-    inset 0 10px 14px -10px oklch(100% 0 0 / 0.1),
-    inset 0 -1px 0 oklch(0% 0 0 / 0.04),
-    0 0 1px oklch(0% 0 0 / 0.16),
-    0 1px 2px -2px oklch(0% 0 0 / 0.12);
-  /* For light (surface-coloured) controls: highlight and weight only. */
+    inset 0 1px 0 light-dark(oklch(100% 0 0 / 0.08), oklch(100% 0 0 / 0.2)),
+    inset 0 10px 14px -10px light-dark(oklch(100% 0 0 / 0.1), oklch(100% 0 0 / 0.15)),
+    inset 0 -1px 0 light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.12)),
+    0 0 1px light-dark(oklch(0% 0 0 / 0.16), oklch(0% 0 0 / 0.5)),
+    0 1px 2px -2px light-dark(oklch(0% 0 0 / 0.12), oklch(0% 0 0 / 0.4));
+  /*
+   * For surface-coloured controls (secondary). Light: a white top edge and
+   * soft lift. Dark: a faint white top edge (the classic dark-mode rim
+   * light) over a deeper shadow.
+   */
   --ui-shadow-control-subtle:
-    inset 0 1px 0 oklch(100% 0 0 / 0.5),
-    inset 0 10px 14px -10px oklch(100% 0 0 / 0),
-    inset 0 -2px 0 oklch(0% 0 0 / 0.03),
-    0 1px 2px oklch(0% 0 0 / 0.07),
-    0 2px 6px -2px oklch(0% 0 0 / 0.06);
+    inset 0 1px 0 light-dark(oklch(100% 0 0 / 0.5), oklch(100% 0 0 / 0.09)),
+    inset 0 10px 14px -10px light-dark(oklch(100% 0 0 / 0), oklch(100% 0 0 / 0.04)),
+    inset 0 -2px 0 light-dark(oklch(0% 0 0 / 0.03), oklch(0% 0 0 / 0.2)),
+    0 1px 2px light-dark(oklch(0% 0 0 / 0.07), oklch(0% 0 0 / 0.5)),
+    0 2px 6px -2px light-dark(oklch(0% 0 0 / 0.06), oklch(0% 0 0 / 0.4));
   /* No shadow, in the same five-layer shape (`none` can't sit in a list). */
   --ui-shadow-control-none:
     0 0 transparent,

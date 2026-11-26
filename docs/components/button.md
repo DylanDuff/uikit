@@ -29,6 +29,8 @@ Solid variants (primary, danger) look lit from above, rebuilt in vanilla CSS fro
 
 Secondary uses `--ui-shadow-control-subtle`; ghost has none. All control shadows share a five-layer shape so states animate into each other.
 
+Every layer has separate light and dark strengths (`light-dark()`). Dark solids are vivid mid-tones on a near-black page, so in dark the highlight is stronger (white 50% / 45% glow vs 20% / 30%) and the shadows much deeper (black 60% / 50% vs 16% / 12%). Secondary in dark gets a faint white top edge, a rim light.
+
 ## Styling hooks
 
 | Selector | Meaning |
