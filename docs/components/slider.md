@@ -47,7 +47,9 @@ Parts are targeted by UI SDK's `data-slot` inside `.ui-slider`. UI SDK sets thei
 
 ## Local custom properties
 
-`--ui-slider-fill`, `--ui-slider-track`, `--ui-slider-thumb`, `--ui-slider-thumb-border`, `--ui-slider-track-size`, `--ui-slider-thumb-size`, `--ui-slider-font-size`.
+`--ui-slider-fill`, `--ui-slider-track`, `--ui-slider-thumb`, `--ui-slider-track-size`, `--ui-slider-thumb-size` (height), `--ui-slider-thumb-aspect` (width = size × aspect, default 1.4: a short pill), `--ui-slider-font-size`.
+
+The thumb uses the same lifted handle as the switch thumb (`--ui-handle` + `--ui-shadow-control-subtle`, no border) and scales up 10% while dragged.
 
 ## Not yet styled
 

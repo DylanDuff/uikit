@@ -15,9 +15,10 @@
   --ui-slider-fill: var(--ui-accent);
   --ui-slider-track: var(--ui-surface-tertiary);
   --ui-slider-thumb: var(--ui-handle);
-  --ui-slider-thumb-border: var(--ui-border-strong);
   --ui-slider-track-size: 0.375rem;
+  /* Thumb is a short pill: `size` tall, `size × aspect` wide. */
   --ui-slider-thumb-size: 1.125rem;
+  --ui-slider-thumb-aspect: 1.4;
   --ui-slider-font-size: var(--ui-font-size-body);
 
   display: grid;
@@ -64,12 +65,12 @@
 }
 
 .ui-slider [data-slot="slider-thumb"] {
-  inline-size: var(--ui-slider-thumb-size);
+  inline-size: calc(var(--ui-slider-thumb-size) * var(--ui-slider-thumb-aspect));
   block-size: var(--ui-slider-thumb-size);
-  border: 1px solid var(--ui-slider-thumb-border);
   border-radius: var(--ui-radius-pill);
   background: var(--ui-slider-thumb);
-  box-shadow: var(--ui-shadow-sm);
+  /* Same lifted handle as the switch thumb. */
+  box-shadow: var(--ui-shadow-control-subtle);
   transition:
     scale var(--ui-duration-fast) var(--ui-ease-out),
     box-shadow var(--ui-duration-fast) var(--ui-ease-out);
@@ -81,15 +82,8 @@
   outline-offset: 2px;
 }
 
-@media (hover: hover) {
-  .ui-slider:not([data-disabled]) [data-slot="slider-thumb"]:hover {
-    box-shadow: var(--ui-shadow-md);
-  }
-}
-
 .ui-slider [data-slot="slider-thumb"][data-dragging] {
   scale: 1.1;
-  box-shadow: var(--ui-shadow-md);
 }
 
 .ui-slider[data-disabled] {
