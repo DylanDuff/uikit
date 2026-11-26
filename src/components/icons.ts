@@ -64,6 +64,10 @@ export const icons = {
   shield: { paths: ["M8 1.75l5 1.75v4c0 3-2.25 5-5 6.75-2.75-1.75-5-3.75-5-6.75v-4l5-1.75Z"] },
   key: { paths: ["M7.25 8.75l6-6", "M11.25 4.75l1.5 1.5", "M9.75 6.25l1.25 1.25"], circles: [[5.25, 10.75, 2.5]] },
   plus: { paths: ["M8 4v8", "M4 8h8"] },
+  // Colour picker eyedropper: bulb, collar and a barrel down to the tip.
+  pipette: {
+    paths: ["M9.5 4.25 11 2.75a1.59 1.59 0 0 1 2.25 2.25l-1.5 1.5", "M8.5 3.75l3.75 3.75", "M9.75 5 4 10.75v1.25L2.75 13.25", "M11 6.25 5.25 12H4"],
+  },
   // Four corner brackets around the content: "fit everything in view".
   fit: { paths: ["M2.75 5.75v-3h3", "M10.25 2.75h3v3", "M13.25 10.25v3h-3", "M5.75 13.25h-3v-3"] },
   sun: {
