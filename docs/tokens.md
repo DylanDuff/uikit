@@ -43,7 +43,7 @@ To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm tokens`, c
 | --- | --- |
 | Base | `--ui-white`, `--ui-black`, `--ui-base` (light: tintable page white; dark: `neutral-50`) |
 | Neutral | `--ui-neutral-{50…950}` (tintable), plus `--ui-neutral-0` / `--ui-neutral-1000`: pure white / black in both themes, never tinted |
-| Hues | `--ui-{blue,red,lime,yellow}-{50…950}`. Add a hue in `tokens.config.mjs` |
+| Hues | `--ui-{blue,red,lime,yellow,cyan,rose}-{50…950}` (cyan and rose for chips and status dots). Add a hue in `tokens.config.mjs` |
 | Accent | `--ui-accent-{50…950}` → `blue`. Re-tint the kit by pointing this ramp at another hue |
 | Type | `--ui-font-{sans,mono}`, `--ui-weight-{regular,medium,semibold,bold}`, per style `--ui-font-size-*`, `--ui-line-height-*`, `--ui-tracking-*`, `--ui-type-*-{weight}` (generated, see Typography) |
 | Space | `--ui-space-{0,1,2,3,4,5,6,8,10,12,16,20,24}` = n × 4px, plus `--ui-space-px` (generated) |
