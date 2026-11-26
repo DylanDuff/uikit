@@ -182,6 +182,7 @@ Components consume these colour tokens, never palette stops.
 | `--ui-danger-surface` | red-100 | |
 | `--ui-success` / `-surface` | lime-800 / 100 | |
 | `--ui-warning` / `-surface` | yellow-800 / 100 | |
+| `--ui-warning-solid` | yellow-500 | a warning fill (meters past their warning threshold); non-text |
 
 `light-dark()` remains only for elevation, the handle and danger text. Everything else is one stop.
 

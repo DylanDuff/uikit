@@ -75,6 +75,8 @@
   --ui-success-surface: var(--ui-lime-100);
   --ui-warning: var(--ui-yellow-800);
   --ui-warning-surface: var(--ui-yellow-100);
+  /* A warning fill (meters past their warning threshold); non-text. */
+  --ui-warning-solid: var(--ui-yellow-500);
 
   /* Type: composites --ui-type-{style}-{weight} and .ui-text-* classes are generated (scales.css, typography.css). */
 
