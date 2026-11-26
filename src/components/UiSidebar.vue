@@ -3,6 +3,7 @@ import { computed, reactive, type PropType } from "vue"
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/vue/collapsible"
 import type { IconName } from "./icons"
 import { isSeparatorSegment, toSegments, type ListEntry } from "./options"
+import LinkOrButton from "./LinkOrButton.vue"
 import UiIcon from "./UiIcon.vue"
 
 /** A navigation item: a link (`href`) or a button; `items` nest a collapsible sub-list. */
@@ -122,31 +123,27 @@ const railName = (item: SidebarItem) => (collapsed.value ? { "aria-label": item.
                 <CollapsiblePanel class="ui-sidebar-subpanel">
                   <ul class="ui-sidebar-sublist">
                     <li v-for="child in item.items" :key="child.value">
-                      <component
-                        :is="child.href ? 'a' : 'button'"
+                      <LinkOrButton
                         :href="child.href"
-                        :type="child.href ? undefined : 'button'"
                         class="ui-sidebar-item ui-sidebar-subitem"
-                        :aria-current="child.value === current ? 'page' : undefined"
-                        :aria-disabled="child.disabled || undefined"
+                        :current="child.value === current"
+                        :disabled="child.disabled"
                         @click="select(child)"
                       >
                         <span class="ui-sidebar-label">{{ child.label }}</span>
                         <span v-if="child.badge !== undefined" class="ui-sidebar-badge">{{ child.badge }}</span>
-                      </component>
+                      </LinkOrButton>
                     </li>
                   </ul>
                 </CollapsiblePanel>
               </Collapsible>
 
-              <component
-                :is="item.href ? 'a' : 'button'"
+              <LinkOrButton
                 v-else
                 :href="item.href"
-                :type="item.href ? undefined : 'button'"
                 class="ui-sidebar-item"
-                :aria-current="item.value === current ? 'page' : undefined"
-                :aria-disabled="item.disabled || undefined"
+                :current="item.value === current"
+                :disabled="item.disabled"
                 v-bind="railName(item)"
                 @click="select(item)"
               >
@@ -154,7 +151,7 @@ const railName = (item: SidebarItem) => (collapsed.value ? { "aria-label": item.
                 <span class="ui-sidebar-label">{{ item.label }}</span>
                 <span v-if="item.badge !== undefined" class="ui-sidebar-badge">{{ item.badge }}</span>
                 <kbd v-else-if="item.shortcut" class="ui-sidebar-shortcut">{{ item.shortcut }}</kbd>
-              </component>
+              </LinkOrButton>
             </li>
           </ul>
         </div>
