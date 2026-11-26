@@ -1,0 +1,82 @@
+/*
+ * App shell: a sidebar beside the page; the page has a header bar and
+ * content that scrolls on its own.
+ *   .ui-app-shell          [data-variant="sidebar|inset"]
+ *   .ui-app-shell-main     the page column: header + content
+ *   .ui-app-shell-header   a bar with a hairline under it
+ *   .ui-app-shell-content  scrolls
+ * Inset: the shell takes the sidebar's muted backdrop and the page becomes
+ * a rounded card on it; a flush sidebar (data-variant="sidebar") drops its
+ * rule and background so it reads as part of the backdrop.
+ * Knobs: --ui-app-shell-bg, --ui-app-shell-page-bg, --ui-app-shell-gutter
+ * (the inset card's margin), --ui-app-shell-header-height.
+ */
+.ui-app-shell {
+  --ui-app-shell-bg: var(--ui-surface);
+  --ui-app-shell-page-bg: var(--ui-surface);
+  --ui-app-shell-gutter: var(--ui-space-2);
+  --ui-app-shell-header-height: 3.5rem;
+
+  box-sizing: border-box;
+  display: flex;
+  block-size: 100%;
+  min-block-size: 0;
+  overflow: hidden;
+  background: var(--ui-app-shell-bg);
+  color: var(--ui-text);
+}
+
+.ui-app-shell > .ui-sidebar {
+  flex-shrink: 0;
+}
+
+.ui-app-shell-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  background: var(--ui-app-shell-page-bg);
+}
+
+.ui-app-shell-header {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ui-gap-md);
+  min-block-size: var(--ui-app-shell-header-height);
+  padding-inline: var(--ui-inset-card);
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.ui-app-shell-content {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+/* Inset: the page is a rounded card on the sidebar's backdrop. */
+.ui-app-shell[data-variant="inset"] {
+  --ui-app-shell-bg: var(--ui-surface-muted);
+}
+
+.ui-app-shell[data-variant="inset"] .ui-app-shell-main {
+  margin: var(--ui-app-shell-gutter);
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-card);
+  box-shadow: var(--ui-shadow-xs);
+}
+
+/* Beside a sidebar the card only needs the gutter on its other sides. */
+.ui-app-shell[data-variant="inset"] > .ui-sidebar + .ui-app-shell-main {
+  margin-inline-start: 0;
+}
+
+.ui-app-shell[data-variant="inset"] > .ui-sidebar[data-variant="sidebar"] {
+  --ui-sidebar-bg: transparent;
+
+  border-inline-end: 0;
+}

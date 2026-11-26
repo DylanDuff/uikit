@@ -28,6 +28,9 @@ export const icons = {
   lock: { paths: ["M4.25 7.25h7.5v6h-7.5Z", "M5.75 7.25V5.5a2.25 2.25 0 0 1 4.5 0v1.75"] },
   share: { paths: ["M8 1.75v7.5", "M5.25 4.5 8 1.75l2.75 2.75", "M5.5 6.75H4.25v6.5h7.5v-6.5H10.5"] },
   list: { paths: ["M3.25 4.75h9.5", "M3.25 8h9.5", "M3.25 11.25h9.5"] },
+  // Site header and off-canvas menu.
+  menu: { paths: ["M2.75 5.75h10.5", "M2.75 10.25h10.5"] },
+  "arrow-right": { paths: ["M3.25 8h9.5", "M8.75 4 12.75 8l-4 4"] },
   // Sidebar navigation and its collapse toggle.
   home: { paths: ["M2.75 7.25 8 2.75l5.25 4.5", "M4.25 6.25v7h7.5v-7"] },
   inbox: { paths: ["M2.25 8.75h3.25l1 1.75h3l1-1.75h3.25", "M3.75 3.25h8.5l1.5 5.5v4H2.25v-4Z"] },

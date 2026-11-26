@@ -13,7 +13,7 @@
 | `Shift+0` | Zoom to 100% |
 | `=` / `-` | Zoom in / out |
 
-Page tabs float top-left (Foundations / Inputs / Blocks; the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Bottom-centre, the primary colour inkwells: one swatch per palette hue (its 600 solid); picking one points the accent aliases at that hue, so every showcased component's primary colour follows it (see [Accent source](#accent-source)). Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
+Page tabs float top-left (Foundations / Inputs / Blocks / Layouts; the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Bottom-centre, the primary colour inkwells: one swatch per palette hue (its 600 solid); picking one points the accent aliases at that hue, so every showcased component's primary colour follows it (see [Accent source](#accent-source)). Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
 
 ## Section states
 
@@ -39,7 +39,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
 | `canvas/CanvasToolbar.vue` | Floating toolbar pill; `position` is `top-start`, `bottom-start`, `bottom-center` or `bottom-end` |
 | `canvas/CanvasZoomControls.vue` | Zoom buttons for the bottom-right toolbar |
-| `pages.ts` | Pages (Foundations, Inputs, Blocks), each with its sections: id, title, x, y, content component, controls |
+| `pages.ts` | Pages (Foundations, Inputs, Blocks, Layouts), each with its sections: id, title, x, y, content component, controls |
 | `canvas/CanvasPages.vue` | Page tabs (top-left); saves each page's camera when leaving and restores it on return, fitting on first visit |
 | `sections/*Section.vue` | Section content |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
@@ -58,7 +58,7 @@ Not every hue suits white text on its 600/700 solids: lime, yellow and cyan fall
 
 ## Adding a section
 
-1. **Component:** add `componentSection("Name", UiName, nameMeta, x, y)` to the Inputs page (controls people use to enter or pick values) or the Blocks page (display pieces and composites: chips, avatars, tables, overlays…) in `pages.ts`. It renders `VariantGrid` with the meta's states as a dropdown; no section file is needed.
+1. **Component:** add `componentSection("Name", UiName, nameMeta, x, y)` to the Inputs page (controls people use to enter or pick values) or the Blocks page (display pieces and composites: chips, avatars, tables, overlays…) in `pages.ts`. Page-level presets (app shells, site headers, menus) go on the Layouts page. It renders `VariantGrid` with the meta's states as a dropdown; no section file is needed.
 2. **Anything else:** create `sections/<Name>Section.vue` and add an entry (`component`, optional `props` and `controls`) to the right page.
 3. Pick world coordinates that don't overlap existing sections.
 
@@ -69,4 +69,6 @@ Not every hue suits white text on its 600/700 solids: lime, yellow and cyan fall
 - The stage must never scroll: browsers scroll `overflow: hidden` containers to reveal a focused child, and restore that offset on reload. That once dragged the toolbar off-screen. `onStageScroll` resets any scroll immediately, and overlays live outside the stage.
 - **Layout:** sections sit in rows with 80px between columns and 96px between rows, measured at each section's largest state (every picker combination), so no state makes sections overlap. Place a new section from measurements, not guesses.
 - `.canvas-no-pan` on an element (or ancestor) stops drags there from panning, so components stay interactive.
+- `.canvas-scroll` on an element lets the wheel scroll content inside it (the nearest scrollable ancestor of the pointer within it) instead of panning, until that content reaches its end; then the canvas pans again. The sample pages on the Layouts page use it.
+- `sections/SampleApp.vue` (an app shell with a sidebar) and `sections/SampleSite.vue` (a marketing page in a browser frame) are shared sample content: the Sidebar, App shell, Site header and Off-canvas menu sections are thin wrappers that map their pickers onto them.
 - The dot grid is a CSS background driven by `--canvas-scale`, `--canvas-x`, `--canvas-y`.

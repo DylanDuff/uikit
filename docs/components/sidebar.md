@@ -1,6 +1,6 @@
 # Sidebar
 
-`src/components/UiSidebar.vue` is app navigation: a `<nav>` of items in labelled groups, with nested sections and an icon-rail collapsed state. Nested lists use UI SDK's [`Collapsible`](../../node_modules/@ui-sdk/vue/docs/components/collapsible.md). CSS: `src/css/components/sidebar.css`. Playground: Blocks → Sidebar (`playground/sections/SidebarSection.vue`, a small app frame).
+`src/components/UiSidebar.vue` is app navigation: a `<nav>` of items in labelled groups, with nested sections and an icon-rail collapsed state. Nested lists use UI SDK's [`Collapsible`](../../node_modules/@ui-sdk/vue/docs/components/collapsible.md). CSS: `src/css/components/sidebar.css`. Playground: Blocks → Sidebar (`playground/sections/SidebarSection.vue`, a small app in a [`UiAppShell`](app-shell.md)). To lay it out beside a page, see [App shell](app-shell.md).
 
 ```vue
 <UiSidebar v-model:collapsed="rail" :items="nav" :current="route.name" toggle @select="go">
@@ -33,7 +33,7 @@ const nav: SidebarEntry[] = [
 | `label` | the navigation landmark's name | `"Main"` |
 | `v-model:collapsed` | the icon-rail state | `false` |
 
-**Items** (`SidebarItem`): `value`, `label`, `icon?`, `href?` (renders an `<a>`, otherwise a button), `badge?` (a count or short tag), `shortcut?` (display text), `disabled?` and `items?` (a nested list). `@select` gets the value of any item pressed; links also navigate. Groups and separators go through `toSegments` from `options.ts`, the same segmentation as the popup lists.
+**Items** (`SidebarItem`): `value`, `label`, `icon?`, `href?` (renders an `<a>`, otherwise a button, through the shared `LinkOrButton.vue`), `badge?` (a count or short tag), `shortcut?` (display text), `disabled?` and `items?` (a nested list). `@select` gets the value of any item pressed; links also navigate. Groups and separators go through `toSegments` from `options.ts`, the same segmentation as the popup lists.
 
 **Nesting:** a parent's list opens in a Collapsible, and the chevron turns as it does. A parent opens on its own while one of its children is current; pressing it toggles from then on. Nested items sit under the parent's icon with a guide rule.
 

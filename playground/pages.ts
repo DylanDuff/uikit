@@ -51,6 +51,9 @@ import PromptSection from "./sections/PromptSection.vue"
 import CodeSection from "./sections/CodeSection.vue"
 import SidebarSection from "./sections/SidebarSection.vue"
 import BrowserSection from "./sections/BrowserSection.vue"
+import AppShellSection from "./sections/AppShellSection.vue"
+import SiteHeaderSection from "./sections/SiteHeaderSection.vue"
+import OffCanvasSection from "./sections/OffCanvasSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
@@ -58,7 +61,8 @@ import TypographySection from "./sections/TypographySection.vue"
 /*
  * Canvas pages, like Figma pages: each page is its own canvas of sections
  * placed at fixed world coordinates (px at 100% zoom). Foundations holds
- * the token primitives; Components holds UI elements. Add a section by
+ * the token primitives; Inputs and Blocks hold components; Layouts holds
+ * page-level presets (app shells, site headers, menus). Add a section by
  * creating sections/<Name>Section.vue and placing it on a page here.
  */
 export interface CanvasSectionEntry {
@@ -161,6 +165,38 @@ export const pages: CanvasPage[] = [
       },
       // A browser window drawn around content.
       { id: "browser", title: "Browser frame", x: 3481, y: 0, component: BrowserSection },
+    ],
+  },
+  {
+    id: "layouts",
+    title: "Layouts",
+    sections: [
+      // App shells: a sidebar beside the page, or the page as an inset card.
+      {
+        id: "app-shell",
+        title: "App shell",
+        x: 0,
+        y: 0,
+        component: AppShellSection,
+        controls: { layout: ["sidebar", "inset content"], width: ["expanded", "collapsed"] },
+      },
+      // Marketing pages in a browser frame; the pages scroll inside it.
+      {
+        id: "site-header",
+        title: "Site header",
+        x: 978,
+        y: 0,
+        component: SiteHeaderSection,
+        controls: { cta: ["absorbed on scroll", "always"] },
+      },
+      {
+        id: "off-canvas",
+        title: "Off-canvas menu",
+        x: 2084,
+        y: 0,
+        component: OffCanvasSection,
+        controls: { side: ["end", "start"], variant: ["panel", "floating"] },
+      },
     ],
   },
 ]

@@ -1,0 +1,40 @@
+# Off-canvas menu
+
+`src/components/UiOffCanvas.vue` is a desktop off-canvas menu: a trigger button that slides a full-height panel in from an edge of the window, over a dimmed page. It wraps UI SDK's [`Dialog`](../../node_modules/@ui-sdk/vue/docs/components/dialog.md), so focus moves in and stays there, Escape and an outside press close it, and focus returns to the trigger. CSS: `src/css/components/offcanvas.css`. Playground: Layouts → Off-canvas menu (the trigger sits in a `UiSiteHeader`).
+
+```vue
+<UiSiteHeader>
+  <template #brand><AcmeLogo /></template>
+  <template #actions>
+    <UiOffCanvas :items="links" :current="route.name" side="end" @select="go">
+      <template #footer>
+        <UiButton size="sm">Start Building</UiButton>
+      </template>
+    </UiOffCanvas>
+  </template>
+</UiSiteHeader>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `items` | `NavLink[]`: `{ value, label, href?, description? }` | `[]` |
+| `current` | the current link's `value`: `aria-current="page"` and an accent dot | |
+| `title` | the panel's heading, its accessible name and its navigation's name | `"Menu"` |
+| `side` | `start` or `end`: the edge it slides from (flips in RTL) | `end` |
+| `variant` | `panel` (flush to the edge, a rule on its inner side) or `floating` (a rounded card inset from the edges) | `panel` |
+| `inline` | render the panel and dim in the page instead of above it (previews, frames) | `false` |
+| `container` | with `inline`: the element they render into | |
+| `triggerVariant`, `size` | the trigger's kit button variant and size | `ghost`, `md` |
+| `v-model:open` | open state | `false` |
+
+Other attrs go to `Dialog`. The default slot replaces the trigger's content (a `menu` icon and "Menu"); `#footer` sits at the bottom of the panel. Choosing a link emits `select` and closes the menu; links with `href` also navigate.
+
+**Inline:** the panel and dim are positioned absolutely in their nearest positioned ancestor, and the dialog uses `modal="trap-focus"`, so the page around stays usable. A trigger in a sticky or blurred bar would trap them in that bar (both make a containing block), so pass the frame as `container`: the component teleports both parts there. Not inline, the dialog is fully modal and fixed to the window.
+
+**Look:**
+- **Panel:** `--ui-surface-raised` with `--ui-shadow-lg`, `--ui-offcanvas-width` (26rem) wide, capped to the window. Header (muted title, round close button), the links, then the footer over a hairline.
+- **Links:** `title-2` semibold labels with a body-size muted description, bleeding into the panel's padding for their hover area (`--ui-radius-card`). The list scrolls between header and footer when it's taller than the window.
+- **Dim:** `--ui-shade` at 32% (`--ui-offcanvas-scrim`).
+- **Motion:** the panel slides in from its edge over `--ui-duration-slow` (out over `--ui-duration-normal`), the floating one also fades, the dim fades, and the links arrive one after another (`--ui-offcanvas-stagger`, 30ms, set per item by `--ui-offcanvas-index`). Nothing moves under reduced motion.
+
+**Hooks:** `.ui-offcanvas-trigger`, `.ui-offcanvas-backdrop` (`[data-inline]`), `.ui-offcanvas` (`[data-side]`, `[data-variant]`, `[data-inline]`, plus UI SDK's `[data-open]`, `[data-starting-style]`, `[data-ending-style]`), `.ui-offcanvas-header`, `.ui-offcanvas-title`, `.ui-offcanvas-close`, `.ui-offcanvas-nav`, `.ui-offcanvas-links`, `.ui-offcanvas-link` (`[aria-current]`), `.ui-offcanvas-label`, `.ui-offcanvas-description` and `.ui-offcanvas-footer`. Knobs: `--ui-offcanvas-width`, `--ui-offcanvas-gutter`, `--ui-offcanvas-scrim` and `--ui-offcanvas-stagger`.

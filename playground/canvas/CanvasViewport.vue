@@ -12,6 +12,8 @@ import { canvasKey, type CanvasCamera } from "./controller"
  *   drag on empty canvas           pan
  *   Shift+1 fit, Shift+0 100%, = / - zoom in/out
  * Anything inside `.canvas-no-pan` (section bodies, overlays) never starts a pan.
+ * Inside `.canvas-scroll`, the wheel scrolls content natively until it
+ * reaches its end, then pans again (scroll chaining).
  */
 const minScale = 0.4
 const maxScale = 4
@@ -92,7 +94,22 @@ const controller = {
 }
 provide(canvasKey, controller)
 
+/** Whether the wheel should scroll content inside a `.canvas-scroll` area rather than pan. */
+function scrollsContent(event: WheelEvent) {
+  const target = event.target as Element
+  const area = target.closest?.(".canvas-scroll")
+  for (let node: Element | null = target; area && node && area.contains(node); node = node.parentElement) {
+    if (/auto|scroll/.test(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight) {
+      return event.deltaY < 0 ? node.scrollTop > 0 : Math.ceil(node.scrollTop + node.clientHeight) < node.scrollHeight
+    }
+  }
+  return false
+}
+
 function onWheel(event: WheelEvent) {
+  if (!event.ctrlKey && !event.metaKey && scrollsContent(event)) {
+    return
+  }
   event.preventDefault()
   if (!panzoom) {
     return
