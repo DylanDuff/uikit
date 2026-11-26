@@ -4,34 +4,39 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 
 ## Architecture
 
-Three layers, deliberately decoupled:
-
 1. **Tokens** (`src/css/tokens/`): pure CSS custom properties. Framework-free, the real core.
-   - `primitives.css`: raw scales (`--ui-neutral-500`, `--ui-space-4`). Components never use these directly.
-   - `semantic.css`: meaning (`--ui-surface`, `--ui-text-muted`). Components use only these + spacing/radius/type/motion scales.
-2. **Behaviours** (`src/behaviours/`): headless primitives built with `definePrimitive` from `@ui-sdk/core` (Vercel UI SDK). Focus, keyboard, selection, dismissal, popups and ARIA live here. No styling.
-3. **Components** (`src/components/`): Vue SFCs that render behaviours via `createParts` from `@ui-sdk/vue/primitive`. **No `<style>` blocks.** Markup carries stable hooks (`class="ui-button"`, `data-*` state attributes) that the CSS targets.
-4. **Component CSS** (`src/css/components/<name>.css`): vanilla CSS per component, matching the component name.
+   - `primitives.css`: raw scales (`--ui-neutral-500`, `--ui-space-4`). Components never use primitive *colours* directly.
+   - `semantic.css`: meaning (`--ui-surface`, `--ui-text-muted`). Components use these + the space/radius/type/motion scales.
+2. **Components** (`src/components/Ui<Name>.vue`): thin wrappers over UI SDK's ready-made headless components (`@ui-sdk/vue/<name>`). They add only styling hooks: `class="ui-<name>"` plus `data-variant` / `data-size`. Props, attrs and `@click` fall through; slots (default and `#render`) are forwarded. **No `<style>` blocks.**
+3. **Behaviours** (`src/behaviours/`): only for interactions UI SDK has no component for, built with `definePrimitive` from `@ui-sdk/core` and rendered with `createParts` from `@ui-sdk/vue/primitive`. Check `node_modules/@ui-sdk/vue/docs/components/` first. UI SDK already ships ~60 components.
+4. **Component CSS** (`src/css/components/<name>.css`): vanilla CSS per component, imported in `src/css/index.css`.
 
 ## Conventions
 
-- All custom properties are prefixed `--ui-`; all classes are prefixed `ui-`.
-- Component CSS goes in `@layer uikit.components`; layer order is declared once in `src/css/index.css` (`uikit.tokens, uikit.base, uikit.components`). Never use `!important` outside the reduced-motion reset.
-- Style state via the data/ARIA attributes UI SDK emits (`[data-state="open"]`, `[aria-selected="true"]`), not extra classes.
-- Theming: colour tokens use `light-dark()`; theme is switched by `color-scheme`, via `[data-theme]`. Never write a separate dark-mode block of token overrides.
-- Component-level knobs are local custom properties with fallbacks to semantic tokens, e.g. `--ui-button-bg: var(--ui-accent)`.
-- No CSS preprocessors, no utility frameworks, no CSS-in-JS.
+- Custom properties are prefixed `--ui-`, classes `ui-`. Component-local knobs are `--ui-<name>-*` set on the root class, with variants only reassigning those knobs.
+- Layer order is declared once in `src/css/index.css`: `ui-sdk, uikit.tokens, uikit.base, uikit.components`. `ui-sdk` **must** be first: UI SDK injects runtime CSS into it.
+- Style state via UI SDK's attributes (`[data-pending]`, `[data-disabled]`, `[data-state]`, `[data-starting-style]`/`[data-ending-style]` for popup transitions); each component's attributes are listed in its UI SDK doc. Use `[data-show="idle|pending"]` for pending content swaps.
+- Theming: colour tokens use `light-dark()`; the theme is switched by `color-scheme` via `[data-theme]`. Never write a separate dark-mode block of overrides.
+- No `!important` except the reduced-motion reset and the UI SDK SSR `hidden` rule.
+- No CSS preprocessors, utility frameworks, CSS-in-JS or CSS Modules.
 
 ## Dependencies
 
-- pnpm only. The global 15-day `minimum-release-age` applies, **except** `@ui-sdk/core` and `@ui-sdk/vue`, which are excluded in `pnpm-workspace.yaml` because UI SDK is in rapid beta (first published 2026-11-12). Remove the exclusion once it's stable.
-- UI SDK APIs may change between betas; check https://ui-sdk.dev/docs before writing behaviours.
+- pnpm only. The global 15-day `minimum-release-age` applies, **except** `@ui-sdk/core` and `@ui-sdk/vue` (excluded in `pnpm-workspace.yaml`; UI SDK is in rapid beta, first published 2026-11-12). Remove the exclusion once it's stable.
+- UI SDK APIs change between betas. Its docs ship inside the package: `node_modules/@ui-sdk/vue/docs/`. Read the relevant component doc before wrapping it.
+- `vue-tsc` and `@types/node` are not installed: `tsc` checks `.ts` only (`.vue` via a shim in `env.d.ts`), and `vite.config.ts` is excluded from `tsc`.
 
-## Tooling
+## Scripts
 
-- Lint: `pnpm lint` (oxlint). Format: `pnpm format` (oxfmt).
-- Distributed as a private GitHub repo; consumers use a git dependency.
+- `pnpm dev`: playground (Vite, root `playground/`). The user usually has it running already; ask before starting it.
+- `pnpm build`: builds the playground to `dist/playground` (a smoke test; the kit itself is consumed as source).
+- `pnpm typecheck`, `pnpm lint` (oxlint), `pnpm format` (oxfmt).
+- `@uikit/*` aliases `src/*` in the playground.
+
+## Playground
+
+`playground/` previews tokens and components in both themes. One section component per kit component in `playground/sections/`, wrapped in `PlaygroundSection`. Playground CSS (`playground.css`) is not part of the kit.
 
 ## Docs
 
-Developer reference lives in `docs/`. Update it when a token, behaviour or component convention changes.
+Developer reference lives in `docs/`; per-component notes in `docs/components/<name>.md`. Update them when a token, component or convention changes.

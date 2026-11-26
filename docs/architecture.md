@@ -7,33 +7,45 @@
 | Primitive tokens | `src/css/tokens/primitives.css` | none | Raw scales: colour, space, radius, type, motion, elevation, z-index |
 | Semantic tokens | `src/css/tokens/semantic.css` | primitives | Meaningful names and theming |
 | Base | `src/css/base/reset.css` | semantic | Reset and document defaults |
-| Behaviours | `src/behaviours/*.ts` | `@ui-sdk/core` | Headless primitives: state, a11y, interaction |
-| Components | `src/components/*.vue` | behaviours, `@ui-sdk/vue` | Markup with stable class + data hooks, no styles |
+| Components | `src/components/Ui*.vue` | `@ui-sdk/vue/*` | Wrap UI SDK components and add styling hooks. No styles |
+| Custom behaviours | `src/behaviours/*.ts` | `@ui-sdk/core` | Only when UI SDK has no component for the interaction |
 | Component CSS | `src/css/components/*.css` | semantic tokens | Visual styling per component |
 
-The CSS (tokens + base + component CSS) works without Vue. A non-Vue project can use the tokens alone, or pair the component CSS with UI SDK's React/Svelte/Web Components adapters, since the part structure is identical across adapters.
+The CSS (tokens + base + component CSS) works without Vue. UI SDK renders the same parts and attributes in its React, Svelte, Solid and Web Components adapters, so a non-Vue project can reuse the component CSS by adding the `ui-<name>` class to UI SDK's component.
+
+## Wrapping a UI SDK component
+
+UI SDK ships headless components with behaviour, ARIA and state attributes (`data-slot`, `data-pending`, `data-disabled`, `data-state`, …). A kit component:
+
+- renders the UI SDK component with `class="ui-<name>"` and any `data-variant` / `data-size` props
+- lets every other prop, attribute and listener fall through
+- forwards the default slot and the `#render` slot (for rendering as a different element, e.g. a link)
+
+See `src/components/UiButton.vue` for the pattern.
 
 ## Cascade layers
 
 `src/css/index.css` declares:
 
 ```css
-@layer uikit.tokens, uikit.base, uikit.components;
+@layer ui-sdk, uikit.tokens, uikit.base, uikit.components;
 ```
 
-Consuming apps can override anything with unlayered CSS, or by declaring their own layer after `uikit`.
+`ui-sdk` comes first because UI SDK injects behavioural CSS (hiding closed popups, removing native popover chrome) into that layer at runtime. Consuming apps can override anything with unlayered CSS, or with their own layer declared after these.
+
+`index.css` also includes UI SDK's recommended rule that hides `[data-slot][hidden]` content in server-rendered HTML until hydration.
 
 ## Theming
 
 Colour tokens are written once with `light-dark()`. The active theme is set by `color-scheme`:
 
-- default: `light dark` (follows OS)
+- default: `light dark` (follows the OS)
 - `[data-theme="light"]` / `[data-theme="dark"]` on any ancestor forces one
 
 ## Adding a component
 
-1. Define the behaviour in `src/behaviours/<name>.ts` with `definePrimitive`.
-2. Render it in `src/components/<Name>.vue` with `createParts`; add `ui-<name>` classes to parts.
-3. Style it in `src/css/components/<name>.css` inside `@layer uikit.components`, using semantic tokens only. Target state through UI SDK's data/ARIA attributes.
-4. Import the CSS from `src/css/index.css`.
-5. Document notable props, parts and local custom properties in `docs/components/<name>.md`.
+1. Read `node_modules/@ui-sdk/vue/docs/components/<name>.md`, especially its Data Attributes section.
+2. Create `src/components/Ui<Name>.vue` that wraps it (see above). Only write a `definePrimitive` behaviour in `src/behaviours/` if UI SDK has nothing suitable.
+3. Style it in `src/css/components/<name>.css` with semantic tokens and local `--ui-<name>-*` knobs; import it in `src/css/index.css` with `layer(uikit.components)`.
+4. Add `playground/sections/<Name>Section.vue` and mount it in `playground/App.vue`.
+5. Document variants, knobs and state attributes in `docs/components/<name>.md`.

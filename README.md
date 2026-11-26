@@ -9,12 +9,22 @@ src/
     tokens/            primitives.css, semantic.css
     base/              reset.css
     components/        one .css file per component
-  behaviours/          UI SDK definePrimitive() definitions
-  components/          Vue SFCs (createParts), unstyled
+  components/          Ui*.vue: wrappers over UI SDK components, unstyled
+  behaviours/          custom definePrimitive() behaviours (only where UI SDK has none)
+playground/            local preview of tokens and components
 docs/                  developer reference
 ```
 
-## Use
+## Develop
+
+```bash
+pnpm install
+pnpm dev        # playground
+pnpm typecheck
+pnpm build      # smoke-test build of the playground
+```
+
+## Use in a project
 
 ```bash
 pnpm add github:DylanDuff/uikit
@@ -26,5 +36,6 @@ pnpm add github:DylanDuff/uikit
 
 ## Documentation
 
-- [Architecture](docs/architecture.md): layers, cascade layers, theming, adding a component
+- [Architecture](docs/architecture.md): layers, wrapping UI SDK components, cascade layers, theming, adding a component
 - [Tokens](docs/tokens.md): token reference
+- Components: [Button](docs/components/button.md)
