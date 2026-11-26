@@ -23,7 +23,7 @@
   --ui-button-ring: 0 0 transparent;
   --ui-button-height: 2.25rem;
   --ui-button-padding: var(--ui-space-4);
-  --ui-button-font-size: var(--ui-text-sm);
+  --ui-button-font-size: var(--ui-font-size-body);
 
   display: inline-flex;
   align-items: center;
@@ -119,13 +119,13 @@
 .ui-button[data-size="sm"] {
   --ui-button-height: 1.75rem;
   --ui-button-padding: var(--ui-space-3);
-  --ui-button-font-size: var(--ui-text-xs);
+  --ui-button-font-size: var(--ui-font-size-caption-1);
 }
 
 .ui-button[data-size="lg"] {
   --ui-button-height: 2.75rem;
   --ui-button-padding: var(--ui-space-5);
-  --ui-button-font-size: var(--ui-text-md);
+  --ui-button-font-size: var(--ui-font-size-headline);
 }
 
 /* Pending content: [data-show] swaps idle/pending content (UI SDK convention) */

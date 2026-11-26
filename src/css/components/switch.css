@@ -29,27 +29,27 @@
 
 .ui-switch-field [data-slot="field-label"] {
   color: var(--ui-text);
-  font-size: var(--ui-switch-font-size, var(--ui-text-sm));
+  font-size: var(--ui-switch-font-size, var(--ui-font-size-body));
   font-weight: var(--ui-weight-medium);
   cursor: pointer;
 }
 
 .ui-switch-field [data-slot="field-description"] {
   color: var(--ui-text-muted);
-  font-size: var(--ui-text-xs);
+  font-size: var(--ui-font-size-caption-1);
 }
 
 .ui-switch-field [data-slot="field-error"] {
   color: var(--ui-danger-text);
-  font-size: var(--ui-text-xs);
+  font-size: var(--ui-font-size-caption-1);
 }
 
 .ui-switch-field[data-size="sm"] {
-  --ui-switch-font-size: var(--ui-text-xs);
+  --ui-switch-font-size: var(--ui-font-size-caption-1);
 }
 
 .ui-switch-field[data-size="lg"] {
-  --ui-switch-font-size: var(--ui-text-md);
+  --ui-switch-font-size: var(--ui-font-size-headline);
 }
 
 .ui-switch {
