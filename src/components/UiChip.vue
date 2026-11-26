@@ -11,14 +11,16 @@ import UiStatusDot from "./UiStatusDot.vue"
  * statuses, deltas, values and tags. `variant` is the colour (neutral,
  * gray, soft, or a hue); `size` is the emphasis (sm caption for tags, md
  * for statuses and deltas, lg for values). `dot` leads with a status dot in
- * the chip's colour; `icon` leads with an icon. The default slot is the
- * text. Static: it's a label, not a control.
+ * the chip's colour; `icon` leads with an icon; `pill` rounds the ends. The
+ * default slot is the text. Static: it's a label, not a control.
  */
 const props = defineProps({
   variant: { type: String as PropType<ChipVariant>, default: chipMeta.defaults.variant },
   size: { type: String as PropType<ChipSize>, default: chipMeta.defaults.size },
   dot: { type: Boolean, default: false },
   icon: { type: String as PropType<IconName>, default: undefined },
+  /** Fully rounded ends. */
+  pill: { type: Boolean, default: false },
 })
 
 /** The neutral chips (gray, soft) take the neutral dot. */
@@ -28,7 +30,7 @@ const dotVariant = computed(
 </script>
 
 <template>
-  <span class="ui-chip" :data-variant="variant" :data-size="size">
+  <span class="ui-chip" :data-variant="variant" :data-size="size" :data-pill="pill || undefined">
     <UiStatusDot v-if="dot" :variant="dotVariant" size="sm" />
     <UiIcon v-else-if="icon" :name="icon" />
     <slot />

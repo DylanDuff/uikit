@@ -20,6 +20,8 @@ export const chipMeta = defineMeta({
     default: {},
     "with dot": { props: { dot: true } },
     "with icon": { props: { icon: "check" } },
+    pill: { props: { pill: true } },
+    "pill with dot": { props: { pill: true, dot: true } },
   },
 })
 

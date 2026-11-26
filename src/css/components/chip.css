@@ -59,6 +59,8 @@
   --ui-chip-height: 1.5rem;
   --ui-chip-font-size: var(--ui-font-size-body);
   --ui-chip-line-height: var(--ui-line-height-body);
+  /* Its own radius (BoardUI's 6px), not the shared chip role. */
+  --ui-chip-radius: 0.375rem;
 
   box-sizing: border-box;
   display: inline-flex;
@@ -66,7 +68,7 @@
   gap: var(--ui-gap-xs);
   block-size: var(--ui-chip-height);
   padding-inline: calc(var(--ui-space-1) * 1.5);
-  border-radius: var(--ui-radius-chip);
+  border-radius: var(--ui-chip-radius);
   background: var(--ui-badge-tint);
   color: var(--ui-badge-ink);
   font-size: var(--ui-chip-font-size);
@@ -74,6 +76,13 @@
   line-height: var(--ui-chip-line-height);
   white-space: nowrap;
   vertical-align: middle;
+}
+
+/* Pill: fully rounded ends, with a little more inline room. */
+.ui-chip[data-pill] {
+  --ui-chip-radius: var(--ui-radius-pill);
+
+  padding-inline: var(--ui-space-2);
 }
 
 /* The neutrals: gray sits on the muted surface, soft also mutes its text. */
