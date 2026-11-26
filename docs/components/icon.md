@@ -7,6 +7,7 @@
 - Source: the [Solar](https://www.figma.com/community/file/1166831539721848736) icon set by 480 Design, **Linear** style, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attribution required; keep this note and the header in `icons.ts`). Each entry notes its Solar source icon (`solar:<name>-linear`); edits from there are ours.
 - Each entry is the inner SVG markup of a 24px icon (`viewBox="0 0 24 24"`), so a Solar icon (or one edited in Figma on the same grid) can be pasted in as is. Leave out `fill="none"`, `stroke="currentColor"` and `stroke-width`: `UiIcon` sets them. Keep caps and joins as drawn.
 - Stroke weight: `--ui-icon-stroke` (default `1.5`, Solar's, in 24-grid units: 1px at 16px). Components that want a heavier mark set `stroke-width` on their `.ui-icon` (the checkbox tick, the popup check).
+- Duotone: give secondary parts `class="ui-icon-secondary"` (Solar's line-duotone parts styled with `--solar-secondary-opacity`); they render at `--ui-icon-secondary-opacity` (default `0.5`).
 - Solar icons have ~2px padding inside the 24 grid; size them a little larger than the text they sit beside (buttons and links use `1.25em`).
 
 ### Mapping
@@ -31,7 +32,7 @@
 | `x` | `close` |
 | `pencil` | `pen` |
 | `shield` | `shield-minimalistic` |
-| `key` | `key-minimalistic-2` |
+| `key` | `key-line-duotone` (secondary ring at 50%) |
 | `plus` | `add` |
 | `fit` | `full-screen` |
 

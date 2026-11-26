@@ -6,3 +6,8 @@
   /* In the 24px grid's units: 1.5 is Solar's weight (1px at 16px). */
   stroke-width: var(--ui-icon-stroke, 1.5);
 }
+
+/* Duotone icons: the secondary parts at reduced opacity (Solar line-duotone). */
+.ui-icon-secondary {
+  opacity: var(--ui-icon-secondary-opacity, 0.5);
+}
