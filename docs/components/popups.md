@@ -7,7 +7,7 @@ Popover panels, the select menu and the combobox list float above the page and a
 | `--ui-popup-bg` | `--ui-surface-raised` |
 | `--ui-popup-border` | `--ui-border` |
 | `--ui-popup-radius` | `--ui-radius-card` |
-| `--ui-popup-shadow` | `--ui-shadow-lg` |
+| `--ui-popup-shadow` | `--ui-shadow-popup`: a short soft drop + crisp contact shadow, kept light so popups don't muddy the page (stronger in dark) |
 | `--ui-popup-inset` | `--ui-space-1` (list padding) |
 | `--ui-popup-item-highlight` | `--ui-surface-hover` |
 | `--ui-popup-item-radius` | `--ui-radius-chip` (middle items) |
@@ -22,7 +22,8 @@ Popover panels, the select menu and the combobox list float above the page and a
 | `.ui-popup-item-shortcut` | Trailing keyboard shortcut (`<kbd>`), caption-size and subtle. Once a list has a selection, unselected items reserve the check's width so shortcuts stay in one column |
 | `.ui-popup-item-indicator` | The selected check (accent), last in the item |
 | `.ui-popup-empty` | "No results" / loading row (hidden unless `[data-empty]` / `[data-loading]`) |
-| `.ui-popup-separator`, `.ui-popup-group-label` | Dividers and group headings |
+| `.ui-popup-group` | A segment of items, with an optional `.ui-popup-group-label` heading |
+| `.ui-popup-separator` | A divider between segments (full width, past the list inset) |
 | `.ui-popup-panel`, `.ui-popup-title`, `.ui-popup-description`, `.ui-popup-actions` | Free-form panels (popover) |
 | `[data-static]` | Render a popup inline and always open (playground specimens) |
 
@@ -39,7 +40,22 @@ const roles = [
 ]
 ```
 
-Item order: icon, label, shortcut, check.
+Item order: icon, label, shortcut, check. Every list renders items through `PopupItemContent.vue`, which takes the list's own UI SDK parts (`SelectItemIcon` / `ComboboxItemIcon` / `ListboxItemIcon`, the text part, the indicator), so all lists share one item layout.
+
+## Segments
+
+`items` (`ListEntry[]`) can mix options with dividers and labelled groups:
+
+```ts
+const roles = [
+  { value: "viewer", label: "Viewer", icon: "eye" },
+  { value: "editor", label: "Editor", icon: "pencil" },
+  { type: "separator" },
+  { type: "group", label: "Restricted", items: [{ value: "owner", label: "Owner", disabled: true }] },
+]
+```
+
+`toSegments()` turns runs of loose options into unlabelled groups, so templates render only groups and separators. Segments are also valid UI SDK `ListData`, so the combobox filters within groups: empty groups disappear, and so does their divider. Corner nesting only applies to items that actually touch the popup's edge: the first item of the first segment with no heading above it, and the last item of the last segment.
 
 ## Components on the layer
 

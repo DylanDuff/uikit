@@ -12,7 +12,7 @@
 
 | Prop | Values | Default |
 | --- | --- | --- |
-| `items` | strings, or `{ value, label, disabled?, icon?, shortcut? }` (icon before the label, shortcut on the right) | required |
+| `items` | options (strings or `{ value, label, disabled?, icon?, shortcut? }`), `{ type: "separator" }` and `{ type: "group", label?, items }`; see [popups.md](popups.md) | required |
 | `variant`, `size` | as input | `outline`, `md` |
 | `description`, `invalid`, `error` | as on every field | |
 
