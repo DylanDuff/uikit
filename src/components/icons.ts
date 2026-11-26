@@ -21,6 +21,11 @@ export const icons = {
   "chevrons-up-down": { paths: ["M5.5 6 8 3.5 10.5 6", "M5.5 10 8 12.5 10.5 10"] },
   // Textarea resize grip: two diagonals with round (capsule) caps.
   "resize-grip": { paths: ["M12.5 5.5 5.5 12.5", "M12.5 9.5 9.5 12.5"] },
+  // Browser frame toolbar.
+  "chevron-left": { paths: ["M9.75 4.5 6.25 8l3.5 3.5"] },
+  "chevron-right": { paths: ["M6.25 4.5 9.75 8l-3.5 3.5"] },
+  refresh: { paths: ["M12.75 8a4.75 4.75 0 1 1-1.4-3.36", "M11.75 2.5v2.25H9.5"] },
+  lock: { paths: ["M4.25 7.25h7.5v6h-7.5Z", "M5.75 7.25V5.5a2.25 2.25 0 0 1 4.5 0v1.75"] },
   // Sidebar navigation and its collapse toggle.
   home: { paths: ["M2.75 7.25 8 2.75l5.25 4.5", "M4.25 6.25v7h7.5v-7"] },
   inbox: { paths: ["M2.25 8.75h3.25l1 1.75h3l1-1.75h3.25", "M3.75 3.25h8.5l1.5 5.5v4H2.25v-4Z"] },
