@@ -2,7 +2,7 @@
 import UiIcon from "@uikit/components/UiIcon.vue"
 import { icons, type IconName } from "@uikit/components/icons"
 
-/* Every icon in the kit's set (src/components/icons.ts), drawn large on its 16px grid, with its name. */
+/* Every icon in the kit's set (src/components/icons.ts), at 2x with its name. */
 const names = Object.keys(icons) as IconName[]
 </script>
 

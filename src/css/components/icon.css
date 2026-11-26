@@ -3,4 +3,6 @@
   inline-size: var(--ui-icon-size, 1rem);
   block-size: var(--ui-icon-size, 1rem);
   flex-shrink: 0;
+  /* In the 24px grid's units: 1.5 is Solar's weight (1px at 16px). */
+  stroke-width: var(--ui-icon-stroke, 1.5);
 }

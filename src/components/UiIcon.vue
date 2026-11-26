@@ -1,24 +1,21 @@
 <script setup lang="ts">
-import { computed } from "vue"
 import { icons, type IconName } from "./icons"
 
-/* Decorative 16px icon (aria-hidden); label its control instead. Size with CSS. */
-const props = defineProps<{ name: IconName }>()
-const shape = computed(() => icons[props.name])
+/*
+ * Decorative icon (aria-hidden) from the kit's set; label its control
+ * instead. Size with --ui-icon-size, weight with --ui-icon-stroke.
+ * The markup is the kit's own (icons.ts), never user input.
+ */
+defineProps<{ name: IconName }>()
 </script>
 
 <template>
   <svg
     class="ui-icon"
-    viewBox="0 0 16 16"
+    viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="1.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
     aria-hidden="true"
-  >
-    <path v-for="path in shape.paths" :key="path" :d="path" />
-    <circle v-for="[cx, cy, r] in 'circles' in shape ? shape.circles : []" :key="`${cx}-${cy}-${r}`" :cx="cx" :cy="cy" :r="r" />
-  </svg>
+    v-html="icons[name]"
+  />
 </template>

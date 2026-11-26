@@ -4,10 +4,36 @@
 
 ## Drawing rules
 
-- 16px grid (`viewBox="0 0 16 16"`).
-- Strokes only: 1.5px, round caps and joins, no fills. Colour is `currentColor`.
-- Each entry is an `IconShape`: `paths` (stroked path data) and optional `circles` (`[cx, cy, r]`).
-- Coordinates on .25 steps keep strokes crisp at 1x and 2x.
+- Source: the [Solar](https://www.figma.com/community/file/1166831539721848736) icon set by 480 Design, **Linear** style, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attribution required; keep this note and the header in `icons.ts`). Each entry notes its Solar source icon (`solar:<name>-linear`); edits from there are ours.
+- Each entry is the inner SVG markup of a 24px icon (`viewBox="0 0 24 24"`), so a Solar icon (or one edited in Figma on the same grid) can be pasted in as is. Leave out `fill="none"`, `stroke="currentColor"` and `stroke-width`: `UiIcon` sets them. Keep caps and joins as drawn.
+- Stroke weight: `--ui-icon-stroke` (default `1.5`, Solar's, in 24-grid units: 1px at 16px). Components that want a heavier mark set `stroke-width` on their `.ui-icon` (the checkbox tick, the popup check).
+- Solar icons have ~2px padding inside the 24 grid; size them a little larger than the text they sit beside (buttons and links use `1.25em`).
+
+### Mapping
+
+| Kit name | Solar source |
+| --- | --- |
+| `minus`, `dash` | `minus` |
+| `check` | `check` |
+| `chevron-down/up/left/right` | `alt-arrow-down/up/left/right` |
+| `chevrons-up-down` | `chevrons-up-down` |
+| `resize-grip` | none: the kit's own two diagonals, scaled to 24 |
+| `refresh` | `restart` |
+| `lock` | `lock` |
+| `share` | `upload-minimalistic` (Solar's `share` is the three-node glyph) |
+| `list` | `list` |
+| `menu` | `hamburger-menu` (three lines; the old drawing had two) |
+| `arrow-right` | `arrow-right` |
+| `home`, `inbox`, `folder`, `panel-left`, `copy`, `file`, `user`, `eye`, `pipette`, `sun`, `moon` | same name |
+| `chart` | `chart-2` |
+| `sliders` | `tuning-2` |
+| `search` | `magnifier` |
+| `x` | `close` |
+| `pencil` | `pen` |
+| `shield` | `shield-minimalistic` |
+| `key` | `key-minimalistic-2` |
+| `plus` | `add` |
+| `fit` | `full-screen` |
 
 ## Usage
 
@@ -16,7 +42,7 @@
 ```
 
 - Decorative (`aria-hidden`): label the control that holds it.
-- Size: `--ui-icon-size` (default `1rem`) on the icon or any ancestor, or set `inline-size`/`block-size` directly.
+- Size: `--ui-icon-size` (default `1rem`) on the icon or any ancestor, or set `inline-size`/`block-size` directly. Weight: `--ui-icon-stroke`.
 - `IconName` is the union of the registry's keys, so a typo fails `pnpm typecheck`.
 
 ## Icons in buttons and links
@@ -25,6 +51,6 @@
 
 ## Adding or editing an icon
 
-1. Add or change the entry in `icons.ts` (a short comment saying where it is used helps).
+1. Add or change the entry in `icons.ts`: paste the Solar Linear icon's inner markup (from Figma or Iconify's `solar:<name>-linear`), drop `fill`, `stroke` and `stroke-width`, and note the source. A short comment saying where it is used helps.
 2. Check it on the playground's **Icons** page, which lists every entry at 2x with its name; new entries appear there without any other change.
 3. Don't inline `<svg>` icons in components or the playground; add them to the registry instead. (The avatar's generated placeholder image in `avatar.meta.ts` is an image, not an icon.)
