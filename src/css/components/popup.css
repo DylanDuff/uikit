@@ -6,7 +6,10 @@
  *   .ui-popup                surface + enter/exit motion (any popup content)
  *   .ui-popup-list           a scrolling option list (select, combobox)
  *   .ui-popup-item           an option: [data-highlighted] [data-selected] [data-disabled]
- *   .ui-popup-item-indicator the selected check
+ *     .ui-popup-item-icon      leading icon (UI SDK *ItemIcon part)
+ *     .ui-popup-item-text      the label; takes the free space
+ *     .ui-popup-item-shortcut  trailing keyboard shortcut (<kbd>)
+ *     .ui-popup-item-indicator the selected check (last)
  *   .ui-popup-empty          "no results" / loading row
  *   .ui-popup-separator, .ui-popup-group-label
  *   .ui-popup-panel          free content (popover): title, description, body
@@ -61,10 +64,12 @@
 }
 
 .ui-popup-item {
+  --ui-popup-item-gap: var(--ui-gap-sm);
+  --ui-popup-icon-size: 1rem;
+
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--ui-gap-md);
+  gap: var(--ui-popup-item-gap);
   padding: var(--ui-space-1) var(--ui-space-2);
   border-radius: var(--ui-popup-item-radius);
   outline: none;
@@ -109,6 +114,53 @@
   background: none;
   color: inherit;
   font-weight: var(--ui-weight-semibold);
+}
+
+.ui-popup-item-text {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-popup-item-icon {
+  display: grid;
+  color: var(--ui-text-muted);
+  --ui-icon-size: var(--ui-popup-icon-size);
+}
+
+.ui-popup-item[data-highlighted] .ui-popup-item-icon {
+  color: var(--ui-text);
+}
+
+/* When any item in the list has an icon, indent the ones without so labels line up. */
+.ui-popup[data-has-icons] .ui-popup-item:not([data-has-icon]),
+.ui-popup:has(.ui-popup-item-icon) .ui-popup-item:not(:has(.ui-popup-item-icon)) {
+  padding-inline-start: calc(var(--ui-space-2) + var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
+}
+
+.ui-popup-item-shortcut {
+  margin-inline-start: var(--ui-gap-md);
+  color: var(--ui-text-subtle);
+  font: inherit;
+  font-size: var(--ui-font-size-caption-1);
+  letter-spacing: var(--ui-tracking-caption-1);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Keep shortcuts in one column: once a list has a selected item (whose
+ * check sits after its shortcut), other items' shortcuts reserve the
+ * check's width. The indicator only mounts when selected, so an unselected
+ * item's shortcut is its last child.
+ */
+.ui-popup:has(.ui-popup-item[data-selected]) .ui-popup-item:not([data-selected]) > .ui-popup-item-shortcut:last-child {
+  margin-inline-end: calc(var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
+}
+
+.ui-popup-item[data-disabled] :is(.ui-popup-item-icon, .ui-popup-item-shortcut) {
+  color: var(--ui-text-disabled);
 }
 
 .ui-popup-item-indicator {

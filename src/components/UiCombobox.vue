@@ -6,6 +6,7 @@ import {
   ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
+  ComboboxItemIcon,
   ComboboxItemIndicator,
   ComboboxItemText,
   ComboboxLabel,
@@ -69,7 +70,9 @@ const frame = ref<HTMLElement>()
             :disabled="option.disabled"
             class="ui-popup-item"
           >
-            <ComboboxItemText>{{ option.label }}</ComboboxItemText>
+            <ComboboxItemIcon v-if="option.icon" class="ui-popup-item-icon"><UiIcon :name="option.icon" /></ComboboxItemIcon>
+            <ComboboxItemText class="ui-popup-item-text">{{ option.label }}</ComboboxItemText>
+            <kbd v-if="option.shortcut" class="ui-popup-item-shortcut">{{ option.shortcut }}</kbd>
             <ComboboxItemIndicator class="ui-popup-item-indicator">
               <UiIcon name="check" />
             </ComboboxItemIndicator>

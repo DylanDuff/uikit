@@ -5,6 +5,7 @@ import {
   Select,
   SelectContent,
   SelectItem,
+  SelectItemIcon,
   SelectItemIndicator,
   SelectItemText,
   SelectTrigger,
@@ -20,7 +21,8 @@ import UiIcon from "./UiIcon.vue"
  * layer (shared popup.css list styles) with a check on the selected item.
  * The default slot is the label.
  * Other attrs (value, defaultValue, v-model:value, placeholder, disabled,
- * readOnly, required, name, multiple…) go to Select.
+ * readOnly, required, name, multiple…) go to Select. Items may carry an
+ * `icon` (before the label) and a `shortcut` (on the right).
  */
 defineOptions({ inheritAttrs: false })
 
@@ -52,7 +54,9 @@ const options = computed(() => normalizeOptions(props.items))
           :disabled="option.disabled"
           class="ui-popup-item"
         >
-          <SelectItemText>{{ option.label }}</SelectItemText>
+          <SelectItemIcon v-if="option.icon" class="ui-popup-item-icon"><UiIcon :name="option.icon" /></SelectItemIcon>
+          <SelectItemText class="ui-popup-item-text">{{ option.label }}</SelectItemText>
+          <kbd v-if="option.shortcut" class="ui-popup-item-shortcut">{{ option.shortcut }}</kbd>
           <SelectItemIndicator class="ui-popup-item-indicator">
             <UiIcon name="check" />
           </SelectItemIndicator>

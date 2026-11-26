@@ -1,11 +1,11 @@
 import { defineMeta } from "./meta"
 
 const roles = [
-  { value: "viewer", label: "Viewer" },
-  { value: "editor", label: "Editor" },
-  { value: "admin", label: "Admin" },
-  { value: "owner", label: "Owner", disabled: true },
-]
+  { value: "viewer", label: "Viewer", icon: "eye", shortcut: "⌘1" },
+  { value: "editor", label: "Editor", icon: "pencil", shortcut: "⌘2" },
+  { value: "admin", label: "Admin", icon: "shield", shortcut: "⌘3" },
+  { value: "owner", label: "Owner", icon: "key", shortcut: "⌘4", disabled: true },
+] as const
 
 export const selectMeta = defineMeta({
   name: "select",

@@ -16,6 +16,14 @@ export const icons = {
   check: { paths: ["M3.75 8.25l2.75 2.75 5.75-6"] },
   dash: { paths: ["M4.5 8h7"] },
   "chevron-down": { paths: ["M4.5 6.25 8 9.75l3.5-3.5"] },
+  // Menu item icons.
+  eye: {
+    paths: ["M1.75 8S4 3.75 8 3.75 14.25 8 14.25 8 12 12.25 8 12.25 1.75 8 1.75 8Z"],
+    circles: [[8, 8, 1.75]],
+  },
+  pencil: { paths: ["M10.5 2.75l2.75 2.75-7.5 7.5H3v-2.75l7.5-7.5Z", "M9 4.25l2.75 2.75"] },
+  shield: { paths: ["M8 1.75l5 1.75v4c0 3-2.25 5-5 6.75-2.75-1.75-5-3.75-5-6.75v-4l5-1.75Z"] },
+  key: { paths: ["M7.25 8.75l6-6", "M11.25 4.75l1.5 1.5", "M9.75 6.25l1.25 1.25"], circles: [[5.25, 10.75, 2.5]] },
   plus: { paths: ["M8 4v8", "M4 8h8"] },
   // Four corner brackets around the content: "fit everything in view".
   fit: { paths: ["M2.75 5.75v-3h3", "M10.25 2.75h3v3", "M13.25 10.25v3h-3", "M5.75 13.25h-3v-3"] },
