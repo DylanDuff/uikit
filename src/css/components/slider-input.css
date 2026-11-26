@@ -1,0 +1,136 @@
+/*
+ * Slider input: a .ui-control frame holding the label (start) and the value
+ * (end). Drag anywhere to set the value; click to type. Frame looks,
+ * variants, sizes and states come from control.css.
+ *
+ * The fill spans the whole frame on top of the text, clipped to the value
+ * (--ui-slider-input-ratio, 0–1, set inline). It repeats the label and value
+ * in its own text colour, laid out exactly like the real ones, so text is
+ * --ui-slider-input-fill-text over the fill and normal past it, splitting
+ * mid-glyph as the fill moves.
+ *
+ * State: [data-dragging] while a drag sets the value, plus the control
+ * states (focus, invalid, [data-disabled], [data-readonly]).
+ * Knobs: --ui-slider-input-fill, --ui-slider-input-fill-active,
+ * --ui-slider-input-fill-text (unset: the text keeps its colours),
+ * --ui-slider-input-fill-rim on the fill (unset: the frame's rim).
+ */
+.ui-slider-input {
+  --ui-slider-input-fill: var(--ui-surface-tertiary);
+  --ui-slider-input-fill-active: var(--ui-surface-active);
+
+  position: relative;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ui-slider-input-fill {
+  position: absolute;
+  /* Over the frame's border too, so the fill carries its own rim; same
+     shape as the frame, and its content box lines up with the frame's. */
+  inset: -1px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  padding-inline: inherit;
+  border: 1px solid var(--ui-slider-input-fill-rim, var(--ui-control-rim));
+  border-radius: inherit;
+  background: var(--ui-slider-input-fill);
+  background-clip: padding-box;
+  clip-path: inset(0 calc((1 - var(--ui-slider-input-ratio, 0)) * 100%) 0 0);
+  pointer-events: none;
+  transition:
+    background-color var(--ui-duration-fast) var(--ui-ease-out),
+    border-color var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.ui-slider-input-fill:dir(rtl) {
+  clip-path: inset(0 0 0 calc((1 - var(--ui-slider-input-ratio, 0)) * 100%));
+}
+
+.ui-slider-input[data-dragging] .ui-slider-input-fill {
+  background: var(--ui-slider-input-fill-active);
+}
+
+/* Filled: its frame is already a muted surface, so the fill steps further. */
+.ui-slider-input[data-variant="filled"] {
+  --ui-slider-input-fill: var(--ui-surface-active);
+  --ui-slider-input-fill-active: var(--ui-border-strong);
+}
+
+/* Primary: outline frame, accent fill (500: softer than the 600 solids)
+   with white text and a button-style rim (the fill, one shade darker) over
+   it; past the fill the frame keeps the input rim. */
+.ui-slider-input[data-variant="primary"] {
+  --ui-slider-input-fill: var(--ui-accent-500);
+  --ui-slider-input-fill-active: var(--ui-accent);
+  --ui-slider-input-fill-text: var(--ui-text-on-accent);
+}
+
+.ui-slider-input[data-variant="primary"] .ui-slider-input-fill {
+  --ui-slider-input-fill-rim: color-mix(in oklab, var(--ui-slider-input-fill), var(--ui-shade) 15%);
+}
+
+.ui-slider-input[data-dragging][data-variant="primary"] .ui-slider-input-fill {
+  --ui-slider-input-fill-rim: color-mix(in oklab, var(--ui-slider-input-fill-active), var(--ui-shade) 15%);
+}
+
+/* Focus and invalid rims run the full width, over the fill too. */
+.ui-slider-input:is(:focus-visible, :has(> :focus-visible), :has(> [aria-invalid="true"])) .ui-slider-input-fill {
+  --ui-slider-input-fill-rim: var(--ui-control-rim);
+}
+
+.ui-slider-input .ui-slider-input-label {
+  flex-shrink: 0;
+  color: var(--ui-slider-input-fill-text, var(--ui-text-muted));
+  cursor: inherit;
+  white-space: nowrap;
+}
+
+.ui-slider-input-value {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  cursor: inherit;
+}
+
+/* The real label and value sit under the fill in their normal colours. */
+.ui-slider-input > .ui-slider-input-label {
+  color: var(--ui-text-muted);
+}
+
+.ui-slider-input-fill .ui-slider-input-value {
+  block-size: auto;
+  overflow: hidden;
+  color: var(--ui-slider-input-fill-text, var(--ui-text));
+  white-space: pre;
+}
+
+/* Typing: the real input comes above the fill so the caret and selection
+   show, and the fill's copy of the value steps aside. */
+.ui-slider-input > .ui-slider-input-value:focus {
+  position: relative;
+  z-index: 2;
+  cursor: text;
+  user-select: text;
+}
+
+.ui-slider-input:has(> .ui-slider-input-value:focus) .ui-slider-input-fill .ui-slider-input-value {
+  visibility: hidden;
+}
+
+.ui-slider-input[data-disabled],
+.ui-slider-input:has([data-disabled]) {
+  cursor: not-allowed;
+}
+
+.ui-slider-input[data-readonly] {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-slider-input-fill {
+    transition: none;
+  }
+}
