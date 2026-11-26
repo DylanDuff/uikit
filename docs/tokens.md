@@ -6,11 +6,12 @@ Colour is built in three files:
 
 | File | What | Edited by |
 | --- | --- | --- |
-| `src/css/tokens/palette.css` | Every colour stop as `light-dark(<light>, <dark>)` | **Generated**: `pnpm palette` |
+| `src/css/tokens/palette.css` | Every colour stop as `light-dark(<light>, <dark>)` | **Generated**: `pnpm tokens` |
+| `src/css/tokens/scales.css` | Typography, spacing and radius scales | **Generated**: `pnpm tokens` |
 | `src/css/tokens/primitives.css` | White/black, neutral tint knobs, `--ui-base`, accent alias, non-colour scales | Hand |
 | `src/css/tokens/semantic.css` | Roles components consume (`--ui-surface`, `--ui-text-muted`…) | Hand |
 
-The palette source of truth is `scripts/palette.config.mjs`. `pnpm palette` writes `palette.css` and `src/tokens/palette.json` (light/dark oklch + hex per stop, exported as `uikit/tokens/palette.json`). Never hand-edit either output.
+The source of truth for every generated token is `scripts/tokens.config.mjs`. `pnpm tokens` writes `palette.css`, `scales.css` and `src/tokens/tokens.json`, which is exported as `uikit/tokens.json` and holds the palette (light/dark oklch + hex), typography, space and radius as data: the raw-data API. Never hand-edit the outputs.
 
 ## Stops have one job in both themes
 
@@ -34,7 +35,7 @@ Hues and neutrals have separate dark curves because they carry different roles. 
 
 Dark hue = the same light stop's hue (Tailwind hues drift along a scale), then chroma is clamped into sRGB. Dark solids are therefore deep and vivid with white text, and dark surfaces stay close to neutral.
 
-To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm palette`, check the playground in dark mode, then run `pnpm check:contrast`.
+To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm tokens`, check the playground in dark mode, then run `pnpm check:contrast`.
 
 ## Primitive (`primitives.css` + `palette.css`)
 
@@ -42,11 +43,11 @@ To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm palette`, 
 | --- | --- |
 | Base | `--ui-white`, `--ui-black`, `--ui-base` (light: tintable page white; dark: `neutral-50`) |
 | Neutral | `--ui-neutral-{50…950}` (tintable), plus `--ui-neutral-0` / `--ui-neutral-1000`: pure white / black in both themes, never tinted |
-| Hues | `--ui-{blue,red,lime,yellow}-{50…950}`. Add a hue in `palette.config.mjs` |
+| Hues | `--ui-{blue,red,lime,yellow}-{50…950}`. Add a hue in `tokens.config.mjs` |
 | Accent | `--ui-accent-{50…950}` → `blue`. Re-tint the kit by pointing this ramp at another hue |
-| Space | `--ui-space-{0,1,2,3,4,5,6,8,10,12,16}` (4px base, rem) |
-| Radius | `--ui-radius-{sm,md,lg,full}` |
-| Type | `--ui-font-{sans,mono}`, `--ui-text-{xs…2xl}`, `--ui-weight-*`, `--ui-leading-*` |
+| Type | `--ui-font-{sans,mono}`, `--ui-weight-{regular,medium,semibold,bold}`, `--ui-text-{xs…4xl}`, `--ui-leading-{xs…4xl}`, `--ui-tracking-{xs…4xl}` (generated, see Typography) |
+| Space | `--ui-space-{0,1,2,3,4,5,6,8,10,12,16,20,24}` = n × 4px, plus `--ui-space-px` (generated) |
+| Radius | `--ui-radius-{none,xs,sm,md,lg,xl,2xl,3xl,full}` = 0/2/4/8/12/16/20/24px/pill (generated) |
 | Motion | `--ui-duration-{fast,normal,slow}`, `--ui-ease-{out,in-out}` |
 | Elevation | `--ui-shadow-{sm,md,lg}`; control depth `--ui-shadow-control`, `-pressed`, `-subtle`, `-none` (five layers each, so they animate) |
 | Z-index | `--ui-z-{dropdown,overlay,modal,toast,tooltip}` |
@@ -70,7 +71,7 @@ Neutrals are pure grey by default. Three knobs on `:root` tint them toward a hue
 }
 ```
 
-Strength is `--ui-tint-chroma ×` a per-stop weight (`palette.config.mjs`). Light weights follow Anthropic's warm grey scale; dark weights keep dark surfaces nearly grey:
+Strength is `--ui-tint-chroma ×` a per-stop weight (`tokens.config.mjs`). Light weights follow Anthropic's warm grey scale; dark weights keep dark surfaces nearly grey:
 
 | Stop | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 | base |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -80,6 +81,48 @@ Strength is `--ui-tint-chroma ×` a per-stop weight (`palette.config.mjs`). Ligh
 - Built with relative colour syntax: `oklch(from var(--ui-tint) <L> calc(var(--ui-tint-chroma) * <weight>) h)`. Since palette stops are themselves `light-dark()`, the origin colour resolves per theme. This works in Chrome; Safari is not yet verified.
 - Override on `:root` only. The neutrals resolve there, so setting the knobs on a subtree has no effect.
 - The playground's palette section has live controls that print the CSS to paste.
+
+## Typography
+
+**Typeface:** Geist and Geist Mono (variable, SIL OFL), loaded from Google Fonts in `src/css/index.css`. To self-host, drop that `@import` and serve the files with `@font-face`; the family tokens already name them, with system fallbacks.
+
+**Scale:** modular. `size = baseSize × ratio^step`, rounded to whole px (config: `baseSize` 16, `ratio` 1.2). Line height = size × a multiplier that tightens from 1.5 (smallest) to 1.15 (largest), snapped to a 4px grid. Tracking = −0.006em per step from `md`.
+
+| Step | Size | Line | Tracking |
+| --- | --- | --- | --- |
+| xs | 11px | 16px | +0.012em |
+| sm | 13px | 20px | +0.006em |
+| md | 16px | 24px | 0 |
+| lg | 19px | 24px | −0.006em |
+| xl | 23px | 28px | −0.012em |
+| 2xl | 28px | 36px | −0.018em |
+| 3xl | 33px | 40px | −0.024em |
+| 4xl | 40px | 48px | −0.03em |
+
+Change `ratio` or `baseSize` in the config and run `pnpm tokens` to re-tune every size.
+
+**Roles** (`semantic.css`) are `font` shorthands plus a matching tracking token. Use the `.ui-type-*` classes (`src/css/base/typography.css`), or `font: var(--ui-type-body); letter-spacing: var(--ui-type-body-tracking)`.
+
+| Role | Step | Weight |
+| --- | --- | --- |
+| `display` | 4xl | semibold |
+| `heading-1` / `-2` / `-3` | 3xl / 2xl / xl | semibold |
+| `title` | lg | medium |
+| `body` (body default) | md | regular |
+| `body-sm` | sm | regular |
+| `label` | sm | medium |
+| `caption` | xs | regular |
+| `code` (`code`, `kbd`, `samp`, `pre` default) | sm, mono | regular |
+
+## Spacing and radius roles
+
+Components should prefer these roles (`semantic.css`) over raw steps:
+
+| Role | Value |
+| --- | --- |
+| `--ui-gap-{xs,sm,md,lg,xl}` | space 1 / 2 / 3 / 4 / 6 (4–24px), between siblings |
+| `--ui-inset-control` / `-card` / `-panel` / `-section` | space 3 / 6 / 8 / 12 (12–48px), padding inside containers |
+| `--ui-radius-chip` / `-control` / `-card` / `-panel` / `-pill` | sm / md / lg / xl / full (4 / 8 / 12 / 16px / pill) |
 
 ## Semantic (`semantic.css`)
 
@@ -132,4 +175,4 @@ Dark values no longer follow BoardUI; they are generated (see above).
 - **Required (3:1):** focus ring on surface.
 - **Advisory (reported, not failing):** subtle/placeholder text (light 2.59, dark 3.40) and `border-strong` (≈1.5) on surface. Both are BoardUI choices for de-emphasised text and decorative borders. Don't use them for anything that must be read or perceived.
 
-Space, radius, type, motion, shadow and z-index primitives may be used directly by components; they carry no theme.
+Motion, shadow and z-index primitives may be used directly by components. For type, spacing and radius prefer the roles above; raw steps are fine for component-specific sizing (e.g. a button's height).
