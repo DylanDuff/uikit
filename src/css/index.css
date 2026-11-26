@@ -9,6 +9,7 @@
 
 @import "./tokens/palette.css" layer(uikit.tokens);
 @import "./tokens/scales.css" layer(uikit.tokens);
+@import "./tokens/motion.css" layer(uikit.tokens);
 @import "./tokens/primitives.css" layer(uikit.tokens);
 @import "./tokens/semantic.css" layer(uikit.tokens);
 @import "./fonts.css";

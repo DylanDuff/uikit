@@ -1,7 +1,7 @@
 /*
- * Design token source of truth: palette, typography, spacing and radius.
+ * Design token source of truth: palette, typography, spacing, radius and motion.
  * Edit here, then run `pnpm tokens` to regenerate src/css/tokens/palette.css,
- * src/css/tokens/scales.css and src/tokens/tokens.json.
+ * src/css/tokens/scales.css, src/css/tokens/motion.css and src/tokens/tokens.json.
  *
  * ── Palette ────────────────────────────────────────────────────────────
  *
@@ -237,3 +237,63 @@ export const space = {
  * In px; `full` is a pill.
  */
 export const radius = { none: 0, xs: 2, sm: 4, md: 8, lg: 12, xl: 16, "2xl": 20, "3xl": 24, full: 9999 }
+
+/* ── Motion ───────────────────────────────────────────────────────────
+ * Built like typography: a few primitive scales (durations, easings) and a
+ * family of presets, one per job, that combine them. Presets share one
+ * ease-out family and one duration scale, so they feel related; each is
+ * tuned to how often it's seen and what it's for. Values follow Emil
+ * Kowalski's guidance (aiforui.dev animate / choreograph skills): UI stays
+ * under 300ms, enters and exits ease out (never ease-in), exits are
+ * quicker than entrances (about half), staggers are 30-80ms per item and
+ * under ~300ms in total, hover uses plain `ease` (standard), loops are linear.
+ *
+ * Easings are cubic-bezier() points [x1, y1, x2, y2], a CSS keyword, or a
+ * spring. Springs use Apple's parameters: `duration` is the perceptual
+ * duration in seconds and `bounce` 0 settles without overshoot (keep it
+ * 0.1-0.3). Each spring becomes a linear() easing plus
+ * --ui-duration-{spring}: the time it takes to settle, which the easing is
+ * sampled over.
+ */
+export const motion = {
+  durations: {
+    instant: { ms: 100, purpose: "The quickest exits: tooltips leaving" },
+    fast: { ms: 150, purpose: "Hover, press and small popups" },
+    normal: { ms: 200, purpose: "Toggles, menus and selects" },
+    moderate: { ms: 250, purpose: "Dialogs, indicators sliding, panels expanding" },
+    slow: { ms: 350, purpose: "Content revealing on the page" },
+    slower: { ms: 500, purpose: "Drawers and sheets travelling the whole viewport" },
+  },
+  easings: {
+    linear: { keyword: "linear", purpose: "Constant speed: spinners, progress sweeps" },
+    standard: { keyword: "ease", purpose: "CSS `ease`: a gentle in-and-out for hover and colour" },
+    out: { bezier: [0.23, 1, 0.32, 1], purpose: "The default. Strong ease-out for entering, exiting and responding" },
+    "in-out": { bezier: [0.77, 0, 0.175, 1], purpose: "Moving between two places already on screen" },
+    drawer: { bezier: [0.32, 0.72, 0, 1], purpose: "iOS-style sheet curve for long travel" },
+    "spring-smooth": { spring: { duration: 0.4, bounce: 0 }, purpose: "Physical, no bounce: morphs, drags released" },
+    "spring-snappy": { spring: { duration: 0.35, bounce: 0.15 }, purpose: "Quick, a hint of overshoot: shape morphs, menus" },
+    "spring-bouncy": { spring: { duration: 0.5, bounce: 0.3 }, purpose: "Visible bounce, rare moments only: success, drag-to-dismiss" },
+  },
+  /*
+   * Presets: `duration` and `exit` name a duration step (or the easing's
+   * own spring duration when omitted), `stagger` is the per-item delay in
+   * ms for lists entering one after another. Loops give `ms` directly: a
+   * loop's period is not a UI duration.
+   */
+  presets: {
+    hover: { easing: "standard", duration: "fast", purpose: "Hover tints, link underlines, colour changes" },
+    press: { easing: "out", duration: "fast", purpose: "Press feedback on buttons and pressable surfaces" },
+    toggle: { easing: "out", duration: "normal", purpose: "Switches, checkboxes, radios: state flips" },
+    tooltip: { easing: "out", duration: "fast", exit: "instant", purpose: "Tooltips and hover cards" },
+    popover: { easing: "out", duration: "normal", exit: "fast", purpose: "Dropdowns, selects, comboboxes, popovers" },
+    dialog: { easing: "out", duration: "moderate", exit: "fast", purpose: "Modals and their backdrop" },
+    drawer: { easing: "drawer", duration: "slower", exit: "slow", stagger: 30, purpose: "Off-canvas menus and sheets; their links stagger in" },
+    expand: { easing: "out", duration: "moderate", purpose: "Accordions, disclosures, sidebars collapsing" },
+    move: { easing: "in-out", duration: "moderate", purpose: "Indicators and elements travelling on screen" },
+    reveal: { easing: "out", duration: "slow", stagger: 50, purpose: "Content entering the page: lists, cards, scroll reveals" },
+    morph: { easing: "spring-snappy", purpose: "Shape and layout morphs that should feel alive" },
+    spin: { easing: "linear", ms: 700, loop: true, purpose: "Spinners" },
+    pulse: { easing: "out", ms: 2000, loop: true, purpose: "Live status dots, attention pulses" },
+    shimmer: { easing: "in-out", ms: 1400, loop: true, purpose: "Indeterminate progress, skeleton sweeps" },
+  },
+}

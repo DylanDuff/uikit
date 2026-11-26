@@ -54,12 +54,7 @@
 
   /* Typography, spacing and radius scales live in scales.css (generated). */
 
-  /* Motion */
-  --ui-duration-fast: 120ms;
-  --ui-duration-normal: 200ms;
-  --ui-duration-slow: 320ms;
-  --ui-ease-out: cubic-bezier(0.2, 0, 0, 1);
-  --ui-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Motion (durations, easings, springs) lives in motion.css (generated). */
 
   /* Elevation */
   /* Hairline lift for resting surfaces like inputs; stronger in dark so it shows on near-black. */
