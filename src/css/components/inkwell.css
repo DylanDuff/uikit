@@ -20,22 +20,23 @@
   --ui-inkwell-color: var(--ui-accent);
   --ui-inkwell-size: 1.25rem;
   --ui-inkwell-target: 1.75rem;
-  /* Edge shade and rim mix in --ui-shade like solid controls. */
-  --ui-inkwell-edge: color-mix(in oklab, var(--ui-inkwell-color), var(--ui-shade) 25%);
-  --ui-inkwell-rim: color-mix(in oklab, var(--ui-inkwell-color), var(--ui-shade) 15%);
+  /*
+   * Glossy (after macOS window buttons): a mostly solid body, a little
+   * deeper at the top, with a soft lighter glow pooled at the bottom, and
+   * rim light concentrated on the top and bottom edges. All mixed from the
+   * colour toward --ui-white / --ui-shade.
+   */
+  --ui-inkwell-light: color-mix(in oklab, var(--ui-inkwell-color), var(--ui-white) 22%);
+  --ui-inkwell-deep: color-mix(in oklab, var(--ui-inkwell-color), var(--ui-shade) 6%);
   --ui-inkwell-fill:
-    radial-gradient(
-      ellipse 58% 34% at 50% 20%,
-      color-mix(in oklab, var(--ui-white) 80%, transparent),
-      color-mix(in oklab, var(--ui-white) 0%, transparent) 100%
-    ),
-    radial-gradient(
-      circle at 50% 35%,
-      color-mix(in oklab, var(--ui-inkwell-color), var(--ui-white) 30%) 0%,
-      var(--ui-inkwell-color) 55%,
-      var(--ui-inkwell-edge) 100%
-    );
-  --ui-inkwell-lift: 0 1px 1.5px color-mix(in oklab, var(--ui-shade) 25%, transparent);
+    radial-gradient(ellipse 62% 42% at 50% 80%, var(--ui-inkwell-light), color-mix(in oklab, var(--ui-inkwell-light) 0%, transparent)),
+    linear-gradient(to bottom, var(--ui-inkwell-deep), var(--ui-inkwell-color) 50%);
+  /* Rim light, tinted with the colour: brightest on the top edge, then the bottom. */
+  --ui-inkwell-rim:
+    inset 0 2px 0.5px -0.5px color-mix(in oklab, var(--ui-inkwell-color), var(--ui-white) 65%),
+    inset 0 -2px 0.5px -0.5px color-mix(in oklab, var(--ui-inkwell-color), var(--ui-white) 50%),
+    inset 0 0 1px color-mix(in oklab, var(--ui-inkwell-color), var(--ui-white) 30%);
+  --ui-inkwell-lift: 0 0.5px 1px color-mix(in oklab, var(--ui-shade) 20%, transparent);
 
   flex-shrink: 0;
   display: inline-grid;
@@ -56,13 +57,15 @@
   border-radius: inherit;
   background: var(--ui-inkwell-fill);
   box-shadow:
-    inset 0 0 0 1px var(--ui-inkwell-rim),
+    var(--ui-inkwell-rim),
     var(--ui-inkwell-lift);
   transition: scale var(--ui-duration-fast) var(--ui-ease-out);
 }
 
+/* Flat: the plain colour with a hairline rim one shade darker (the solid-control rim). */
 .ui-inkwell[data-variant="flat"] {
   --ui-inkwell-fill: var(--ui-inkwell-color);
+  --ui-inkwell-rim: inset 0 0 0 1px color-mix(in oklab, var(--ui-inkwell-color), var(--ui-shade) 15%);
   --ui-inkwell-lift: 0 0 transparent;
 }
 
