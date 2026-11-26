@@ -22,6 +22,7 @@ const accent = ref("blue")
 | --- | --- | --- |
 | `items` | `InkwellOption[]`: `{ value, color?, label?, disabled? }`. `color` is any CSS colour and defaults to `value`, so plain colour strings work; `label` (accessible name and tooltip) defaults to `value` | required |
 | `variant` | `glossy` (lit bead), `flat` | `glossy` |
+| `shape` | `round`, `square` (chip radius `--ui-radius-chip`); independent of `variant`, so both work glossy or flat | `round` |
 | `size` | `sm` / `md` / `lg`: bead 16 / 20 / 24px in a 24 / 28 / 32px target | `md` |
 
 The default slot is the legend; without one, pass `aria-label`. Other attrs (`v-model:value`, `defaultValue`, `disabled`, `readOnly`, `name`, `loop`, `@value-change`) go to `RadioGroup`.
@@ -35,9 +36,9 @@ The only input is `--ui-inkwell-color`. Everything else is derived from it, so a
 | Knob | Value |
 | --- | --- |
 | `--ui-inkwell-size` / `--ui-inkwell-target` | bead / hit-target size (per `data-size`) |
-| `--ui-inkwell-edge` | colour mixed 25% toward `--ui-shade`: the bead's shaded edge |
-| `--ui-inkwell-rim` | colour mixed 15% toward `--ui-shade`: the 1px rim (the solid-control rule) |
-| `--ui-inkwell-fill` | glossy: a white specular ellipse near the top over a radial body (colour lightened 30% toward white, the colour, the edge). Flat: the colour |
+| `--ui-inkwell-light` / `--ui-inkwell-deep` | colour mixed 22% toward `--ui-white` / 6% toward `--ui-shade` |
+| `--ui-inkwell-fill` | glossy (after macOS window buttons): a mostly solid body, slightly deeper at the top, with a soft `light` glow pooled at the bottom. Flat: the colour |
+| `--ui-inkwell-rim` | glossy: inset rim light tinted with the colour, brightest along the top edge (55% white), then the bottom (42%), each a thin 1px-blurred line. Flat: a 1px rim 15% toward `--ui-shade` (the solid-control rule) |
 | `--ui-inkwell-lift` | small drop shadow (none for flat) |
 
 States: `[data-checked]` draws a 2px ring in the swatch's own colour; `[data-disabled]` dims to 40%; hover scales the bead 1.1 (not when disabled or read only).
