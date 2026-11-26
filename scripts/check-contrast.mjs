@@ -90,6 +90,9 @@ const pairs = [
   ["success", "success-surface", AA, true],
   ["warning", "warning-surface", AA, true],
   ["danger-text", "danger-surface", AA, true],
+  // Chips: a hue's 800 text on its 100 tint; neutral chips on tertiary.
+  ...["blue", "red", "lime", "yellow", "cyan", "rose"].map((hue) => [`${hue}-800`, `${hue}-100`, AA, true]),
+  ["text", "surface-tertiary", AA, true],
   ["focus-ring", "surface", NON_TEXT, true],
   ["text-subtle", "surface", NON_TEXT, false],
   ["text-placeholder", "surface", NON_TEXT, false],

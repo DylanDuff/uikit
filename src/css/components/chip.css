@@ -1,0 +1,161 @@
+/*
+ * Chips and status dots (BoardUI's): small coloured labels and indicators.
+ *
+ * Colour: every colour sets three knobs, shared by both:
+ *   --ui-badge-tint   chip background / dot halo   (the hue's 100)
+ *   --ui-badge-ink    chip text                    (its 800)
+ *   --ui-badge-solid  the dot                      (its 500)
+ * These are the hue stops in their documented roles (100 muted surface,
+ * 800 status text), so they switch with the theme and pass AA (pairs are in
+ * scripts/check-contrast.mjs). Chips and dots are the one place
+ * components name hues directly: the hue is what they offer.
+ */
+:is(.ui-chip, .ui-status-dot) {
+  --ui-badge-tint: var(--ui-surface-tertiary);
+  --ui-badge-ink: var(--ui-text);
+  --ui-badge-solid: var(--ui-text-subtle);
+}
+
+:is(.ui-chip, .ui-status-dot)[data-variant="lime"] {
+  --ui-badge-tint: var(--ui-lime-100);
+  --ui-badge-ink: var(--ui-lime-800);
+  --ui-badge-solid: var(--ui-lime-500);
+}
+
+:is(.ui-chip, .ui-status-dot)[data-variant="rose"] {
+  --ui-badge-tint: var(--ui-rose-100);
+  --ui-badge-ink: var(--ui-rose-800);
+  --ui-badge-solid: var(--ui-rose-500);
+}
+
+:is(.ui-chip, .ui-status-dot)[data-variant="yellow"] {
+  --ui-badge-tint: var(--ui-yellow-100);
+  --ui-badge-ink: var(--ui-yellow-800);
+  --ui-badge-solid: var(--ui-yellow-500);
+}
+
+:is(.ui-chip, .ui-status-dot)[data-variant="cyan"] {
+  --ui-badge-tint: var(--ui-cyan-100);
+  --ui-badge-ink: var(--ui-cyan-800);
+  --ui-badge-solid: var(--ui-cyan-500);
+}
+
+:is(.ui-chip, .ui-status-dot)[data-variant="blue"] {
+  --ui-badge-tint: var(--ui-blue-100);
+  --ui-badge-ink: var(--ui-blue-800);
+  --ui-badge-solid: var(--ui-blue-500);
+}
+
+:is(.ui-chip, .ui-status-dot)[data-variant="red"] {
+  --ui-badge-tint: var(--ui-red-100);
+  --ui-badge-ink: var(--ui-red-800);
+  --ui-badge-solid: var(--ui-red-500);
+}
+
+/* Chip ------------------------------------------------------------------ */
+/* Sizes are BoardUI's emphasis levels: sm caption (tags), md body
+   (statuses, deltas), lg body with more room (values). */
+.ui-chip {
+  --ui-chip-height: 1.5rem;
+  --ui-chip-font-size: var(--ui-font-size-body);
+  --ui-chip-line-height: var(--ui-line-height-body);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-gap-xs);
+  block-size: var(--ui-chip-height);
+  padding-inline: calc(var(--ui-space-1) * 1.5);
+  border-radius: var(--ui-radius-chip);
+  background: var(--ui-badge-tint);
+  color: var(--ui-badge-ink);
+  font-size: var(--ui-chip-font-size);
+  font-weight: var(--ui-weight-medium);
+  line-height: var(--ui-chip-line-height);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* The neutrals: gray sits on the muted surface, soft also mutes its text. */
+.ui-chip[data-variant="gray"] {
+  --ui-badge-tint: var(--ui-surface-muted);
+}
+
+.ui-chip[data-variant="soft"] {
+  --ui-badge-tint: var(--ui-surface-muted);
+  --ui-badge-ink: var(--ui-text-muted);
+}
+
+.ui-chip .ui-icon {
+  --ui-icon-size: 0.875rem;
+}
+
+.ui-chip[data-size="sm"] {
+  --ui-chip-font-size: var(--ui-font-size-caption-1);
+  --ui-chip-line-height: var(--ui-line-height-caption-1);
+}
+
+.ui-chip[data-size="sm"] .ui-icon {
+  --ui-icon-size: 0.75rem;
+}
+
+.ui-chip[data-size="lg"] {
+  --ui-chip-height: 1.75rem;
+}
+
+/* A dot inside a chip drops its halo: the chip's tint already is one. */
+.ui-chip .ui-status-dot {
+  --ui-badge-tint: transparent;
+}
+
+/* Status dot ------------------------------------------------------------ */
+.ui-status-dot {
+  --ui-status-dot-size: 0.75rem;
+
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  inline-size: var(--ui-status-dot-size);
+  block-size: var(--ui-status-dot-size);
+  border-radius: 50%;
+  /* Dot at half the size, in its halo: closest-side makes 50% the halo's edge. */
+  background: radial-gradient(circle closest-side, var(--ui-badge-solid) calc(50% - 0.5px), var(--ui-badge-tint) 50%);
+  vertical-align: middle;
+}
+
+.ui-status-dot[data-size="sm"] {
+  --ui-status-dot-size: 0.625rem;
+}
+
+.ui-status-dot[data-size="lg"] {
+  --ui-status-dot-size: 1rem;
+}
+
+/* Live: the halo breathes out from the dot. */
+.ui-status-dot[data-pulse]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ui-badge-solid);
+  opacity: 0;
+  animation: ui-status-dot-pulse 2s var(--ui-ease-out) infinite;
+}
+
+@keyframes ui-status-dot-pulse {
+  from {
+    opacity: 0.35;
+    scale: 0.5;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-status-dot[data-pulse]::after {
+    animation: none;
+  }
+}
