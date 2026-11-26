@@ -19,6 +19,8 @@ export const icons = {
   "chevron-up": { paths: ["M4.5 9.75 8 6.25l3.5 3.5"] },
   // Sortable table headers: unsorted.
   "chevrons-up-down": { paths: ["M5.5 6 8 3.5 10.5 6", "M5.5 10 8 12.5 10.5 10"] },
+  // Textarea resize grip: two diagonals with round (capsule) caps.
+  "resize-grip": { paths: ["M12.5 5.5 5.5 12.5", "M12.5 9.5 9.5 12.5"] },
   // Input pieces: prefix icon and clear button.
   search: { paths: ["m10.25 10.25 3.5 3.5"], circles: [[7, 7, 4.5]] },
   x: { paths: ["m4.5 4.5 7 7", "m11.5 4.5-7 7"] },
