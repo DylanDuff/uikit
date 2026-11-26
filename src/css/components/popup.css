@@ -66,10 +66,34 @@
   justify-content: space-between;
   gap: var(--ui-gap-md);
   padding: var(--ui-space-1) var(--ui-space-2);
-  border-radius: var(--ui-radius-chip);
+  border-radius: var(--ui-popup-item-radius);
   outline: none;
   cursor: default;
   user-select: none;
+}
+
+/*
+ * Nested corners: the first and last items' outer corners follow the
+ * popup's curve, so their radius is the popup radius minus what sits
+ * between them (inset padding + 1px border). Middle items keep
+ * --ui-popup-item-radius. Selected by class, so separators, group labels
+ * and the empty row don't count.
+ */
+.ui-popup {
+  --ui-popup-nested-radius: max(
+    var(--ui-popup-item-radius),
+    calc(var(--ui-popup-radius) - var(--ui-popup-inset) - 1px)
+  );
+}
+
+.ui-popup-item:nth-child(1 of .ui-popup-item) {
+  border-start-start-radius: var(--ui-popup-nested-radius);
+  border-start-end-radius: var(--ui-popup-nested-radius);
+}
+
+.ui-popup-item:nth-last-child(1 of .ui-popup-item) {
+  border-end-start-radius: var(--ui-popup-nested-radius);
+  border-end-end-radius: var(--ui-popup-nested-radius);
 }
 
 .ui-popup-item[data-highlighted] {

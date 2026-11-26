@@ -94,6 +94,7 @@
   --ui-popup-shadow: var(--ui-shadow-lg);
   --ui-popup-inset: var(--ui-space-1);
   --ui-popup-item-highlight: var(--ui-surface-hover);
+  --ui-popup-item-radius: var(--ui-radius-chip);
 
   /* Control heights: buttons, inputs, select triggers share them per size. */
   --ui-control-height-sm: 1.75rem;

@@ -10,12 +10,13 @@ Popover panels, the select menu and the combobox list float above the page and a
 | `--ui-popup-shadow` | `--ui-shadow-lg` |
 | `--ui-popup-inset` | `--ui-space-1` (list padding) |
 | `--ui-popup-item-highlight` | `--ui-surface-hover` |
+| `--ui-popup-item-radius` | `--ui-radius-chip` (middle items) |
 
 | Class | Used for |
 | --- | --- |
 | `.ui-popup` | Any popup content: surface, and fade + scale from `--transform-origin` on `[data-starting-style]` / `[data-ending-style]`; `[data-size]` sets the text size |
 | `.ui-popup-list` | Option lists (select, combobox): at least `--anchor-width`, capped by `--available-height`, scrolls |
-| `.ui-popup-item` | An option: `[data-highlighted]`, `[data-selected]`, `[data-disabled]`; matched search text (`mark`) is semibold |
+| `.ui-popup-item` | An option: `[data-highlighted]`, `[data-selected]`, `[data-disabled]`; matched search text (`mark`) is semibold. The first and last items' outer corners nest inside the popup's curve: popup radius − inset − 1px border (7px by default); middle items keep `--ui-popup-item-radius` |
 | `.ui-popup-item-indicator` | The selected check (accent) |
 | `.ui-popup-empty` | "No results" / loading row (hidden unless `[data-empty]` / `[data-loading]`) |
 | `.ui-popup-separator`, `.ui-popup-group-label` | Dividers and group headings |
