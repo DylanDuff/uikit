@@ -148,7 +148,7 @@ const copied = ref(false)
         </p>
         <div class="ui-popup-actions">
           <UiButton variant="ghost" size="sm" @click="copied = false">Cancel</UiButton>
-          <UiButton size="sm" @click="copied = true">Copy link</UiButton>
+          <UiButton size="sm" @click="copied = true">Copy Link</UiButton>
         </div>
       </div>
     </div>

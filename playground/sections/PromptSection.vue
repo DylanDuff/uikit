@@ -45,8 +45,8 @@ const triggers: TokenTrigger[] = [
     title: "Issues",
     emptyText: "No issues match",
     items: [
-      { value: "142", label: "#142 Sidebar flickers", description: "open" },
-      { value: "137", label: "#137 Login loops", description: "open" },
+      { value: "142", label: "#142 Sidebar Flickers", description: "open" },
+      { value: "137", label: "#137 Login Loops", description: "open" },
     ],
   },
 ]
@@ -64,8 +64,8 @@ const commands: ListEntry[] = [
     type: "group",
     label: "Suggestions",
     items: [
-      { value: "new-file", label: "New file", icon: "plus", shortcut: "mod+alt+n" },
-      { value: "search", label: "Search files", icon: "search", description: "in project", shortcut: "mod+p" },
+      { value: "new-file", label: "New File", icon: "plus", shortcut: "mod+alt+n" },
+      { value: "search", label: "Search Files", icon: "search", description: "in project", shortcut: "mod+p" },
       { value: "profile", label: "Profile", icon: "user", keywords: ["account", "me"] },
     ],
   },
@@ -74,10 +74,10 @@ const commands: ListEntry[] = [
     type: "group",
     label: "Preferences",
     items: [
-      { value: "light", label: "Light theme", icon: "sun", keywords: ["appearance"] },
-      { value: "dark", label: "Dark theme", icon: "moon", keywords: ["appearance"] },
+      { value: "light", label: "Light Theme", icon: "sun", keywords: ["appearance"] },
+      { value: "dark", label: "Dark Theme", icon: "moon", keywords: ["appearance"] },
       { value: "settings", label: "Settings", icon: "sliders", shortcut: "mod+," },
-      { value: "keys", label: "API keys", icon: "key", disabled: true },
+      { value: "keys", label: "API Keys", icon: "key", disabled: true },
     ],
   },
 ]

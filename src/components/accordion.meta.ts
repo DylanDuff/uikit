@@ -3,17 +3,17 @@ import { defineMeta } from "./meta"
 const faq = [
   {
     value: "billing",
-    title: "How does billing work?",
+    title: "How Does Billing Work?",
     content: "Plans bill at the start of each month for every active seat. Seats added mid-month are prorated.",
   },
   {
     value: "plans",
-    title: "Can I change plans later?",
+    title: "Can I Change Plans Later?",
     content: "Yes. Upgrades apply right away; downgrades take effect at the end of the billing period.",
   },
   {
     value: "data",
-    title: "What happens to my data if I cancel?",
+    title: "What Happens to My Data If I Cancel?",
     content: "You can export everything for 30 days, then it's deleted for good.",
   },
 ]
@@ -21,7 +21,7 @@ const faq = [
 const settings = [
   { value: "profile", title: "Profile", description: "Name, photo and email", icon: "user", content: "Edit how you appear to your team." },
   { value: "security", title: "Security", description: "Two-factor sign-in and sessions", icon: "shield", content: "Turn on two-factor sign-in and review active sessions." },
-  { value: "keys", title: "API keys", description: "Managed by your workspace owner", icon: "key", disabled: true, content: "" },
+  { value: "keys", title: "API Keys", description: "Managed by your workspace owner", icon: "key", disabled: true, content: "" },
 ]
 
 export const accordionMeta = defineMeta({

@@ -12,7 +12,7 @@ const described = [
 
 export const radioMeta = defineMeta({
   name: "radio",
-  label: "Billing period",
+  label: "Billing Period",
   // Previews show the radios alone; the group is named by aria-label.
   labelled: false,
   variants: ["accent", "neutral"],

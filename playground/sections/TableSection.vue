@@ -34,7 +34,7 @@ const memberColumns: TableColumn[] = [
   { key: "name", label: "Member", width: "38%", sortable: true },
   { key: "role", label: "Role", sortable: true, sortValue: (row: Member) => roleRank.indexOf(row.role) },
   { key: "status", label: "Status", sortable: true },
-  { key: "active", label: "Last active", sortable: true, sortValue: (row: Member) => row.minutesAgo },
+  { key: "active", label: "Last Active", sortable: true, sortValue: (row: Member) => row.minutesAgo },
   { key: "actions", label: "Actions", align: "end", hideLabel: true },
 ]
 const members = [
@@ -68,12 +68,12 @@ const usageColumns: TableColumn[] = [
   { key: "resource", label: "Resource", width: "26%", sortable: true },
   { key: "usage", label: "Usage", width: "34%", sortable: true, sortValue: (row: Usage) => row.used / row.max },
   { key: "used", label: "Used", align: "end" },
-  { key: "change", label: "vs last month", align: "end", sortable: true },
+  { key: "change", label: "vs Last Month", align: "end", sortable: true },
 ]
 const usage = [
   { id: "storage", resource: "Storage", used: 7.2, max: 10, unit: "GB", change: 12.5 },
   { id: "seats", resource: "Seats", used: 19, max: 20, unit: "", change: 5.6 },
-  { id: "api", resource: "API requests", used: 96, max: 100, unit: "k", change: 31.2 },
+  { id: "api", resource: "API Requests", used: 96, max: 100, unit: "k", change: 31.2 },
   { id: "bandwidth", resource: "Bandwidth", used: 1.4, max: 5, unit: "TB", change: -8.3 },
 ]
 

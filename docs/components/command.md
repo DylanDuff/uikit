@@ -10,11 +10,11 @@
 ```ts
 const commands: ListEntry[] = [
   { type: "group", label: "Suggestions", items: [
-    { value: "new-file", label: "New file", icon: "plus", shortcut: "mod+alt+n" },
-    { value: "search", label: "Search files", icon: "search", description: "in project", shortcut: "mod+p" },
+    { value: "new-file", label: "New File", icon: "plus", shortcut: "mod+alt+n" },
+    { value: "search", label: "Search Files", icon: "search", description: "in project", shortcut: "mod+p" },
   ] },
   { type: "separator" },
-  { type: "group", label: "Preferences", items: [{ value: "keys", label: "API keys", icon: "key", disabled: true }] },
+  { type: "group", label: "Preferences", items: [{ value: "keys", label: "API Keys", icon: "key", disabled: true }] },
 ]
 ```
 

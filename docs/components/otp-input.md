@@ -3,7 +3,7 @@
 `src/components/UiOtpInput.vue` wraps UI SDK's [`OTPInput`](../../node_modules/@ui-sdk/vue/docs/components/otp-input.md) in a `Field`. CSS: `src/css/components/otp.css` (slots reuse `.ui-control` from `control.css`). Meta: `otp-input.meta.ts`.
 
 ```vue
-<UiOtpInput v-model:value="code" name="code" @value-commit="verify">Verification code</UiOtpInput>
+<UiOtpInput v-model:value="code" name="code" @value-commit="verify">Verification Code</UiOtpInput>
 <UiOtpInput :length="4" :group-size="0" pattern="alphanumeric">Room code</UiOtpInput>
 ```
 

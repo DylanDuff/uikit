@@ -58,7 +58,7 @@ function reset() {
 
 <template>
   <div class="tint-controls">
-    <UiSelect v-model:value="source" :items="[...sources]" size="sm">Tint hue from</UiSelect>
+    <UiSelect v-model:value="source" :items="[...sources]" size="sm">Tint Hue From</UiSelect>
     <UiSlider
       v-model:value="chroma"
       :min="0"
@@ -67,7 +67,7 @@ function reset() {
       :format="{ maximumFractionDigits: 4 }"
       size="sm"
     >
-      Tint strength
+      Tint Strength
     </UiSlider>
     <UiSlider
       v-model:value="lightness"
@@ -77,10 +77,10 @@ function reset() {
       :format="{ style: 'unit', unit: 'percent', maximumFractionDigits: 1 }"
       size="sm"
     >
-      Base lightness
+      Base Lightness
     </UiSlider>
     <div class="playground-row playground-row-tight">
-      <UiButton variant="secondary" size="sm" @click="warmPreset">Warm ivory</UiButton>
+      <UiButton variant="secondary" size="sm" @click="warmPreset">Warm Ivory</UiButton>
       <UiButton variant="ghost" size="sm" @click="reset">Reset</UiButton>
     </div>
     <UiCodeBlock :code="snippet" language="css" filename="Neutral tint" :line-numbers="false" class="tint-snippet" />

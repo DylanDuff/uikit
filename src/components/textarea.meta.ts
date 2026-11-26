@@ -4,7 +4,7 @@ const notes = "Leave it with the concierge.\nThe buzzer is broken, so please cal
 
 export const textareaMeta = defineMeta({
   name: "textarea",
-  label: "Delivery notes",
+  label: "Delivery Notes",
   variants: ["outline", "filled"],
   sizes: ["sm", "md", "lg"],
   defaults: { variant: "outline", size: "md" },

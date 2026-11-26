@@ -3,7 +3,7 @@
 `src/components/UiTextarea.vue` wraps UI SDK's [`Textarea`](../../node_modules/@ui-sdk/vue/docs/components/textarea.md), a native `<textarea>`, in a `Field`. CSS: the textarea block in `src/css/components/control.css`, shared with input and select. Meta: `textarea.meta.ts`.
 
 ```vue
-<UiTextarea v-model:value="notes" placeholder="Add notes for the driver…" description="Shown to the driver only.">Delivery notes</UiTextarea>
+<UiTextarea v-model:value="notes" placeholder="Add notes for the driver…" description="Shown to the driver only.">Delivery Notes</UiTextarea>
 <UiTextarea auto-resize placeholder="Write a message…" aria-label="Message" />
 ```
 

@@ -2,7 +2,7 @@ import { defineMeta } from "./meta"
 
 export const otpInputMeta = defineMeta({
   name: "otp-input",
-  label: "Verification code",
+  label: "Verification Code",
   variants: ["outline", "filled"],
   sizes: ["sm", "md", "lg"],
   defaults: { variant: "outline", size: "md" },

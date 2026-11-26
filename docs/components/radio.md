@@ -7,7 +7,7 @@
   v-model:value="period"
   name="period"
   :items="[{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly', description: 'Two months free' }]"
->Billing period</UiRadioGroup>
+>Billing Period</UiRadioGroup>
 ```
 
 | Prop | Values | Default |
