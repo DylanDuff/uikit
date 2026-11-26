@@ -159,6 +159,7 @@ Components consume these colour tokens, never palette stops.
 | --- | --- | --- |
 | `--ui-surface` | base | page white / dark page background |
 | `--ui-surface-raised` | base · **dark** neutral-100 | elevation: raised gets lighter in dark |
+| `--ui-surface-selected` | base · **dark** neutral-200 | a selected segment lifted off a muted track (raised = muted in dark) |
 | `--ui-surface-muted` | neutral-100 | |
 | `--ui-surface-tertiary` | neutral-200 | |
 | `--ui-surface-hover` | neutral-100 · **dark** 200 | one step further in dark so it shows on raised surfaces |

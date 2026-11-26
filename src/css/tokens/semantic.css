@@ -33,6 +33,8 @@
   --ui-surface-hover: light-dark(var(--ui-neutral-100), var(--ui-neutral-200));
   --ui-surface-active: light-dark(var(--ui-neutral-200), var(--ui-neutral-300));
   --ui-surface-disabled: var(--ui-neutral-100);
+  /* A selected segment lifted off a muted track (raised and muted match in dark). */
+  --ui-surface-selected: light-dark(var(--ui-base), var(--ui-neutral-200));
 
   /* Draggable handles (slider thumbs, switch knobs): light in both themes. */
   --ui-handle: light-dark(var(--ui-neutral-0), var(--ui-neutral-950));

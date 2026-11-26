@@ -82,6 +82,7 @@ const pairs = [
   ["text-muted", "surface", AA, true],
   ["text-muted", "surface-raised", AA, true],
   ["text-muted", "surface-muted", AA, true],
+  ["text", "surface-selected", AA, true],
   ["text-on-accent", "accent", AA, true],
   ["text-on-accent", "accent-hover", AA, true],
   ["text-on-danger", "danger", AA, true],
