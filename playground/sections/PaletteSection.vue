@@ -7,8 +7,15 @@ import TintControls from "../TintControls.vue"
  */
 const stops = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"]
 
+// Pure ends (never tinted) around the tintable page white.
+const baseShades = [
+  { label: "white", token: "--ui-neutral-0" },
+  { label: "base", token: "--ui-base" },
+  { label: "black", token: "--ui-neutral-1000" },
+]
+
 const ramps = [
-  { name: "neutral", stops: ["0", ...stops.slice(0, 10), "925", "950"] },
+  { name: "neutral", stops: [...stops.slice(0, 10), "925", "950"] },
   { name: "accent", stops },
   { name: "blue", stops },
   { name: "red", stops },
@@ -23,9 +30,9 @@ const ramps = [
     <div class="palette-ramp">
       <code class="palette-name">base</code>
       <div class="palette-shades">
-        <div class="palette-shade" title="--ui-base">
-          <span class="palette-chip" style="background: var(--ui-base)" />
-          <code>base</code>
+        <div v-for="shade in baseShades" :key="shade.label" class="palette-shade" :title="shade.token">
+          <span class="palette-chip" :style="{ background: `var(${shade.token})` }" />
+          <code>{{ shade.label }}</code>
         </div>
       </div>
     </div>

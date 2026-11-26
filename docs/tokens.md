@@ -9,7 +9,7 @@ Colour follows [BoardUI's colour system](https://www.boardui.com/components/colo
 | Group | Tokens |
 | --- | --- |
 | Base | `--ui-white`, `--ui-black`, `--ui-base` (tintable page white, see below) |
-| Neutral | `--ui-neutral-0` (pure white, never tinted), `--ui-neutral-{50…950}` plus `--ui-neutral-925` (BoardUI's dark canvas). Tintable, see below |
+| Neutral | `--ui-neutral-0` / `--ui-neutral-1000` (pure white / black, never tinted), `--ui-neutral-{50…950}` plus `--ui-neutral-925` (BoardUI's dark canvas). Tintable, see below |
 | Hues | `--ui-{blue,red,lime,yellow}-{50…950}`: only hues the semantic layer uses. Copy others from Tailwind's `theme.css` when needed |
 | Accent | `--ui-accent-{50…950}` → `blue`. Re-tint the kit by pointing this ramp at another hue |
 | Space | `--ui-space-{0,1,2,3,4,5,6,8,10,12,16}` (4px base, rem) |
@@ -46,7 +46,7 @@ Strength tapers per stop, modelled on Anthropic's warm grey scale (strongest in 
 
 - Built with relative colour syntax: `oklch(from var(--ui-tint) <stop L> var(--ui-tint-chroma) h)`. Each stop keeps its Tailwind lightness, so contrast ratios barely move.
 - Override on `:root` only. The neutrals resolve there, so setting the knobs on a subtree has no effect.
-- `--ui-neutral-0` and `--ui-white` are always pure white, whatever the tint.
+- `--ui-neutral-0` / `--ui-white` and `--ui-neutral-1000` / `--ui-black` are always pure, whatever the tint.
 - The playground's palette section has live controls that print the CSS to paste.
 
 ## Semantic (`semantic.css`)

@@ -18,8 +18,8 @@
    * use, takes the hue of --ui-tint (0 chroma = pure grey). Strength peaks
    * at --ui-tint-chroma on 200/300 and tapers per stop (weights below,
    * modelled on Anthropic's warm greys). --ui-base is the page white;
-   * --ui-base-lightness below 100% gives an off-white. --ui-neutral-0 and
-   * --ui-white stay pure white. Warm ivory (close to anthropic.com):
+   * --ui-base-lightness below 100% gives an off-white. --ui-neutral-0 /
+   * --ui-white and --ui-neutral-1000 / --ui-black stay pure. Warm ivory (close to anthropic.com):
    *   --ui-tint: var(--ui-yellow-300);
    *   --ui-tint-chroma: 0.0135;
    *   --ui-base-lightness: 98.2%;
@@ -45,6 +45,8 @@
   --ui-neutral-900: oklch(from var(--ui-tint) 20.5% calc(var(--ui-tint-chroma) * 0.19) h);
   --ui-neutral-925: oklch(from var(--ui-tint) 18.22% calc(var(--ui-tint-chroma) * 0.17) h);
   --ui-neutral-950: oklch(from var(--ui-tint) 14.5% calc(var(--ui-tint-chroma) * 0.15) h);
+  /* Pure black, never tinted. */
+  --ui-neutral-1000: var(--ui-black);
 
   --ui-blue-50: oklch(97% 0.014 254.604);
   --ui-blue-100: oklch(93.2% 0.032 255.585);
