@@ -91,20 +91,25 @@
   position: absolute;
 }
 
-/* Enter and exit: slide from the edge (past the gutter), fade the dim. */
-.ui-offcanvas:is([data-starting-style], [data-ending-style]) {
+/*
+ * Enter and exit: slide from the edge (past the gutter), fade the dim.
+ * [data-closed] holds the hidden pose too: the parts stay mounted for a
+ * few frames after the exit ends, and without it they'd transition back
+ * into view before unmounting.
+ */
+.ui-offcanvas:is([data-starting-style], [data-ending-style], [data-closed]) {
   translate: calc((100% + var(--ui-offcanvas-gutter) + 1px) * var(--ui-offcanvas-sign)) 0;
 }
 
-.ui-offcanvas[data-variant="floating"]:is([data-starting-style], [data-ending-style]) {
+.ui-offcanvas[data-variant="floating"]:is([data-starting-style], [data-ending-style], [data-closed]) {
   opacity: 0;
 }
 
-.ui-offcanvas-backdrop:is([data-starting-style], [data-ending-style]) {
+.ui-offcanvas-backdrop:is([data-starting-style], [data-ending-style], [data-closed]) {
   opacity: 0;
 }
 
-.ui-offcanvas[data-ending-style] {
+.ui-offcanvas:is([data-ending-style], [data-closed]) {
   --ui-offcanvas-duration: var(--ui-duration-normal);
 }
 
@@ -222,7 +227,7 @@
 }
 
 /* Closing: links leave with the panel, no stagger. */
-.ui-offcanvas[data-ending-style] .ui-offcanvas-link {
+.ui-offcanvas:is([data-ending-style], [data-closed]) .ui-offcanvas-link {
   transition-delay: 0s;
 }
 
