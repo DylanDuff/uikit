@@ -184,6 +184,17 @@
   gap: var(--ui-space-1);
 }
 
+/* Stacked option list (page list): full-width, start-aligned buttons. */
+.playground-row-vertical {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.125rem;
+}
+
+.playground-row-vertical > .ui-button {
+  justify-content: flex-start;
+}
+
 .playground-select {
   position: relative;
   display: inline-flex;
