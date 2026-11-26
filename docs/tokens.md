@@ -183,6 +183,7 @@ Components consume these colour tokens, never palette stops.
 | `--ui-success` / `-surface` | lime-800 / 100 | |
 | `--ui-warning` / `-surface` | yellow-800 / 100 | |
 | `--ui-warning-solid` | yellow-500 | a warning fill (meters past their warning threshold); non-text |
+| `--ui-code-bg`, `--ui-code-{keyword,string,literal,function,type}` | muted surface; rose / lime / yellow / blue / cyan-800 | code block surface and syntax colours (see [code block](components/code-block.md)) |
 
 `light-dark()` remains only for elevation, the handle and danger text. Everything else is one stop.
 

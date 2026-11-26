@@ -33,6 +33,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 ## Dependencies
 
 - pnpm only. The global 15-day `minimum-release-age` applies, **except** `@ui-sdk/core` and `@ui-sdk/vue` (excluded in `pnpm-workspace.yaml`; UI SDK is in rapid beta, first published 2026-11-12). Remove the exclusion once it's stable.
+- CodeMirror is used for static highlighting only (`src/components/code.ts`): `@codemirror/lang-{javascript,css,html,json}` parsers + `@lezer/highlight` (a direct dependency because we import it). No editor (`codemirror`) is installed.
 - `autoInstallPeers: false` (pnpm-workspace.yaml): `geist` declares `next` as a peer; we only want its font files.
 - UI SDK APIs change between betas. Its docs ship inside the package: `node_modules/@ui-sdk/vue/docs/`. Read the relevant component doc before wrapping it.
 - `vue-tsc` and `@types/node` are not installed: `tsc` checks `.ts` only (`.vue` via a shim in `env.d.ts`), and `vite.config.ts` is excluded from `tsc`.
