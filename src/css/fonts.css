@@ -1,0 +1,31 @@
+/*
+ * Geist Sans, Serif and Mono (variable, SIL OFL 1.1), self-hosted. The
+ * files in src/fonts/geist/ are copied from Vercel's `geist` package by
+ * `pnpm fonts` (licence alongside them).
+ *
+ * After adding font files, restart the Vite dev server: it caches the
+ * filesystem and won't resolve new files under src/ until restarted.
+ */
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Serif";
+  src: url("../fonts/geist/GeistSerif-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/geist/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

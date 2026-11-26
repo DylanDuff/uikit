@@ -69,8 +69,11 @@ const scalesCss = [
   ]),
   ":root {",
   "  /* Typography */",
-  `  --ui-font-sans: ${typography.fonts.sans.join(", ")};`,
-  `  --ui-font-mono: ${typography.fonts.mono.join(", ")};`,
+  ...Object.entries(typography.fonts).flatMap(([name, font]) => [
+    `  --ui-font-${name}: ${font.stack.join(", ")};`,
+    `  --ui-font-${name}-tracking-scale: ${font.tracking.scale};`,
+    `  --ui-font-${name}-tracking-offset: ${font.tracking.offset}em;`,
+  ]),
   ...Object.entries(typography.weights).map(([name, value]) => `  --ui-weight-${name}: ${value};`),
   ...styles.flatMap(([name, style]) => [
     "",
@@ -93,10 +96,33 @@ const scalesCss = [
   "",
 ].join("\n")
 
-const typeClass = (selector, token, tracking) => [
+/*
+ * Classes expand the metrics instead of using the --ui-type-* shorthand so
+ * the typeface stays switchable: font-family and tracking read
+ * --ui-font-family / --ui-font-tracking-*, which .ui-font-{face} sets on the
+ * element or any ancestor. (A shorthand token resolves its var()s on :root,
+ * so it can't see those.)
+ */
+const typeClass = (selector, style, weight, defaultFont = "sans") => [
   `${selector} {`,
-  `  font: var(${token});`,
-  `  letter-spacing: var(${tracking});`,
+  `  font-family: var(--ui-font-family, var(--ui-font-${defaultFont}));`,
+  `  font-size: var(--ui-font-size-${style});`,
+  `  line-height: var(--ui-line-height-${style});`,
+  `  font-weight: var(--ui-weight-${weight});`,
+  `  letter-spacing: calc(`,
+  `    var(--ui-tracking-${style}) * var(--ui-font-tracking-scale, var(--ui-font-${defaultFont}-tracking-scale)) +`,
+  `      var(--ui-font-tracking-offset, var(--ui-font-${defaultFont}-tracking-offset))`,
+  `  );`,
+  "}",
+  "",
+]
+
+const fontClass = (name) => [
+  `.ui-font-${name} {`,
+  `  --ui-font-family: var(--ui-font-${name});`,
+  `  --ui-font-tracking-scale: var(--ui-font-${name}-tracking-scale);`,
+  `  --ui-font-tracking-offset: var(--ui-font-${name}-tracking-offset);`,
+  `  font-family: var(--ui-font-${name});`,
   "}",
   "",
 ]
@@ -106,20 +132,21 @@ const typographyCss = [
     "One class per type style and weight: .ui-text-{style}-{weight} sets",
     "size, line height, tracking and weight together. Colour stays separate",
     "(e.g. .ui-text-body-medium with color: var(--ui-text-muted)).",
+    "Typeface is a third axis: .ui-font-{sans,serif,mono} on the element or",
+    "any ancestor swaps the face and applies that face's tracking adjustment",
+    "(style tracking × scale + offset), keeping the style's size and leading.",
   ]),
   "",
   "/* Defaults */",
+  ...typeClass("body", "body", "regular"),
   "body {",
-  "  font: var(--ui-type-body-regular);",
-  "  letter-spacing: var(--ui-tracking-body);",
   "  font-optical-sizing: auto;",
   "}",
   "",
-  ...typeClass("code,\nkbd,\nsamp,\npre", "--ui-type-code", "--ui-tracking-body-2"),
-  ...styles.flatMap(([name]) =>
-    weights.flatMap((weight) => typeClass(`.ui-text-${name}-${weight}`, `--ui-type-${name}-${weight}`, `--ui-tracking-${name}`))
-  ),
-  ...typeClass(".ui-text-code", "--ui-type-code", "--ui-tracking-body-2"),
+  ...typeClass("code,\nkbd,\nsamp,\npre", "body-2", "regular", "mono"),
+  ...styles.flatMap(([name]) => weights.flatMap((weight) => typeClass(`.ui-text-${name}-${weight}`, name, weight))),
+  ...typeClass(".ui-text-code", "body-2", "regular", "mono"),
+  ...Object.keys(typography.fonts).flatMap(fontClass),
 ].join("\n")
 
 /* ── JSON ────────────────────────────────────────────────────────────── */

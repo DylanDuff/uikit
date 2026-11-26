@@ -5,12 +5,24 @@
  * One class per type style and weight: .ui-text-{style}-{weight} sets
  * size, line height, tracking and weight together. Colour stays separate
  * (e.g. .ui-text-body-medium with color: var(--ui-text-muted)).
+ * Typeface is a third axis: .ui-font-{sans,serif,mono} on the element or
+ * any ancestor swaps the face and applies that face's tracking adjustment
+ * (style tracking × scale + offset), keeping the style's size and leading.
  */
 
 /* Defaults */
 body {
-  font: var(--ui-type-body-regular);
-  letter-spacing: var(--ui-tracking-body);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-body);
+  line-height: var(--ui-line-height-body);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-body) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
+}
+
+body {
   font-optical-sizing: auto;
 }
 
@@ -18,271 +30,616 @@ code,
 kbd,
 samp,
 pre {
-  font: var(--ui-type-code);
-  letter-spacing: var(--ui-tracking-body-2);
+  font-family: var(--ui-font-family, var(--ui-font-mono));
+  font-size: var(--ui-font-size-body-2);
+  line-height: var(--ui-line-height-body-2);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-body-2) * var(--ui-font-tracking-scale, var(--ui-font-mono-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-mono-tracking-offset))
+  );
 }
 
 .ui-text-large-title-regular {
-  font: var(--ui-type-large-title-regular);
-  letter-spacing: var(--ui-tracking-large-title);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-large-title);
+  line-height: var(--ui-line-height-large-title);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-large-title) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-large-title-medium {
-  font: var(--ui-type-large-title-medium);
-  letter-spacing: var(--ui-tracking-large-title);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-large-title);
+  line-height: var(--ui-line-height-large-title);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-large-title) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-large-title-semibold {
-  font: var(--ui-type-large-title-semibold);
-  letter-spacing: var(--ui-tracking-large-title);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-large-title);
+  line-height: var(--ui-line-height-large-title);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-large-title) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-large-title-bold {
-  font: var(--ui-type-large-title-bold);
-  letter-spacing: var(--ui-tracking-large-title);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-large-title);
+  line-height: var(--ui-line-height-large-title);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-large-title) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-1-regular {
-  font: var(--ui-type-display-1-regular);
-  letter-spacing: var(--ui-tracking-display-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-1);
+  line-height: var(--ui-line-height-display-1);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-display-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-1-medium {
-  font: var(--ui-type-display-1-medium);
-  letter-spacing: var(--ui-tracking-display-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-1);
+  line-height: var(--ui-line-height-display-1);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-display-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-1-semibold {
-  font: var(--ui-type-display-1-semibold);
-  letter-spacing: var(--ui-tracking-display-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-1);
+  line-height: var(--ui-line-height-display-1);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-display-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-1-bold {
-  font: var(--ui-type-display-1-bold);
-  letter-spacing: var(--ui-tracking-display-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-1);
+  line-height: var(--ui-line-height-display-1);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-display-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-2-regular {
-  font: var(--ui-type-display-2-regular);
-  letter-spacing: var(--ui-tracking-display-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-2);
+  line-height: var(--ui-line-height-display-2);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-display-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-2-medium {
-  font: var(--ui-type-display-2-medium);
-  letter-spacing: var(--ui-tracking-display-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-2);
+  line-height: var(--ui-line-height-display-2);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-display-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-2-semibold {
-  font: var(--ui-type-display-2-semibold);
-  letter-spacing: var(--ui-tracking-display-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-2);
+  line-height: var(--ui-line-height-display-2);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-display-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-2-bold {
-  font: var(--ui-type-display-2-bold);
-  letter-spacing: var(--ui-tracking-display-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-2);
+  line-height: var(--ui-line-height-display-2);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-display-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-3-regular {
-  font: var(--ui-type-display-3-regular);
-  letter-spacing: var(--ui-tracking-display-3);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-3);
+  line-height: var(--ui-line-height-display-3);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-display-3) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-3-medium {
-  font: var(--ui-type-display-3-medium);
-  letter-spacing: var(--ui-tracking-display-3);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-3);
+  line-height: var(--ui-line-height-display-3);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-display-3) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-3-semibold {
-  font: var(--ui-type-display-3-semibold);
-  letter-spacing: var(--ui-tracking-display-3);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-3);
+  line-height: var(--ui-line-height-display-3);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-display-3) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-3-bold {
-  font: var(--ui-type-display-3-bold);
-  letter-spacing: var(--ui-tracking-display-3);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-3);
+  line-height: var(--ui-line-height-display-3);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-display-3) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-4-regular {
-  font: var(--ui-type-display-4-regular);
-  letter-spacing: var(--ui-tracking-display-4);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-4);
+  line-height: var(--ui-line-height-display-4);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-display-4) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-4-medium {
-  font: var(--ui-type-display-4-medium);
-  letter-spacing: var(--ui-tracking-display-4);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-4);
+  line-height: var(--ui-line-height-display-4);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-display-4) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-4-semibold {
-  font: var(--ui-type-display-4-semibold);
-  letter-spacing: var(--ui-tracking-display-4);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-4);
+  line-height: var(--ui-line-height-display-4);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-display-4) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-display-4-bold {
-  font: var(--ui-type-display-4-bold);
-  letter-spacing: var(--ui-tracking-display-4);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-display-4);
+  line-height: var(--ui-line-height-display-4);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-display-4) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-1-regular {
-  font: var(--ui-type-title-1-regular);
-  letter-spacing: var(--ui-tracking-title-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-1);
+  line-height: var(--ui-line-height-title-1);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-title-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-1-medium {
-  font: var(--ui-type-title-1-medium);
-  letter-spacing: var(--ui-tracking-title-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-1);
+  line-height: var(--ui-line-height-title-1);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-title-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-1-semibold {
-  font: var(--ui-type-title-1-semibold);
-  letter-spacing: var(--ui-tracking-title-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-1);
+  line-height: var(--ui-line-height-title-1);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-title-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-1-bold {
-  font: var(--ui-type-title-1-bold);
-  letter-spacing: var(--ui-tracking-title-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-1);
+  line-height: var(--ui-line-height-title-1);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-title-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-2-regular {
-  font: var(--ui-type-title-2-regular);
-  letter-spacing: var(--ui-tracking-title-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-2);
+  line-height: var(--ui-line-height-title-2);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-title-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-2-medium {
-  font: var(--ui-type-title-2-medium);
-  letter-spacing: var(--ui-tracking-title-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-2);
+  line-height: var(--ui-line-height-title-2);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-title-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-2-semibold {
-  font: var(--ui-type-title-2-semibold);
-  letter-spacing: var(--ui-tracking-title-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-2);
+  line-height: var(--ui-line-height-title-2);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-title-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-2-bold {
-  font: var(--ui-type-title-2-bold);
-  letter-spacing: var(--ui-tracking-title-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-2);
+  line-height: var(--ui-line-height-title-2);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-title-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-3-regular {
-  font: var(--ui-type-title-3-regular);
-  letter-spacing: var(--ui-tracking-title-3);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-3);
+  line-height: var(--ui-line-height-title-3);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-title-3) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-3-medium {
-  font: var(--ui-type-title-3-medium);
-  letter-spacing: var(--ui-tracking-title-3);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-3);
+  line-height: var(--ui-line-height-title-3);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-title-3) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-3-semibold {
-  font: var(--ui-type-title-3-semibold);
-  letter-spacing: var(--ui-tracking-title-3);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-3);
+  line-height: var(--ui-line-height-title-3);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-title-3) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-title-3-bold {
-  font: var(--ui-type-title-3-bold);
-  letter-spacing: var(--ui-tracking-title-3);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-title-3);
+  line-height: var(--ui-line-height-title-3);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-title-3) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-headline-regular {
-  font: var(--ui-type-headline-regular);
-  letter-spacing: var(--ui-tracking-headline);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-headline);
+  line-height: var(--ui-line-height-headline);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-headline) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-headline-medium {
-  font: var(--ui-type-headline-medium);
-  letter-spacing: var(--ui-tracking-headline);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-headline);
+  line-height: var(--ui-line-height-headline);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-headline) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-headline-semibold {
-  font: var(--ui-type-headline-semibold);
-  letter-spacing: var(--ui-tracking-headline);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-headline);
+  line-height: var(--ui-line-height-headline);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-headline) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-headline-bold {
-  font: var(--ui-type-headline-bold);
-  letter-spacing: var(--ui-tracking-headline);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-headline);
+  line-height: var(--ui-line-height-headline);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-headline) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-body-regular {
-  font: var(--ui-type-body-regular);
-  letter-spacing: var(--ui-tracking-body);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-body);
+  line-height: var(--ui-line-height-body);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-body) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-body-medium {
-  font: var(--ui-type-body-medium);
-  letter-spacing: var(--ui-tracking-body);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-body);
+  line-height: var(--ui-line-height-body);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-body) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-body-semibold {
-  font: var(--ui-type-body-semibold);
-  letter-spacing: var(--ui-tracking-body);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-body);
+  line-height: var(--ui-line-height-body);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-body) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-body-bold {
-  font: var(--ui-type-body-bold);
-  letter-spacing: var(--ui-tracking-body);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-body);
+  line-height: var(--ui-line-height-body);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-body) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-body-2-regular {
-  font: var(--ui-type-body-2-regular);
-  letter-spacing: var(--ui-tracking-body-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-body-2);
+  line-height: var(--ui-line-height-body-2);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-body-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-body-2-medium {
-  font: var(--ui-type-body-2-medium);
-  letter-spacing: var(--ui-tracking-body-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-body-2);
+  line-height: var(--ui-line-height-body-2);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-body-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-body-2-semibold {
-  font: var(--ui-type-body-2-semibold);
-  letter-spacing: var(--ui-tracking-body-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-body-2);
+  line-height: var(--ui-line-height-body-2);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-body-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-body-2-bold {
-  font: var(--ui-type-body-2-bold);
-  letter-spacing: var(--ui-tracking-body-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-body-2);
+  line-height: var(--ui-line-height-body-2);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-body-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-caption-1-regular {
-  font: var(--ui-type-caption-1-regular);
-  letter-spacing: var(--ui-tracking-caption-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-caption-1);
+  line-height: var(--ui-line-height-caption-1);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-caption-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-caption-1-medium {
-  font: var(--ui-type-caption-1-medium);
-  letter-spacing: var(--ui-tracking-caption-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-caption-1);
+  line-height: var(--ui-line-height-caption-1);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-caption-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-caption-1-semibold {
-  font: var(--ui-type-caption-1-semibold);
-  letter-spacing: var(--ui-tracking-caption-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-caption-1);
+  line-height: var(--ui-line-height-caption-1);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-caption-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-caption-1-bold {
-  font: var(--ui-type-caption-1-bold);
-  letter-spacing: var(--ui-tracking-caption-1);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-caption-1);
+  line-height: var(--ui-line-height-caption-1);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-caption-1) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-caption-2-regular {
-  font: var(--ui-type-caption-2-regular);
-  letter-spacing: var(--ui-tracking-caption-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-caption-2);
+  line-height: var(--ui-line-height-caption-2);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-caption-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-caption-2-medium {
-  font: var(--ui-type-caption-2-medium);
-  letter-spacing: var(--ui-tracking-caption-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-caption-2);
+  line-height: var(--ui-line-height-caption-2);
+  font-weight: var(--ui-weight-medium);
+  letter-spacing: calc(
+    var(--ui-tracking-caption-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-caption-2-semibold {
-  font: var(--ui-type-caption-2-semibold);
-  letter-spacing: var(--ui-tracking-caption-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-caption-2);
+  line-height: var(--ui-line-height-caption-2);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: calc(
+    var(--ui-tracking-caption-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-caption-2-bold {
-  font: var(--ui-type-caption-2-bold);
-  letter-spacing: var(--ui-tracking-caption-2);
+  font-family: var(--ui-font-family, var(--ui-font-sans));
+  font-size: var(--ui-font-size-caption-2);
+  line-height: var(--ui-line-height-caption-2);
+  font-weight: var(--ui-weight-bold);
+  letter-spacing: calc(
+    var(--ui-tracking-caption-2) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+  );
 }
 
 .ui-text-code {
-  font: var(--ui-type-code);
-  letter-spacing: var(--ui-tracking-body-2);
+  font-family: var(--ui-font-family, var(--ui-font-mono));
+  font-size: var(--ui-font-size-body-2);
+  line-height: var(--ui-line-height-body-2);
+  font-weight: var(--ui-weight-regular);
+  letter-spacing: calc(
+    var(--ui-tracking-body-2) * var(--ui-font-tracking-scale, var(--ui-font-mono-tracking-scale)) +
+      var(--ui-font-tracking-offset, var(--ui-font-mono-tracking-offset))
+  );
+}
+
+.ui-font-sans {
+  --ui-font-family: var(--ui-font-sans);
+  --ui-font-tracking-scale: var(--ui-font-sans-tracking-scale);
+  --ui-font-tracking-offset: var(--ui-font-sans-tracking-offset);
+  font-family: var(--ui-font-sans);
+}
+
+.ui-font-serif {
+  --ui-font-family: var(--ui-font-serif);
+  --ui-font-tracking-scale: var(--ui-font-serif-tracking-scale);
+  --ui-font-tracking-offset: var(--ui-font-serif-tracking-offset);
+  font-family: var(--ui-font-serif);
+}
+
+.ui-font-mono {
+  --ui-font-family: var(--ui-font-mono);
+  --ui-font-tracking-scale: var(--ui-font-mono-tracking-scale);
+  --ui-font-tracking-offset: var(--ui-font-mono-tracking-offset);
+  font-family: var(--ui-font-mono);
 }

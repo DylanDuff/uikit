@@ -162,9 +162,25 @@ export const typography = {
     { name: "caption-1", step: -1, purpose: "Axis labels, unit suffixes, timestamps" },
     { name: "caption-2", step: -1.5, purpose: "The smallest legible annotations: badges, fine print" },
   ],
+  /*
+   * Typefaces. `tracking` adapts each style's tracking to the face:
+   * letter-spacing = style tracking × scale + offset. Sans is the
+   * reference. Serif keeps less of the display tightening and opens small
+   * text a touch; Mono is fixed-pitch, so it ignores most of the scale.
+   */
   fonts: {
-    sans: ['"Geist"', "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
-    mono: ['"Geist Mono"', "ui-monospace", '"SF Mono"', "Menlo", "monospace"],
+    sans: {
+      stack: ['"Geist"', "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
+      tracking: { scale: 1, offset: 0 },
+    },
+    serif: {
+      stack: ['"Geist Serif"', "ui-serif", "Georgia", "serif"],
+      tracking: { scale: 0.6, offset: 0.004 },
+    },
+    mono: {
+      stack: ['"Geist Mono"', "ui-monospace", '"SF Mono"', "Menlo", "monospace"],
+      tracking: { scale: 0.25, offset: -0.01 },
+    },
   },
   weights: { regular: 400, medium: 500, semibold: 600, bold: 700 },
 }

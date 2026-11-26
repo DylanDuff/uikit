@@ -9,7 +9,14 @@
 :root {
   /* Typography */
   --ui-font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-font-sans-tracking-scale: 1;
+  --ui-font-sans-tracking-offset: 0em;
+  --ui-font-serif: "Geist Serif", ui-serif, Georgia, serif;
+  --ui-font-serif-tracking-scale: 0.6;
+  --ui-font-serif-tracking-offset: 0.004em;
   --ui-font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ui-font-mono-tracking-scale: 0.25;
+  --ui-font-mono-tracking-offset: -0.01em;
   --ui-weight-regular: 400;
   --ui-weight-medium: 500;
   --ui-weight-semibold: 600;

@@ -7,17 +7,11 @@
  */
 @layer ui-sdk, uikit.tokens, uikit.base, uikit.components;
 
-/*
- * Geist + Geist Mono (variable, SIL OFL) from Google Fonts. To self-host,
- * drop this line and serve the font files with @font-face; --ui-font-sans
- * and --ui-font-mono already name them, with system fallbacks.
- */
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap");
-
 @import "./tokens/palette.css" layer(uikit.tokens);
 @import "./tokens/scales.css" layer(uikit.tokens);
 @import "./tokens/primitives.css" layer(uikit.tokens);
 @import "./tokens/semantic.css" layer(uikit.tokens);
+@import "./fonts.css";
 @import "./base/reset.css" layer(uikit.base);
 @import "./base/typography.css" layer(uikit.base);
 @import "./components/button.css" layer(uikit.components);
