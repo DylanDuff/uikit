@@ -450,8 +450,13 @@
   transform: scale(var(--canvas-scale, 1));
 }
 
+/* Modals (the command palette) aren't attached to anything: keep them screen-size. */
+.canvas [data-slot="dialog-content"] .ui-popup {
+  transform: none;
+}
+
 .canvas .ui-popup-list:not([data-static]) {
-  min-inline-size: calc(var(--anchor-width, 12rem) / var(--canvas-scale, 1));
+  min-inline-size: max(calc(var(--anchor-width, 12rem) / var(--canvas-scale, 1)), var(--ui-popup-min-width, 0px));
 }
 
 /* Segments section: the tabs-with-panels example under the grid. */
@@ -470,4 +475,27 @@
   display: grid;
   gap: var(--ui-space-10);
   inline-size: 46rem;
+}
+
+/* Token input & command section. */
+.prompt-section {
+  display: grid;
+  grid-template-columns: 28rem 32rem;
+  align-items: start;
+  gap: var(--ui-space-10);
+}
+
+.prompt-column {
+  display: grid;
+  justify-items: start;
+  gap: var(--ui-space-3);
+}
+
+.prompt-column > .ui-field {
+  inline-size: 100%;
+}
+
+.prompt-log {
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-caption-1);
 }
