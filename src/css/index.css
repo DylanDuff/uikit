@@ -17,6 +17,7 @@
 @import "./components/icon.css" layer(uikit.components);
 @import "./components/field.css" layer(uikit.components);
 @import "./components/button.css" layer(uikit.components);
+@import "./components/loader.css" layer(uikit.components);
 @import "./components/link.css" layer(uikit.components);
 @import "./components/slider.css" layer(uikit.components);
 @import "./components/switch.css" layer(uikit.components);
