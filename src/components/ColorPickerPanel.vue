@@ -12,6 +12,7 @@ import {
 } from "@ui-sdk/vue/color-picker"
 import { panelControlSize, type ColorPickerSize, type ColorSwatch } from "./color-picker.meta"
 import ColorPickerFields from "./ColorPickerFields.vue"
+import type { InkwellShape } from "./inkwell.meta"
 import UiIcon from "./UiIcon.vue"
 
 /*
@@ -26,6 +27,7 @@ defineProps({
   alpha: { type: Boolean, required: true },
   swatches: { type: Array as PropType<ColorSwatch[]>, required: true },
   swatchesLabel: { type: String, required: true },
+  swatchShape: { type: String as PropType<InkwellShape>, required: true },
   disabled: { type: Boolean, default: false },
   readOnly: { type: Boolean, default: false },
 })
@@ -67,6 +69,7 @@ const value = defineModel<string>("value", { required: true })
         class="ui-inkwell"
         data-variant="flat"
         data-size="sm"
+        :data-shape="swatchShape"
         :title="swatch.label ?? swatch.value"
       />
     </ColorPickerSwatches>

@@ -54,6 +54,7 @@ export const colorPickerMeta = defineMeta({
     default: { props: { defaultValue: blue } },
     translucent: { props: { defaultValue: `${blue}80` } },
     "no alpha": { props: { defaultValue: blue, alpha: false } },
+    "round presets": { props: { defaultValue: blue, swatchShape: "round" } },
     "no presets": { props: { defaultValue: blue, swatches: [] } },
     disabled: { props: { defaultValue: blue, disabled: true } },
     "read only": { props: { defaultValue: blue, readOnly: true } },
