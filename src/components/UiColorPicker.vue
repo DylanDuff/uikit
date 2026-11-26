@@ -16,6 +16,7 @@ import {
   type ColorSwatch,
 } from "./color-picker.meta"
 import ColorPickerPanel from "./ColorPickerPanel.vue"
+import type { InkwellShape } from "./inkwell.meta"
 
 /*
  * A Figma-style colour picker on UI SDK's ColorPicker. `popover` is a
@@ -41,6 +42,8 @@ const props = defineProps({
   swatches: { type: Array as PropType<ColorSwatch[]>, default: () => paletteSwatches },
   /** Accessible name of the presets (not shown). */
   swatchesLabel: { type: String, default: "Kit colours" },
+  /** Preset inkwell shape: square (chip radius) or round beads. */
+  swatchShape: { type: String as PropType<InkwellShape>, default: "square" },
   disabled: { type: Boolean, default: false },
   readOnly: { type: Boolean, default: false },
 })

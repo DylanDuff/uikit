@@ -40,7 +40,7 @@ UI SDK (from `0.1.0-beta.17`) ships every primitive this needs, so the kit adds 
 - `ColorPickerPanel.vue`: area, eyedropper beside the hue and opacity sliders, the fields, the presets.
 - `ColorPickerFields.vue`: the format dropdown (`UiSelect`: Hex, RGB, HSL, HSB) and one `.ui-control` frame of value inputs with hairline dividers, plus opacity. Formats are `colorFieldFormats` in the meta.
 
-The panel reuses shared layers: it's a `.ui-popup` (popup.css), the presets are `.ui-inkwell` beads (inkwell.css, `flat`, `sm`, filled from `--color-picker-color`, selected via `[data-selected]`), and the eyedropper is a `.ui-control-button`.
+The panel reuses shared layers: it's a `.ui-popup` (popup.css), the presets are `.ui-inkwell` beads (inkwell.css, `flat`, `sm`, `square` by default via `swatchShape`, filled from `--color-picker-color`, selected via `[data-selected]`), and the eyedropper is a `.ui-control-button`.
 
 ## Props
 
@@ -53,6 +53,7 @@ The panel reuses shared layers: it's a `.ui-popup` (popup.css), the presets are 
 | `alpha` | show the opacity slider and fields | `true` |
 | `swatches` | `ColorSwatch[]`: `{ value, color, label? }`; `color` must be a parseable CSS colour (not a `var()`). `[]` hides them | `paletteSwatches` |
 | `swatchesLabel` | accessible name of the presets (no visible heading; the presets span the panel edge to edge) | `Kit colours` |
+| `swatchShape` | preset inkwell shape: `square` (chip radius, nested inside its hit target) or `round` | `square` |
 | `disabled`, `readOnly` | passed to both pickers | `false` |
 
 Name it with `aria-label` or a Field label. Other attrs (`name`, `form`, `required`, `gamut`, `controller`, `@value-commit`) go to UI SDK's `ColorPicker`. Use `@value-commit` to save: `v-model` updates on every drag step.
