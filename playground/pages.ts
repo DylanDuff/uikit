@@ -18,6 +18,7 @@ import { comboboxMeta } from "@uikit/components/combobox.meta"
 import { inputMeta } from "@uikit/components/input.meta"
 import { numberInputMeta } from "@uikit/components/number-input.meta"
 import { sliderInputMeta } from "@uikit/components/slider-input.meta"
+import { segmentsMeta } from "@uikit/components/segments.meta"
 import { otpInputMeta } from "@uikit/components/otp-input.meta"
 import type { ComponentMeta } from "@uikit/components/meta"
 import { radioMeta } from "@uikit/components/radio.meta"
@@ -27,6 +28,7 @@ import { switchMeta } from "@uikit/components/switch.meta"
 import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
+import SegmentsSection from "./sections/SegmentsSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
@@ -88,6 +90,15 @@ export const pages: CanvasPage[] = [
       componentSection("OTP input", UiOtpInput, otpInputMeta, 0, 1224),
       componentSection("Number input", UiNumberInput, numberInputMeta, 832, 1224),
       componentSection("Slider input", UiSliderInput, sliderInputMeta, 1440, 1224),
+      // Segmented control and tabs share one look and meta: one section, a behaviour picker.
+      {
+        id: "segments",
+        title: "Segmented control & tabs",
+        x: 0,
+        y: 1632,
+        component: SegmentsSection,
+        controls: { behaviour: ["segmented control", "tabs"], state: Object.keys(segmentsMeta.states) },
+      },
       // Popover, select menu and combobox list share one popup layer (popup.css).
       { id: "popups", title: "Popups", x: 1072, y: 300, component: PopupsSection },
     ],

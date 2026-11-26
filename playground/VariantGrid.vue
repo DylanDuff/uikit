@@ -11,6 +11,7 @@ import { useSectionState } from "./canvas/sectionState"
 const props = defineProps<{ component: Component; meta: ComponentMeta }>()
 
 const label = props.meta.label ?? props.meta.name.charAt(0).toUpperCase() + props.meta.name.slice(1)
+const labelled = props.meta.labelled ?? true
 const state = useSectionState()
 const preset = computed(() => props.meta.states[state.value] ?? {})
 const grid = ref<HTMLElement>()
@@ -36,11 +37,19 @@ watch(state, pressAll, { flush: "post" })
     <template v-for="size in meta.sizes" :key="size">
       <code class="variant-grid-heading">{{ size }}</code>
       <div v-for="variant in meta.variants" :key="variant" class="variant-grid-cell">
-        <component :is="component" v-bind="preset.props" :variant="variant" :size="size">
+        <component
+          :is="component"
+          v-bind="preset.props"
+          :variant="variant"
+          :size="size"
+          :aria-label="labelled ? undefined : label"
+        >
           <template v-if="preset.asLink" #render="{ props: renderProps }">
             <a v-bind="renderProps" href="#">{{ label }}</a>
           </template>
-          <slot :variant="variant" :size="size">{{ label }}</slot>
+          <template v-if="labelled" #default>
+            <slot :variant="variant" :size="size">{{ label }}</slot>
+          </template>
         </component>
       </div>
     </template>

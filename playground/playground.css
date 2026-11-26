@@ -440,3 +440,14 @@
 .canvas .ui-popup-list:not([data-static]) {
   min-inline-size: calc(var(--anchor-width, 12rem) / var(--canvas-scale, 1));
 }
+
+/* Segments section: the tabs-with-panels example under the grid. */
+.segments-section {
+  display: grid;
+  gap: var(--ui-gap-xl);
+}
+
+.segments-panels {
+  display: grid;
+  gap: var(--ui-gap-sm);
+}

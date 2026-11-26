@@ -21,6 +21,11 @@ export interface ComponentMeta<Variant extends string = string, Size extends str
   name: string
   /** Label text for playground previews; defaults to the capitalised name. */
   label?: string
+  /**
+   * Whether previews show the label (as the default slot). False names
+   * them with `aria-label` instead, for controls usually shown bare.
+   */
+  labelled?: boolean
   variants: readonly Variant[]
   sizes: readonly Size[]
   defaults: { variant: Variant; size: Size }
