@@ -10,15 +10,19 @@ import type { PropType } from "vue"
  *   fills the rest.
  * - inset: the page is a rounded card on the sidebar's muted backdrop, and
  *   a flush sidebar drops its rule and background to sit on it.
- * Size it from outside (100dvh for a full app, or a frame).
+ * Size it from outside (100dvh for a full app, or a frame). `framed`
+ * gives it a border and corners concentric with the inset card (nested
+ * radius: outer = inner + gap).
  */
 defineProps({
   variant: { type: String as PropType<"sidebar" | "inset">, default: "sidebar" },
+  /** A border and rounded corners of its own (previews, embeds), concentric with the inset card. */
+  framed: { type: Boolean, default: false },
 })
 </script>
 
 <template>
-  <div class="ui-app-shell" :data-variant="variant">
+  <div class="ui-app-shell" :data-variant="variant" :data-framed="framed || undefined">
     <slot name="sidebar" />
     <div class="ui-app-shell-main">
       <header v-if="$slots.header" class="ui-app-shell-header">
