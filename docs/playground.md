@@ -15,22 +15,36 @@
 
 The toolbar has the same zoom controls and the light/dark switch. Zoom is clamped to 10–400%.
 
+## Section states
+
+A section whose registry entry lists `states` shows a picker in its header. Choosing one puts **every component in the section** into that state. The states come from the component's meta (`states` in `src/components/<name>.meta.ts`), each a `StatePreset`:
+
+| Field | Effect |
+| --- | --- |
+| `props` | Props/attrs applied to every instance, e.g. `{ disabled: true }` |
+| `asLink` | Render through the `#render` slot as an `<a>` |
+| `press` | Click each instance once after mounting. With `props: { onClick: pendingForever }` this shows the real UI SDK pending state |
+
+Instances remount on every state change, so leaving a pressed state (pending) resets cleanly. The first state listed is the resting one.
+
 ## Structure
 
 | File | Role |
 | --- | --- |
 | `canvas/CanvasViewport.vue` | Panzoom setup, input handling, provides the `CanvasController` |
 | `canvas/controller.ts` | `CanvasController` type, `useCanvas()` for overlays |
-| `canvas/CanvasSection.vue` | Framed section at fixed world coordinates; title stays a constant screen size |
+| `canvas/CanvasSection.vue` | Framed section at fixed world coordinates; header (title + state picker) stays a constant screen size |
+| `canvas/sectionState.ts` | Provides the section's selected state; `useSectionState()` reads it |
+| `OptionSwitcher.vue` | Segmented button group (theme switch, state picker) |
 | `canvas/CanvasToolbar.vue` | Zoom + theme overlay |
 | `sections.ts` | Registry: id, title, x, y, content component |
 | `sections/*Section.vue` | Section content |
-| `VariantGrid.vue` | Every size × variant from a component's meta |
+| `VariantGrid.vue` | Every size × variant from a component's meta, in the section's state |
 
 ## Adding a section
 
-1. Create `sections/<Name>Section.vue`. For a component, render `<VariantGrid :component="Ui<Name>" :meta="<name>Meta" />` and any state demos below it.
-2. Add an entry to `sections.ts` with world coordinates that don't overlap existing sections.
+1. Create `sections/<Name>Section.vue`. For a component, render `<VariantGrid :component="Ui<Name>" :meta="<name>Meta" />`.
+2. Add an entry to `sections.ts` with world coordinates that don't overlap existing sections, and `states: Object.keys(<name>Meta.states)` for a state picker.
 
 ## Notes
 
