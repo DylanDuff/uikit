@@ -48,7 +48,7 @@ To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm tokens`, c
 | Type | `--ui-font-{sans,mono}`, `--ui-weight-{regular,medium,semibold,bold}`, per style `--ui-font-size-*`, `--ui-line-height-*`, `--ui-tracking-*`, `--ui-type-*-{weight}` (generated, see Typography) |
 | Space | `--ui-space-{0,1,2,3,4,5,6,8,10,12,16,20,24}` = n × 4px, plus `--ui-space-px` (generated) |
 | Radius | `--ui-radius-{none,xs,sm,md,lg,xl,2xl,3xl,full}` = 0/2/4/8/12/16/20/24px/pill (generated) |
-| Motion | `--ui-duration-{fast,normal,slow}`, `--ui-ease-{out,in-out}` |
+| Motion | `--ui-duration-*`, `--ui-ease-*`, presets `--ui-motion-*` (`motion.css`, generated, see Motion) |
 | Elevation | `--ui-shadow-{sm,md,lg}`; control depth `--ui-shadow-control`, `-pressed`, `-subtle`, `-none` (five layers each, so they animate) |
 | Z-index | `--ui-z-{dropdown,overlay,modal,toast,tooltip}` |
 
@@ -172,6 +172,70 @@ CSS has no functions yet, so each container writes the formula once, as a knob i
 
 `UiButton` reads `--ui-button-radius` (default `--ui-radius-control`), so a container can nest the buttons it holds by setting it. A new container: write the formula from its own radius and inset knobs (so they stay in sync when the knobs change), name it `--ui-<name>-nested-radius` when children in other files read it, and add a row here.
 
+## Motion
+
+Built like typography: two primitive scales and a family of presets, one per job, generated into `src/css/tokens/motion.css` (and `tokens.json` under `motion`) from `motion` in `scripts/tokens.config.mjs`. Presets share one ease-out family and one duration scale, so they feel related, and each is tuned to how often it's seen and what it's for. The values follow Emil Kowalski's guidance (the aiforui.dev `animate` and `choreograph` skills):
+
+- UI motion stays under 300ms; only drawers and page reveals run longer.
+- Enters and exits both ease out. Never `ease-in` on UI: it delays the moment the user is watching.
+- Exits are quicker than entrances (roughly half): the user has already moved on.
+- Hover and colour use plain `ease`; constant motion (spinners, sweeps) is `linear`.
+- Staggers are 30-80ms per item and under ~300ms in total.
+- Animate `transform`/`opacity` (and `translate`/`scale`); height only where nothing else works (accordion, sidebar).
+- Keyboard-driven interactions used 100+ times a day shouldn't animate at all.
+
+**Durations** `--ui-duration-*`: `instant` 100, `fast` 150, `normal` 200, `moderate` 250, `slow` 350, `slower` 500ms.
+
+**Easings** `--ui-ease-*`:
+
+| Name | Value | For |
+| --- | --- | --- |
+| `linear` | `linear` | Spinners, progress sweeps |
+| `standard` | `ease` | Hover and colour |
+| `out` | `cubic-bezier(0.23, 1, 0.32, 1)` | The default: entering, exiting, responding |
+| `in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Moving between two places on screen |
+| `drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | iOS-style sheet curve for long travel |
+| `spring-smooth` | spring, duration 0.4s, bounce 0 | Physical, no bounce: morphs, drags released |
+| `spring-snappy` | spring, 0.35s, bounce 0.15 | Quick, a hint of overshoot |
+| `spring-bouncy` | spring, 0.5s, bounce 0.3 | Visible bounce, rare moments only |
+
+Springs use Apple's parameters (perceptual `duration`, `bounce` = 1 − damping ratio). The generator solves each spring, samples it into a `linear()` easing (simplified to within 0.2% of the curve) and emits the time it takes to settle as `--ui-duration-spring-*`. Always pair a spring easing with its own duration. A `linear()` spring can't carry velocity through an interruption the way a JS spring does; use a JS spring (Motion) for drags and gestures.
+
+**Presets** `--ui-motion-{name}`: each is `<duration> <easing>`, ready for a transition, plus `-duration` and `-ease` longhands, `-exit` / `-exit-duration` where it has an exit phase, and `-stagger` where items enter in sequence.
+
+| Preset | Easing | Enter (ms) | Exit (ms) | Stagger (ms) | For |
+| --- | --- | --- | --- | --- | --- |
+| `hover` | standard | 150 | | | Hover tints, link underlines, colour changes, focus rims |
+| `press` | out | 150 | | | Press feedback, thumbs and beads scaling |
+| `toggle` | out | 200 | | | Switches, checkboxes, radios |
+| `tooltip` | out | 150 | 100 | | Tooltips, hover cards |
+| `popover` | out | 200 | 150 | | Dropdowns, selects, comboboxes, popovers |
+| `dialog` | out | 250 | 150 | | Modals and their backdrop |
+| `drawer` | drawer | 500 | 350 | 30 | Off-canvas menus and sheets |
+| `expand` | out | 250 | | | Accordions, disclosures, sidebar collapse |
+| `move` | in-out | 250 | | | Indicators and elements travelling on screen |
+| `reveal` | out | 350 | | 50 | Content entering the page |
+| `morph` | spring-snappy | 490 (settle) | | | Shape and layout morphs |
+| `spin` | linear | 700 loop | | | Spinners |
+| `pulse` | out | 2000 loop | | | Live status dots |
+| `shimmer` | in-out | 1400 loop | | | Indeterminate progress, skeletons |
+
+```css
+.thing {
+  transition: opacity var(--ui-motion-popover), scale var(--ui-motion-popover);
+}
+
+.thing[data-ending-style] {
+  transition-duration: var(--ui-motion-popover-exit-duration);
+}
+
+.list-item {
+  transition-delay: calc(var(--index) * var(--ui-motion-reveal-stagger));
+}
+```
+
+A component that wants a knob of its own maps it onto a preset (`--ui-accordion-duration: var(--ui-motion-expand-duration)`), like its other knobs. Reduced motion is handled once, in `base/reset.css`. Add or retune a preset in `tokens.config.mjs` and run `pnpm tokens`. The playground's Foundations page shows every easing (a curve graph with a dot riding it, and a ball on a rail) and every preset at its real timing.
+
 ## Semantic (`semantic.css`)
 
 Components consume these colour tokens, never palette stops.
@@ -226,4 +290,4 @@ Dark values no longer follow BoardUI; they are generated (see above).
 - **Required (3:1):** focus ring on surface.
 - **Advisory (reported, not failing):** subtle/placeholder text (light 2.59, dark 3.40) and `border-strong` (≈1.5) on surface. Both are BoardUI choices for de-emphasised text and decorative borders. Don't use them for anything that must be read or perceived.
 
-Motion, shadow and z-index primitives may be used directly by components. For type, spacing and radius prefer the roles above; raw steps are fine for component-specific sizing (e.g. a button's height).
+Shadow and z-index primitives may be used directly by components; for motion use the presets (see Motion). For type, spacing and radius prefer the roles above; raw steps are fine for component-specific sizing (e.g. a button's height).

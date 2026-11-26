@@ -4,7 +4,7 @@
 
 | Layer | Location | Depends on | Purpose |
 | --- | --- | --- | --- |
-| Primitive tokens | `src/css/tokens/primitives.css` | none | Raw scales: colour, space, radius, type, motion, elevation, z-index |
+| Primitive tokens | `src/css/tokens/primitives.css` (+ generated `palette.css`, `scales.css`, `motion.css`) | none | Raw scales: colour, space, radius, type, motion (durations, easings, presets), elevation, z-index |
 | Semantic tokens | `src/css/tokens/semantic.css` | primitives | Meaningful names and theming |
 | Base | `src/css/base/reset.css` | semantic | Reset and document defaults |
 | Components | `src/components/Ui*.vue` | `@ui-sdk/vue/*` | Wrap UI SDK components and add styling hooks. No styles |

@@ -4,11 +4,11 @@ Personal reference UI kit. The core is a set of **vanilla CSS tokens** plus head
 
 ```
 src/
-  tokens/tokens.json   generated token data (palette, type, space, radius)
+  tokens/tokens.json   generated token data (palette, type, space, radius, motion)
   fonts/geist/         self-hosted Geist Sans, Serif, Mono (OFL)
   css/
     index.css          entry: layer order + imports
-    tokens/            palette.css + scales.css (generated), primitives.css, semantic.css
+    tokens/            palette.css + scales.css + motion.css (generated), primitives.css, semantic.css
     base/              reset.css, typography.css (generated .ui-text-{style}-{weight})
     components/        one .css file per component
   components/          Ui*.vue: wrappers over UI SDK components, unstyled
@@ -25,7 +25,7 @@ pnpm install
 pnpm dev        # playground
 pnpm typecheck
 pnpm build      # smoke-test build of the playground
-pnpm tokens     # regenerate palette, type, space and radius from scripts/tokens.config.mjs
+pnpm tokens     # regenerate palette, type, space, radius and motion from scripts/tokens.config.mjs
 pnpm fonts      # copy Geist Sans/Serif/Mono from the geist package into src/fonts
 pnpm check:contrast  # WCAG check of colour pairs in both themes
 ```
@@ -43,6 +43,6 @@ pnpm add github:DylanDuff/uikit
 ## Documentation
 
 - [Architecture](docs/architecture.md): layers, wrapping UI SDK components, cascade layers, theming, adding a component
-- [Tokens](docs/tokens.md): token reference
+- [Tokens](docs/tokens.md): token reference (colour, type, spacing, radius, [motion](docs/tokens.md#motion))
 - [Playground](docs/playground.md): canvas controls and adding sections
 - Components: [Accordion](docs/components/accordion.md), [Avatar and avatar stack](docs/components/avatar.md), [App shell](docs/components/app-shell.md), [Browser frame](docs/components/browser-frame.md), [Button](docs/components/button.md), [Checkbox](docs/components/checkbox.md), [Command and command palette](docs/components/command.md), [Chip and status dot](docs/components/chip.md), [Code block](docs/components/code-block.md), [Colour picker](docs/components/color-picker.md), [Icon](docs/components/icon.md), [Inkwell](docs/components/inkwell.md), [Input](docs/components/input.md), [Link](docs/components/link.md), [Number input](docs/components/number-input.md), [Off-canvas menu](docs/components/off-canvas.md), [OTP input](docs/components/otp-input.md), [Progress and meter](docs/components/progress.md), [Radio group](docs/components/radio.md), [Segmented control and tabs](docs/components/segments.md), [Sidebar](docs/components/sidebar.md), [Site header](docs/components/site-header.md), [Select](docs/components/select.md), [Combobox, Popover and the shared popup layer](docs/components/popups.md), [Slider](docs/components/slider.md), [Slider input](docs/components/slider-input.md), [Switch](docs/components/switch.md), [Table](docs/components/table.md), [Textarea](docs/components/textarea.md), [Token input](docs/components/token-input.md)
