@@ -1,30 +1,36 @@
 <script setup lang="ts">
-import { readonly, ref, provide } from "vue"
+import { provide, reactive, readonly } from "vue"
 import OptionSelect from "../OptionSelect.vue"
-import { sectionStateKey } from "./sectionState"
+import { sectionControlsKey, type SectionControls } from "./sectionState"
 
 /*
  * A Figma-style section: a framed group placed at fixed world coordinates.
- * With `states`, its header offers a picker that puts every component in
- * the section into that state (read via useSectionState()).
+ * Each entry in `controls` becomes a dropdown in the header; content reads
+ * the current values with useSectionControl(name) (useSectionState() for
+ * the component preview `state`).
  */
-const props = defineProps<{ title: string; x: number; y: number; states?: readonly string[] }>()
+const props = defineProps<{ title: string; x: number; y: number; controls?: SectionControls }>()
 
-const state = ref(props.states?.[0] ?? "default")
-provide(sectionStateKey, readonly(state))
+const values = reactive(
+  Object.fromEntries(Object.entries(props.controls ?? {}).map(([name, options]) => [name, options[0]]))
+)
+provide(sectionControlsKey, readonly(values))
 </script>
 
 <template>
   <section class="canvas-section" :style="{ left: `${x}px`, top: `${y}px` }" :aria-label="title">
     <header class="canvas-section-header">
       <h2 class="canvas-section-title">{{ title }}</h2>
-      <OptionSelect
-        v-if="states && states.length > 1"
-        v-model="state"
-        class="canvas-no-pan"
-        :options="states"
-        :label="`${title} state`"
-      />
+      <div v-if="controls" class="canvas-section-controls canvas-no-pan">
+        <template v-for="(options, name) in controls" :key="name">
+          <OptionSelect
+            v-if="options.length > 1"
+            v-model="values[name]"
+            :options="options"
+            :label="`${title} ${name}`"
+          />
+        </template>
+      </div>
     </header>
     <div class="canvas-section-body canvas-no-pan">
       <slot />

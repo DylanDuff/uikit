@@ -58,6 +58,11 @@
   transform-origin: bottom left;
 }
 
+.canvas-section-controls {
+  display: flex;
+  gap: var(--ui-gap-xs);
+}
+
 .canvas-section-title {
   font-size: var(--ui-font-size-body-2);
   font-weight: var(--ui-weight-medium);

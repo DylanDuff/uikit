@@ -1,4 +1,5 @@
 import type { Component } from "vue"
+import type { SectionControls } from "./canvas/sectionState"
 import tokens from "@uikit/tokens/tokens.json"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { sliderMeta } from "@uikit/components/slider.meta"
@@ -22,8 +23,8 @@ export interface CanvasSectionEntry {
   x: number
   y: number
   component: Component
-  /** Preview states offered in the section header (usually a meta's state keys). */
-  states?: readonly string[]
+  /** Header dropdowns: `state` for component previews (a meta's state keys), or any named axis. */
+  controls?: SectionControls
 }
 
 export const sections: CanvasSectionEntry[] = [
@@ -34,7 +35,7 @@ export const sections: CanvasSectionEntry[] = [
     x: 0,
     y: 864,
     component: TypographySection,
-    states: Object.keys(tokens.typography.weights),
+    controls: { weight: Object.keys(tokens.typography.weights), font: Object.keys(tokens.typography.fonts) },
   },
   { id: "spacing", title: "Spacing", x: 1560, y: 696, component: SpacingSection },
   { id: "radius", title: "Radius", x: 1560, y: 300, component: RadiusSection },
@@ -44,7 +45,7 @@ export const sections: CanvasSectionEntry[] = [
     x: 936,
     y: 0,
     component: ButtonSection,
-    states: Object.keys(buttonMeta.states),
+    controls: { state: Object.keys(buttonMeta.states) },
   },
   {
     id: "slider",
@@ -52,7 +53,7 @@ export const sections: CanvasSectionEntry[] = [
     x: 936,
     y: 336,
     component: SliderSection,
-    states: Object.keys(sliderMeta.states),
+    controls: { state: Object.keys(sliderMeta.states) },
   },
   {
     id: "switch",
@@ -60,6 +61,6 @@ export const sections: CanvasSectionEntry[] = [
     x: 1560,
     y: 0,
     component: SwitchSection,
-    states: Object.keys(switchMeta.states),
+    controls: { state: Object.keys(switchMeta.states) },
   },
 ]

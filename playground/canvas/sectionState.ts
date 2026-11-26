@@ -1,12 +1,19 @@
-import { computed, inject, type InjectionKey, type Ref } from "vue"
+import { computed, inject, type InjectionKey } from "vue"
 
-/** The preview state a canvas section has selected for its components. */
-export const sectionStateKey: InjectionKey<Readonly<Ref<string>>> = Symbol("section-state")
+/** Named dropdown controls a section offers, e.g. { state: [...] } or { weight: [...], font: [...] }. */
+export type SectionControls = Readonly<Record<string, readonly string[]>>
 
-/** Selected state of the enclosing section, or "default" outside one. */
-export function useSectionState(): Readonly<Ref<string>> {
-  return inject(
-    sectionStateKey,
-    computed(() => "default")
-  )
+/** Current value of each of a section's controls. */
+export const sectionControlsKey: InjectionKey<Readonly<Record<string, string>>> = Symbol("section-controls")
+
+/**
+ * Current value of one of the enclosing section's controls (reactive).
+ * Falls back to `fallback` outside a section or when the control is absent.
+ */
+export function useSectionControl(name: string, fallback = "default") {
+  const values = inject(sectionControlsKey, {})
+  return computed(() => values[name] ?? fallback)
 }
+
+/** The component preview state picked in the section header. */
+export const useSectionState = () => useSectionControl("state")
