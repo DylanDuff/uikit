@@ -126,13 +126,6 @@
   padding-inline: var(--ui-space-1);
 }
 
-/* Square icon-only buttons (playground only). */
-.ui-button.playground-icon-button {
-  --ui-button-padding: 0;
-  inline-size: var(--ui-button-height);
-}
-
-
 .canvas-toolbar-percent {
   min-width: 3.5ch;
   font-variant-numeric: tabular-nums;

@@ -3,7 +3,6 @@ import { ref, type PropType } from "vue"
 import UiBrowserFrame from "@uikit/components/UiBrowserFrame.vue"
 import UiButton from "@uikit/components/UiButton.vue"
 import UiChip from "@uikit/components/UiChip.vue"
-import UiIcon from "@uikit/components/UiIcon.vue"
 import UiOffCanvas from "@uikit/components/UiOffCanvas.vue"
 import UiSiteHeader from "@uikit/components/UiSiteHeader.vue"
 import type { NavLink } from "@uikit/components/navigation"
@@ -90,10 +89,7 @@ const features = [
         <h1 class="sample-site-title ui-text-display-2-semibold">Ship the product your customers asked for</h1>
         <p class="sample-site-lede">Acme brings planning, building and measuring into one calm place, so your team can focus on the work.</p>
         <div class="sample-site-actions">
-          <UiButton ref="heroCta" size="lg">
-            Start Building
-            <UiIcon name="arrow-right" />
-          </UiButton>
+          <UiButton ref="heroCta" size="lg" icon-end="arrow-right">Start Building</UiButton>
           <UiButton variant="secondary" size="lg">Book a Demo</UiButton>
         </div>
         <p v-if="cta === 'absorb'" class="sample-site-hint">Scroll the page: the CTA moves into the header.</p>
