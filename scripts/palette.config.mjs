@@ -1,0 +1,107 @@
+/*
+ * Palette source of truth. Edit here, then run `pnpm palette` to regenerate
+ * src/css/tokens/palette.css and src/tokens/palette.json.
+ *
+ * Stops have the same job in both themes (see docs/tokens.md):
+ *   50 page bg · 100 muted surface · 200 tertiary surface/border ·
+ *   300 strong border · 400 subtle text · 500 muted text/focus ·
+ *   600 solid fill · 700 solid hover · 800 status text · 900/950 text
+ * Light values are Tailwind v4's OKLCH palette (MIT). Dark values are
+ * generated: lightness from darkLightness, chroma = the hue's peak light
+ * chroma × darkChroma, hue from the same light stop, clamped to sRGB.
+ */
+
+export const stops = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"]
+
+/** Dark-theme lightness per stop (0..1). 50 = #121212 page background. */
+export const darkLightness = {
+  50: 0.182, 100: 0.225, 200: 0.27, 300: 0.33, 400: 0.52, 500: 0.7,
+  600: 0.72, 700: 0.78, 800: 0.86, 900: 0.92, 950: 0.97,
+}
+
+/** Dark-theme chroma per stop, as a share of the hue's peak light chroma. */
+export const darkChroma = {
+  50: 0.1, 100: 0.15, 200: 0.22, 300: 0.32, 400: 0.6, 500: 0.8,
+  600: 0.9, 700: 0.82, 800: 0.6, 900: 0.35, 950: 0.12,
+}
+
+/**
+ * Neutral scale. Hue comes from --ui-tint at runtime; chroma is
+ * --ui-tint-chroma × weight. Light weights are modelled on Anthropic's warm
+ * greys (strongest in the light greys); dark weights keep dark surfaces
+ * nearly grey and give text a light touch.
+ */
+export const neutral = {
+  50: { lightness: 0.985, lightWeight: 0.4 },
+  100: { lightness: 0.97, lightWeight: 0.7 },
+  200: { lightness: 0.922, lightWeight: 1 },
+  300: { lightness: 0.87, lightWeight: 1 },
+  400: { lightness: 0.708, lightWeight: 0.95 },
+  500: { lightness: 0.54, lightWeight: 0.75 }, // Tailwind 55.6%; darkened so muted text stays AA on warm off-whites
+  600: { lightness: 0.439, lightWeight: 0.5 },
+  700: { lightness: 0.371, lightWeight: 0.38 },
+  800: { lightness: 0.269, lightWeight: 0.27 },
+  900: { lightness: 0.205, lightWeight: 0.19 },
+  950: { lightness: 0.145, lightWeight: 0.15 },
+}
+
+export const neutralDarkWeight = {
+  50: 0.2, 100: 0.25, 200: 0.3, 300: 0.35, 400: 0.45, 500: 0.5,
+  600: 0.5, 700: 0.45, 800: 0.4, 900: 0.3, 950: 0.2,
+}
+
+/** Chromatic hues: Tailwind light values per stop. */
+export const hues = {
+  blue: {
+    50: "oklch(97% 0.014 254.604)",
+    100: "oklch(93.2% 0.032 255.585)",
+    200: "oklch(88.2% 0.059 254.128)",
+    300: "oklch(80.9% 0.105 251.813)",
+    400: "oklch(70.7% 0.165 254.624)",
+    500: "oklch(62.3% 0.214 259.815)",
+    600: "oklch(54.6% 0.245 262.881)",
+    700: "oklch(48.8% 0.243 264.376)",
+    800: "oklch(42.4% 0.199 265.638)",
+    900: "oklch(37.9% 0.146 265.522)",
+    950: "oklch(28.2% 0.091 267.935)",
+  },
+  red: {
+    50: "oklch(97.1% 0.013 17.38)",
+    100: "oklch(93.6% 0.032 17.717)",
+    200: "oklch(88.5% 0.062 18.334)",
+    300: "oklch(80.8% 0.114 19.571)",
+    400: "oklch(70.4% 0.191 22.216)",
+    500: "oklch(63.7% 0.237 25.331)",
+    600: "oklch(57.7% 0.245 27.325)",
+    700: "oklch(50.5% 0.213 27.518)",
+    800: "oklch(44.4% 0.177 26.899)",
+    900: "oklch(39.6% 0.141 25.723)",
+    950: "oklch(25.8% 0.092 26.042)",
+  },
+  lime: {
+    50: "oklch(98.6% 0.031 120.757)",
+    100: "oklch(96.7% 0.067 122.328)",
+    200: "oklch(93.8% 0.127 124.321)",
+    300: "oklch(89.7% 0.196 126.665)",
+    400: "oklch(84.1% 0.238 128.85)",
+    500: "oklch(76.8% 0.233 130.85)",
+    600: "oklch(64.8% 0.2 131.684)",
+    700: "oklch(53.2% 0.157 131.589)",
+    800: "oklch(45.3% 0.124 130.933)",
+    900: "oklch(40.5% 0.101 131.063)",
+    950: "oklch(27.4% 0.072 132.109)",
+  },
+  yellow: {
+    50: "oklch(98.7% 0.026 102.212)",
+    100: "oklch(97.3% 0.071 103.193)",
+    200: "oklch(94.5% 0.129 101.54)",
+    300: "oklch(90.5% 0.182 98.111)",
+    400: "oklch(85.2% 0.199 91.936)",
+    500: "oklch(79.5% 0.184 86.047)",
+    600: "oklch(68.1% 0.162 75.834)",
+    700: "oklch(55.4% 0.135 66.442)",
+    800: "oklch(47.6% 0.114 61.907)",
+    900: "oklch(42.1% 0.095 57.708)",
+    950: "oklch(28.6% 0.066 53.813)",
+  },
+}

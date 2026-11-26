@@ -8,14 +8,17 @@
     "./css": "./src/css/index.css",
     "./css/*": "./src/css/*",
     "./behaviours/*": "./src/behaviours/*",
-    "./components/*": "./src/components/*"
+    "./components/*": "./src/components/*",
+    "./tokens/palette.json": "./src/tokens/palette.json"
   },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc",
     "lint": "oxlint",
-    "format": "oxfmt"
+    "format": "oxfmt",
+    "palette": "node scripts/generate-palette.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "packageManager": "pnpm@10.33.0",
   "dependencies": {
