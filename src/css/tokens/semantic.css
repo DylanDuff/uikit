@@ -24,8 +24,9 @@
 
 :root {
   /* Surfaces */
-  --ui-surface: light-dark(var(--ui-white), var(--ui-neutral-925)); /* background/full */
-  --ui-surface-raised: light-dark(var(--ui-white), var(--ui-neutral-800)); /* background/primary/default */
+  /* Light surfaces use the tintable base white (see --ui-base). */
+  --ui-surface: light-dark(var(--ui-base), var(--ui-neutral-925)); /* background/full */
+  --ui-surface-raised: light-dark(var(--ui-base), var(--ui-neutral-800)); /* background/primary/default */
   --ui-surface-muted: light-dark(var(--ui-neutral-100), var(--ui-neutral-900)); /* background/secondary/default */
   --ui-surface-tertiary: light-dark(var(--ui-neutral-200), var(--ui-neutral-800)); /* background/tertiary/default */
   --ui-surface-hover: light-dark(
