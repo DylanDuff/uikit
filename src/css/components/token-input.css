@@ -67,7 +67,7 @@
   vertical-align: bottom;
   white-space: nowrap;
   user-select: none;
-  transition: box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+  transition: box-shadow var(--ui-motion-hover);
 }
 
 .ui-token .ui-icon {

@@ -80,7 +80,7 @@
   position: fixed;
   inset: 0;
   background: color-mix(in oklab, var(--ui-black) 24%, transparent);
-  transition: opacity var(--ui-duration-normal) var(--ui-ease-out);
+  transition: opacity var(--ui-motion-dialog);
 }
 
 .ui-dialog-backdrop:is([data-starting-style], [data-ending-style]) {
@@ -98,13 +98,18 @@
   border: 0;
   background: none;
   transition:
-    opacity var(--ui-duration-normal) var(--ui-ease-out),
-    scale var(--ui-duration-normal) var(--ui-ease-out);
+    opacity var(--ui-motion-dialog),
+    scale var(--ui-motion-dialog);
 }
 
 .ui-command-dialog:is([data-starting-style], [data-ending-style]) {
   opacity: 0;
   scale: 0.97;
+}
+
+.ui-dialog-backdrop[data-ending-style],
+.ui-command-dialog[data-ending-style] {
+  transition-duration: var(--ui-motion-dialog-exit-duration);
 }
 
 .ui-command-dialog .ui-command {

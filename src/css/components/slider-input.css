@@ -42,8 +42,8 @@
   clip-path: inset(0 calc((1 - var(--ui-slider-input-ratio, 0)) * 100%) 0 0);
   pointer-events: none;
   transition:
-    background-color var(--ui-duration-fast) var(--ui-ease-out),
-    border-color var(--ui-duration-fast) var(--ui-ease-out);
+    background-color var(--ui-motion-hover),
+    border-color var(--ui-motion-hover);
 }
 
 .ui-slider-input-fill:dir(rtl) {

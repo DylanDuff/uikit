@@ -26,8 +26,8 @@
   border-radius: var(--ui-radius-xs);
   cursor: pointer;
   transition:
-    color var(--ui-duration-fast) var(--ui-ease-out),
-    text-decoration-color var(--ui-duration-fast) var(--ui-ease-out);
+    color var(--ui-motion-hover),
+    text-decoration-color var(--ui-motion-hover);
 }
 
 @media (hover: hover) {

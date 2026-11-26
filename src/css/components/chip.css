@@ -148,7 +148,7 @@
   border-radius: inherit;
   background: var(--ui-badge-solid);
   opacity: 0;
-  animation: ui-status-dot-pulse 2s var(--ui-ease-out) infinite;
+  animation: ui-status-dot-pulse var(--ui-motion-pulse) infinite;
 }
 
 @keyframes ui-status-dot-pulse {

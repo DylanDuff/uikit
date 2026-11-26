@@ -34,13 +34,18 @@
   box-shadow: var(--ui-popup-shadow);
   transform-origin: var(--transform-origin);
   transition:
-    opacity var(--ui-duration-fast) var(--ui-ease-out),
-    scale var(--ui-duration-fast) var(--ui-ease-out);
+    opacity var(--ui-motion-popover),
+    scale var(--ui-motion-popover);
 }
 
 .ui-popup:is([data-starting-style], [data-ending-style]) {
   opacity: 0;
   scale: 0.97;
+}
+
+/* Exits are quicker than entrances: the user has already moved on. */
+.ui-popup[data-ending-style] {
+  transition-duration: var(--ui-motion-popover-exit-duration);
 }
 
 .ui-popup[data-size="sm"] {

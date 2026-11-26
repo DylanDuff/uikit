@@ -37,9 +37,9 @@
     var(--ui-choice-ring);
   cursor: pointer;
   transition:
-    background-color var(--ui-duration-fast) var(--ui-ease-out),
-    border-color var(--ui-duration-fast) var(--ui-ease-out),
-    box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+    background-color var(--ui-motion-toggle),
+    border-color var(--ui-motion-toggle),
+    box-shadow var(--ui-motion-toggle);
 }
 
 .ui-checkbox {
@@ -93,8 +93,8 @@
   display: grid;
   place-items: center;
   transition:
-    scale var(--ui-duration-fast) var(--ui-ease-out),
-    opacity var(--ui-duration-fast) var(--ui-ease-out);
+    scale var(--ui-motion-toggle),
+    opacity var(--ui-motion-toggle);
 }
 
 .ui-choice-indicator:is([data-starting-style], [data-ending-style]) {

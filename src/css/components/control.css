@@ -37,9 +37,9 @@
   box-shadow: var(--ui-control-shadow), var(--ui-control-ring);
   outline: none;
   transition:
-    background-color var(--ui-duration-fast) var(--ui-ease-out),
-    border-color var(--ui-duration-fast) var(--ui-ease-out),
-    box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+    background-color var(--ui-motion-hover),
+    border-color var(--ui-motion-hover),
+    box-shadow var(--ui-motion-hover);
 }
 
 .ui-select-trigger[data-placeholder] .ui-select-value {
@@ -157,7 +157,7 @@
   color: var(--ui-border);
   cursor: ns-resize;
   touch-action: none;
-  transition: color var(--ui-duration-fast) var(--ui-ease-out);
+  transition: color var(--ui-motion-hover);
 }
 
 .ui-textarea-grip .ui-icon {
@@ -194,7 +194,7 @@
 
 .ui-select-chevron {
   color: var(--ui-text-muted);
-  transition: rotate var(--ui-duration-fast) var(--ui-ease-out);
+  transition: rotate var(--ui-motion-popover);
 }
 
 .ui-select-trigger[data-open] .ui-select-chevron {
@@ -245,7 +245,7 @@
   background: none;
   color: var(--ui-text-muted);
   cursor: pointer;
-  transition: background-color var(--ui-duration-fast) var(--ui-ease-out);
+  transition: background-color var(--ui-motion-hover);
 }
 
 @media (hover: hover) {
@@ -301,7 +301,7 @@
 /* Combobox: input + chevron. */
 
 .ui-combobox-trigger .ui-icon {
-  transition: rotate var(--ui-duration-fast) var(--ui-ease-out);
+  transition: rotate var(--ui-motion-popover);
 }
 
 .ui-combobox-trigger[data-open] .ui-icon {

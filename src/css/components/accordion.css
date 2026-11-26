@@ -17,7 +17,7 @@
   --ui-accordion-line-height: var(--ui-line-height-headline);
   --ui-accordion-row-padding: var(--ui-space-4);
   --ui-accordion-inset: 0px;
-  --ui-accordion-duration: 300ms;
+  --ui-accordion-duration: var(--ui-motion-expand-duration);
 
   display: grid;
   inline-size: 100%;
@@ -90,8 +90,8 @@
   flex-shrink: 0;
   color: var(--ui-text-subtle);
   transition:
-    rotate var(--ui-accordion-duration) var(--ui-ease-out),
-    color var(--ui-accordion-duration) var(--ui-ease-out);
+    rotate var(--ui-accordion-duration) var(--ui-motion-expand-ease),
+    color var(--ui-accordion-duration) var(--ui-motion-expand-ease);
 }
 
 @media (hover: hover) {
@@ -113,7 +113,7 @@
 .ui-accordion-panel {
   block-size: var(--accordion-panel-height);
   overflow: clip;
-  transition: block-size var(--ui-accordion-duration) var(--ui-ease-out);
+  transition: block-size var(--ui-accordion-duration) var(--ui-motion-expand-ease);
 }
 
 .ui-accordion-panel:is([data-starting-style], [data-ending-style]) {
@@ -124,9 +124,9 @@
   padding: 0 var(--ui-accordion-inset) var(--ui-accordion-row-padding);
   color: var(--ui-text-muted);
   transition:
-    opacity var(--ui-accordion-duration) var(--ui-ease-out),
-    translate var(--ui-accordion-duration) var(--ui-ease-out),
-    filter var(--ui-accordion-duration) var(--ui-ease-out);
+    opacity var(--ui-accordion-duration) var(--ui-motion-expand-ease),
+    translate var(--ui-accordion-duration) var(--ui-motion-expand-ease),
+    filter var(--ui-accordion-duration) var(--ui-motion-expand-ease);
 }
 
 /* Settings-style rows: the body lines up with the title, past the icon. */
@@ -157,8 +157,8 @@
 .ui-accordion[data-variant="contained"] .ui-accordion-item {
   border-radius: calc(var(--ui-radius-card) - var(--ui-space-1));
   transition:
-    background-color var(--ui-accordion-duration) var(--ui-ease-out),
-    box-shadow var(--ui-accordion-duration) var(--ui-ease-out);
+    background-color var(--ui-accordion-duration) var(--ui-motion-expand-ease),
+    box-shadow var(--ui-accordion-duration) var(--ui-motion-expand-ease);
 }
 
 .ui-accordion[data-variant="contained"] .ui-accordion-item[data-open] {

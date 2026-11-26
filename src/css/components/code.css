@@ -53,7 +53,7 @@
   background: none;
   color: var(--ui-text-muted);
   cursor: pointer;
-  transition: background-color var(--ui-duration-fast) var(--ui-ease-out);
+  transition: background-color var(--ui-motion-hover);
 }
 
 @media (hover: hover) {
