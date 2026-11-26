@@ -1,26 +1,19 @@
 <script setup lang="ts">
+import palette from "@uikit/tokens/palette.json"
 import TintControls from "../TintControls.vue"
 
 /*
- * Primitive colour scales as shade ramps. Keep in step with the colour
- * scales in src/css/tokens/primitives.css.
+ * Colour scales as shade ramps, read from the generated palette.json, so
+ * new hues or stops appear automatically. Chips use the live CSS tokens, so
+ * they show the dark scales in dark mode and follow the neutral tint.
  */
-const stops = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"]
+const ramps = ["neutral", "accent", ...Object.keys(palette.hues)].map((name) => ({ name, stops: palette.stops }))
 
 // Pure ends (never tinted) around the tintable page white.
 const baseShades = [
   { label: "white", token: "--ui-neutral-0" },
   { label: "base", token: "--ui-base" },
   { label: "black", token: "--ui-neutral-1000" },
-]
-
-const ramps = [
-  { name: "neutral", stops: [...stops.slice(0, 10), "925", "950"] },
-  { name: "accent", stops },
-  { name: "blue", stops },
-  { name: "red", stops },
-  { name: "lime", stops },
-  { name: "yellow", stops },
 ]
 </script>
 
@@ -39,12 +32,7 @@ const ramps = [
     <div v-for="ramp in ramps" :key="ramp.name" class="palette-ramp">
       <code class="palette-name">{{ ramp.name }}</code>
       <div class="palette-shades">
-        <div
-          v-for="stop in ramp.stops"
-          :key="stop"
-          class="palette-shade"
-          :title="`--ui-${ramp.name}-${stop}`"
-        >
+        <div v-for="stop in ramp.stops" :key="stop" class="palette-shade" :title="`--ui-${ramp.name}-${stop}`">
           <span class="palette-chip" :style="{ background: `var(--ui-${ramp.name}-${stop})` }" />
           <code>{{ stop }}</code>
         </div>
