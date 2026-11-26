@@ -129,21 +129,40 @@ export const hues = {
 }
 
 /* ── Typography ───────────────────────────────────────────────────────
- * Modular scale: size(step) = baseSize × ratio^step, rounded to whole px.
- * Change `ratio` (or `baseSize`) to re-tune every size at once.
- * Line height = size × a multiplier that tightens from `leading.smallest`
- * to `leading.largest` across the scale, snapped to the `grid`.
- * Tracking = `trackingPerStep` em per step away from md (open small text,
- * tight display text).
+ * Thirteen type styles (BoardUI's families), each a composite of size,
+ * line height and tracking, generated in four weights.
+ *
+ * Sizes are a modular scale: size = baseSize × ratio^step, rounded to whole
+ * px. Each style sits on a step; small styles use half steps and displays
+ * quarter steps, because small text needs finer gaps than large text.
+ * Change `ratio` or `baseSize` to re-tune every style at once.
+ *
+ * Line height = size × a multiplier that loosens from `leading.largest`
+ * (top step) to `leading.smallest` (bottom step), snapped to `grid` px.
+ * Tracking opens below the base step and tightens above it, in em per step.
  */
 export const typography = {
-  baseSize: 16,
+  baseSize: 14,
   ratio: 1.2,
-  steps: { xs: -2, sm: -1, md: 0, lg: 1, xl: 2, "2xl": 3, "3xl": 4, "4xl": 5 },
-  grid: 4,
-  leading: { smallest: 1.5, largest: 1.15 },
-  trackingPerStep: -0.006,
-  families: {
+  grid: 2,
+  leading: { smallest: 1.45, largest: 1.25 },
+  tracking: { belowPerStep: -0.012, abovePerStep: -0.004 },
+  styles: [
+    { name: "large-title", step: 8.25, purpose: "Hero numerals and marketing-scale headings" },
+    { name: "display-1", step: 7.5, purpose: "Full-page hero headings" },
+    { name: "display-2", step: 6.75, purpose: "Large section heroes" },
+    { name: "display-3", step: 5.75, purpose: "Prominent stats and page heroes" },
+    { name: "display-4", step: 4.5, purpose: "Page titles; the largest style inside an app shell" },
+    { name: "title-1", step: 3, purpose: "Card headline figures" },
+    { name: "title-2", step: 2, purpose: "Section headings inside pages and panels" },
+    { name: "title-3", step: 1.5, purpose: "Sub-section headings" },
+    { name: "headline", step: 0.75, purpose: "Emphasised body copy and lead paragraphs" },
+    { name: "body", step: 0, purpose: "Default UI text: labels, table cells, navigation" },
+    { name: "body-2", step: -0.5, purpose: "Dense contexts: compact tables, secondary descriptions" },
+    { name: "caption-1", step: -1, purpose: "Axis labels, unit suffixes, timestamps" },
+    { name: "caption-2", step: -1.5, purpose: "The smallest legible annotations: badges, fine print" },
+  ],
+  fonts: {
     sans: ['"Geist"', "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
     mono: ['"Geist Mono"', "ui-monospace", '"SF Mono"', "Menlo", "monospace"],
   },

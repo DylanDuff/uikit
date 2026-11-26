@@ -8,27 +8,28 @@ const rootPx = 16
 const rem = (px) => `${Number((px / rootPx).toFixed(4))}rem`
 const measure = (px) => ({ px, rem: rem(px) })
 
-/** { xs: { size, lineHeight, tracking }, … } in scale order. */
-export function buildTypeSteps() {
-  const { baseSize, ratio, steps, grid, leading, trackingPerStep } = typography
-  const ordered = Object.entries(steps).sort(([, a], [, b]) => a - b)
-  const first = ordered[0][1]
-  const last = ordered.at(-1)[1]
+/** { "large-title": { step, purpose, size, lineHeight, tracking }, … } largest first. */
+export function buildTypeStyles() {
+  const { baseSize, ratio, grid, leading, tracking, styles } = typography
+  const stepValues = styles.map((style) => style.step)
+  const lowest = Math.min(...stepValues)
+  const highest = Math.max(...stepValues)
   return Object.fromEntries(
-    ordered.map(([name, step]) => {
+    styles.map(({ name, step, purpose }) => {
       const size = Math.round(baseSize * ratio ** step)
-      // Leading multiplier tightens linearly from the smallest to the largest step.
-      const progress = (step - first) / (last - first)
+      // Leading loosens linearly from the top step to the bottom step.
+      const progress = (step - lowest) / (highest - lowest)
       const multiplier = leading.smallest + (leading.largest - leading.smallest) * progress
       const lineHeight = Math.max(grid, Math.round((size * multiplier) / grid) * grid)
-      const tracking = Number((trackingPerStep * step).toFixed(3))
-      return [name, { step, size: measure(size), lineHeight: measure(lineHeight), tracking: `${tracking}em` }]
+      const perStep = step < 0 ? tracking.belowPerStep : tracking.abovePerStep
+      const em = Number((perStep * step).toFixed(3)) || 0
+      return [name, { step, purpose, size: measure(size), lineHeight: measure(lineHeight), tracking: `${em}em` }]
     })
   )
 }
 
 export function buildTypography() {
-  return { families: typography.families, weights: typography.weights, steps: buildTypeSteps() }
+  return { fonts: typography.fonts, weights: typography.weights, styles: buildTypeStyles() }
 }
 
 /** { px: …, 0: …, 1: …, … } */

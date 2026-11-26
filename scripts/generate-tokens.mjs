@@ -2,6 +2,7 @@
  * Generates the token files from scripts/tokens.config.mjs. Run `pnpm tokens`.
  *   src/css/tokens/palette.css  colour stops as light-dark() pairs
  *   src/css/tokens/scales.css   typography, spacing and radius scales
+ *   src/css/base/typography.css .ui-text-{style}-{weight} classes
  *   src/tokens/tokens.json      everything above as data (the raw-data API)
  */
 import { mkdirSync, writeFileSync } from "node:fs"
@@ -55,22 +56,33 @@ const typography = buildTypography()
 const space = buildSpace()
 const radius = buildRadius()
 
+const styles = Object.entries(typography.styles)
+const weights = Object.keys(typography.weights)
+const composite = (style, weight, font = "sans") =>
+  `var(--ui-weight-${weight}) var(--ui-font-size-${style}) / var(--ui-line-height-${style}) var(--ui-font-${font})`
+
 const scalesCss = [
   ...header([
-    "Typography (modular scale), spacing (4px grid) and radius. Components",
-    "should prefer the semantic roles in semantic.css (--ui-type-*,",
-    "--ui-gap-*, --ui-inset-*, --ui-radius-control …) over raw steps.",
+    "Typography (13 styles on a modular scale, each in 4 weights), spacing",
+    "(4px grid) and radius. Prefer the composites (--ui-type-{style}-{weight})",
+    "and the semantic roles in semantic.css over raw steps.",
   ]),
   ":root {",
   "  /* Typography */",
-  `  --ui-font-sans: ${typography.families.sans.join(", ")};`,
-  `  --ui-font-mono: ${typography.families.mono.join(", ")};`,
+  `  --ui-font-sans: ${typography.fonts.sans.join(", ")};`,
+  `  --ui-font-mono: ${typography.fonts.mono.join(", ")};`,
   ...Object.entries(typography.weights).map(([name, value]) => `  --ui-weight-${name}: ${value};`),
-  ...Object.entries(typography.steps).flatMap(([name, step]) => [
-    `  --ui-text-${name}: ${step.size.rem}; /* ${step.size.px}px */`,
-    `  --ui-leading-${name}: ${step.lineHeight.rem}; /* ${step.lineHeight.px}px */`,
-    `  --ui-tracking-${name}: ${step.tracking};`,
+  ...styles.flatMap(([name, style]) => [
+    "",
+    `  /* ${name}: ${style.purpose} */`,
+    `  --ui-font-size-${name}: ${style.size.rem}; /* ${style.size.px}px */`,
+    `  --ui-line-height-${name}: ${style.lineHeight.rem}; /* ${style.lineHeight.px}px */`,
+    `  --ui-tracking-${name}: ${style.tracking};`,
+    ...weights.map((weight) => `  --ui-type-${name}-${weight}: ${composite(name, weight)};`),
   ]),
+  "",
+  "  /* Code: body-2 metrics in the mono face. */",
+  `  --ui-type-code: ${composite("body-2", "regular", "mono")};`,
   "",
   "  /* Spacing */",
   ...Object.entries(space).map(([name, value]) => `  --ui-space-${name}: ${value.px === 0 ? "0" : value.rem}; /* ${value.px}px */`),
@@ -79,6 +91,35 @@ const scalesCss = [
   ...Object.entries(radius).map(([name, value]) => `  --ui-radius-${name}: ${value.px === 0 ? "0" : value.rem};`),
   "}",
   "",
+].join("\n")
+
+const typeClass = (selector, token, tracking) => [
+  `${selector} {`,
+  `  font: var(${token});`,
+  `  letter-spacing: var(${tracking});`,
+  "}",
+  "",
+]
+
+const typographyCss = [
+  ...header([
+    "One class per type style and weight: .ui-text-{style}-{weight} sets",
+    "size, line height, tracking and weight together. Colour stays separate",
+    "(e.g. .ui-text-body-medium with color: var(--ui-text-muted)).",
+  ]),
+  "",
+  "/* Defaults */",
+  "body {",
+  "  font: var(--ui-type-body-regular);",
+  "  letter-spacing: var(--ui-tracking-body);",
+  "  font-optical-sizing: auto;",
+  "}",
+  "",
+  ...typeClass("code,\nkbd,\nsamp,\npre", "--ui-type-code", "--ui-tracking-body-2"),
+  ...styles.flatMap(([name]) =>
+    weights.flatMap((weight) => typeClass(`.ui-text-${name}-${weight}`, `--ui-type-${name}-${weight}`, `--ui-tracking-${name}`))
+  ),
+  ...typeClass(".ui-text-code", "--ui-type-code", "--ui-tracking-body-2"),
 ].join("\n")
 
 /* ── JSON ────────────────────────────────────────────────────────────── */
@@ -117,6 +158,7 @@ const json = {
 const files = {
   "src/css/tokens/palette.css": paletteCss,
   "src/css/tokens/scales.css": scalesCss,
+  "src/css/base/typography.css": typographyCss,
   "src/tokens/tokens.json": `${JSON.stringify(json, null, 2)}\n`,
 }
 for (const [path, contents] of Object.entries(files)) {
