@@ -6,11 +6,12 @@ Personal reference UI kit. The core is a set of **vanilla CSS tokens** plus head
 src/
   css/
     index.css          entry: layer order + imports
-    tokens/            primitives.css, semantic.css
+    tokens/            palette.css (generated), primitives.css, semantic.css
     base/              reset.css
     components/        one .css file per component
   components/          Ui*.vue: wrappers over UI SDK components, unstyled
   behaviours/          custom definePrimitive() behaviours (only where UI SDK has none)
+scripts/               palette generator + contrast check (no deps)
 playground/            pan/zoom canvas previewing tokens and components
 docs/                  developer reference
 ```
@@ -22,6 +23,8 @@ pnpm install
 pnpm dev        # playground
 pnpm typecheck
 pnpm build      # smoke-test build of the playground
+pnpm palette    # regenerate colour stops from scripts/palette.config.mjs
+pnpm check:contrast  # WCAG check of colour pairs in both themes
 ```
 
 ## Use in a project
