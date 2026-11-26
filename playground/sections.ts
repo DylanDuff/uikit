@@ -23,7 +23,7 @@ export const sections: CanvasSectionEntry[] = [
   {
     id: "button",
     title: "Button",
-    x: 1200,
+    x: 960,
     y: 0,
     component: ButtonSection,
     states: Object.keys(buttonMeta.states),
