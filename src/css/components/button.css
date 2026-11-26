@@ -1,0 +1,109 @@
+/*
+ * Button. State comes from UI SDK attributes:
+ *   [data-pending]  async @click handler still running
+ *   [data-disabled] disabled (native or focusable-when-disabled)
+ * Variants and sizes come from the wrapper: [data-variant], [data-size].
+ */
+.ui-button {
+  --ui-button-bg: var(--ui-accent);
+  --ui-button-bg-hover: var(--ui-accent-hover);
+  --ui-button-text: var(--ui-text-on-accent);
+  --ui-button-border: transparent;
+  --ui-button-height: 2.25rem;
+  --ui-button-padding: var(--ui-space-4);
+  --ui-button-font-size: var(--ui-text-sm);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-2);
+  height: var(--ui-button-height);
+  padding-inline: var(--ui-button-padding);
+  border: 1px solid var(--ui-button-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-button-bg);
+  color: var(--ui-button-text);
+  font-size: var(--ui-button-font-size);
+  font-weight: var(--ui-weight-medium);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--ui-duration-fast) var(--ui-ease-out),
+    border-color var(--ui-duration-fast) var(--ui-ease-out),
+    scale var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+@media (hover: hover) {
+  .ui-button:hover:not([data-disabled], [data-pending]) {
+    background: var(--ui-button-bg-hover);
+  }
+}
+
+.ui-button:active:not([data-disabled], [data-pending]) {
+  scale: 0.97;
+}
+
+.ui-button[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-button[data-pending] {
+  cursor: progress;
+}
+
+/* Variants */
+.ui-button[data-variant="secondary"] {
+  --ui-button-bg: var(--ui-surface-raised);
+  --ui-button-bg-hover: var(--ui-surface-hover);
+  --ui-button-text: var(--ui-text);
+  --ui-button-border: var(--ui-border-strong);
+}
+
+.ui-button[data-variant="ghost"] {
+  --ui-button-bg: transparent;
+  --ui-button-bg-hover: var(--ui-surface-hover);
+  --ui-button-text: var(--ui-text);
+}
+
+.ui-button[data-variant="danger"] {
+  --ui-button-bg: var(--ui-danger);
+  --ui-button-bg-hover: oklch(from var(--ui-danger) calc(l - 0.06) c h);
+}
+
+/* Sizes */
+.ui-button[data-size="sm"] {
+  --ui-button-height: 1.75rem;
+  --ui-button-padding: var(--ui-space-3);
+  --ui-button-font-size: var(--ui-text-xs);
+}
+
+.ui-button[data-size="lg"] {
+  --ui-button-height: 2.75rem;
+  --ui-button-padding: var(--ui-space-5);
+  --ui-button-font-size: var(--ui-text-md);
+}
+
+/* Pending content: [data-show] swaps idle/pending content (UI SDK convention) */
+.ui-button:not([data-pending]) [data-show="pending"],
+.ui-button[data-pending] [data-show="idle"] {
+  display: none;
+}
+
+.ui-button-spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--ui-radius-full);
+  animation: ui-button-spin 0.7s linear infinite;
+}
+
+@keyframes ui-button-spin {
+  to {
+    rotate: 1turn;
+  }
+}
