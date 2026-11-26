@@ -5,21 +5,20 @@
  */
 :root {
   /*
-   * Colour scales: Tailwind v4's default OKLCH palette (MIT), as used by
-   * BoardUI (boardui.com/components/color), plus BoardUI's neutral-925.
-   * Only hues the semantic layer uses are included; copy more from
-   * Tailwind's theme.css as needed.
+   * Colour scales live in palette.css, GENERATED from
+   * scripts/palette.config.mjs (`pnpm palette`). Each stop switches between
+   * a light and a dark value; see docs/tokens.md for what each stop is for.
    */
   --ui-white: oklch(100% 0 0);
   --ui-black: oklch(0% 0 0);
 
   /*
-   * Neutral tint. Every neutral stop 50-950, and the base "white" surfaces
-   * use, takes the hue of --ui-tint (0 chroma = pure grey). Strength peaks
-   * at --ui-tint-chroma on 200/300 and tapers per stop (weights below,
-   * modelled on Anthropic's warm greys). --ui-base is the page white;
-   * --ui-base-lightness below 100% gives an off-white. --ui-neutral-0 /
-   * --ui-white and --ui-neutral-1000 / --ui-black stay pure. Warm ivory (close to anthropic.com):
+   * Neutral tint. Every neutral stop 50-950, and --ui-base, takes the hue of
+   * --ui-tint (0 chroma = pure grey). Strength is --ui-tint-chroma × a
+   * per-stop weight (palette.config.mjs). --ui-base-lightness below 100%
+   * makes the light page white an off-white. --ui-neutral-0 / --ui-white
+   * and --ui-neutral-1000 / --ui-black stay pure.
+   * Warm ivory (close to anthropic.com):
    *   --ui-tint: var(--ui-yellow-300);
    *   --ui-tint-chroma: 0.0135;
    *   --ui-base-lightness: 98.2%;
@@ -29,76 +28,15 @@
   --ui-tint: var(--ui-accent-500);
   --ui-tint-chroma: 0;
   --ui-base-lightness: 100%;
-  --ui-base: oklch(from var(--ui-tint) var(--ui-base-lightness) calc(var(--ui-tint-chroma) * 0.4) h);
-
-  /* Pure white, never tinted. */
-  --ui-neutral-0: var(--ui-white);
-  --ui-neutral-50: oklch(from var(--ui-tint) 98.5% calc(var(--ui-tint-chroma) * 0.4) h);
-  --ui-neutral-100: oklch(from var(--ui-tint) 97% calc(var(--ui-tint-chroma) * 0.7) h);
-  --ui-neutral-200: oklch(from var(--ui-tint) 92.2% calc(var(--ui-tint-chroma) * 1) h);
-  --ui-neutral-300: oklch(from var(--ui-tint) 87% calc(var(--ui-tint-chroma) * 1) h);
-  --ui-neutral-400: oklch(from var(--ui-tint) 70.8% calc(var(--ui-tint-chroma) * 0.95) h);
-  --ui-neutral-500: oklch(from var(--ui-tint) 55.6% calc(var(--ui-tint-chroma) * 0.75) h);
-  --ui-neutral-600: oklch(from var(--ui-tint) 43.9% calc(var(--ui-tint-chroma) * 0.5) h);
-  --ui-neutral-700: oklch(from var(--ui-tint) 37.1% calc(var(--ui-tint-chroma) * 0.38) h);
-  --ui-neutral-800: oklch(from var(--ui-tint) 26.9% calc(var(--ui-tint-chroma) * 0.27) h);
-  --ui-neutral-900: oklch(from var(--ui-tint) 20.5% calc(var(--ui-tint-chroma) * 0.19) h);
-  --ui-neutral-925: oklch(from var(--ui-tint) 18.22% calc(var(--ui-tint-chroma) * 0.17) h);
-  --ui-neutral-950: oklch(from var(--ui-tint) 14.5% calc(var(--ui-tint-chroma) * 0.15) h);
-  /* Pure black, never tinted. */
-  --ui-neutral-1000: var(--ui-black);
-
-  --ui-blue-50: oklch(97% 0.014 254.604);
-  --ui-blue-100: oklch(93.2% 0.032 255.585);
-  --ui-blue-200: oklch(88.2% 0.059 254.128);
-  --ui-blue-300: oklch(80.9% 0.105 251.813);
-  --ui-blue-400: oklch(70.7% 0.165 254.624);
-  --ui-blue-500: oklch(62.3% 0.214 259.815);
-  --ui-blue-600: oklch(54.6% 0.245 262.881);
-  --ui-blue-700: oklch(48.8% 0.243 264.376);
-  --ui-blue-800: oklch(42.4% 0.199 265.638);
-  --ui-blue-900: oklch(37.9% 0.146 265.522);
-  --ui-blue-950: oklch(28.2% 0.091 267.935);
-
-  --ui-red-50: oklch(97.1% 0.013 17.38);
-  --ui-red-100: oklch(93.6% 0.032 17.717);
-  --ui-red-200: oklch(88.5% 0.062 18.334);
-  --ui-red-300: oklch(80.8% 0.114 19.571);
-  --ui-red-400: oklch(70.4% 0.191 22.216);
-  --ui-red-500: oklch(63.7% 0.237 25.331);
-  --ui-red-600: oklch(57.7% 0.245 27.325);
-  --ui-red-700: oklch(50.5% 0.213 27.518);
-  --ui-red-800: oklch(44.4% 0.177 26.899);
-  --ui-red-900: oklch(39.6% 0.141 25.723);
-  --ui-red-950: oklch(25.8% 0.092 26.042);
-
-  --ui-lime-50: oklch(98.6% 0.031 120.757);
-  --ui-lime-100: oklch(96.7% 0.067 122.328);
-  --ui-lime-200: oklch(93.8% 0.127 124.321);
-  --ui-lime-300: oklch(89.7% 0.196 126.665);
-  --ui-lime-400: oklch(84.1% 0.238 128.85);
-  --ui-lime-500: oklch(76.8% 0.233 130.85);
-  --ui-lime-600: oklch(64.8% 0.2 131.684);
-  --ui-lime-700: oklch(53.2% 0.157 131.589);
-  --ui-lime-800: oklch(45.3% 0.124 130.933);
-  --ui-lime-900: oklch(40.5% 0.101 131.063);
-  --ui-lime-950: oklch(27.4% 0.072 132.109);
-
-  --ui-yellow-50: oklch(98.7% 0.026 102.212);
-  --ui-yellow-100: oklch(97.3% 0.071 103.193);
-  --ui-yellow-200: oklch(94.5% 0.129 101.54);
-  --ui-yellow-300: oklch(90.5% 0.182 98.111);
-  --ui-yellow-400: oklch(85.2% 0.199 91.936);
-  --ui-yellow-500: oklch(79.5% 0.184 86.047);
-  --ui-yellow-600: oklch(68.1% 0.162 75.834);
-  --ui-yellow-700: oklch(55.4% 0.135 66.442);
-  --ui-yellow-800: oklch(47.6% 0.114 61.907);
-  --ui-yellow-900: oklch(42.1% 0.095 57.708);
-  --ui-yellow-950: oklch(28.6% 0.066 53.813);
+  /* Page white: tinted off-white in light, the neutral-50 background in dark. */
+  --ui-base: light-dark(
+    oklch(from var(--ui-tint) var(--ui-base-lightness) calc(var(--ui-tint-chroma) * 0.4) h),
+    var(--ui-neutral-50)
+  );
 
   /*
    * Accent ramp: every interactive colour reads from this. Re-tint the kit
-   * by pointing it at another hue's scale.
+   * by pointing it at another hue's scale (it switches with the theme).
    */
   --ui-accent-50: var(--ui-blue-50);
   --ui-accent-100: var(--ui-blue-100);
