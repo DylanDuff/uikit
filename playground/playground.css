@@ -31,13 +31,27 @@
   box-shadow: var(--ui-shadow-sm);
 }
 
-/* Title stays a constant on-screen size whatever the zoom, like Figma. */
-.canvas-section-title {
+/*
+ * Header (title + state picker) stays a constant on-screen size whatever
+ * the zoom, like Figma: laid out at section-width × zoom, then scaled back
+ * by 1 / zoom from its bottom-left corner.
+ */
+.canvas-section-header {
   position: absolute;
   bottom: 100%;
   left: 0;
-  padding-bottom: calc(var(--ui-space-2) / var(--canvas-scale));
-  font-size: calc(var(--ui-text-sm) / var(--canvas-scale));
+  min-width: calc(100% * var(--canvas-scale));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-4);
+  padding-bottom: var(--ui-space-2);
+  transform: scale(calc(1 / var(--canvas-scale)));
+  transform-origin: bottom left;
+}
+
+.canvas-section-title {
+  font-size: var(--ui-text-sm);
   font-weight: var(--ui-weight-medium);
   color: var(--ui-text-muted);
   white-space: nowrap;
@@ -74,16 +88,16 @@
 }
 
 /* Section content ------------------------------------------------------- */
-.playground-stack {
-  display: grid;
-  gap: var(--ui-space-6);
-}
-
 .playground-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ui-space-3);
+}
+
+.playground-row-tight {
+  flex-wrap: nowrap;
+  gap: var(--ui-space-1);
 }
 
 .variant-grid {

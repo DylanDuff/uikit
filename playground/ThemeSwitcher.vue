@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { ref, watchEffect } from "vue"
-import UiButton from "@uikit/components/UiButton.vue"
+import OptionSwitcher from "./OptionSwitcher.vue"
 
-type Theme = "light" | "dark"
-
-const themes: Theme[] = ["light", "dark"]
-const theme = ref<Theme>("light")
+const themes = ["light", "dark"] as const
+const theme = ref<(typeof themes)[number]>("light")
 
 watchEffect(() => {
   document.documentElement.dataset.theme = theme.value
@@ -13,16 +11,5 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div class="playground-row" role="group" aria-label="Theme">
-    <UiButton
-      v-for="option in themes"
-      :key="option"
-      size="sm"
-      :variant="theme === option ? 'secondary' : 'ghost'"
-      :aria-pressed="theme === option"
-      @click="theme = option"
-    >
-      {{ option }}
-    </UiButton>
-  </div>
+  <OptionSwitcher v-model="theme" :options="themes" label="Theme" />
 </template>

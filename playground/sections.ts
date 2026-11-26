@@ -1,4 +1,5 @@
 import type { Component } from "vue"
+import { buttonMeta } from "@uikit/components/button.meta"
 import ButtonSection from "./sections/ButtonSection.vue"
 import TokenSection from "./sections/TokenSection.vue"
 
@@ -13,9 +14,18 @@ export interface CanvasSectionEntry {
   x: number
   y: number
   component: Component
+  /** Preview states offered in the section header (usually a meta's state keys). */
+  states?: readonly string[]
 }
 
 export const sections: CanvasSectionEntry[] = [
   { id: "tokens", title: "Semantic colours", x: 0, y: 0, component: TokenSection },
-  { id: "button", title: "Button", x: 1040, y: 0, component: ButtonSection },
+  {
+    id: "button",
+    title: "Button",
+    x: 1200,
+    y: 0,
+    component: ButtonSection,
+    states: Object.keys(buttonMeta.states),
+  },
 ]

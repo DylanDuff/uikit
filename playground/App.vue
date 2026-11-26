@@ -7,7 +7,7 @@ import { sections } from "./sections"
 
 <template>
   <CanvasViewport>
-    <CanvasSection v-for="section in sections" :key="section.id" :title="section.title" :x="section.x" :y="section.y">
+    <CanvasSection v-for="section in sections" :key="section.id" :title="section.title" :x="section.x" :y="section.y" :states="section.states">
       <component :is="section.component" />
     </CanvasSection>
     <template #overlay>
