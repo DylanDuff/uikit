@@ -35,6 +35,7 @@
 @import "./components/code.css" layer(uikit.components);
 @import "./components/sidebar.css" layer(uikit.components);
 @import "./components/browser.css" layer(uikit.components);
+@import "./components/color-picker.css" layer(uikit.components);
 @import "./components/popup.css" layer(uikit.components);
 
 /*

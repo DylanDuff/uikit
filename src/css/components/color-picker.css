@@ -1,0 +1,272 @@
+/*
+ * Colour picker (Figma-style) on UI SDK's ColorPicker. UI SDK positions
+ * the thumbs (inline styles) and paints the gradients as variables:
+ *   --color-area-background    the area (saturation × brightness)
+ *   --color-slider-background  a slider's channel
+ *   --color-picker-color       the colour, on every part; a preset's own on items
+ * State: [data-disabled] [data-readonly] [data-out-of-gamut] on every part,
+ * [data-unsupported] on the eyedropper, [data-selected] on a preset.
+ * Variants (wrapper): popover (a field row that opens the panel), inline.
+ * Sizes: sm / md / lg set the panel width and its controls.
+ *
+ * The panel is a .ui-popup (popup.css); presets are .ui-inkwell beads
+ * (inkwell.css). The field row and value fields are .ui-control frames.
+ */
+/* Knobs sit on the root and the panel: a popover panel is in the top layer, outside the root. */
+:is(.ui-color-picker, .ui-color-picker-panel) {
+  --ui-color-picker-width: 16.5rem;
+  /* Half again the popup inset: the area and controls get room from the rim. */
+  --ui-color-picker-inset: calc(var(--ui-popup-inset) * 1.5);
+  --ui-color-picker-slider-size: 0.75rem;
+  --ui-color-picker-thumb-size: 0.875rem;
+  --ui-color-picker-thumb-stroke: 2px;
+  /* Shows through translucent colours (swatch, opacity slider). */
+  --ui-color-picker-checker: repeating-conic-gradient(var(--ui-surface-tertiary) 0 25%, var(--ui-surface) 0 50%) 0 0 /
+    8px 8px;
+}
+
+.ui-color-picker-panel[data-size="sm"] {
+  --ui-color-picker-width: 15rem;
+  --ui-color-picker-slider-size: 0.625rem;
+  --ui-color-picker-thumb-size: 0.75rem;
+}
+
+.ui-color-picker-panel[data-size="lg"] {
+  --ui-color-picker-width: 19rem;
+  --ui-color-picker-slider-size: 0.875rem;
+  --ui-color-picker-thumb-size: 1rem;
+}
+
+/* Panel ----------------------------------------------------------------- */
+/* .ui-popup sets its own padding; the doubled class outranks it. */
+.ui-color-picker-panel.ui-popup {
+  padding: var(--ui-color-picker-inset);
+}
+
+.ui-color-picker-panel {
+  display: grid;
+  gap: var(--ui-gap-md);
+  inline-size: var(--ui-color-picker-width);
+}
+
+.ui-color-picker-area {
+  position: relative;
+  aspect-ratio: 1;
+  /* Bleed to the panel edge with a smaller radius, like Figma. */
+  border-radius: var(--ui-radius-chip);
+  background: var(--color-area-background);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-shade) 10%, transparent);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.ui-color-picker-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-gap-sm);
+}
+
+/* The eyedropper matches the panel's controls (a size below the picker's). */
+.ui-color-picker-eye-dropper {
+  --ui-control-height: var(--ui-control-height-sm);
+}
+
+.ui-color-picker-panel[data-size="lg"] .ui-color-picker-eye-dropper {
+  --ui-control-height: var(--ui-control-height-md);
+}
+
+/* Browsers without EyeDropper (Firefox, Safari): hide it rather than grey it. */
+.ui-color-picker-eye-dropper[data-unsupported] {
+  display: none;
+}
+
+.ui-color-picker-sliders {
+  flex: 1;
+  display: grid;
+  gap: var(--ui-gap-sm);
+}
+
+/* Inset by half a thumb, so a thumb at either end stays inside the panel. */
+.ui-color-picker-slider {
+  position: relative;
+  margin-inline: calc(var(--ui-color-picker-thumb-size) / 2);
+  block-size: var(--ui-color-picker-slider-size);
+  border-radius: var(--ui-radius-pill);
+  background: var(--color-slider-background);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-shade) 10%, transparent);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.ui-color-picker-slider[data-channel="alpha"] {
+  background: var(--color-slider-background), var(--ui-color-picker-checker);
+}
+
+/* Thumbs: a white ring filled with the colour, on the area and sliders. */
+.ui-color-picker-thumb {
+  box-sizing: border-box;
+  inline-size: var(--ui-color-picker-thumb-size);
+  block-size: var(--ui-color-picker-thumb-size);
+  translate: -50% -50%;
+  border: var(--ui-color-picker-thumb-stroke) solid var(--ui-handle);
+  border-radius: var(--ui-radius-pill);
+  background: var(--color-picker-color);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ui-shade) 20%, transparent),
+    var(--ui-shadow-sm);
+  outline: none;
+}
+
+/* A slider thumb sits on the track's centre line. */
+.ui-color-picker-slider .ui-color-picker-thumb {
+  inset-block-start: 50%;
+}
+
+.ui-color-picker-thumb:focus-visible {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ui-shade) 20%, transparent),
+    0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 60%, transparent);
+}
+
+/* Format dropdown + value fields */
+.ui-color-picker-fields {
+  display: flex;
+  gap: var(--ui-gap-xs);
+}
+
+.ui-color-picker-format .ui-control {
+  min-inline-size: 0;
+  inline-size: 4.5rem;
+  padding-inline-end: var(--ui-space-2);
+}
+
+.ui-color-picker-values {
+  flex: 1;
+  min-inline-size: 0;
+  gap: 0;
+  padding-inline: 0;
+}
+
+.ui-color-picker .ui-control-input,
+.ui-color-picker-panel .ui-control-input {
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.ui-color-picker .ui-control-input::-webkit-inner-spin-button,
+.ui-color-picker-panel .ui-control-input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+/* Each value gets an equal column, split by hairlines, text centred. */
+.ui-color-picker-values > .ui-control-input {
+  flex: 1;
+  padding-inline: var(--ui-space-1);
+  text-align: center;
+}
+
+.ui-color-picker-values > [data-slot="color-picker-input"] {
+  flex: 2.5;
+  padding-inline-start: var(--ui-inset-control);
+  text-align: start;
+}
+
+.ui-color-picker-values > * + * {
+  border-inline-start: 1px solid var(--ui-control-rim);
+}
+
+/* Opacity: a number and a % sign, as one field. */
+.ui-color-picker-alpha-field {
+  display: flex;
+  align-items: center;
+  flex: none;
+  inline-size: 3.25rem;
+  block-size: 100%;
+}
+
+.ui-color-picker-alpha-field .ui-control-input {
+  text-align: end;
+}
+
+.ui-color-picker-values > .ui-color-picker-alpha-field {
+  inline-size: 3rem;
+  padding-inline-end: var(--ui-space-2);
+}
+
+.ui-color-picker-unit {
+  color: var(--ui-text-muted);
+}
+
+/* Presets */
+/* Presets spread edge to edge across the panel. */
+.ui-color-picker-panel .ui-inkwell-group {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  /* Pull the end beads out by their hit-target gutter (sm: 24px target, 16px bead). */
+  margin-inline: -0.25rem;
+}
+
+.ui-color-picker-panel [data-slot="color-picker-swatch-item"] {
+  --ui-inkwell-color: var(--color-picker-color);
+}
+
+/* Field row (popover variant) --------------------------------------------- */
+.ui-color-picker-trigger {
+  min-inline-size: 13rem;
+  padding-inline-start: var(--ui-space-1);
+}
+
+.ui-color-picker-trigger-button {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--ui-control-height) - var(--ui-space-2) - 2px);
+  block-size: calc(var(--ui-control-height) - var(--ui-space-2) - 2px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-chip);
+  background: none;
+  cursor: pointer;
+}
+
+.ui-color-picker-trigger-button:focus-visible {
+  outline: 2px solid var(--ui-focus-ring);
+  outline-offset: 1px;
+}
+
+.ui-color-picker-trigger-button[data-disabled],
+.ui-color-picker-trigger-button:disabled {
+  cursor: not-allowed;
+}
+
+/* The current colour over the checkerboard, as a small rounded square. */
+.ui-color-picker-swatch {
+  display: block;
+  inline-size: 70%;
+  block-size: 70%;
+  border-radius: var(--ui-radius-xs);
+  background: linear-gradient(var(--color-picker-color), var(--color-picker-color)), var(--ui-color-picker-checker);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-shade) 15%, transparent);
+}
+
+.ui-color-picker-trigger > .ui-color-picker-alpha-field {
+  inline-size: 4.5ch;
+  box-sizing: content-box;
+  padding-inline: var(--ui-space-2) var(--ui-inset-control);
+  border-inline-start: 1px solid var(--ui-control-rim);
+}
+
+/* Disabled and read-only parts */
+.ui-color-picker[data-disabled] .ui-color-picker-panel,
+.ui-color-picker-panel:has([data-slot="color-picker-area"][data-disabled]) {
+  opacity: 0.6;
+}
+
+:is(.ui-color-picker-area, .ui-color-picker-slider):is([data-disabled], [data-readonly]) {
+  cursor: default;
+}
+
+.ui-color-picker-trigger:has([data-slot="color-picker-input"][data-disabled]) {
+  opacity: 0.5;
+}
