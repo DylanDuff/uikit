@@ -42,4 +42,4 @@ The only input is `--ui-inkwell-color`. Everything else is derived from it, so a
 
 States: `[data-checked]` draws a 2px ring in the swatch's own colour; `[data-disabled]` dims to 40%; hover scales the bead 1.1 (not when disabled or read only).
 
-The bead is the swatch's `::before`. To give another element the same look (e.g. UI SDK's `ColorPickerSwatch` or `ColorPickerSwatchItem`, which expose their colour as `--color-picker-color`), add `class="ui-inkwell"` and set `--ui-inkwell-color: var(--color-picker-color)`.
+The bead is the swatch's `::before`. To give another element the same look (e.g. UI SDK's `ColorPickerSwatch` or `ColorPickerSwatchItem`, which expose their colour as `--color-picker-color`), add `class="ui-inkwell"` and set `--ui-inkwell-color: var(--color-picker-color)`. The colour picker's presets do this; a preset's selected state is `[data-selected]`, styled like `[data-checked]` ([colour picker](color-picker.md)).

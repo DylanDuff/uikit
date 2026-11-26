@@ -2,6 +2,7 @@
  * Inkwell: a colour swatch you pick. UI SDK renders each as a radio
  * button; the bead is its ::before. State attributes:
  *   [data-checked] [data-disabled] [data-readonly]
+ *   ([data-selected] on a UI SDK ColorPickerSwatchItem)
  * Variants: glossy (default; a lit bead), flat. Sizes: sm / md / lg
  * (bead 16 / 20 / 24px inside a 24 / 28 / 32px target).
  *
@@ -81,7 +82,7 @@
 }
 
 /* Selected: a ring in the swatch's own colour around the bead. */
-.ui-inkwell[data-checked] {
+.ui-inkwell:is([data-checked], [data-selected]) {
   box-shadow: inset 0 0 0 2px var(--ui-inkwell-color);
 }
 
