@@ -47,5 +47,5 @@ Colour tokens are written once with `light-dark()`. The active theme is set by `
 1. Read `node_modules/@ui-sdk/vue/docs/components/<name>.md`, especially its Data Attributes section.
 2. Declare variants, sizes and previewable states in `src/components/<name>.meta.ts` with `defineMeta`, then create `src/components/Ui<Name>.vue` that wraps the UI SDK component and types its props from the meta (see above). Only write a `definePrimitive` behaviour in `src/behaviours/` if UI SDK has nothing suitable.
 3. Style it in `src/css/components/<name>.css` with semantic tokens and local `--ui-<name>-*` knobs; import it in `src/css/index.css` with `layer(uikit.components)`.
-4. Add `playground/sections/<Name>Section.vue` (use `VariantGrid` with the meta) and place it in `playground/sections.ts`.
+4. Add `playground/sections/<Name>Section.vue` (use `VariantGrid` with the meta) and place it on the Components page in `playground/pages.ts`.
 5. Document variants, knobs and state attributes in `docs/components/<name>.md`.

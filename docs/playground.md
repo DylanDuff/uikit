@@ -13,7 +13,7 @@
 | `Shift+0` | Zoom to 100% |
 | `=` / `-` | Zoom in / out |
 
-Two floating toolbars, icon-only (custom 16px icons in `playground/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
+Page tabs float top-left (Foundations / Components; the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (custom 16px icons in `playground/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
 
 ## Section states
 
@@ -34,13 +34,14 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/CanvasViewport.vue` | Panzoom setup, input handling, provides the `CanvasController`. Renders `.canvas` (dot grid) > `.canvas-stage` (Panzoom's parent) > `.canvas-world`, with overlays outside the stage |
 | `canvas/controller.ts` | `CanvasController` type, `useCanvas()` for overlays |
 | `canvas/CanvasSection.vue` | Framed section at fixed world coordinates; header (title + state picker) stays a constant screen size |
-| `canvas/sectionState.ts` | Section header controls: `controls: { name: options[] }` in `sections.ts` become dropdowns; read with `useSectionControl(name)` (`useSectionState()` = the component `state` control) |
+| `canvas/sectionState.ts` | Section header controls: `controls: { name: options[] }` in `pages.ts` become dropdowns; read with `useSectionControl(name)` (`useSectionState()` = the component `state` control) |
 | `OptionSwitcher.vue` | Segmented button group; with `icons`, icon-only (theme switch) |
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
 | `canvas/CanvasToolbar.vue` | Floating toolbar pill pinned to a bottom corner (`position` is `"start"` or `"end"`) |
 | `canvas/CanvasZoomControls.vue` | Zoom buttons for the bottom-right toolbar |
 | `icons.ts`, `Icon.vue` | Custom toolbar icons: 16px grid, 1.5px round strokes, `currentColor` |
-| `sections.ts` | Registry: id, title, x, y, content component |
+| `pages.ts` | Pages (Foundations, Components), each with its sections: id, title, x, y, content component, controls |
+| `canvas/CanvasPages.vue` | Page tabs (top-left); saves each page's camera when leaving and restores it on return, fitting on first visit |
 | `sections/*Section.vue` | Section content |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
 | `sections/SpacingSection.vue`, `RadiusSection.vue` | Scales from `tokens.json`, plus semantic roles measured live via `useMeasuredTokens.ts` |
@@ -51,7 +52,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 ## Adding a section
 
 1. Create `sections/<Name>Section.vue`. For a component, render `<VariantGrid :component="Ui<Name>" :meta="<name>Meta" />`.
-2. Add an entry to `sections.ts` with world coordinates that don't overlap existing sections, and `states: Object.keys(<name>Meta.states)` for a state picker.
+2. Add an entry to the right page in `pages.ts` (Foundations for token primitives, Components for UI elements) with world coordinates that don't overlap existing sections, and `controls: { state: Object.keys(<name>Meta.states) }` for a state picker.
 
 ## Notes
 

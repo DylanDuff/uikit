@@ -48,7 +48,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 
 `playground/` is a Figma-like pan/zoom canvas (`@panzoom/panzoom`, dev dependency) showing tokens and components in light/dark. See `docs/playground.md`.
 
-- Sections are placed at fixed world coordinates in `playground/sections.ts`; content lives in `playground/sections/<Name>Section.vue`.
+- The canvas has pages (`playground/pages.ts`): **Foundations** (token primitives) and **Components** (UI elements). Each page lists its sections at fixed world coordinates; content lives in `playground/sections/<Name>Section.vue`. Each page keeps its own camera; the current page is in the URL hash.
 - Variant grids are generated from `src/components/<name>.meta.ts` by `VariantGrid.vue`; adding a variant to the meta (plus its CSS rule) makes it appear.
 - Preview states (default, pending, disabled, …) are `StatePreset`s in the meta's `states`; the section header picker applies one to every component in the section. Don't hand-build per-state demo rows.
 - Anything inside `.canvas-no-pan` never starts a drag-pan (section bodies, toolbar).
