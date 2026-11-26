@@ -21,6 +21,8 @@ import UiSlider from "@uikit/components/UiSlider.vue"
 import UiSwitch from "@uikit/components/UiSwitch.vue"
 import UiInkwellGroup from "@uikit/components/UiInkwellGroup.vue"
 import UiLink from "@uikit/components/UiLink.vue"
+import UiLoader from "@uikit/components/UiLoader.vue"
+import UiMenuToggle from "@uikit/components/UiMenuToggle.vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { checkboxMeta } from "@uikit/components/checkbox.meta"
 import { colorPickerMeta } from "@uikit/components/color-picker.meta"
@@ -43,6 +45,8 @@ import { sliderMeta } from "@uikit/components/slider.meta"
 import { switchMeta } from "@uikit/components/switch.meta"
 import { inkwellMeta } from "@uikit/components/inkwell.meta"
 import { linkMeta } from "@uikit/components/link.meta"
+import { loaderMeta } from "@uikit/components/loader.meta"
+import { menuToggleMeta } from "@uikit/components/menu-toggle.meta"
 import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
@@ -66,7 +70,7 @@ import IconsSection from "./sections/IconsSection.vue"
  * placed at fixed world coordinates (px at 100% zoom). Foundations holds
  * the token primitives; Inputs and Blocks hold components; Layouts holds
  * page-level presets (app shells, site headers, menus); Icons shows the
- * kit's icon set. Add a section by
+ * kit's icon set and its animated SVGs (loaders, menu toggles). Add a section by
  * creating sections/<Name>Section.vue and placing it on a page here.
  */
 export interface CanvasSectionEntry {
@@ -207,7 +211,12 @@ export const pages: CanvasPage[] = [
   {
     id: "icons",
     title: "Icons",
-    sections: [{ id: "icons", title: "Icons", x: 0, y: 0, component: IconsSection }],
+    sections: [
+      { id: "icons", title: "Icons", x: 0, y: 0, component: IconsSection },
+      // Animated SVGs: loaders, and menu buttons whose lines become a close mark.
+      componentSection("Loading indicators", UiLoader, loaderMeta, 1126, 0),
+      componentSection("Menu toggle", UiMenuToggle, menuToggleMeta, 1126, 315),
+    ],
   },
 ]
 
