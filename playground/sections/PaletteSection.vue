@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import palette from "@uikit/tokens/palette.json"
+import tokens from "@uikit/tokens/tokens.json"
 import TintControls from "../TintControls.vue"
 
 /*
- * Colour scales as shade ramps, read from the generated palette.json, so
+ * Colour scales as shade ramps, read from the generated tokens.json, so
  * new hues or stops appear automatically. Chips use the live CSS tokens, so
  * they show the dark scales in dark mode and follow the neutral tint.
  */
+const { palette } = tokens
 const ramps = ["neutral", "accent", ...Object.keys(palette.hues)].map((name) => ({ name, stops: palette.stops }))
 
 // Pure ends (never tinted) around the tintable page white.

@@ -32,10 +32,10 @@
 
 .canvas-section {
   position: absolute;
-  padding: var(--ui-space-8);
+  padding: var(--ui-inset-panel);
   background: var(--ui-surface);
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-lg);
+  border-radius: var(--ui-radius-card);
   box-shadow: var(--ui-shadow-sm);
 }
 
@@ -82,7 +82,7 @@
   padding: var(--ui-space-1) var(--ui-space-1) var(--ui-space-1) var(--ui-space-4);
   background: var(--ui-surface-raised);
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-lg);
+  border-radius: var(--ui-radius-card);
   box-shadow: var(--ui-shadow-md);
   cursor: auto;
 }
@@ -123,7 +123,7 @@
   height: 1.75rem;
   padding-inline: var(--ui-space-2) var(--ui-space-6);
   border: 1px solid transparent;
-  border-radius: var(--ui-radius-md);
+  border-radius: var(--ui-radius-control);
   background: transparent;
   color: inherit;
   font-size: var(--ui-text-sm);
@@ -207,7 +207,7 @@
   grid-column: 1 / -1;
   margin: 0;
   padding: var(--ui-space-3);
-  border-radius: var(--ui-radius-md);
+  border-radius: var(--ui-radius-control);
   background: var(--ui-surface-muted);
   font-family: var(--ui-font-mono);
   font-size: var(--ui-text-xs);
@@ -243,7 +243,123 @@
 .palette-chip {
   width: 3.5rem;
   height: 2.5rem;
-  border-radius: var(--ui-radius-sm);
+  border-radius: var(--ui-radius-chip);
   /* Hairline so the lightest/darkest stops stay visible on the surface. */
   box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ui-text) 8%, transparent);
+}
+
+/* Typography ------------------------------------------------------------ */
+.type-specimen {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: start;
+  gap: var(--ui-gap-xl) var(--ui-space-12);
+}
+
+.type-roles {
+  display: grid;
+  gap: var(--ui-gap-lg);
+}
+
+.type-role {
+  display: grid;
+  grid-template-columns: 6rem auto auto;
+  align-items: baseline;
+  gap: var(--ui-gap-lg);
+  white-space: nowrap;
+}
+
+.type-meta {
+  font: var(--ui-type-caption);
+  color: var(--ui-text-muted);
+  white-space: nowrap;
+}
+
+.type-scale {
+  border-collapse: collapse;
+  font: var(--ui-type-body-sm);
+  color: var(--ui-text-muted);
+}
+
+.type-scale th {
+  font: var(--ui-type-caption);
+  color: var(--ui-text-subtle);
+  text-align: start;
+  padding: 0 var(--ui-gap-lg) var(--ui-gap-sm) 0;
+}
+
+.type-scale td {
+  padding: var(--ui-gap-xs) var(--ui-gap-lg) var(--ui-gap-xs) 0;
+  border-top: 1px solid var(--ui-border);
+  white-space: nowrap;
+}
+
+.type-scale td:last-child {
+  color: var(--ui-text);
+  font-weight: var(--ui-weight-medium);
+}
+
+/* Spacing & radius ------------------------------------------------------- */
+.scale-columns {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: var(--ui-space-12);
+}
+
+.scale-list {
+  display: grid;
+  align-content: start;
+  gap: var(--ui-gap-sm);
+}
+
+.scale-row {
+  display: grid;
+  grid-template-columns: 7.5rem 6rem auto;
+  align-items: center;
+  gap: var(--ui-gap-md);
+}
+
+.scale-name {
+  font: var(--ui-type-caption);
+  color: var(--ui-text);
+}
+
+.scale-value {
+  font: var(--ui-type-caption);
+  color: var(--ui-text-muted);
+  white-space: nowrap;
+}
+
+.space-bar {
+  block-size: 0.75rem;
+  min-inline-size: 1px;
+  border-radius: var(--ui-radius-xs);
+  background: var(--ui-accent);
+}
+
+.space-bar-role {
+  background: var(--ui-text-subtle);
+}
+
+.radius-groups {
+  display: grid;
+  gap: var(--ui-gap-xl);
+}
+
+.radius-grid {
+  display: flex;
+  gap: var(--ui-gap-lg);
+}
+
+.radius-item {
+  display: grid;
+  justify-items: center;
+  gap: var(--ui-gap-xs);
+}
+
+.radius-tile {
+  inline-size: 4rem;
+  block-size: 4rem;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-surface-muted);
 }
