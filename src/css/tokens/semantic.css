@@ -36,6 +36,9 @@
   --ui-surface-active: light-dark(var(--ui-neutral-200), var(--ui-neutral-800)); /* background/primary/active */
   --ui-surface-disabled: light-dark(var(--ui-neutral-100), var(--ui-neutral-800)); /* background/primary/disabled */
 
+  /* Draggable handles (slider thumbs, switch knobs): light in both themes. */
+  --ui-handle: light-dark(var(--ui-neutral-0), var(--ui-neutral-100));
+
   /* Text */
   --ui-text: light-dark(var(--ui-neutral-950), var(--ui-neutral-50)); /* text/primary */
   --ui-text-muted: light-dark(var(--ui-neutral-500), var(--ui-neutral-400)); /* text/secondary (dark lightened from 500 for AA) */
