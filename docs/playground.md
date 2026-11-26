@@ -13,7 +13,7 @@
 | `Shift+0` | Zoom to 100% |
 | `=` / `-` | Zoom in / out |
 
-Page tabs float top-left (Foundations / Inputs / Blocks; the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
+Page tabs float top-left (Foundations / Inputs / Blocks; the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Bottom-centre, the primary colour inkwells: one swatch per palette hue (its 600 solid); picking one points the accent aliases at that hue, so every showcased component's primary colour follows it (see [Accent source](#accent-source)). Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
 
 ## Section states
 
@@ -37,16 +37,24 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/sectionState.ts` | Section header controls: `controls: { name: options[] }` in `pages.ts` become dropdowns; read with `useSectionControl(name)` (`useSectionState()` = the component `state` control) |
 | `OptionSwitcher.vue` | Segmented button group; with `icons`, icon-only (theme switch) |
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
-| `canvas/CanvasToolbar.vue` | Floating toolbar pill pinned to a bottom corner (`position` is `"start"` or `"end"`) |
+| `canvas/CanvasToolbar.vue` | Floating toolbar pill; `position` is `top-start`, `bottom-start`, `bottom-center` or `bottom-end` |
 | `canvas/CanvasZoomControls.vue` | Zoom buttons for the bottom-right toolbar |
 | `pages.ts` | Pages (Foundations, Inputs, Blocks), each with its sections: id, title, x, y, content component, controls |
 | `canvas/CanvasPages.vue` | Page tabs (top-left); saves each page's camera when leaving and restores it on return, fitting on first visit |
 | `sections/*Section.vue` | Section content |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
 | `sections/SpacingSection.vue`, `RadiusSection.vue` | Scales from `tokens.json`, plus semantic roles measured live via `useMeasuredTokens.ts` |
-| `sections/PaletteSection.vue` | Primitive colour scales as shade ramps. Its ramp list mirrors `src/css/tokens/primitives.css`; add a ramp there when adding a hue |
-| `TintControls.vue` | Live editor for the neutral tint knobs, built from kit components (`UiSelect`, `UiSlider`, `UiButton`, `UiCodeBlock` for the copyable CSS). Writes `:root` inline styles. Not persisted |
+| `sections/PaletteSection.vue` | Neutral plus every hue in `tokens.json` as shade ramps (new hues appear automatically). Accent has no ramp of its own; the hue it references is tagged `accent` |
+| `PaletteControls.vue` | Colour section editor, built from kit components (`UiSelect`, `UiSlider`, `UiButton`, `UiCodeBlock` for the copyable CSS): **Accent From** (which scale accent references) and the neutral tint knobs. Writes `:root` inline styles. Not persisted |
+| `accent.ts` | The shared accent source: `accentHue` ref, `accentHues`, `accentDeclarations(hue)`; applies the `--ui-accent-*` overrides to `:root` |
+| `AccentInkwells.vue` | Bottom-centre inkwell toolbar (UI SDK `RadioGroup`, so arrow keys move the selection); bound to `accentHue` |
 | `VariantGrid.vue` | Every size × variant from a component's meta, in the section's state |
+
+## Accent source
+
+`--ui-accent-{50…950}` (in `src/css/tokens/primitives.css`) are aliases of one hue scale, stop for stop; blue by default. The playground changes which scale they reference in one place, `accent.ts`, and two controls bind to it: the inkwell toolbar and the Colour section's **Accent From** select, so they always agree. Choosing blue removes the overrides (primitives.css is already blue). The Colour section's snippet lists the `--ui-accent-*` declarations to paste into a project when the source isn't blue.
+
+Not every hue suits white text on its 600/700 solids: lime, yellow and cyan fall below 4.5:1 in light mode (about 3:1). `pnpm check:contrast` only checks the default (blue) accent.
 
 ## Adding a section
 

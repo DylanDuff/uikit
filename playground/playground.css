@@ -267,9 +267,9 @@
   gap: var(--ui-space-4);
 }
 
-.tint-controls {
+.palette-controls {
   display: grid;
-  grid-template-columns: repeat(3, minmax(12rem, auto)) auto;
+  grid-template-columns: repeat(3, minmax(12rem, auto));
   align-items: end;
   gap: var(--ui-space-3) var(--ui-space-6);
   padding-bottom: var(--ui-space-4);
@@ -277,7 +277,7 @@
   border-bottom: 1px solid var(--ui-border);
 }
 
-.tint-snippet {
+.palette-snippet {
   grid-column: 1 / -1;
 }
 
@@ -291,6 +291,12 @@
 .palette-name {
   font-size: var(--ui-font-size-body-2);
   color: var(--ui-text-muted);
+}
+
+.palette-tag {
+  display: block;
+  font-size: var(--ui-font-size-caption-2);
+  color: var(--ui-accent-800);
 }
 
 .palette-shades {
