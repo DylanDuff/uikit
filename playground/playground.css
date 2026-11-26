@@ -103,7 +103,7 @@
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 13rem);
+  grid-template-columns: repeat(4, 16rem);
   gap: var(--ui-space-3);
 }
 

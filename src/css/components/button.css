@@ -9,6 +9,7 @@
   --ui-button-bg-hover: var(--ui-accent-hover);
   --ui-button-text: var(--ui-text-on-accent);
   --ui-button-border: transparent;
+  --ui-button-border-hover: var(--ui-button-border);
   --ui-button-height: 2.25rem;
   --ui-button-padding: var(--ui-space-4);
   --ui-button-font-size: var(--ui-text-sm);
@@ -39,6 +40,7 @@
 @media (hover: hover) {
   .ui-button:hover:not([data-disabled], [data-pending]) {
     background: var(--ui-button-bg-hover);
+    border-color: var(--ui-button-border-hover);
   }
 }
 
@@ -60,7 +62,8 @@
   --ui-button-bg: var(--ui-surface-raised);
   --ui-button-bg-hover: var(--ui-surface-hover);
   --ui-button-text: var(--ui-text);
-  --ui-button-border: var(--ui-border-strong);
+  --ui-button-border: var(--ui-border);
+  --ui-button-border-hover: var(--ui-border-hover);
 }
 
 .ui-button[data-variant="ghost"] {
@@ -72,7 +75,7 @@
 .ui-button[data-variant="danger"] {
   --ui-button-bg: var(--ui-danger);
   --ui-button-text: var(--ui-text-on-danger);
-  --ui-button-bg-hover: oklch(from var(--ui-danger) calc(l - 0.06) c h);
+  --ui-button-bg-hover: var(--ui-danger-hover);
 }
 
 /* Sizes */

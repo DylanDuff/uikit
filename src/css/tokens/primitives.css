@@ -1,34 +1,94 @@
 /*
  * Primitive tokens: raw scales with no meaning attached.
- * Components must NOT reference these directly; use semantic tokens.
- * Placeholder values: tune to taste.
+ * Components must NOT reference colour primitives directly; use semantic
+ * tokens. Space, radius, type, motion, elevation and z-index may be used.
  */
 :root {
-  /* Neutral scale (oklch for perceptually even steps) */
-  --ui-neutral-0: oklch(100% 0 0);
-  --ui-neutral-50: oklch(98.5% 0.002 260);
-  --ui-neutral-100: oklch(96.5% 0.003 260);
-  --ui-neutral-200: oklch(92% 0.005 260);
-  --ui-neutral-300: oklch(86% 0.007 260);
-  --ui-neutral-400: oklch(70% 0.01 260);
-  --ui-neutral-500: oklch(55% 0.012 260);
-  --ui-neutral-600: oklch(44% 0.012 260);
-  --ui-neutral-700: oklch(35% 0.012 260);
-  --ui-neutral-800: oklch(25% 0.01 260);
-  --ui-neutral-900: oklch(18% 0.008 260);
-  --ui-neutral-950: oklch(13% 0.006 260);
+  /*
+   * Colour scales: Tailwind v4's default OKLCH palette (MIT), as used by
+   * BoardUI (boardui.com/components/color), plus BoardUI's neutral-925.
+   * Only hues the semantic layer uses are included; copy more from
+   * Tailwind's theme.css as needed.
+   */
+  --ui-white: oklch(100% 0 0);
+  --ui-black: oklch(0% 0 0);
 
-  /* Accent scale */
-  --ui-accent-300: oklch(78% 0.1 255);
-  --ui-accent-400: oklch(68% 0.15 255);
-  --ui-accent-500: oklch(58% 0.19 255);
-  --ui-accent-600: oklch(50% 0.19 255);
-  --ui-accent-700: oklch(45% 0.18 255);
+  --ui-neutral-50: oklch(98.5% 0 0);
+  --ui-neutral-100: oklch(97% 0 0);
+  --ui-neutral-200: oklch(92.2% 0 0);
+  --ui-neutral-300: oklch(87% 0 0);
+  --ui-neutral-400: oklch(70.8% 0 0);
+  --ui-neutral-500: oklch(55.6% 0 0);
+  --ui-neutral-600: oklch(43.9% 0 0);
+  --ui-neutral-700: oklch(37.1% 0 0);
+  --ui-neutral-800: oklch(26.9% 0 0);
+  --ui-neutral-900: oklch(20.5% 0 0);
+  --ui-neutral-925: oklch(18.22% 0 0);
+  --ui-neutral-950: oklch(14.5% 0 0);
 
-  /* Status */
-  --ui-red-500: oklch(58% 0.2 25);
-  --ui-green-500: oklch(62% 0.16 150);
-  --ui-amber-500: oklch(75% 0.15 75);
+  --ui-blue-50: oklch(97% 0.014 254.604);
+  --ui-blue-100: oklch(93.2% 0.032 255.585);
+  --ui-blue-200: oklch(88.2% 0.059 254.128);
+  --ui-blue-300: oklch(80.9% 0.105 251.813);
+  --ui-blue-400: oklch(70.7% 0.165 254.624);
+  --ui-blue-500: oklch(62.3% 0.214 259.815);
+  --ui-blue-600: oklch(54.6% 0.245 262.881);
+  --ui-blue-700: oklch(48.8% 0.243 264.376);
+  --ui-blue-800: oklch(42.4% 0.199 265.638);
+  --ui-blue-900: oklch(37.9% 0.146 265.522);
+  --ui-blue-950: oklch(28.2% 0.091 267.935);
+
+  --ui-red-50: oklch(97.1% 0.013 17.38);
+  --ui-red-100: oklch(93.6% 0.032 17.717);
+  --ui-red-200: oklch(88.5% 0.062 18.334);
+  --ui-red-300: oklch(80.8% 0.114 19.571);
+  --ui-red-400: oklch(70.4% 0.191 22.216);
+  --ui-red-500: oklch(63.7% 0.237 25.331);
+  --ui-red-600: oklch(57.7% 0.245 27.325);
+  --ui-red-700: oklch(50.5% 0.213 27.518);
+  --ui-red-800: oklch(44.4% 0.177 26.899);
+  --ui-red-900: oklch(39.6% 0.141 25.723);
+  --ui-red-950: oklch(25.8% 0.092 26.042);
+
+  --ui-lime-50: oklch(98.6% 0.031 120.757);
+  --ui-lime-100: oklch(96.7% 0.067 122.328);
+  --ui-lime-200: oklch(93.8% 0.127 124.321);
+  --ui-lime-300: oklch(89.7% 0.196 126.665);
+  --ui-lime-400: oklch(84.1% 0.238 128.85);
+  --ui-lime-500: oklch(76.8% 0.233 130.85);
+  --ui-lime-600: oklch(64.8% 0.2 131.684);
+  --ui-lime-700: oklch(53.2% 0.157 131.589);
+  --ui-lime-800: oklch(45.3% 0.124 130.933);
+  --ui-lime-900: oklch(40.5% 0.101 131.063);
+  --ui-lime-950: oklch(27.4% 0.072 132.109);
+
+  --ui-yellow-50: oklch(98.7% 0.026 102.212);
+  --ui-yellow-100: oklch(97.3% 0.071 103.193);
+  --ui-yellow-200: oklch(94.5% 0.129 101.54);
+  --ui-yellow-300: oklch(90.5% 0.182 98.111);
+  --ui-yellow-400: oklch(85.2% 0.199 91.936);
+  --ui-yellow-500: oklch(79.5% 0.184 86.047);
+  --ui-yellow-600: oklch(68.1% 0.162 75.834);
+  --ui-yellow-700: oklch(55.4% 0.135 66.442);
+  --ui-yellow-800: oklch(47.6% 0.114 61.907);
+  --ui-yellow-900: oklch(42.1% 0.095 57.708);
+  --ui-yellow-950: oklch(28.6% 0.066 53.813);
+
+  /*
+   * Accent ramp: every interactive colour reads from this. Re-tint the kit
+   * by pointing it at another hue's scale.
+   */
+  --ui-accent-50: var(--ui-blue-50);
+  --ui-accent-100: var(--ui-blue-100);
+  --ui-accent-200: var(--ui-blue-200);
+  --ui-accent-300: var(--ui-blue-300);
+  --ui-accent-400: var(--ui-blue-400);
+  --ui-accent-500: var(--ui-blue-500);
+  --ui-accent-600: var(--ui-blue-600);
+  --ui-accent-700: var(--ui-blue-700);
+  --ui-accent-800: var(--ui-blue-800);
+  --ui-accent-900: var(--ui-blue-900);
+  --ui-accent-950: var(--ui-blue-950);
 
   /* Space: 4px base */
   --ui-space-0: 0;

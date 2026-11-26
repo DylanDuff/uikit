@@ -1,14 +1,17 @@
 # Tokens
 
-All tokens are CSS custom properties prefixed `--ui-`. The values are placeholders until the visual direction is settled.
+All tokens are CSS custom properties prefixed `--ui-`.
+
+Colour follows [BoardUI's colour system](https://www.boardui.com/components/color): Tailwind v4's default OKLCH palette for the primitives, and BoardUI's light/dark choices for each semantic role. We keep our own `--ui-*` role names; `semantic.css` notes which BoardUI token each role mirrors.
 
 ## Primitive (`primitives.css`)
 
 | Group | Tokens |
 | --- | --- |
-| Neutral | `--ui-neutral-{0,50,100…900,950}` (oklch) |
-| Accent | `--ui-accent-{300,400,500,600}` |
-| Status | `--ui-red-500`, `--ui-green-500`, `--ui-amber-500` |
+| Base | `--ui-white`, `--ui-black` |
+| Neutral | `--ui-neutral-{50…950}` plus `--ui-neutral-925` (`#121212`, BoardUI's dark canvas) |
+| Hues | `--ui-{blue,red,lime,yellow}-{50…950}`: only hues the semantic layer uses. Copy others from Tailwind's `theme.css` when needed |
+| Accent | `--ui-accent-{50…950}` → `blue`. Re-tint the kit by pointing this ramp at another hue |
 | Space | `--ui-space-{0,1,2,3,4,5,6,8,10,12,16}` (4px base, rem) |
 | Radius | `--ui-radius-{sm,md,lg,full}` |
 | Type | `--ui-font-{sans,mono}`, `--ui-text-{xs…2xl}`, `--ui-weight-*`, `--ui-leading-*` |
@@ -20,16 +23,47 @@ All tokens are CSS custom properties prefixed `--ui-`. The values are placeholde
 
 Components consume these colour tokens, never primitive colours.
 
-| Token | Use |
-| --- | --- |
-| `--ui-surface`, `-muted`, `-raised`, `-hover`, `-active` | Backgrounds |
-| `--ui-text`, `-muted`, `-subtle` | Foregrounds |
-| `--ui-text-on-accent`, `--ui-text-on-danger` | Text on solid accent / danger fills. On-accent is white in light and dark ink in dark, because the dark accent is light |
-| `--ui-border`, `-strong` | Borders and dividers |
-| `--ui-accent`, `-hover` | Primary actions, selection |
-| `--ui-focus-ring` | `:focus-visible` outline |
-| `--ui-danger`, `--ui-success`, `--ui-warning` | Status |
+| Token | Light | Dark | BoardUI role |
+| --- | --- | --- | --- |
+| `--ui-surface` | white | neutral-925 | background/full |
+| `--ui-surface-raised` | white | neutral-800 | background/primary/default |
+| `--ui-surface-muted` | neutral-100 | neutral-900 | background/secondary/default |
+| `--ui-surface-tertiary` | neutral-200 | neutral-800 | background/tertiary/default |
+| `--ui-surface-hover` | neutral-100 | neutral-700 / 60% | background/primary/hover |
+| `--ui-surface-active` | neutral-200 | neutral-800 | background/primary/active |
+| `--ui-surface-disabled` | neutral-100 | neutral-800 | background/primary/disabled |
+| `--ui-text` | neutral-950 | neutral-50 | text/primary |
+| `--ui-text-muted` | neutral-500 | neutral-500 | text/secondary |
+| `--ui-text-subtle` | neutral-400 | neutral-600 | text/tertiary |
+| `--ui-text-placeholder` | neutral-400 | neutral-400 | text/placeholder |
+| `--ui-text-disabled` | neutral-300 | neutral-800 | text/disabled |
+| `--ui-text-on-accent`, `--ui-text-on-danger` | white | white | |
+| `--ui-border` | neutral-200 | neutral-800 | separator |
+| `--ui-border-strong` | neutral-300 | neutral-700 | border/checkbox/default |
+| `--ui-border-hover` | neutral-300 | neutral-500 | border/button/hover |
+| `--ui-accent` / `-hover` | accent-600 / 700 | same | *(deviation, see below)* |
+| `--ui-focus-ring` | accent-500 | accent-500 | border/focus-ring |
+| `--ui-danger` / `-hover` | red-600 / 700 | same | |
+| `--ui-danger-text` | red-600 | red-400 | foreground/icon/error |
+| `--ui-danger-surface` | red-100 | red-950 / 60% | background/tertiary/error |
+| `--ui-success` / `-surface` | lime-800 / lime-200 | lime-500 / lime-950 60% | status/lime |
+| `--ui-warning` / `-surface` | yellow-800 / yellow-200 | yellow-500 / yellow-950 60% | status/yellow |
 
-Fill/text pairs must meet WCAG AA (4.5:1) in both themes. Current values: accent 6.04 (light) / 6.98 (dark), danger 4.75 (both).
+Translucent values use `color-mix(in oklch, <colour> 60%, transparent)`.
+
+## Contrast
+
+Fill/text pairs must meet WCAG AA (4.5:1) in both themes. Measured in the browser:
+
+| Pair | Light | Dark |
+| --- | --- | --- |
+| text-on-accent / accent | 5.25 | 5.25 |
+| text-on-danger / danger | 4.77 | 4.77 |
+| text / surface | 19.8 | 17.95 |
+| danger-text / surface | 4.77 | 6.49 |
+| text-muted / surface | 4.74 | **3.95** |
+
+- **Deviation from BoardUI:** BoardUI fills primary buttons from accent-500 with white text (3.76:1). We fill from accent-600.
+- **Known gap:** BoardUI's dark `text/secondary` (neutral-500 on neutral-925) is 3.95:1, below AA for body text. Kept as-is for fidelity. Use `--ui-text` for anything that must be read.
 
 Space, radius, type, motion, shadow and z-index primitives may be used directly by components; they carry no theme.
