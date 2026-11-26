@@ -1,70 +1,29 @@
 <script setup lang="ts">
 import tokens from "@uikit/tokens/tokens.json"
-import { useMeasuredTokens } from "../useMeasuredTokens"
 
 /*
- * Type roles (rendered with their .ui-type-* class, measured live so the
- * labels always match the CSS) and the raw modular scale from tokens.json.
+ * Every type style × weight, rendered with its generated
+ * .ui-text-{style}-{weight} class. Metrics and purposes come from
+ * tokens.json (generated with the CSS, so they can't drift).
  */
-const roles = [
-  "display",
-  "heading-1",
-  "heading-2",
-  "heading-3",
-  "title",
-  "body",
-  "body-sm",
-  "label",
-  "caption",
-  "code",
-] as const
-
-const steps = Object.entries(tokens.typography.steps)
-
-const px = (value: string) => `${Math.round(Number.parseFloat(value))}`
-const { elements, values } = useMeasuredTokens((style) => {
-  const tracking = Number.parseFloat(style.letterSpacing) / Number.parseFloat(style.fontSize) || 0
-  return `${px(style.fontSize)}/${px(style.lineHeight)} · ${style.fontWeight} · ${tracking.toFixed(3)}em`
-})
+const styles = Object.entries(tokens.typography.styles)
+const weights = Object.entries(tokens.typography.weights)
 </script>
 
 <template>
-  <div class="type-specimen">
-    <div class="type-roles">
-      <div v-for="role in roles" :key="role" class="type-role">
-        <code class="type-meta">{{ role }}</code>
-        <span ref="elements" :class="`ui-type-${role}`" :data-token="role">The quick brown fox</span>
-        <code class="type-meta">{{ values[role] }}</code>
+  <div class="type-styles">
+    <div v-for="[name, style] in styles" :key="name" class="type-style">
+      <div class="type-style-info">
+        <code class="type-style-name">{{ name }}</code>
+        <span class="type-style-metrics">
+          {{ style.size.px }}/{{ style.lineHeight.px }}px · {{ style.tracking }}
+        </span>
+        <span class="type-style-purpose">{{ style.purpose }}</span>
+      </div>
+      <div v-for="[weight, value] in weights" :key="weight" class="type-sample">
+        <span :class="`ui-text-${name}-${weight}`">Quick fox</span>
+        <code class="type-sample-label">{{ weight }} · {{ value }}</code>
       </div>
     </div>
-
-    <table class="type-scale">
-      <thead>
-        <tr>
-          <th>step</th>
-          <th>size</th>
-          <th>line</th>
-          <th>tracking</th>
-          <th />
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="[name, step] in steps" :key="name">
-          <td><code>{{ name }}</code></td>
-          <td>{{ step.size.px }}px</td>
-          <td>{{ step.lineHeight.px }}px</td>
-          <td>{{ step.tracking }}</td>
-          <td
-            :style="{
-              fontSize: `var(--ui-text-${name})`,
-              lineHeight: `var(--ui-leading-${name})`,
-              letterSpacing: `var(--ui-tracking-${name})`,
-            }"
-          >
-            Aa
-          </td>
-        </tr>
-      </tbody>
-    </table>
   </div>
 </template>
