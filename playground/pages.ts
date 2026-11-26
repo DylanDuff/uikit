@@ -44,6 +44,7 @@ import SegmentsSection from "./sections/SegmentsSection.vue"
 import AvatarStackSection from "./sections/AvatarStackSection.vue"
 import TableSection from "./sections/TableSection.vue"
 import PromptSection from "./sections/PromptSection.vue"
+import CodeSection from "./sections/CodeSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
@@ -121,6 +122,7 @@ export const pages: CanvasPage[] = [
       componentSection("Avatar", UiAvatar, avatarMeta, 0, 2500),
       { id: "avatar-stack", title: "Avatar stack", x: 660, y: 2500, component: AvatarStackSection },
       componentSection("Accordion", UiAccordion, accordionMeta, 2028, 2876),
+      { id: "code", title: "Code block", x: 0, y: 4192, component: CodeSection },
       // Token input and command palette share the popup list layer.
       { id: "prompt", title: "Token input & command", x: 882, y: 2876, component: PromptSection },
       // Tables holding other components; pickers set variant, density and stripes on all of them.

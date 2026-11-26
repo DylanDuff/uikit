@@ -503,3 +503,17 @@
   color: var(--ui-text-subtle);
   font-size: var(--ui-font-size-caption-1);
 }
+
+/* Code block section. */
+.code-examples {
+  display: grid;
+  grid-template-columns: 30rem 26rem;
+  align-items: start;
+  gap: var(--ui-space-8);
+}
+
+.code-column {
+  display: grid;
+  gap: var(--ui-space-3);
+  min-inline-size: 0;
+}
