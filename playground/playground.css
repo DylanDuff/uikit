@@ -154,6 +154,15 @@
   gap: var(--ui-space-4) var(--ui-space-6);
 }
 
+/* Fill-width components (e.g. slider) need a cell width to fill. */
+.variant-grid-cell:has(> .ui-slider-field) {
+  inline-size: 12rem;
+}
+
+.variant-grid-cell > .ui-slider-field {
+  inline-size: 100%;
+}
+
 .variant-grid-heading {
   font-size: var(--ui-text-xs);
   color: var(--ui-text-subtle);
