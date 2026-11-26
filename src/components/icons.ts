@@ -26,6 +26,8 @@ export const icons = {
   "chevron-right": { paths: ["M6.25 4.5 9.75 8l-3.5 3.5"] },
   refresh: { paths: ["M12.75 8a4.75 4.75 0 1 1-1.4-3.36", "M11.75 2.5v2.25H9.5"] },
   lock: { paths: ["M4.25 7.25h7.5v6h-7.5Z", "M5.75 7.25V5.5a2.25 2.25 0 0 1 4.5 0v1.75"] },
+  share: { paths: ["M8 1.75v7.5", "M5.25 4.5 8 1.75l2.75 2.75", "M5.5 6.75H4.25v6.5h7.5v-6.5H10.5"] },
+  list: { paths: ["M3.25 4.75h9.5", "M3.25 8h9.5", "M3.25 11.25h9.5"] },
   // Sidebar navigation and its collapse toggle.
   home: { paths: ["M2.75 7.25 8 2.75l5.25 4.5", "M4.25 6.25v7h7.5v-7"] },
   inbox: { paths: ["M2.25 8.75h3.25l1 1.75h3l1-1.75h3.25", "M3.75 3.25h8.5l1.5 5.5v4H2.25v-4Z"] },
