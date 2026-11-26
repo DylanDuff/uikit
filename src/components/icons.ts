@@ -1,3 +1,5 @@
+import type { PropType } from "vue"
+
 /*
  * The kit's icon set, drawn on a 16px grid: 1.5px strokes with round caps
  * and joins, no fills, so icons inherit `currentColor`. Used by components
@@ -93,3 +95,12 @@ export const icons = {
 } satisfies Record<string, IconShape>
 
 export type IconName = keyof typeof icons
+
+/**
+ * Icon props shared by buttons and links (rendered by IconLabel): an icon
+ * before and/or after the label, or `icon` alone for an icon-only control
+ * whose label is kept for screen readers but hidden. Spread into a
+ * component's defineProps.
+ */
+const iconName = String as PropType<IconName>
+export const iconLabelProps = { icon: iconName, iconStart: iconName, iconEnd: iconName }

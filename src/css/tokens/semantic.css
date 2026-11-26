@@ -72,6 +72,9 @@
   --ui-accent: var(--ui-accent-600);
   --ui-accent-hover: var(--ui-accent-700);
   --ui-focus-ring: var(--ui-accent-500);
+  /* Links: the accent's coloured-text stops. */
+  --ui-link: var(--ui-accent-800);
+  --ui-link-hover: var(--ui-accent-900);
 
   /* Danger */
   --ui-danger: var(--ui-red-600);

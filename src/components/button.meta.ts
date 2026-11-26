@@ -12,6 +12,10 @@ export const buttonMeta = defineMeta({
     "focusable disabled": { props: { disabled: true, focusableWhenDisabled: true } },
     invalid: { props: { "aria-invalid": "true" } },
     link: { asLink: true },
+    "icon start": { props: { iconStart: "plus" } },
+    "icon end": { props: { iconEnd: "arrow-right" } },
+    // Square, icon only; the label becomes the hidden accessible name.
+    "icon only": { props: { icon: "plus" } },
   },
 })
 

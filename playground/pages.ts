@@ -20,6 +20,7 @@ import UiSelect from "@uikit/components/UiSelect.vue"
 import UiSlider from "@uikit/components/UiSlider.vue"
 import UiSwitch from "@uikit/components/UiSwitch.vue"
 import UiInkwellGroup from "@uikit/components/UiInkwellGroup.vue"
+import UiLink from "@uikit/components/UiLink.vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { checkboxMeta } from "@uikit/components/checkbox.meta"
 import { colorPickerMeta } from "@uikit/components/color-picker.meta"
@@ -41,6 +42,7 @@ import { selectMeta } from "@uikit/components/select.meta"
 import { sliderMeta } from "@uikit/components/slider.meta"
 import { switchMeta } from "@uikit/components/switch.meta"
 import { inkwellMeta } from "@uikit/components/inkwell.meta"
+import { linkMeta } from "@uikit/components/link.meta"
 import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
@@ -145,6 +147,7 @@ export const pages: CanvasPage[] = [
       componentSection("Avatar", UiAvatar, avatarMeta, 0, 484),
       { id: "avatar-stack", title: "Avatar stack", x: 660, y: 484, component: AvatarStackSection },
       componentSection("Progress", UiProgress, progressMeta, 1216, 484),
+      componentSection("Link", UiLink, linkMeta, 1936, 484),
       // Tables holding other components; pickers set variant, density and stripes on all of them.
       {
         id: "tables",

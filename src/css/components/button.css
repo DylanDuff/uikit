@@ -3,7 +3,8 @@
  *   [data-pending]  async @click handler still running
  *   [data-disabled] disabled (native or focusable-when-disabled)
  *   [aria-invalid]  invalid, e.g. a submit for a form with errors
- * Variants and sizes come from the wrapper: [data-variant], [data-size].
+ * Variants and sizes come from the wrapper: [data-variant], [data-size];
+ * [data-icon-only] makes it a square around one icon.
  *
  * Tactile feel: solid variants are lit from above (--ui-shadow-control),
  * with a rim one shade darker than the fill (background clipped inside the
@@ -127,6 +128,16 @@
   --ui-button-height: var(--ui-control-height-lg);
   --ui-button-padding: var(--ui-space-5);
   --ui-button-font-size: var(--ui-font-size-headline);
+}
+
+/* Icon-only: a square of the button's height; the spinner replaces the icon. */
+.ui-button[data-icon-only] {
+  --ui-button-padding: 0;
+  inline-size: var(--ui-button-height);
+}
+
+.ui-button[data-icon-only][data-pending] > .ui-icon {
+  display: none;
 }
 
 /* Pending content: [data-show] swaps idle/pending content (UI SDK convention) */

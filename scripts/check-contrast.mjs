@@ -78,6 +78,7 @@ const pairs = [
   ...["surface", "surface-raised", "surface-muted"].flatMap((background) => [
     ["text", background, AA, true],
     ["danger-text", background, AA, true],
+    ["link", background, AA, true],
   ]),
   ["text-muted", "surface", AA, true],
   ["text-muted", "surface-raised", AA, true],
