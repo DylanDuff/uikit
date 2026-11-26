@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
-import { Listbox, ListboxItem, ListboxItemIndicator } from "@ui-sdk/vue/listbox"
+import { Listbox, ListboxItem, ListboxItemIcon, ListboxItemIndicator } from "@ui-sdk/vue/listbox"
 import UiButton from "@uikit/components/UiButton.vue"
 import UiIcon from "@uikit/components/UiIcon.vue"
 import { comboboxMeta } from "@uikit/components/combobox.meta"
@@ -65,7 +65,9 @@ const copied = ref(false)
           :disabled="option.disabled"
           class="ui-popup-item"
         >
-          {{ option.label }}
+          <ListboxItemIcon v-if="option.icon" class="ui-popup-item-icon"><UiIcon :name="option.icon" /></ListboxItemIcon>
+          <span class="ui-popup-item-text">{{ option.label }}</span>
+          <kbd v-if="option.shortcut" class="ui-popup-item-shortcut">{{ option.shortcut }}</kbd>
           <ListboxItemIndicator class="ui-popup-item-indicator"><UiIcon name="check" /></ListboxItemIndicator>
         </ListboxItem>
       </Listbox>
@@ -86,7 +88,7 @@ const copied = ref(false)
             :disabled="option.disabled"
             class="ui-popup-item"
           >
-            <span>
+            <span class="ui-popup-item-text">
               {{ highlight(option.label).before }}<mark>{{ highlight(option.label).match }}</mark
               >{{ highlight(option.label).after }}
             </span>

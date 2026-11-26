@@ -12,7 +12,7 @@
 
 | Prop | Values | Default |
 | --- | --- | --- |
-| `items` | strings, or `{ value, label, disabled? }` | required |
+| `items` | strings, or `{ value, label, disabled?, icon?, shortcut? }` (icon before the label, shortcut on the right) | required |
 | `variant`, `size` | as input | `outline`, `md` |
 | `description`, `invalid`, `error` | as on every field | |
 

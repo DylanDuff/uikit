@@ -17,13 +17,29 @@ Popover panels, the select menu and the combobox list float above the page and a
 | `.ui-popup` | Any popup content: surface, and fade + scale from `--transform-origin` on `[data-starting-style]` / `[data-ending-style]`; `[data-size]` sets the text size |
 | `.ui-popup-list` | Option lists (select, combobox): at least `--anchor-width`, capped by `--available-height`, scrolls |
 | `.ui-popup-item` | An option: `[data-highlighted]`, `[data-selected]`, `[data-disabled]`; matched search text (`mark`) is semibold. The first and last items' outer corners nest inside the popup's curve: popup radius − inset − 1px border (7px by default); middle items keep `--ui-popup-item-radius` |
-| `.ui-popup-item-indicator` | The selected check (accent) |
+| `.ui-popup-item-icon` | Leading icon (a UI SDK `*ItemIcon` part wrapping `UiIcon`); muted, `--ui-text` when highlighted. In a list where any item has one, items without an icon are indented so labels line up |
+| `.ui-popup-item-text` | The label; takes the free space and truncates |
+| `.ui-popup-item-shortcut` | Trailing keyboard shortcut (`<kbd>`), caption-size and subtle. Once a list has a selection, unselected items reserve the check's width so shortcuts stay in one column |
+| `.ui-popup-item-indicator` | The selected check (accent), last in the item |
 | `.ui-popup-empty` | "No results" / loading row (hidden unless `[data-empty]` / `[data-loading]`) |
 | `.ui-popup-separator`, `.ui-popup-group-label` | Dividers and group headings |
 | `.ui-popup-panel`, `.ui-popup-title`, `.ui-popup-description`, `.ui-popup-actions` | Free-form panels (popover) |
 | `[data-static]` | Render a popup inline and always open (playground specimens) |
 
 UI SDK renders popup content in the browser's top layer, so it is never clipped by its container.
+
+## Item content
+
+List options (`ListOption` in `src/components/options.ts`) take an optional `icon` (a `UiIcon` name, shown before the label) and `shortcut` (text such as `⌘K`, shown on the right):
+
+```ts
+const roles = [
+  { value: "viewer", label: "Viewer", icon: "eye", shortcut: "⌘1" },
+  { value: "owner", label: "Owner", icon: "key", disabled: true },
+]
+```
+
+Item order: icon, label, shortcut, check.
 
 ## Components on the layer
 
