@@ -34,13 +34,13 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/CanvasViewport.vue` | Panzoom setup, input handling, provides the `CanvasController`. Renders `.canvas` (dot grid) > `.canvas-stage` (Panzoom's parent) > `.canvas-world`, with overlays outside the stage |
 | `canvas/controller.ts` | `CanvasController` type, `useCanvas()` for overlays |
 | `canvas/CanvasSection.vue` | Framed section at fixed world coordinates; header (title + state picker) stays a constant screen size |
-| `canvas/sectionState.ts` | Provides the section's selected state; `useSectionState()` reads it |
+| `canvas/sectionState.ts` | Section header controls: `controls: { name: options[] }` in `sections.ts` become dropdowns; read with `useSectionControl(name)` (`useSectionState()` = the component `state` control) |
 | `OptionSwitcher.vue` | Segmented button group (theme switch) |
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
 | `canvas/CanvasToolbar.vue` | Zoom + theme overlay |
 | `sections.ts` | Registry: id, title, x, y, content component |
 | `sections/*Section.vue` | Section content |
-| `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight picked in the section dropdown, rendered with the generated classes |
+| `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
 | `sections/SpacingSection.vue`, `RadiusSection.vue` | Scales from `tokens.json`, plus semantic roles measured live via `useMeasuredTokens.ts` |
 | `sections/PaletteSection.vue` | Primitive colour scales as shade ramps. Its ramp list mirrors `src/css/tokens/primitives.css`; add a ramp there when adding a hue |
 | `TintControls.vue` | Live editor for the neutral tint knobs (writes `:root` inline styles, prints a CSS snippet). Not persisted |

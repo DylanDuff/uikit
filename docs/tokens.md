@@ -84,7 +84,17 @@ Strength is `--ui-tint-chroma ×` a per-stop weight (`tokens.config.mjs`). Light
 
 ## Typography
 
-**Typeface:** Geist and Geist Mono (variable, SIL OFL), loaded from Google Fonts in `src/css/index.css`. To self-host, drop that `@import` and serve the files with `@font-face`; `--ui-font-sans` / `--ui-font-mono` already name them, with system fallbacks.
+**Typefaces:** Geist Sans, Geist Serif and Geist Mono (variable, 100–900, SIL OFL 1.1), self-hosted. `pnpm fonts` copies the woff2 files and the licence from Vercel's `geist` package (a dev dependency) into `src/fonts/geist/`, and `src/css/fonts.css` declares them with `@font-face`. Geist Serif isn't on Google Fonts. The package blocks deep imports, so the files are vendored rather than referenced from `node_modules`.
+
+**Typeface is a third axis**, alongside style and weight. Add `.ui-font-{sans,serif,mono}` to the element or any ancestor. It swaps the face and applies that face's tracking adjustment while keeping the style's size and line height:
+
+| Face | Tracking = style tracking × scale + offset |
+| --- | --- |
+| sans | × 1 + 0 (the reference) |
+| serif | × 0.6 + 0.004em: keeps less of the display tightening, opens small text slightly |
+| mono | × 0.25 − 0.01em: fixed pitch, so it barely follows the scale |
+
+Tune these in `typography.fonts` in the config. Tokens: `--ui-font-{face}`, `--ui-font-{face}-tracking-scale`, `--ui-font-{face}-tracking-offset`.
 
 **Structure:** borrowed from BoardUI. There are 13 type styles, each a composite of size, line height and tracking, generated in 4 weights (regular 400, medium 500, semibold 600, bold 700). One class sets all of the metrics together; colour is applied separately with the semantic text tokens:
 
@@ -101,8 +111,8 @@ Strength is `--ui-tint-chroma ×` a per-stop weight (`tokens.config.mjs`). Light
 
 | Token | Example |
 | --- | --- |
-| `.ui-text-{style}-{weight}` | class: font + tracking (`src/css/base/typography.css`, generated) |
-| `--ui-type-{style}-{weight}` | `font` shorthand composite |
+| `.ui-text-{style}-{weight}` | class: all metrics + typeface-aware tracking (`src/css/base/typography.css`, generated) |
+| `--ui-type-{style}-{weight}` | `font` shorthand composite in sans (shorthand tokens resolve on `:root`, so they can't follow `.ui-font-*`; use the classes for that) |
 | `--ui-font-size-{style}`, `--ui-line-height-{style}`, `--ui-tracking-{style}` | individual metrics (e.g. component size knobs) |
 | `--ui-type-code`, `.ui-text-code` | body-2 metrics in Geist Mono (also the default for `code`, `kbd`, `samp`, `pre`) |
 

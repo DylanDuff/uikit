@@ -5,6 +5,7 @@ Personal reference UI kit. The core is a set of **vanilla CSS tokens** plus head
 ```
 src/
   tokens/tokens.json   generated token data (palette, type, space, radius)
+  fonts/geist/         self-hosted Geist Sans, Serif, Mono (OFL)
   css/
     index.css          entry: layer order + imports
     tokens/            palette.css + scales.css (generated), primitives.css, semantic.css
@@ -25,6 +26,7 @@ pnpm dev        # playground
 pnpm typecheck
 pnpm build      # smoke-test build of the playground
 pnpm tokens     # regenerate palette, type, space and radius from scripts/tokens.config.mjs
+pnpm fonts      # copy Geist Sans/Serif/Mono from the geist package into src/fonts
 pnpm check:contrast  # WCAG check of colour pairs in both themes
 ```
 

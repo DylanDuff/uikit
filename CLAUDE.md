@@ -20,7 +20,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Colour stops have **one job in both themes** (50 page bg … 600 solid … 950 text; table in `docs/tokens.md`). `src/css/tokens/palette.css`, `scales.css`, `src/css/base/typography.css` and `src/tokens/tokens.json` are **generated**: edit `scripts/tokens.config.mjs` and run `pnpm tokens`, never hand-edit them. Semantic roles map to ONE stop; use `light-dark()` in `semantic.css` only for elevation, handles and danger text. Hues and neutrals have separate dark lightness curves (solids vs text roles).
 - Run `pnpm check:contrast` after any token change (it parses `semantic.css`, so keep declarations to `var()` or `light-dark(var(), var())`).
 - Neutrals are tintable: every `--ui-neutral-*` and `--ui-base` derive their hue from `--ui-tint`, with chroma `--ui-tint-chroma × a per-stop weight` (default 0, pure grey). Keep new neutral stops in that relative-colour form with a weight. `--ui-neutral-0`/`--ui-white` and `--ui-neutral-1000`/`--ui-black` are always pure; light surfaces use `--ui-base`.
-- Type: 13 BoardUI-style styles × 4 weights, generated (`--ui-type-{style}-{weight}` + `--ui-tracking-{style}`, classes `.ui-text-{style}-{weight}`); colour is always separate. Sizes are modular (14 × 1.2^step, styles on half/quarter steps); Geist is the typeface. `--ui-text-*` is reserved for text *colours*; type sizes are `--ui-font-size-*`. Component sizes map sm → caption-1, md → body, lg → headline.
+- Type: 13 BoardUI-style styles × 4 weights, generated (`--ui-type-{style}-{weight}` + `--ui-tracking-{style}`, classes `.ui-text-{style}-{weight}`); colour is always separate. Sizes are modular (14 × 1.2^step, styles on half/quarter steps). Typeface is a third axis: `.ui-font-{sans,serif,mono}` (Geist Sans/Serif/Mono) on an element or ancestor, each with its own tracking scale + offset; the classes expand metrics (not the `--ui-type-*` shorthand) so they can follow it. `--ui-text-*` is reserved for text *colours*; type sizes are `--ui-font-size-*`. Component sizes map sm → caption-1, md → body, lg → headline.
 - Spacing and radius: components use the roles (`--ui-gap-*`, `--ui-inset-*`, `--ui-radius-control/card/…`).
 - Variants, sizes and previewable states are declared once in `src/components/<name>.meta.ts` (`defineMeta`); the Vue wrapper types its props from it.
 - Solid controls get depth from `--ui-shadow-control*` (lit from above) and a rim of `color-mix(in oklab, <fill>, var(--ui-shade) 15%)` with `background-clip: padding-box`; press = `translate: 0 1px` + pressed shadow. Reuse these for new solid controls.
@@ -30,6 +30,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 ## Dependencies
 
 - pnpm only. The global 15-day `minimum-release-age` applies, **except** `@ui-sdk/core` and `@ui-sdk/vue` (excluded in `pnpm-workspace.yaml`; UI SDK is in rapid beta, first published 2026-11-12). Remove the exclusion once it's stable.
+- `autoInstallPeers: false` (pnpm-workspace.yaml): `geist` declares `next` as a peer; we only want its font files.
 - UI SDK APIs change between betas. Its docs ship inside the package: `node_modules/@ui-sdk/vue/docs/`. Read the relevant component doc before wrapping it.
 - `vue-tsc` and `@types/node` are not installed: `tsc` checks `.ts` only (`.vue` via a shim in `env.d.ts`), and `vite.config.ts` is excluded from `tsc`.
 
@@ -37,6 +38,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 
 - `pnpm dev`: playground (Vite, root `playground/`). The user usually has it running already; ask before starting it.
 - `pnpm build`: builds the playground to `dist/playground` (a smoke test; the kit itself is consumed as source).
+- `pnpm fonts`: copy Geist woff2 files + licence from the `geist` dev dependency into `src/fonts/geist/` (it blocks deep imports). Restart the dev server after adding font files; Vite caches the filesystem.
 - `pnpm tokens`: regenerate palette.css, scales.css and tokens.json from `scripts/tokens.config.mjs`.
 - `pnpm check:contrast`: WCAG check of semantic pairs, both themes (the project's automated test).
 - `pnpm typecheck`, `pnpm lint` (oxlint), `pnpm format` (oxfmt).
