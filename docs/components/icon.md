@@ -19,6 +19,10 @@
 - Size: `--ui-icon-size` (default `1rem`) on the icon or any ancestor, or set `inline-size`/`block-size` directly.
 - `IconName` is the union of the registry's keys, so a typo fails `pnpm typecheck`.
 
+## Icons in buttons and links
+
+`UiButton` and `UiLink` take `icon-start`, `icon-end`, or `icon` (icon-only, label kept as hidden text). The props are `iconLabelProps` in `icons.ts`, rendered by `IconLabel.vue`; reuse both for any new control that shows a label with icons.
+
 ## Adding or editing an icon
 
 1. Add or change the entry in `icons.ts` (a short comment saying where it is used helps).
