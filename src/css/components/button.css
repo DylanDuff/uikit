@@ -96,8 +96,9 @@
   --ui-button-text: var(--ui-text);
   --ui-button-border: var(--ui-border);
   --ui-button-border-hover: var(--ui-border-hover);
-  --ui-button-shadow: var(--ui-shadow-control-subtle);
-  --ui-button-shadow-pressed: var(--ui-shadow-control-none);
+  /* No lighting: the same clean drop shadow as inputs; pressing flattens it. */
+  --ui-button-shadow: var(--ui-shadow-xs);
+  --ui-button-shadow-pressed: 0 0 transparent;
 }
 
 .ui-button[data-variant="ghost"] {
