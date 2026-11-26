@@ -16,6 +16,7 @@
     "build": "vite build",
     "typecheck": "tsc",
     "tokens": "node scripts/generate-tokens.mjs",
+    "fonts": "node scripts/sync-fonts.mjs",
     "lint": "oxlint",
     "format": "oxfmt",
     "check:contrast": "node scripts/check-contrast.mjs"
@@ -29,6 +30,7 @@
   "devDependencies": {
     "@panzoom/panzoom": "^4.6.2",
     "@vitejs/plugin-vue": "^6.0.10",
+    "geist": "^1.9.2",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
   }

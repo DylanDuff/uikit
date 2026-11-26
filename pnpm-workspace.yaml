@@ -6,3 +6,10 @@
 minimumReleaseAgeExclude:
   - "@ui-sdk/core"
   - "@ui-sdk/vue"
+
+# Don't auto-install peers. `geist` lists `next` as a peer, but we only use
+# its font files; every other peer (vue, vite, @ui-sdk/core) is a direct dep.
+autoInstallPeers: false
+peerDependencyRules:
+  ignoreMissing:
+    - next
