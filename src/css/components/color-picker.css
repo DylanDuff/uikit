@@ -15,6 +15,8 @@
 /* Knobs sit on the root and the panel: a popover panel is in the top layer, outside the root. */
 :is(.ui-color-picker, .ui-color-picker-panel) {
   --ui-color-picker-width: 16.5rem;
+  /* Half again the popup inset: the area and controls get room from the rim. */
+  --ui-color-picker-inset: calc(var(--ui-popup-inset) * 1.5);
   --ui-color-picker-slider-size: 0.75rem;
   --ui-color-picker-thumb-size: 0.875rem;
   --ui-color-picker-thumb-stroke: 2px;
@@ -36,6 +38,11 @@
 }
 
 /* Panel ----------------------------------------------------------------- */
+/* .ui-popup sets its own padding; the doubled class outranks it. */
+.ui-color-picker-panel.ui-popup {
+  padding: var(--ui-color-picker-inset);
+}
+
 .ui-color-picker-panel {
   display: grid;
   gap: var(--ui-gap-md);
@@ -192,10 +199,12 @@
 }
 
 /* Presets */
-.ui-color-picker-section-label {
-  margin-block-end: calc(var(--ui-gap-md) * -0.5);
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-size-caption-1);
+/* Presets spread edge to edge across the panel. */
+.ui-color-picker-panel .ui-inkwell-group {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  /* Pull the end beads out by their hit-target gutter (sm: 24px target, 16px bead). */
+  margin-inline: -0.25rem;
 }
 
 .ui-color-picker-panel [data-slot="color-picker-swatch-item"] {

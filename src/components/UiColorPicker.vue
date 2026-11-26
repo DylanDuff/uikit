@@ -39,6 +39,7 @@ const props = defineProps({
   alpha: { type: Boolean, default: true },
   /** Presets under the fields; `[]` hides them. */
   swatches: { type: Array as PropType<ColorSwatch[]>, default: () => paletteSwatches },
+  /** Accessible name of the presets (not shown). */
   swatchesLabel: { type: String, default: "Kit colours" },
   disabled: { type: Boolean, default: false },
   readOnly: { type: Boolean, default: false },

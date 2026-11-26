@@ -52,7 +52,7 @@ The panel reuses shared layers: it's a `.ui-popup` (popup.css), the presets are 
 | `format` | how the value is written: `hex` (8 digits when translucent), `rgb`, `hsl`, `oklch`… | `hex` |
 | `alpha` | show the opacity slider and fields | `true` |
 | `swatches` | `ColorSwatch[]`: `{ value, color, label? }`; `color` must be a parseable CSS colour (not a `var()`). `[]` hides them | `paletteSwatches` |
-| `swatchesLabel` | heading and accessible name of the presets | `Kit colours` |
+| `swatchesLabel` | accessible name of the presets (no visible heading; the presets span the panel edge to edge) | `Kit colours` |
 | `disabled`, `readOnly` | passed to both pickers | `false` |
 
 Name it with `aria-label` or a Field label. Other attrs (`name`, `form`, `required`, `gamut`, `controller`, `@value-commit`) go to UI SDK's `ColorPicker`. Use `@value-commit` to save: `v-model` updates on every drag step.
@@ -66,13 +66,14 @@ Knobs on `.ui-color-picker` and `.ui-color-picker-panel` (a popover panel is in 
 | Knob | Purpose |
 | --- | --- |
 | `--ui-color-picker-width` | panel width (per `data-size`) |
+| `--ui-color-picker-inset` | panel padding: 1.5 × `--ui-popup-inset` |
 | `--ui-color-picker-slider-size` | slider track height |
 | `--ui-color-picker-thumb-size` / `-thumb-stroke` | area and slider thumbs: a `--ui-handle` ring filled with the colour |
 | `--ui-color-picker-checker` | checkerboard behind translucent colours (opacity slider, trigger swatch) |
 
 UI SDK paints the gradients as `--color-area-background` and `--color-slider-background`, and exposes the colour as `--color-picker-color` on every part. State attributes on every part: `[data-disabled]`, `[data-readonly]`, `[data-out-of-gamut]`.
 
-**Hooks:** `.ui-color-picker`, `.ui-color-picker-trigger`, `.ui-color-picker-trigger-button`, `.ui-color-picker-swatch`, `.ui-color-picker-panel`, `.ui-color-picker-area`, `.ui-color-picker-tools`, `.ui-color-picker-eye-dropper`, `.ui-color-picker-sliders`, `.ui-color-picker-slider`, `.ui-color-picker-thumb`, `.ui-color-picker-fields`, `.ui-color-picker-format`, `.ui-color-picker-values`, `.ui-color-picker-alpha-field`, `.ui-color-picker-unit`, `.ui-color-picker-section-label`.
+**Hooks:** `.ui-color-picker`, `.ui-color-picker-trigger`, `.ui-color-picker-trigger-button`, `.ui-color-picker-swatch`, `.ui-color-picker-panel`, `.ui-color-picker-area`, `.ui-color-picker-tools`, `.ui-color-picker-eye-dropper`, `.ui-color-picker-sliders`, `.ui-color-picker-slider`, `.ui-color-picker-thumb`, `.ui-color-picker-fields`, `.ui-color-picker-format`, `.ui-color-picker-values`, `.ui-color-picker-alpha-field`, `.ui-color-picker-unit`.
 
 ## Playground
 

@@ -59,7 +59,6 @@ const value = defineModel<string>("value", { required: true })
     :read-only="readOnly"
   />
   <template v-if="swatches.length">
-    <div class="ui-color-picker-section-label">{{ swatchesLabel }}</div>
     <ColorPickerSwatches class="ui-inkwell-group" :aria-label="swatchesLabel">
       <ColorPickerSwatchItem
         v-for="swatch in swatches"
