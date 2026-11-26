@@ -46,7 +46,7 @@ To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm palette`, 
 | Radius | `--ui-radius-{sm,md,lg,full}` |
 | Type | `--ui-font-{sans,mono}`, `--ui-text-{xs…2xl}`, `--ui-weight-*`, `--ui-leading-*` |
 | Motion | `--ui-duration-{fast,normal,slow}`, `--ui-ease-{out,in-out}` |
-| Elevation | `--ui-shadow-{sm,md,lg}` |
+| Elevation | `--ui-shadow-{sm,md,lg}`; control depth `--ui-shadow-control`, `-pressed`, `-subtle`, `-none` (five layers each, so they animate) |
 | Z-index | `--ui-z-{dropdown,overlay,modal,toast,tooltip}` |
 
 ## Neutral tint and base white
@@ -101,6 +101,7 @@ Components consume these colour tokens, never palette stops.
 | `--ui-border` | neutral-200 | |
 | `--ui-border-strong` | neutral-300 | |
 | `--ui-border-hover` | neutral-400 | |
+| `--ui-shade` | black | for darker rims: `color-mix(in oklab, <fill>, var(--ui-shade) 15%)`. Mix in oklab, since black's hue 0 skews oklch mixes |
 | `--ui-accent` / `-hover` | accent-600 / 700 | |
 | `--ui-focus-ring` | accent-500 | |
 | `--ui-danger` / `-hover` | red-600 / 700 | |

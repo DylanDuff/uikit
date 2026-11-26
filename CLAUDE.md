@@ -21,6 +21,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Run `pnpm check:contrast` after any token change (it parses `semantic.css`, so keep declarations to `var()` or `light-dark(var(), var())`).
 - Neutrals are tintable: every `--ui-neutral-*` and `--ui-base` derive their hue from `--ui-tint`, with chroma `--ui-tint-chroma × a per-stop weight` (default 0, pure grey). Keep new neutral stops in that relative-colour form with a weight. `--ui-neutral-0`/`--ui-white` and `--ui-neutral-1000`/`--ui-black` are always pure; light surfaces use `--ui-base`.
 - Variants, sizes and previewable states are declared once in `src/components/<name>.meta.ts` (`defineMeta`); the Vue wrapper types its props from it.
+- Solid controls get depth from `--ui-shadow-control*` (lit from above) and a rim of `color-mix(in oklab, <fill>, var(--ui-shade) 15%)` with `background-clip: padding-box`; press = `translate: 0 1px` + pressed shadow. Reuse these for new solid controls.
 - No `!important` except the reduced-motion reset and the UI SDK SSR `hidden` rule.
 - No CSS preprocessors, utility frameworks, CSS-in-JS or CSS Modules.
 
