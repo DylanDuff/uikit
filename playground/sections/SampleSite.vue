@@ -62,7 +62,7 @@ const features = [
           </span>
         </template>
         <template #actions>
-          <UiButton variant="ghost" size="sm">Log In</UiButton>
+          <UiButton v-if="cta !== 'menu'" variant="ghost" size="sm">Log In</UiButton>
           <UiOffCanvas
             v-if="cta === 'menu'"
             :items="links"

@@ -712,6 +712,10 @@
 }
 
 .sample-site-viewport {
+  /* The frame's bottom corners (panel radius inside its 1px border): a
+   * floating menu card nests in them. */
+  --ui-offcanvas-outer-radius: calc(var(--ui-radius-panel) - 1px);
+
   position: absolute;
   inset: 0;
   overflow: hidden;
