@@ -16,23 +16,23 @@ The palette source of truth is `scripts/palette.config.mjs`. `pnpm palette` writ
 
 Light values are Tailwind v4's OKLCH palette (MIT, as used by [BoardUI](https://www.boardui.com/components/color)). Dark values are **generated** so each stop does the same job against a dark page. A semantic role therefore maps to one stop, and the stop switches value with the theme.
 
-| Stop | Job | Dark lightness | Dark chroma (× hue's peak) |
-| --- | --- | --- | --- |
-| 50 | page background tint | 18.2% (`#121212`) | 0.1 |
-| 100 | muted surface | 22.5% | 0.15 |
-| 200 | tertiary surface, border | 27% | 0.22 |
-| 300 | strong border, disabled text | 33% | 0.4 |
-| 400 | subtle text, placeholder, hover border | 52% | max (gamut) |
-| 500 | muted text, focus ring | 62% | max |
-| 600 | solid fill | 64% | max |
-| 700 | solid hover, danger text | 69% | max |
-| 800 | status text | 80% | max |
-| 900 | strong text | 90% | 0.35 |
-| 950 | strongest text | 97% | 0.12 |
+| Stop | Job | Dark lightness: hues | Dark lightness: neutral | Dark chroma (× hue's peak) |
+| --- | --- | --- | --- | --- |
+| 50 | page background tint | 18.2% (`#121212`) | 18.2% | 0.1 |
+| 100 | muted surface | 22.5% | 22.5% | 0.15 |
+| 200 | tertiary surface, border | 27% | 27% | 0.22 |
+| 300 | strong border, disabled text | 33% | 33% | 0.4 |
+| 400 | subtle text, placeholder, hover border | 48% | 52% | max (gamut) |
+| 500 | muted text, focus ring | 52% | 62% | max |
+| 600 | solid fill (white text) | 55% | 64% | max |
+| 700 | solid hover, light danger text | 57% | 69% | max |
+| 800 | status text, dark danger text | 80% | 80% | max |
+| 900 | strong text | 90% | 90% | 0.35 |
+| 950 | strongest text | 97% | 97% | 0.12 |
 
-"max" means a factor above 1, so the generator clamps to the most chroma sRGB allows at that lightness. Dark solids sit at 64% because that is about as light as you can go while sRGB still allows vivid colour and dark text on top stays AA. At 72%, blue can only reach a pastel `#73a2ff`; at 64% it's `#4a85ff`.
+Hues and neutrals have separate dark curves because they carry different roles. Neutrals carry text, so muted text at 500 must read on the page. Hues carry solids, so 600 is a deep, vivid fill that takes **white text in both themes**: blue `#155dff` is 5.18:1, red 5.45:1. "max" means a factor above 1, which the generator clamps to the most chroma sRGB allows at that lightness, so dark colours stay vivid, not pastel.
 
-Dark hue = the same light stop's hue (Tailwind hues drift along a scale), then chroma is clamped into sRGB. Dark solids are therefore **mid-tone and vivid**, and take dark text (`--ui-text-on-accent` flips to ink). Dark surfaces stay close to neutral.
+Dark hue = the same light stop's hue (Tailwind hues drift along a scale), then chroma is clamped into sRGB. Dark solids are therefore deep and vivid with white text, and dark surfaces stay close to neutral.
 
 To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm palette`, check the playground in dark mode, then run `pnpm check:contrast`.
 
@@ -99,7 +99,7 @@ Components consume these colour tokens, never palette stops.
 | `--ui-text-muted` | neutral-500 | |
 | `--ui-text-subtle`, `--ui-text-placeholder` | neutral-400 | |
 | `--ui-text-disabled` | neutral-300 | |
-| `--ui-text-on-accent`, `--ui-text-on-danger` | white · **dark** neutral-50 (ink) | dark solids are light |
+| `--ui-text-on-accent`, `--ui-text-on-danger` | white | solids are deep in both themes |
 | `--ui-border` | neutral-200 | |
 | `--ui-border-strong` | neutral-300 | |
 | `--ui-border-hover` | neutral-400 | |
@@ -107,12 +107,12 @@ Components consume these colour tokens, never palette stops.
 | `--ui-accent` / `-hover` | accent-600 / 700 | |
 | `--ui-focus-ring` | accent-500 | |
 | `--ui-danger` / `-hover` | red-600 / 700 | |
-| `--ui-danger-text` | red-700 | |
+| `--ui-danger-text` | red-700 · **dark** red-800 | dark 700 is a solid hover, too dim as text |
 | `--ui-danger-surface` | red-100 | |
 | `--ui-success` / `-surface` | lime-800 / 100 | |
 | `--ui-warning` / `-surface` | yellow-800 / 100 | |
 
-`light-dark()` remains only for elevation, text on solids and the handle. Everything else is one stop.
+`light-dark()` remains only for elevation, the handle and danger text. Everything else is one stop.
 
 ### Deviations from BoardUI (light)
 
