@@ -14,10 +14,8 @@ html {
   text-size-adjust: none;
 }
 
+/* Font comes from the body type role in typography.css. */
 body {
-  font-family: var(--ui-font-sans);
-  font-size: var(--ui-text-md);
-  line-height: var(--ui-leading-normal);
   color: var(--ui-text);
   background: var(--ui-surface);
   -webkit-font-smoothing: antialiased;

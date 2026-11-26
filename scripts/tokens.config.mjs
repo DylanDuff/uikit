@@ -1,6 +1,9 @@
 /*
- * Palette source of truth. Edit here, then run `pnpm palette` to regenerate
- * src/css/tokens/palette.css and src/tokens/palette.json.
+ * Design token source of truth: palette, typography, spacing and radius.
+ * Edit here, then run `pnpm tokens` to regenerate src/css/tokens/palette.css,
+ * src/css/tokens/scales.css and src/tokens/tokens.json.
+ *
+ * ── Palette ────────────────────────────────────────────────────────────
  *
  * Stops have the same job in both themes (see docs/tokens.md):
  *   50 page bg · 100 muted surface · 200 tertiary surface/border ·
@@ -124,3 +127,38 @@ export const hues = {
     950: "oklch(28.6% 0.066 53.813)",
   },
 }
+
+/* ── Typography ───────────────────────────────────────────────────────
+ * Modular scale: size(step) = baseSize × ratio^step, rounded to whole px.
+ * Change `ratio` (or `baseSize`) to re-tune every size at once.
+ * Line height = size × a multiplier that tightens from `leading.smallest`
+ * to `leading.largest` across the scale, snapped to the `grid`.
+ * Tracking = `trackingPerStep` em per step away from md (open small text,
+ * tight display text).
+ */
+export const typography = {
+  baseSize: 16,
+  ratio: 1.2,
+  steps: { xs: -2, sm: -1, md: 0, lg: 1, xl: 2, "2xl": 3, "3xl": 4, "4xl": 5 },
+  grid: 4,
+  leading: { smallest: 1.5, largest: 1.15 },
+  trackingPerStep: -0.006,
+  families: {
+    sans: ['"Geist"', "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
+    mono: ['"Geist Mono"', "ui-monospace", '"SF Mono"', "Menlo", "monospace"],
+  },
+  weights: { regular: 400, medium: 500, semibold: 600, bold: 700 },
+}
+
+/* ── Spacing ──────────────────────────────────────────────────────────
+ * --ui-space-{n} = n × unit px (in rem). `px` is a 1px hairline step.
+ */
+export const space = {
+  unit: 4,
+  steps: [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24],
+}
+
+/* ── Radius ───────────────────────────────────────────────────────────
+ * In px; `full` is a pill.
+ */
+export const radius = { none: 0, xs: 2, sm: 4, md: 8, lg: 12, xl: 16, "2xl": 20, "3xl": 24, full: 9999 }

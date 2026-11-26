@@ -1,0 +1,67 @@
+/*
+ * Type role classes. Each applies a --ui-type-* font shorthand and its
+ * tracking from semantic.css. Body text gets the body role by default.
+ */
+body {
+  font: var(--ui-type-body);
+  letter-spacing: var(--ui-type-body-tracking);
+  font-optical-sizing: auto;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font: var(--ui-type-code);
+  letter-spacing: var(--ui-type-code-tracking);
+}
+
+.ui-type-display {
+  font: var(--ui-type-display);
+  letter-spacing: var(--ui-type-display-tracking);
+}
+
+.ui-type-heading-1 {
+  font: var(--ui-type-heading-1);
+  letter-spacing: var(--ui-type-heading-1-tracking);
+}
+
+.ui-type-heading-2 {
+  font: var(--ui-type-heading-2);
+  letter-spacing: var(--ui-type-heading-2-tracking);
+}
+
+.ui-type-heading-3 {
+  font: var(--ui-type-heading-3);
+  letter-spacing: var(--ui-type-heading-3-tracking);
+}
+
+.ui-type-title {
+  font: var(--ui-type-title);
+  letter-spacing: var(--ui-type-title-tracking);
+}
+
+.ui-type-body {
+  font: var(--ui-type-body);
+  letter-spacing: var(--ui-type-body-tracking);
+}
+
+.ui-type-body-sm {
+  font: var(--ui-type-body-sm);
+  letter-spacing: var(--ui-type-body-sm-tracking);
+}
+
+.ui-type-label {
+  font: var(--ui-type-label);
+  letter-spacing: var(--ui-type-label-tracking);
+}
+
+.ui-type-caption {
+  font: var(--ui-type-caption);
+  letter-spacing: var(--ui-type-caption-tracking);
+}
+
+.ui-type-code {
+  font: var(--ui-type-code);
+  letter-spacing: var(--ui-type-code-tracking);
+}

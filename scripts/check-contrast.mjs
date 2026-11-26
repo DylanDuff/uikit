@@ -9,7 +9,7 @@ import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { clampToGamut, contrast, parseOklch } from "./lib/color.mjs"
 import { buildHues, buildNeutral, resolveNeutral, themes } from "./lib/palette.mjs"
-import { hues as hueSource } from "./palette.config.mjs"
+import { hues as hueSource } from "./tokens.config.mjs"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const read = (path) => readFileSync(resolve(root, path), "utf8")

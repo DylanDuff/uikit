@@ -1,12 +1,12 @@
 /*
  * Primitive tokens: raw scales with no meaning attached.
  * Components must NOT reference colour primitives directly; use semantic
- * tokens. Space, radius, type, motion, elevation and z-index may be used.
+ * tokens. Motion, elevation and z-index may be used directly.
  */
 :root {
   /*
    * Colour scales live in palette.css, GENERATED from
-   * scripts/palette.config.mjs (`pnpm palette`). Each stop switches between
+   * scripts/tokens.config.mjs (`pnpm tokens`). Each stop switches between
    * a light and a dark value; see docs/tokens.md for what each stop is for.
    */
   --ui-white: oklch(100% 0 0);
@@ -15,7 +15,7 @@
   /*
    * Neutral tint. Every neutral stop 50-950, and --ui-base, takes the hue of
    * --ui-tint (0 chroma = pure grey). Strength is --ui-tint-chroma × a
-   * per-stop weight (palette.config.mjs). --ui-base-lightness below 100%
+   * per-stop weight (tokens.config.mjs). --ui-base-lightness below 100%
    * makes the light page white an off-white. --ui-neutral-0 / --ui-white
    * and --ui-neutral-1000 / --ui-black stay pure.
    * Warm ivory (close to anthropic.com):
@@ -50,39 +50,7 @@
   --ui-accent-900: var(--ui-blue-900);
   --ui-accent-950: var(--ui-blue-950);
 
-  /* Space: 4px base */
-  --ui-space-0: 0;
-  --ui-space-1: 0.25rem;
-  --ui-space-2: 0.5rem;
-  --ui-space-3: 0.75rem;
-  --ui-space-4: 1rem;
-  --ui-space-5: 1.25rem;
-  --ui-space-6: 1.5rem;
-  --ui-space-8: 2rem;
-  --ui-space-10: 2.5rem;
-  --ui-space-12: 3rem;
-  --ui-space-16: 4rem;
-
-  /* Radius */
-  --ui-radius-sm: 0.25rem;
-  --ui-radius-md: 0.5rem;
-  --ui-radius-lg: 0.75rem;
-  --ui-radius-full: 9999px;
-
-  /* Typography */
-  --ui-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --ui-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --ui-text-xs: 0.75rem;
-  --ui-text-sm: 0.875rem;
-  --ui-text-md: 1rem;
-  --ui-text-lg: 1.125rem;
-  --ui-text-xl: 1.25rem;
-  --ui-text-2xl: 1.5rem;
-  --ui-weight-regular: 400;
-  --ui-weight-medium: 500;
-  --ui-weight-semibold: 600;
-  --ui-leading-tight: 1.25;
-  --ui-leading-normal: 1.5;
+  /* Typography, spacing and radius scales live in scales.css (generated). */
 
   /* Motion */
   --ui-duration-fast: 120ms;

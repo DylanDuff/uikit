@@ -1,5 +1,5 @@
 /*
- * Builds the resolved palette from scripts/palette.config.mjs. Shared by the
+ * Builds the resolved palette from scripts/tokens.config.mjs. Shared by the
  * generator (writes CSS + JSON) and the contrast check.
  */
 import { clampToGamut, parseOklch } from "./color.mjs"
@@ -11,7 +11,7 @@ import {
   neutralDarkLightness,
   neutralDarkWeight,
   stops,
-} from "../palette.config.mjs"
+} from "../tokens.config.mjs"
 
 export { stops }
 export const themes = ["light", "dark"]

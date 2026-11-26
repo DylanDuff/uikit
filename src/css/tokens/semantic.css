@@ -73,4 +73,48 @@
   --ui-success-surface: var(--ui-lime-100);
   --ui-warning: var(--ui-yellow-800);
   --ui-warning-surface: var(--ui-yellow-100);
+
+  /*
+   * Type roles: `font` shorthands plus their tracking. Use the matching
+   * .ui-type-* class, or `font: var(--ui-type-body);
+   * letter-spacing: var(--ui-type-body-tracking);`.
+   */
+  --ui-type-display: var(--ui-weight-semibold) var(--ui-text-4xl) / var(--ui-leading-4xl) var(--ui-font-sans);
+  --ui-type-display-tracking: var(--ui-tracking-4xl);
+  --ui-type-heading-1: var(--ui-weight-semibold) var(--ui-text-3xl) / var(--ui-leading-3xl) var(--ui-font-sans);
+  --ui-type-heading-1-tracking: var(--ui-tracking-3xl);
+  --ui-type-heading-2: var(--ui-weight-semibold) var(--ui-text-2xl) / var(--ui-leading-2xl) var(--ui-font-sans);
+  --ui-type-heading-2-tracking: var(--ui-tracking-2xl);
+  --ui-type-heading-3: var(--ui-weight-semibold) var(--ui-text-xl) / var(--ui-leading-xl) var(--ui-font-sans);
+  --ui-type-heading-3-tracking: var(--ui-tracking-xl);
+  --ui-type-title: var(--ui-weight-medium) var(--ui-text-lg) / var(--ui-leading-lg) var(--ui-font-sans);
+  --ui-type-title-tracking: var(--ui-tracking-lg);
+  --ui-type-body: var(--ui-weight-regular) var(--ui-text-md) / var(--ui-leading-md) var(--ui-font-sans);
+  --ui-type-body-tracking: var(--ui-tracking-md);
+  --ui-type-body-sm: var(--ui-weight-regular) var(--ui-text-sm) / var(--ui-leading-sm) var(--ui-font-sans);
+  --ui-type-body-sm-tracking: var(--ui-tracking-sm);
+  --ui-type-label: var(--ui-weight-medium) var(--ui-text-sm) / var(--ui-leading-sm) var(--ui-font-sans);
+  --ui-type-label-tracking: var(--ui-tracking-sm);
+  --ui-type-caption: var(--ui-weight-regular) var(--ui-text-xs) / var(--ui-leading-xs) var(--ui-font-sans);
+  --ui-type-caption-tracking: var(--ui-tracking-xs);
+  --ui-type-code: var(--ui-weight-regular) var(--ui-text-sm) / var(--ui-leading-sm) var(--ui-font-mono);
+  --ui-type-code-tracking: 0em;
+
+  /* Spacing roles: gaps between siblings, insets inside containers. */
+  --ui-gap-xs: var(--ui-space-1);
+  --ui-gap-sm: var(--ui-space-2);
+  --ui-gap-md: var(--ui-space-3);
+  --ui-gap-lg: var(--ui-space-4);
+  --ui-gap-xl: var(--ui-space-6);
+  --ui-inset-control: var(--ui-space-3);
+  --ui-inset-card: var(--ui-space-6);
+  --ui-inset-panel: var(--ui-space-8);
+  --ui-inset-section: var(--ui-space-12);
+
+  /* Radius roles */
+  --ui-radius-chip: var(--ui-radius-sm);
+  --ui-radius-control: var(--ui-radius-md);
+  --ui-radius-card: var(--ui-radius-lg);
+  --ui-radius-panel: var(--ui-radius-xl);
+  --ui-radius-pill: var(--ui-radius-full);
 }

@@ -9,15 +9,15 @@
     "./css/*": "./src/css/*",
     "./behaviours/*": "./src/behaviours/*",
     "./components/*": "./src/components/*",
-    "./tokens/palette.json": "./src/tokens/palette.json"
+    "./tokens.json": "./src/tokens/tokens.json"
   },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc",
+    "tokens": "node scripts/generate-tokens.mjs",
     "lint": "oxlint",
     "format": "oxfmt",
-    "palette": "node scripts/generate-palette.mjs",
     "check:contrast": "node scripts/check-contrast.mjs"
   },
   "packageManager": "pnpm@10.33.0",
