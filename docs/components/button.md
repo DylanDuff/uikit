@@ -8,8 +8,22 @@
 | --- | --- | --- |
 | `variant` | `primary` `secondary` `ghost` `danger` | `primary` |
 | `size` | `sm` `md` `lg` | `md` |
+| `icon-start`, `icon-end` | an icon name (`src/components/icons.ts`) | none |
+| `icon` | an icon name: a square icon-only button | none |
 
 Everything else goes to UI SDK's Button: `disabled`, `focusable-when-disabled`, `type`, `pending-announcement`, `@click`.
+
+## Icons
+
+Icons render through `IconLabel.vue`, shared with [UiLink](link.md); the props come from `iconLabelProps` in `icons.ts`.
+
+```vue
+<UiButton icon-start="plus">New Project</UiButton>
+<UiButton icon-end="arrow-right">Continue</UiButton>
+<UiButton variant="ghost" icon="x">Close</UiButton>
+```
+
+With `icon`, the button is a square (`inline-size` = its height, no padding, `[data-icon-only]`) and the slot text becomes a visually hidden label (`.ui-visually-hidden`), so it always has an accessible name. While pending, the spinner replaces the icon. Icon-only works with every variant and size; the playground's Button section previews it, and icons before/after, from its state picker.
 
 ## Behaviour (from UI SDK)
 
@@ -37,6 +51,7 @@ Every layer has separate light and dark strengths (`light-dark()`). Dark solids 
 | --- | --- |
 | `.ui-button` | Root |
 | `[data-variant]`, `[data-size]` | Wrapper props |
+| `[data-icon-only]` | Square icon-only button (`icon` prop) |
 | `[data-pending]` | Async handler running (shows `.ui-button-spinner`) |
 | `[data-disabled]` | Disabled (shadow removed) |
 | `[aria-invalid="true"]` | Invalid ring |
