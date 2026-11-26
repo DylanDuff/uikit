@@ -37,7 +37,7 @@
 
   /* Text */
   --ui-text: light-dark(var(--ui-neutral-950), var(--ui-neutral-50)); /* text/primary */
-  --ui-text-muted: var(--ui-neutral-500); /* text/secondary */
+  --ui-text-muted: light-dark(var(--ui-neutral-500), var(--ui-neutral-400)); /* text/secondary (dark lightened from 500 for AA) */
   --ui-text-subtle: light-dark(var(--ui-neutral-400), var(--ui-neutral-600)); /* text/tertiary */
   --ui-text-placeholder: var(--ui-neutral-400); /* text/placeholder */
   --ui-text-disabled: light-dark(var(--ui-neutral-300), var(--ui-neutral-800)); /* text/disabled */

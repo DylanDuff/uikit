@@ -33,7 +33,7 @@ Components consume these colour tokens, never primitive colours.
 | `--ui-surface-active` | neutral-200 | neutral-800 | background/primary/active |
 | `--ui-surface-disabled` | neutral-100 | neutral-800 | background/primary/disabled |
 | `--ui-text` | neutral-950 | neutral-50 | text/primary |
-| `--ui-text-muted` | neutral-500 | neutral-500 | text/secondary |
+| `--ui-text-muted` | neutral-500 | neutral-400 *(deviation)* | text/secondary |
 | `--ui-text-subtle` | neutral-400 | neutral-600 | text/tertiary |
 | `--ui-text-placeholder` | neutral-400 | neutral-400 | text/placeholder |
 | `--ui-text-disabled` | neutral-300 | neutral-800 | text/disabled |
@@ -61,9 +61,12 @@ Fill/text pairs must meet WCAG AA (4.5:1) in both themes. Measured in the browse
 | text-on-danger / danger | 4.77 | 4.77 |
 | text / surface | 19.8 | 17.95 |
 | danger-text / surface | 4.77 | 6.49 |
-| text-muted / surface | 4.74 | **3.95** |
+| text-muted / surface | 4.74 | 7.25 |
+| text-muted / surface-raised | 4.74 | 5.86 |
+| text-muted / surface-muted | **4.35** | 6.94 |
 
 - **Deviation from BoardUI:** BoardUI fills primary buttons from accent-500 with white text (3.76:1). We fill from accent-600.
-- **Known gap:** BoardUI's dark `text/secondary` (neutral-500 on neutral-925) is 3.95:1, below AA for body text. Kept as-is for fidelity. Use `--ui-text` for anything that must be read.
+- **Deviation from BoardUI:** dark `text/secondary` is neutral-400, not 500 (which was 3.95:1 on neutral-925).
+- **Known gap:** light muted text on `--ui-surface-muted` (neutral-500 on neutral-100) is 4.35:1. Prefer `--ui-text` for body copy on muted surfaces.
 
 Space, radius, type, motion, shadow and z-index primitives may be used directly by components; they carry no theme.
