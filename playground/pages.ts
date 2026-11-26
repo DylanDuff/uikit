@@ -161,7 +161,7 @@ export const pages: CanvasPage[] = [
         x: 2503,
         y: 0,
         component: SidebarSection,
-        controls: { variant: ["sidebar", "inset"], width: ["expanded", "collapsed"] },
+        controls: { variant: ["sidebar", "inset"], theme: ["page", "dark"], width: ["expanded", "collapsed"] },
       },
       // A browser window drawn around content.
       { id: "browser", title: "Browser frame", x: 3481, y: 0, component: BrowserSection },
@@ -178,7 +178,7 @@ export const pages: CanvasPage[] = [
         x: 0,
         y: 0,
         component: AppShellSection,
-        controls: { layout: ["sidebar", "inset content"], width: ["expanded", "collapsed"] },
+        controls: { layout: ["sidebar", "inset content"], theme: ["page", "dark"], width: ["expanded", "collapsed"] },
       },
       // Marketing pages in a browser frame; the pages scroll inside it.
       {
