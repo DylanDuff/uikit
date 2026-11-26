@@ -8,7 +8,7 @@ src/
   css/
     index.css          entry: layer order + imports
     tokens/            palette.css + scales.css (generated), primitives.css, semantic.css
-    base/              reset.css, typography.css (.ui-type-* roles)
+    base/              reset.css, typography.css (generated .ui-text-{style}-{weight})
     components/        one .css file per component
   components/          Ui*.vue: wrappers over UI SDK components, unstyled
   behaviours/          custom definePrimitive() behaviours (only where UI SDK has none)

@@ -17,10 +17,11 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Layer order is declared once in `src/css/index.css`: `ui-sdk, uikit.tokens, uikit.base, uikit.components`. `ui-sdk` **must** be first: UI SDK injects runtime CSS into it.
 - Style state via UI SDK's attributes (`[data-pending]`, `[data-disabled]`, `[data-state]`, `[data-starting-style]`/`[data-ending-style]` for popup transitions); each component's attributes are listed in its UI SDK doc. Use `[data-show="idle|pending"]` for pending content swaps.
 - Theming: colour tokens use `light-dark()`; the theme is switched by `color-scheme` via `[data-theme]`. Light is the default and the OS preference is deliberately ignored; dark is opt-in with `[data-theme="dark"]`. Never write a separate dark-mode block of overrides.
-- Colour stops have **one job in both themes** (50 page bg … 600 solid … 950 text; table in `docs/tokens.md`). `src/css/tokens/palette.css`, `scales.css` and `src/tokens/tokens.json` are **generated**: edit `scripts/tokens.config.mjs` and run `pnpm tokens`, never hand-edit them. Semantic roles map to ONE stop; use `light-dark()` in `semantic.css` only for elevation, handles and danger text. Hues and neutrals have separate dark lightness curves (solids vs text roles).
+- Colour stops have **one job in both themes** (50 page bg … 600 solid … 950 text; table in `docs/tokens.md`). `src/css/tokens/palette.css`, `scales.css`, `src/css/base/typography.css` and `src/tokens/tokens.json` are **generated**: edit `scripts/tokens.config.mjs` and run `pnpm tokens`, never hand-edit them. Semantic roles map to ONE stop; use `light-dark()` in `semantic.css` only for elevation, handles and danger text. Hues and neutrals have separate dark lightness curves (solids vs text roles).
 - Run `pnpm check:contrast` after any token change (it parses `semantic.css`, so keep declarations to `var()` or `light-dark(var(), var())`).
 - Neutrals are tintable: every `--ui-neutral-*` and `--ui-base` derive their hue from `--ui-tint`, with chroma `--ui-tint-chroma × a per-stop weight` (default 0, pure grey). Keep new neutral stops in that relative-colour form with a weight. `--ui-neutral-0`/`--ui-white` and `--ui-neutral-1000`/`--ui-black` are always pure; light surfaces use `--ui-base`.
-- Type, spacing and radius: components use the semantic roles (`--ui-type-*` + `-tracking`, `--ui-gap-*`, `--ui-inset-*`, `--ui-radius-control/card/…`). Type scale is modular (base × ratio^step); Geist is the typeface.
+- Type: 13 BoardUI-style styles × 4 weights, generated (`--ui-type-{style}-{weight}` + `--ui-tracking-{style}`, classes `.ui-text-{style}-{weight}`); colour is always separate. Sizes are modular (14 × 1.2^step, styles on half/quarter steps); Geist is the typeface. `--ui-text-*` is reserved for text *colours*; type sizes are `--ui-font-size-*`. Component sizes map sm → caption-1, md → body, lg → headline.
+- Spacing and radius: components use the roles (`--ui-gap-*`, `--ui-inset-*`, `--ui-radius-control/card/…`).
 - Variants, sizes and previewable states are declared once in `src/components/<name>.meta.ts` (`defineMeta`); the Vue wrapper types its props from it.
 - Solid controls get depth from `--ui-shadow-control*` (lit from above) and a rim of `color-mix(in oklab, <fill>, var(--ui-shade) 15%)` with `background-clip: padding-box`; press = `translate: 0 1px` + pressed shadow. Reuse these for new solid controls.
 - No `!important` except the reduced-motion reset and the UI SDK SSR `hidden` rule.
@@ -51,7 +52,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Anything inside `.canvas-no-pan` never starts a drag-pan (section bodies, toolbar).
 - Overlays (toolbar) must live outside `.canvas-stage`; the stage's scroll is forced to 0 (focus would otherwise scroll it and shift everything inside).
 - Panzoom applies its start transform in a `setTimeout` after construction: pass initial position via `startScale/startX/startY`, never call `pan()` straight after creating it.
-- Token sections (palette, typography, spacing, radius) read `src/tokens/tokens.json`; semantic role values are measured from the rendered CSS (`useMeasuredTokens`), never re-typed.
+- Token sections (palette, typography, spacing, radius) read `src/tokens/tokens.json`; semantic spacing/radius role values are measured from the rendered CSS (`useMeasuredTokens`), never re-typed.
 - Playground CSS (`playground.css`) is not part of the kit.
 
 ## Docs

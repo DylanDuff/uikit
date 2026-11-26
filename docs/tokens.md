@@ -45,7 +45,7 @@ To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm tokens`, c
 | Neutral | `--ui-neutral-{50…950}` (tintable), plus `--ui-neutral-0` / `--ui-neutral-1000`: pure white / black in both themes, never tinted |
 | Hues | `--ui-{blue,red,lime,yellow}-{50…950}`. Add a hue in `tokens.config.mjs` |
 | Accent | `--ui-accent-{50…950}` → `blue`. Re-tint the kit by pointing this ramp at another hue |
-| Type | `--ui-font-{sans,mono}`, `--ui-weight-{regular,medium,semibold,bold}`, `--ui-text-{xs…4xl}`, `--ui-leading-{xs…4xl}`, `--ui-tracking-{xs…4xl}` (generated, see Typography) |
+| Type | `--ui-font-{sans,mono}`, `--ui-weight-{regular,medium,semibold,bold}`, per style `--ui-font-size-*`, `--ui-line-height-*`, `--ui-tracking-*`, `--ui-type-*-{weight}` (generated, see Typography) |
 | Space | `--ui-space-{0,1,2,3,4,5,6,8,10,12,16,20,24}` = n × 4px, plus `--ui-space-px` (generated) |
 | Radius | `--ui-radius-{none,xs,sm,md,lg,xl,2xl,3xl,full}` = 0/2/4/8/12/16/20/24px/pill (generated) |
 | Motion | `--ui-duration-{fast,normal,slow}`, `--ui-ease-{out,in-out}` |
@@ -84,35 +84,51 @@ Strength is `--ui-tint-chroma ×` a per-stop weight (`tokens.config.mjs`). Light
 
 ## Typography
 
-**Typeface:** Geist and Geist Mono (variable, SIL OFL), loaded from Google Fonts in `src/css/index.css`. To self-host, drop that `@import` and serve the files with `@font-face`; the family tokens already name them, with system fallbacks.
+**Typeface:** Geist and Geist Mono (variable, SIL OFL), loaded from Google Fonts in `src/css/index.css`. To self-host, drop that `@import` and serve the files with `@font-face`; `--ui-font-sans` / `--ui-font-mono` already name them, with system fallbacks.
 
-**Scale:** modular. `size = baseSize × ratio^step`, rounded to whole px (config: `baseSize` 16, `ratio` 1.2). Line height = size × a multiplier that tightens from 1.5 (smallest) to 1.15 (largest), snapped to a 4px grid. Tracking = −0.006em per step from `md`.
+**Structure:** borrowed from BoardUI. There are 13 type styles, each a composite of size, line height and tracking, generated in 4 weights (regular 400, medium 500, semibold 600, bold 700). One class sets all of the metrics together; colour is applied separately with the semantic text tokens:
 
-| Step | Size | Line | Tracking |
-| --- | --- | --- | --- |
-| xs | 11px | 16px | +0.012em |
-| sm | 13px | 20px | +0.006em |
-| md | 16px | 24px | 0 |
-| lg | 19px | 24px | −0.006em |
-| xl | 23px | 28px | −0.012em |
-| 2xl | 28px | 36px | −0.018em |
-| 3xl | 33px | 40px | −0.024em |
-| 4xl | 40px | 48px | −0.03em |
+```html
+<span class="ui-text-body-medium" style="color: var(--ui-text-muted)">Label</span>
+```
 
-Change `ratio` or `baseSize` in the config and run `pnpm tokens` to re-tune every size.
+```css
+.card-title {
+  font: var(--ui-type-title-2-semibold);
+  letter-spacing: var(--ui-tracking-title-2);
+}
+```
 
-**Roles** (`semantic.css`) are `font` shorthands plus a matching tracking token. Use the `.ui-type-*` classes (`src/css/base/typography.css`), or `font: var(--ui-type-body); letter-spacing: var(--ui-type-body-tracking)`.
+| Token | Example |
+| --- | --- |
+| `.ui-text-{style}-{weight}` | class: font + tracking (`src/css/base/typography.css`, generated) |
+| `--ui-type-{style}-{weight}` | `font` shorthand composite |
+| `--ui-font-size-{style}`, `--ui-line-height-{style}`, `--ui-tracking-{style}` | individual metrics (e.g. component size knobs) |
+| `--ui-type-code`, `.ui-text-code` | body-2 metrics in Geist Mono (also the default for `code`, `kbd`, `samp`, `pre`) |
 
-| Role | Step | Weight |
-| --- | --- | --- |
-| `display` | 4xl | semibold |
-| `heading-1` / `-2` / `-3` | 3xl / 2xl / xl | semibold |
-| `title` | lg | medium |
-| `body` (body default) | md | regular |
-| `body-sm` | sm | regular |
-| `label` | sm | medium |
-| `caption` | xs | regular |
-| `code` (`code`, `kbd`, `samp`, `pre` default) | sm, mono | regular |
+The body defaults to `body-regular`.
+
+**Sizes** are a modular scale, `size = baseSize × ratio^step`, rounded to whole px (config: `baseSize` 14, `ratio` 1.2). Small styles sit on half steps and displays on quarter steps, so the styles from caption up to Title 1 land on BoardUI's sizes exactly. Line height is the size × a multiplier that loosens from 1.25 (top) to 1.45 (bottom), snapped to 2px. Tracking opens below body (−0.012em per step) and tightens above it (−0.004em per step).
+
+| Style | Step | Size / line | Tracking | Purpose |
+| --- | --- | --- | --- | --- |
+| `large-title` | 8.25 | 63 / 78 | −0.033em | Hero numerals and marketing-scale headings |
+| `display-1` | 7.5 | 55 / 70 | −0.03em | Full-page hero headings |
+| `display-2` | 6.75 | 48 / 62 | −0.027em | Large section heroes |
+| `display-3` | 5.75 | 40 / 52 | −0.023em | Prominent stats and page heroes |
+| `display-4` | 4.5 | 32 / 42 | −0.018em | Page titles; the largest style inside an app shell |
+| `title-1` | 3 | 24 / 32 | −0.012em | Card headline figures |
+| `title-2` | 2 | 20 / 28 | −0.008em | Section headings inside pages and panels |
+| `title-3` | 1.5 | 18 / 24 | −0.006em | Sub-section headings |
+| `headline` | 0.75 | 16 / 22 | −0.003em | Emphasised body copy and lead paragraphs |
+| `body` | 0 | 14 / 20 | 0 | Default UI text: labels, table cells, navigation |
+| `body-2` | −0.5 | 13 / 18 | +0.006em | Dense contexts: compact tables, secondary descriptions |
+| `caption-1` | −1 | 12 / 18 | +0.012em | Axis labels, unit suffixes, timestamps |
+| `caption-2` | −1.5 | 11 / 16 | +0.018em | The smallest legible annotations: badges, fine print |
+
+Change `ratio` or `baseSize` in `typography` in the config and run `pnpm tokens` to re-tune every style.
+
+**Component sizes** map to styles: `sm` → caption-1, `md` → body, `lg` → headline.
 
 ## Spacing and radius roles
 
