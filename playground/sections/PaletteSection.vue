@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import TintControls from "../TintControls.vue"
+
 /*
  * Primitive colour scales as shade ramps. Keep in step with the colour
  * scales in src/css/tokens/primitives.css.
@@ -17,6 +19,7 @@ const ramps = [
 
 <template>
   <div class="palette">
+    <TintControls />
     <div v-for="ramp in ramps" :key="ramp.name" class="palette-ramp">
       <code class="palette-name">{{ ramp.name }}</code>
       <div class="palette-shades">
