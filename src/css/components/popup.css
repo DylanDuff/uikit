@@ -8,6 +8,7 @@
  *   .ui-popup-item           an option: [data-highlighted] [data-selected] [data-disabled]
  *     .ui-popup-item-icon      leading icon (UI SDK *ItemIcon part)
  *     .ui-popup-item-text      the label; takes the free space
+ *     .ui-popup-item-description  muted secondary text after the label
  *     .ui-popup-item-shortcut  trailing keyboard shortcut (<kbd>)
  *     .ui-popup-item-indicator the selected check (last)
  *   .ui-popup-empty          "no results" / loading row
@@ -58,8 +59,10 @@
 }
 
 /* Lists ---------------------------------------------------------------- */
+/* At least the anchor's width (a trigger), or --ui-popup-min-width when the
+   anchor is narrow, like a text caret. */
 .ui-popup-list {
-  min-inline-size: var(--anchor-width, 12rem);
+  min-inline-size: max(var(--anchor-width, 12rem), var(--ui-popup-min-width, 0px));
   max-block-size: min(20rem, var(--available-height, 20rem));
   overflow-y: auto;
 }
@@ -148,6 +151,16 @@
   padding-inline-start: calc(var(--ui-space-2) + var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
 }
 
+.ui-popup-item-description {
+  flex-shrink: 0;
+  max-inline-size: 50%;
+  overflow: hidden;
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-caption-1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .ui-popup-item-shortcut {
   margin-inline-start: var(--ui-gap-md);
   color: var(--ui-text-subtle);
@@ -167,7 +180,7 @@
   margin-inline-end: calc(var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
 }
 
-.ui-popup-item[data-disabled] :is(.ui-popup-item-icon, .ui-popup-item-shortcut) {
+.ui-popup-item[data-disabled] :is(.ui-popup-item-icon, .ui-popup-item-description, .ui-popup-item-shortcut) {
   color: var(--ui-text-disabled);
 }
 

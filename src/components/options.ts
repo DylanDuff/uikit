@@ -1,13 +1,23 @@
 import type { IconName } from "./icons"
 
 /**
- * An option for list components (select, combobox, menus): a string, or a
- * value + label with optional icon (shown before the label) and keyboard
- * shortcut (shown on the right, e.g. "⌘K").
+ * An option for list components (select, combobox, menus, suggestions,
+ * commands): a string, or a value + label with optional icon (before the
+ * label), description (muted, after it), keyboard shortcut (on the right:
+ * display text like "⌘K", or keys like "mod+k" where the list runs them,
+ * as in the command palette) and keywords (extra words search matches).
  */
 export type ListOption =
   | string
-  | { value: string; label: string; disabled?: boolean; icon?: IconName; shortcut?: string }
+  | {
+      value: string
+      label: string
+      disabled?: boolean
+      icon?: IconName
+      description?: string
+      shortcut?: string
+      keywords?: string[]
+    }
 
 /** A divider between segments. */
 export interface ListSeparator {
@@ -29,7 +39,9 @@ export interface NormalizedOption {
   label: string
   disabled: boolean
   icon?: IconName
+  description?: string
   shortcut?: string
+  keywords?: string[]
 }
 
 export interface NormalizedGroup {
