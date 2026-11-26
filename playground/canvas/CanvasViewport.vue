@@ -170,11 +170,13 @@ function onStageScroll() {
 }
 
 // Keyboard focus on an off-screen control pans the canvas to centre it.
+// Not inside a dialog: it was opened from a visible trigger and moves focus
+// in while it's still animating from off its edge, which would pan away.
 const focusMargin = 48
 
 function onFocusIn(event: FocusEvent) {
   const target = event.target
-  if (!panzoom || !(target instanceof Element) || !world.value?.contains(target)) {
+  if (!panzoom || !(target instanceof Element) || !world.value?.contains(target) || target.closest('[role="dialog"]')) {
     return
   }
   // The browser has already scrolled the stage to reveal the target; undo
