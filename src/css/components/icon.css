@@ -1,0 +1,6 @@
+/* UiIcon: 1em square by default so it scales with the surrounding text. */
+.ui-icon {
+  inline-size: var(--ui-icon-size, 1rem);
+  block-size: var(--ui-icon-size, 1rem);
+  flex-shrink: 0;
+}

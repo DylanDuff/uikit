@@ -1,7 +1,7 @@
 /*
- * Playground toolbar icons, drawn on a 16px grid: 1.5px strokes with round
- * caps and joins, no fills, so they inherit `currentColor` and match the
- * type weight of the toolbar.
+ * The kit's icon set, drawn on a 16px grid: 1.5px strokes with round caps
+ * and joins, no fills, so icons inherit `currentColor`. Used by components
+ * (check, dash, chevron) and the playground toolbars. Render with UiIcon.
  */
 export interface IconShape {
   /** Stroked path data. */
@@ -12,6 +12,10 @@ export interface IconShape {
 
 export const icons = {
   minus: { paths: ["M4 8h8"] },
+  // Checkbox tick and indeterminate dash; drawn heavier by the checkbox.
+  check: { paths: ["M3.75 8.25l2.75 2.75 5.75-6"] },
+  dash: { paths: ["M4.5 8h7"] },
+  "chevron-down": { paths: ["M4.5 6.25 8 9.75l3.5-3.5"] },
   plus: { paths: ["M8 4v8", "M4 8h8"] },
   // Four corner brackets around the content: "fit everything in view".
   fit: { paths: ["M2.75 5.75v-3h3", "M10.25 2.75h3v3", "M13.25 10.25v3h-3", "M5.75 13.25h-3v-3"] },

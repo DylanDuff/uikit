@@ -1,7 +1,7 @@
 <script setup lang="ts" generic="Option extends string">
 import UiButton from "@uikit/components/UiButton.vue"
-import Icon from "./Icon.vue"
-import type { IconName } from "./icons"
+import UiIcon from "@uikit/components/UiIcon.vue"
+import type { IconName } from "@uikit/components/icons"
 
 /*
  * Segmented row of small buttons; the selected one is raised. With
@@ -25,7 +25,7 @@ const selected = defineModel<Option>({ required: true })
       :title="icons ? option : undefined"
       @click="selected = option"
     >
-      <Icon v-if="icons" :name="icons[option]" />
+      <UiIcon v-if="icons" :name="icons[option]" />
       <template v-else>{{ option }}</template>
     </UiButton>
   </div>

@@ -2,14 +2,14 @@
 import { computed } from "vue"
 import { icons, type IconName } from "./icons"
 
-/* Decorative 16px icon; give its button an aria-label. */
+/* Decorative 16px icon (aria-hidden); label its control instead. Size with CSS. */
 const props = defineProps<{ name: IconName }>()
 const shape = computed(() => icons[props.name])
 </script>
 
 <template>
   <svg
-    class="playground-icon"
+    class="ui-icon"
     viewBox="0 0 16 16"
     fill="none"
     stroke="currentColor"

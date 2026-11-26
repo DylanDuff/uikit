@@ -110,11 +110,6 @@
   inline-size: var(--ui-button-height);
 }
 
-.playground-icon {
-  inline-size: 1rem;
-  block-size: 1rem;
-  flex-shrink: 0;
-}
 
 .canvas-toolbar-percent {
   min-width: 3.5ch;
@@ -188,12 +183,12 @@
   gap: var(--ui-space-4) var(--ui-space-6);
 }
 
-/* Fill-width components (e.g. slider) need a cell width to fill. */
-.variant-grid-cell:has(> .ui-slider-field) {
-  inline-size: 12rem;
+/* Fill-width components (slider, input, select) need a cell width to fill. */
+.variant-grid-cell:has(> :is(.ui-slider-field, .ui-control-field)) {
+  inline-size: 13rem;
 }
 
-.variant-grid-cell > .ui-slider-field {
+.variant-grid-cell > :is(.ui-slider-field, .ui-control-field) {
   inline-size: 100%;
 }
 
