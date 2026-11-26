@@ -61,7 +61,7 @@
 .canvas-section-controls {
   display: flex;
   gap: var(--ui-gap-xs);
-  transition: opacity var(--ui-duration-fast) var(--ui-ease-out);
+  transition: opacity var(--ui-motion-hover);
 }
 
 /* Pickers appear while the pointer is over the section or focus is inside
@@ -208,8 +208,8 @@
   font-size: var(--ui-font-size-body-2);
   cursor: pointer;
   transition:
-    background-color var(--ui-duration-fast) var(--ui-ease-out),
-    border-color var(--ui-duration-fast) var(--ui-ease-out);
+    background-color var(--ui-motion-hover),
+    border-color var(--ui-motion-hover);
 }
 
 @media (hover: hover) {
@@ -798,4 +798,212 @@
   max-inline-size: 56rem;
   margin-inline: auto;
   padding: var(--ui-space-8) var(--ui-inset-card) var(--ui-space-16);
+}
+
+/* Motion: easing curves and presets ------------------------------------- */
+.motion-section {
+  display: grid;
+  gap: var(--ui-gap-lg);
+}
+
+.motion-note {
+  margin: 0;
+  font: var(--ui-type-caption-1-regular);
+  color: var(--ui-text-muted);
+}
+
+.motion-easing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: var(--ui-space-8) var(--ui-gap-xl);
+}
+
+.motion-preset-list {
+  display: grid;
+  grid-template-columns: 18rem auto auto;
+  column-gap: var(--ui-space-8);
+}
+
+/* Cards share rows (info, graph, track) so graphs line up across a row. */
+.motion-specimen[data-layout="card"] {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: var(--ui-gap-md);
+  inline-size: 13rem;
+}
+
+.motion-specimen[data-layout="row"] {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  padding-block: var(--ui-gap-md);
+  border-top: 1px solid var(--ui-border);
+}
+
+.motion-specimen[data-layout="row"]:first-child {
+  border-top: none;
+}
+
+.motion-specimen-info {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+}
+
+.motion-specimen-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-gap-sm);
+}
+
+.motion-specimen-name {
+  font: var(--ui-type-body-medium);
+  color: var(--ui-text);
+}
+
+.motion-specimen-metrics,
+.motion-specimen-purpose {
+  font: var(--ui-type-caption-1-regular);
+  color: var(--ui-text-muted);
+}
+
+.motion-specimen-metrics {
+  overflow-wrap: anywhere;
+}
+
+.motion-specimen-purpose {
+  color: var(--ui-text-subtle);
+}
+
+/*
+ * Moving parts. `data-at` holds the start or end pose and transitions use
+ * the phase's --motion-duration / --motion-ease (the real tokens). The
+ * graph's dot splits into x (linear time) and y (the easing).
+ */
+.motion-graph,
+.motion-track {
+  --motion-ball-size: 0.75rem;
+
+  position: relative;
+}
+
+.motion-graph svg {
+  display: block;
+  overflow: visible;
+}
+
+.motion-graph-frame {
+  fill: var(--ui-surface-muted);
+  stroke: var(--ui-border);
+}
+
+.motion-graph-baseline,
+.motion-graph-curve {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motion-graph-baseline {
+  stroke: var(--ui-border-strong);
+  stroke-dasharray: 2 3;
+}
+
+.motion-graph-curve {
+  stroke: var(--ui-accent);
+  stroke-width: 2;
+}
+
+.motion-graph .motion-x {
+  position: absolute;
+  inset-inline-start: var(--motion-origin-x);
+  inset-block-start: var(--motion-origin-y);
+  transition: translate var(--motion-duration) linear;
+}
+
+.motion-graph .motion-y {
+  transition: translate var(--motion-duration) var(--motion-ease);
+}
+
+.motion-dot {
+  display: block;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  margin: -0.3125rem;
+  border: 2px solid var(--ui-base);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-accent);
+}
+
+.motion-graph[data-at="end"] .motion-x {
+  translate: var(--motion-travel-x) 0;
+}
+
+.motion-graph[data-at="end"] .motion-y {
+  translate: 0 var(--motion-travel-y);
+}
+
+.motion-track {
+  display: grid;
+  gap: var(--ui-gap-xs);
+}
+
+.motion-rail {
+  display: block;
+  block-size: var(--motion-ball-size);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-surface-muted);
+  box-shadow: inset 0 0 0 1px var(--ui-border);
+}
+
+.motion-ball {
+  display: block;
+  inline-size: var(--motion-ball-size);
+  block-size: var(--motion-ball-size);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-accent);
+  box-shadow: var(--ui-shadow-control-subtle);
+  transition: translate var(--motion-duration) var(--motion-ease);
+}
+
+.motion-track[data-at="end"] .motion-ball {
+  translate: var(--motion-travel-x) 0;
+  transition-delay: calc(var(--motion-index) * var(--motion-stagger));
+}
+
+:is(.motion-graph, .motion-track)[data-instant] :is(.motion-x, .motion-y, .motion-ball) {
+  transition: none;
+}
+
+/* Loops play continuously, there and back. */
+:is(.motion-graph, .motion-track)[data-loop] :is(.motion-x, .motion-y, .motion-ball) {
+  transition: none;
+  animation: motion-loop var(--motion-duration) var(--motion-ease) infinite alternate;
+}
+
+.motion-graph[data-loop] .motion-x {
+  --motion-loop-to: var(--motion-travel-x) 0;
+
+  animation-timing-function: linear;
+}
+
+.motion-graph[data-loop] .motion-y {
+  --motion-loop-to: 0 var(--motion-travel-y);
+}
+
+.motion-track[data-loop] .motion-ball {
+  --motion-loop-to: var(--motion-travel-x) 0;
+}
+
+@keyframes motion-loop {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: var(--motion-loop-to);
+  }
 }

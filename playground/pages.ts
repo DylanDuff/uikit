@@ -60,6 +60,8 @@ import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
 import IconsSection from "./sections/IconsSection.vue"
+import EasingSection from "./sections/EasingSection.vue"
+import MotionPresetsSection from "./sections/MotionPresetsSection.vue"
 
 /*
  * Canvas pages, like Figma pages: each page is its own canvas of sections
@@ -103,6 +105,9 @@ export const pages: CanvasPage[] = [
       { id: "palette", title: "Colour palette", x: 1224, y: 0, component: PaletteSection },
       { id: "radius", title: "Radius", x: 2160, y: 0, component: RadiusSection },
       { id: "spacing", title: "Spacing", x: 2160, y: 384, component: SpacingSection },
+      // Motion is built like typography: easing primitives, then presets per job.
+      { id: "easing", title: "Easing curves", x: 0, y: 1454, component: EasingSection },
+      { id: "motion-presets", title: "Motion presets", x: 1224, y: 1454, component: MotionPresetsSection },
     ],
   },
   {
