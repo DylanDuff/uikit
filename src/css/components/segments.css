@@ -13,7 +13,7 @@
  * [data-checked] (segmented control) or [data-selected] (tabs).
  *
  * Variants (both components): pill (muted track, selection lifted by a
- * gentle shadow), underline (a rule under the row, a bar under the
+ * gentle shadow), capsule (pill with fully rounded ends), underline (a rule under the row, a bar under the
  * selection), underline-primary (the bar in accent).
  * Sizes: sm / md / lg on control heights.
  */
@@ -111,7 +111,32 @@
   transition: none;
 }
 
+/* Icon-only items: square, the label is visually hidden. */
+.ui-segment[data-icon-only] {
+  --ui-segments-padding: 0px;
+  min-inline-size: calc(var(--ui-segments-height) - var(--ui-segments-inset) * 2);
+}
+
+.ui-segment > .ui-icon {
+  --ui-icon-size: 1.25em;
+}
+
+/* Badge: a small pill chip after the label. */
+.ui-segment-badge {
+  margin-inline-start: 0.125em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-segment[data-disabled] .ui-segment-badge {
+  opacity: 0.5;
+}
+
 /* Variants -------------------------------------------------------------- */
+/* Capsule: the pill look with fully rounded track, items and indicator (inner radius follows). */
+.ui-segments[data-variant="capsule"] {
+  --ui-segments-radius: var(--ui-radius-pill);
+}
+
 .ui-segments:is([data-variant="underline"], [data-variant="underline-primary"]) {
   --ui-segments-inset: 0px;
   --ui-segments-gap: var(--ui-gap-xs);
