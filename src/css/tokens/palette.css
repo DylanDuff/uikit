@@ -68,4 +68,28 @@
   --ui-yellow-800: light-dark(oklch(47.6% 0.114 61.907), oklch(80% 0.1437 61.907));
   --ui-yellow-900: light-dark(oklch(42.1% 0.095 57.708), oklch(90% 0.063 57.708));
   --ui-yellow-950: light-dark(oklch(28.6% 0.066 53.813), oklch(97% 0.0172 53.813));
+
+  --ui-cyan-50: light-dark(oklch(98.4% 0.019 200.873), oklch(18.2% 0.0154 200.873));
+  --ui-cyan-100: light-dark(oklch(95.6% 0.045 203.388), oklch(22.5% 0.0231 203.388));
+  --ui-cyan-200: light-dark(oklch(91.7% 0.08 205.041), oklch(27% 0.0339 205.041));
+  --ui-cyan-300: light-dark(oklch(86.5% 0.127 207.078), oklch(33% 0.0568 207.078));
+  --ui-cyan-400: light-dark(oklch(78.9% 0.154 211.53), oklch(48% 0.0836 211.53));
+  --ui-cyan-500: light-dark(oklch(71.5% 0.143 215.221), oklch(52% 0.092 215.221));
+  --ui-cyan-600: light-dark(oklch(60.9% 0.126 221.723), oklch(55% 0.1015 221.723));
+  --ui-cyan-700: light-dark(oklch(52% 0.105 223.128), oklch(57% 0.1063 223.128));
+  --ui-cyan-800: light-dark(oklch(45% 0.085 224.283), oklch(80% 0.1372 224.283));
+  --ui-cyan-900: light-dark(oklch(39.8% 0.07 227.392), oklch(90% 0.0539 227.392));
+  --ui-cyan-950: light-dark(oklch(30.2% 0.056 229.695), oklch(97% 0.0179 229.695));
+
+  --ui-rose-50: light-dark(oklch(96.9% 0.015 12.422), oklch(18.2% 0.0253 12.422));
+  --ui-rose-100: light-dark(oklch(94.1% 0.03 12.58), oklch(22.5% 0.0379 12.58));
+  --ui-rose-200: light-dark(oklch(89.2% 0.058 10.001), oklch(27% 0.0557 10.001));
+  --ui-rose-300: light-dark(oklch(81% 0.117 11.638), oklch(33% 0.1012 11.638));
+  --ui-rose-400: light-dark(oklch(71.2% 0.194 13.428), oklch(48% 0.192 13.428));
+  --ui-rose-500: light-dark(oklch(64.5% 0.246 16.439), oklch(52% 0.2082 16.439));
+  --ui-rose-600: light-dark(oklch(58.6% 0.253 17.585), oklch(55% 0.2204 17.585));
+  --ui-rose-700: light-dark(oklch(51.4% 0.222 16.935), oklch(57% 0.2283 16.935));
+  --ui-rose-800: light-dark(oklch(45.5% 0.188 13.697), oklch(80% 0.1161 13.697));
+  --ui-rose-900: light-dark(oklch(41% 0.159 10.272), oklch(90% 0.0532 10.272));
+  --ui-rose-950: light-dark(oklch(27.1% 0.105 12.094), oklch(97% 0.0149 12.094));
 }
