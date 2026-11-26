@@ -35,11 +35,6 @@
   gap: var(--ui-gap-md);
 }
 
-.ui-slider [data-slot="field-label"] {
-  color: var(--ui-text);
-  font-weight: var(--ui-weight-medium);
-}
-
 .ui-slider [data-slot="slider-value"] {
   margin-inline-start: auto;
   color: var(--ui-text-muted);

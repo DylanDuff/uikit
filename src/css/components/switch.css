@@ -10,46 +10,11 @@
  * with a rim one shade darker when on. The thumb keeps a lifted shadow
  * (--ui-shadow-control-subtle) and stretches slightly while pressed.
  */
-.ui-switch-field {
-  display: grid;
-  gap: var(--ui-gap-xs);
-}
-
+/* Field layout and text come from field.css; the switch sits at the row's end. */
 .ui-switch-row {
-  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--ui-gap-md);
-}
-
-.ui-switch-text {
-  display: grid;
-  gap: 0.125rem;
-}
-
-.ui-switch-field [data-slot="field-label"] {
-  color: var(--ui-text);
-  font-size: var(--ui-switch-font-size, var(--ui-font-size-body));
-  font-weight: var(--ui-weight-medium);
-  cursor: pointer;
-}
-
-.ui-switch-field [data-slot="field-description"] {
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-size-caption-1);
-}
-
-.ui-switch-field [data-slot="field-error"] {
-  color: var(--ui-danger-text);
-  font-size: var(--ui-font-size-caption-1);
-}
-
-.ui-switch-field[data-size="sm"] {
-  --ui-switch-font-size: var(--ui-font-size-caption-1);
-}
-
-.ui-switch-field[data-size="lg"] {
-  --ui-switch-font-size: var(--ui-font-size-headline);
 }
 
 .ui-switch {

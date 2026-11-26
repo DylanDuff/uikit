@@ -49,7 +49,7 @@ const thumbCount = computed(() => {
 </script>
 
 <template>
-  <Field class="ui-slider-field" :data-size="size">
+  <Field class="ui-field ui-slider-field" :data-size="size">
     <Slider v-bind="{ ...$attrs, ...valueBinding }" class="ui-slider" :data-variant="variant" :data-size="size">
       <div v-if="$slots.default || showValue" class="ui-slider-header">
         <FieldLabel v-if="$slots.default"><slot /></FieldLabel>

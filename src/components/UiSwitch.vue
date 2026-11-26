@@ -25,9 +25,9 @@ defineProps({
 </script>
 
 <template>
-  <Field class="ui-switch-field" :data-size="size" :invalid="invalid">
-    <div class="ui-switch-row">
-      <div v-if="$slots.default || description" class="ui-switch-text">
+  <Field class="ui-field ui-switch-field" :data-size="size" :invalid="invalid">
+    <div class="ui-field-row ui-switch-row">
+      <div v-if="$slots.default || description" class="ui-field-text">
         <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
         <FieldDescription v-if="description">{{ description }}</FieldDescription>
       </div>

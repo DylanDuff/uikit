@@ -87,6 +87,11 @@
   --ui-inset-panel: var(--ui-space-8);
   --ui-inset-section: var(--ui-space-12);
 
+  /* Control heights: buttons, inputs, select triggers share them per size. */
+  --ui-control-height-sm: 1.75rem;
+  --ui-control-height-md: 2.25rem;
+  --ui-control-height-lg: 2.75rem;
+
   /* Radius roles */
   --ui-radius-chip: var(--ui-radius-sm);
   --ui-radius-control: var(--ui-radius-md);

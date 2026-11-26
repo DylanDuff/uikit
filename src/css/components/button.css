@@ -21,7 +21,7 @@
   --ui-button-shadow-pressed: var(--ui-shadow-control-pressed);
   /* Outer ring for focus / invalid; a transparent no-op otherwise. */
   --ui-button-ring: 0 0 transparent;
-  --ui-button-height: 2.25rem;
+  --ui-button-height: var(--ui-control-height-md);
   --ui-button-padding: var(--ui-space-4);
   --ui-button-font-size: var(--ui-font-size-body);
 
@@ -117,13 +117,13 @@
 
 /* Sizes */
 .ui-button[data-size="sm"] {
-  --ui-button-height: 1.75rem;
+  --ui-button-height: var(--ui-control-height-sm);
   --ui-button-padding: var(--ui-space-3);
   --ui-button-font-size: var(--ui-font-size-caption-1);
 }
 
 .ui-button[data-size="lg"] {
-  --ui-button-height: 2.75rem;
+  --ui-button-height: var(--ui-control-height-lg);
   --ui-button-padding: var(--ui-space-5);
   --ui-button-font-size: var(--ui-font-size-headline);
 }
