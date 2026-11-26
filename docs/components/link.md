@@ -22,7 +22,7 @@ Other attrs (`target`, `rel`, `download`, listeners) fall through to the `<a>`.
 <UiLink href="/report.pdf" variant="neutral" icon-start="file">Annual report</UiLink>
 ```
 
-Icons share `IconLabel.vue` and `iconLabelProps` with [UiButton](button.md) and scale with the text (`--ui-icon-size: 1.125em`).
+Icons share `IconLabel.vue` and `iconLabelProps` with [UiButton](button.md) and scale with the text (`--ui-icon-size: 1.25em`).
 
 ## Look
 

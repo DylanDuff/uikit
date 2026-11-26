@@ -20,7 +20,14 @@ defineProps({
 </script>
 
 <template>
-  <Button class="ui-button" :data-variant="variant" :data-size="size" :data-icon-only="icon ? '' : undefined">
+  <Button
+    class="ui-button"
+    :data-variant="variant"
+    :data-size="size"
+    :data-icon-only="icon ? '' : undefined"
+    :data-icon-start="iconStart && !icon ? '' : undefined"
+    :data-icon-end="iconEnd && !icon ? '' : undefined"
+  >
     <template v-if="$slots.render" #render="slotProps">
       <slot name="render" v-bind="slotProps" />
     </template>

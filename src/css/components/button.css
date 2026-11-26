@@ -4,7 +4,8 @@
  *   [data-disabled] disabled (native or focusable-when-disabled)
  *   [aria-invalid]  invalid, e.g. a submit for a form with errors
  * Variants and sizes come from the wrapper: [data-variant], [data-size];
- * [data-icon-only] makes it a square around one icon.
+ * [data-icon-only] makes it a square around one icon; [data-icon-start] /
+ * [data-icon-end] trim that side's padding (optical balance).
  *
  * Tactile feel: solid variants are lit from above (--ui-shadow-control),
  * with a rim one shade darker than the fill (background clipped inside the
@@ -128,6 +129,32 @@
   --ui-button-height: var(--ui-control-height-lg);
   --ui-button-padding: var(--ui-space-5);
   --ui-button-font-size: var(--ui-font-size-headline);
+}
+
+/*
+ * Optical balance: an icon reads lighter than a word and the icon's own
+ * grid has built-in padding, so equal padding makes the icon side look
+ * wider. Trim the icon side to three quarters.
+ */
+.ui-button[data-icon-start] {
+  padding-inline-start: calc(var(--ui-button-padding) * 0.75);
+}
+
+.ui-button[data-icon-end] {
+  padding-inline-end: calc(var(--ui-button-padding) * 0.75);
+}
+
+/*
+ * Icons follow the label size (Solar's 24px grid has ~8% padding on each
+ * side, so 1.25em draws a glyph about as tall as the text's line), and sit
+ * a step closer to the label to make up for that padding.
+ */
+.ui-button > .ui-icon {
+  --ui-icon-size: 1.25em;
+}
+
+.ui-button:is([data-icon-start], [data-icon-end]) {
+  gap: var(--ui-gap-xs);
 }
 
 /* Icon-only: a square of the button's height; the spinner replaces the icon. */

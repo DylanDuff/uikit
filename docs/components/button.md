@@ -23,7 +23,9 @@ Icons render through `IconLabel.vue`, shared with [UiLink](link.md); the props c
 <UiButton variant="ghost" icon="x">Close</UiButton>
 ```
 
-With `icon`, the button is a square (`inline-size` = its height, no padding, `[data-icon-only]`) and the slot text becomes a visually hidden label (`.ui-visually-hidden`), so it always has an accessible name. While pending, the spinner replaces the icon. Icon-only works with every variant and size; the playground's Button section previews it, and icons before/after, from its state picker.
+With `icon`, the button is a square (`inline-size` = its height, no padding, `[data-icon-only]`) and the slot text becomes a visually hidden label (`.ui-visually-hidden`), so it always has an accessible name. While pending, the spinner replaces the icon.
+
+**Optical alignment:** an icon reads lighter than a word and Solar's grid has built-in padding, so with `icon-start` / `icon-end` (`[data-icon-start]` / `[data-icon-end]`) the icon side's padding drops to 75% and the gap to `--ui-gap-xs`. Icons are `1.25em` (they follow the size's font), centred on the label's line box, which lines up with the cap height at these sizes. Icon-only buttons centre the icon in the square. Icon-only works with every variant and size; the playground's Button section previews it, and icons before/after, from its state picker.
 
 ## Behaviour (from UI SDK)
 
@@ -52,6 +54,7 @@ Every layer has separate light and dark strengths (`light-dark()`). Dark solids 
 | `.ui-button` | Root |
 | `[data-variant]`, `[data-size]` | Wrapper props |
 | `[data-icon-only]` | Square icon-only button (`icon` prop) |
+| `[data-icon-start]`, `[data-icon-end]` | Icon before / after the label (trimmed padding on that side) |
 | `[data-pending]` | Async handler running (shows `.ui-button-spinner`) |
 | `[data-disabled]` | Disabled (shadow removed) |
 | `[aria-invalid="true"]` | Invalid ring |
