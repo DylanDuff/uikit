@@ -1,0 +1,56 @@
+/* Playground-only layout. Not part of the kit. */
+.playground {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: var(--ui-space-8) var(--ui-space-4);
+  display: grid;
+  gap: var(--ui-space-10);
+}
+
+.playground-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-4);
+}
+
+.playground-section {
+  display: grid;
+  gap: var(--ui-space-4);
+}
+
+.playground-section h2 {
+  font-size: var(--ui-text-lg);
+  font-weight: var(--ui-weight-semibold);
+}
+
+.playground-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-3);
+}
+
+.playground-swatches {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--ui-space-3);
+}
+
+.playground-swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-3);
+  font-size: var(--ui-text-sm);
+  color: var(--ui-text-muted);
+}
+
+.playground-swatch-chip {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--ui-radius-md);
+  border: 1px solid var(--ui-border);
+  flex-shrink: 0;
+}

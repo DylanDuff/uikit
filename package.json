@@ -11,6 +11,9 @@
     "./components/*": "./src/components/*"
   },
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc",
     "lint": "oxlint",
     "format": "oxfmt"
   },
