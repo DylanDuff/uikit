@@ -378,3 +378,40 @@
   border: 1px solid var(--ui-border-strong);
   background: var(--ui-surface-muted);
 }
+
+/* Popups section --------------------------------------------------------- */
+.popup-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 15rem);
+  align-items: start;
+  gap: var(--ui-space-8);
+}
+
+.popup-column {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--ui-gap-md);
+}
+
+.popup-column > .ui-field {
+  inline-size: 100%;
+}
+
+.popup-column > .ui-popup-list {
+  inline-size: 100%;
+}
+
+.popup-column-title {
+  font: var(--ui-type-caption-1-regular);
+  color: var(--ui-text-subtle);
+}
+
+/*
+ * Popups render in the top layer at screen size, but UI SDK measures
+ * --anchor-width from the trigger's on-screen (zoomed) size. Undo the
+ * canvas zoom so lists keep their natural width at any zoom level.
+ */
+.canvas .ui-popup-list:not([data-static]) {
+  min-inline-size: calc(var(--anchor-width, 12rem) / var(--canvas-scale, 1));
+}

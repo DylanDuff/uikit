@@ -3,6 +3,7 @@ import type { SectionControls } from "./canvas/sectionState"
 import tokens from "@uikit/tokens/tokens.json"
 import UiButton from "@uikit/components/UiButton.vue"
 import UiCheckbox from "@uikit/components/UiCheckbox.vue"
+import UiCombobox from "@uikit/components/UiCombobox.vue"
 import UiInput from "@uikit/components/UiInput.vue"
 import UiRadioGroup from "@uikit/components/UiRadioGroup.vue"
 import UiSelect from "@uikit/components/UiSelect.vue"
@@ -10,6 +11,7 @@ import UiSlider from "@uikit/components/UiSlider.vue"
 import UiSwitch from "@uikit/components/UiSwitch.vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { checkboxMeta } from "@uikit/components/checkbox.meta"
+import { comboboxMeta } from "@uikit/components/combobox.meta"
 import { inputMeta } from "@uikit/components/input.meta"
 import type { ComponentMeta } from "@uikit/components/meta"
 import { radioMeta } from "@uikit/components/radio.meta"
@@ -18,6 +20,7 @@ import { sliderMeta } from "@uikit/components/slider.meta"
 import { switchMeta } from "@uikit/components/switch.meta"
 import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
+import PopupsSection from "./sections/PopupsSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
@@ -75,6 +78,9 @@ export const pages: CanvasPage[] = [
       componentSection("Radio", UiRadioGroup, radioMeta, 624, 336),
       componentSection("Input", UiInput, inputMeta, 0, 816),
       componentSection("Select", UiSelect, selectMeta, 624, 816),
+      componentSection("Combobox", UiCombobox, comboboxMeta, 1248, 816),
+      // Popover, select menu and combobox list share one popup layer (popup.css).
+      { id: "popups", title: "Popups", x: 1072, y: 300, component: PopupsSection },
     ],
   },
 ]
