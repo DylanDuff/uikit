@@ -1,0 +1,205 @@
+/*
+ * Segments: the shared core of the segmented control and the tab bar. A
+ * row of items (.ui-segment) and an indicator (.ui-segment-indicator) that
+ * UI SDK measures onto the selected item and slides between them. Change
+ * the look here and both change together.
+ *
+ *   .ui-segments           the track / list (SegmentedControl, TabsList)
+ *   .ui-segment            an item (SegmentedControlItem, TabsTab)
+ *   .ui-segment-indicator  the sliding marker
+ *
+ * Each component maps its UI SDK indicator variables onto
+ * --ui-segment-indicator-{left,top,width,height}. Selected items carry
+ * [data-checked] (segmented control) or [data-selected] (tabs).
+ *
+ * Variants (both components): pill (muted track, selection lifted by a
+ * gentle shadow), underline (a rule under the row, a bar under the
+ * selection), underline-primary (the bar in accent).
+ * Sizes: sm / md / lg on control heights.
+ */
+.ui-segments {
+  --ui-segments-height: var(--ui-control-height-md);
+  --ui-segments-font-size: var(--ui-font-size-body);
+  --ui-segments-inset: 2px;
+  --ui-segments-gap: 0px;
+  --ui-segments-padding: var(--ui-space-3);
+  --ui-segments-radius: var(--ui-radius-control);
+  --ui-segments-bg: var(--ui-surface-muted);
+  --ui-segments-shadow: inset 0 1px 2px color-mix(in oklab, var(--ui-shade) 8%, transparent);
+  --ui-segments-rule: transparent;
+  --ui-segments-text: var(--ui-text-muted);
+  --ui-segments-text-hover: var(--ui-text);
+  --ui-segments-text-selected: var(--ui-text);
+  --ui-segments-indicator-bg: var(--ui-surface-selected);
+  --ui-segments-indicator-rim: transparent;
+  /* A gentle drop shadow, as on inputs; no button-style highlights. */
+  --ui-segments-indicator-shadow: var(--ui-shadow-xs);
+
+  position: relative;
+  isolation: isolate;
+  justify-self: start;
+  box-sizing: border-box;
+  gap: var(--ui-segments-gap);
+  margin: 0;
+  padding: var(--ui-segments-inset);
+  border-block-end: 1px solid var(--ui-segments-rule);
+  border-radius: var(--ui-segments-radius);
+  background: var(--ui-segments-bg);
+  box-shadow: var(--ui-segments-shadow);
+  font-size: var(--ui-segments-font-size);
+}
+
+.ui-segment {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-gap-xs);
+  block-size: calc(var(--ui-segments-height) - var(--ui-segments-inset) * 2);
+  margin: 0;
+  padding-inline: var(--ui-segments-padding);
+  border: 0;
+  border-radius: calc(var(--ui-segments-radius) - var(--ui-segments-inset));
+  background: none;
+  color: var(--ui-segments-text);
+  font: inherit;
+  font-weight: var(--ui-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+@media (hover: hover) {
+  .ui-segment:hover:not([data-checked], [data-selected], [data-disabled]) {
+    color: var(--ui-segments-text-hover);
+  }
+}
+
+.ui-segment:is([data-checked], [data-selected]) {
+  color: var(--ui-segments-text-selected);
+}
+
+.ui-segment:focus-visible {
+  box-shadow: 0 0 0 2px var(--ui-focus-ring);
+}
+
+.ui-segment[data-disabled] {
+  color: var(--ui-text-disabled);
+  cursor: not-allowed;
+}
+
+.ui-segment-indicator {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: var(--ui-segment-indicator-top);
+  inset-inline-start: var(--ui-segment-indicator-left);
+  inline-size: var(--ui-segment-indicator-width);
+  block-size: var(--ui-segment-indicator-height);
+  box-sizing: border-box;
+  border: 1px solid var(--ui-segments-indicator-rim);
+  border-radius: calc(var(--ui-segments-radius) - var(--ui-segments-inset));
+  background: var(--ui-segments-indicator-bg);
+  background-clip: padding-box;
+  box-shadow: var(--ui-segments-indicator-shadow);
+  transition-property: inset-block-start, inset-inline-start, inline-size, block-size;
+  transition-duration: var(--ui-duration-normal);
+  transition-timing-function: var(--ui-ease-out);
+}
+
+.ui-segment-indicator[data-activation-direction="none"] {
+  transition: none;
+}
+
+/* Variants -------------------------------------------------------------- */
+.ui-segments:is([data-variant="underline"], [data-variant="underline-primary"]) {
+  --ui-segments-inset: 0px;
+  --ui-segments-gap: var(--ui-gap-xs);
+  --ui-segments-padding: var(--ui-space-2);
+  --ui-segments-radius: 0px;
+  --ui-segments-bg: transparent;
+  --ui-segments-shadow: none;
+  --ui-segments-rule: var(--ui-border);
+  --ui-segments-indicator-bg: var(--ui-text);
+  --ui-segments-indicator-shadow: none;
+}
+
+.ui-segments[data-variant="underline-primary"] {
+  --ui-segments-indicator-bg: var(--ui-accent);
+}
+
+/* The bar sits on the rule, under the selected item. */
+.ui-segments:is([data-variant="underline"], [data-variant="underline-primary"]) .ui-segment-indicator {
+  inset-block-start: auto;
+  inset-block-end: -1px;
+  block-size: 2px;
+  border: 0;
+  border-radius: 1px;
+}
+
+.ui-segments:is([data-variant="underline"], [data-variant="underline-primary"]) .ui-segment {
+  border-radius: var(--ui-radius-chip);
+}
+
+/* Sizes */
+.ui-segments[data-size="sm"] {
+  --ui-segments-height: var(--ui-control-height-sm);
+  --ui-segments-font-size: var(--ui-font-size-caption-1);
+  --ui-segments-padding: var(--ui-space-2);
+}
+
+.ui-segments[data-size="lg"] {
+  --ui-segments-height: var(--ui-control-height-lg);
+  --ui-segments-font-size: var(--ui-font-size-headline);
+  --ui-segments-padding: var(--ui-space-4);
+}
+
+/* Segmented control: equal-width items, a horizontal or vertical stack. */
+.ui-segmented-control {
+  display: inline-grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+
+.ui-segmented-control[data-orientation="vertical"] {
+  grid-auto-flow: row;
+}
+
+.ui-segmented-control .ui-segment-indicator {
+  --ui-segment-indicator-left: var(--segmented-control-indicator-left);
+  --ui-segment-indicator-top: var(--segmented-control-indicator-top);
+  --ui-segment-indicator-width: var(--segmented-control-indicator-width);
+  --ui-segment-indicator-height: var(--segmented-control-indicator-height);
+}
+
+/* Tab bar: items at their natural width. */
+.ui-tabs-list {
+  display: inline-flex;
+}
+
+.ui-tabs-list .ui-segment-indicator {
+  --ui-segment-indicator-left: var(--active-tab-left);
+  --ui-segment-indicator-top: var(--active-tab-top);
+  --ui-segment-indicator-width: var(--active-tab-width);
+  --ui-segment-indicator-height: var(--active-tab-height);
+}
+
+.ui-tabs {
+  display: grid;
+  gap: var(--ui-gap-md);
+}
+
+.ui-tabs-panel {
+  border-radius: var(--ui-radius-chip);
+  outline: none;
+}
+
+.ui-tabs-panel:focus-visible {
+  box-shadow: 0 0 0 2px var(--ui-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-segment-indicator {
+    transition: none;
+  }
+}

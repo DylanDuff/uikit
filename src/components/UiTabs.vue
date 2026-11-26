@@ -1,0 +1,51 @@
+<script setup lang="ts">
+import { computed, type PropType } from "vue"
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab, TabsTabIcon } from "@ui-sdk/vue/tabs"
+import { normalizeOptions, type ListOption } from "./options"
+import { segmentsMeta, type SegmentSize, type SegmentVariant } from "./segments.meta"
+import UiIcon from "./UiIcon.vue"
+
+/*
+ * A tab bar with optional panels: UI SDK's Tabs, styled by the shared
+ * segments core (segments.css) with items at their natural width. `items`
+ * takes list options: strings or { value, label, icon?, disabled? }. A
+ * panel renders for each item that has a slot named after its value
+ * (`<template #account>…</template>`); with none it's a bare tab bar.
+ * `aria-label` names the list. Other attrs (defaultValue, v-model:value,
+ * activation, loop, orientation, @value-change…) go to Tabs.
+ */
+defineOptions({ inheritAttrs: false })
+
+const props = defineProps({
+  items: { type: Array as PropType<ListOption[]>, required: true },
+  variant: { type: String as PropType<SegmentVariant>, default: "underline" },
+  size: { type: String as PropType<SegmentSize>, default: segmentsMeta.defaults.size },
+  /** Names the tab list (aria-label goes to the list, not the root). */
+  ariaLabel: { type: String, default: undefined },
+})
+
+const options = computed(() => normalizeOptions(props.items))
+</script>
+
+<template>
+  <Tabs v-bind="$attrs" class="ui-tabs">
+    <TabsList class="ui-segments ui-tabs-list" :aria-label="ariaLabel" :data-variant="variant" :data-size="size">
+      <TabsTab
+        v-for="option in options"
+        :key="option.value"
+        :value="option.value"
+        :disabled="option.disabled"
+        class="ui-segment"
+      >
+        <TabsTabIcon v-if="option.icon"><UiIcon :name="option.icon" /></TabsTabIcon>
+        <span>{{ option.label }}</span>
+      </TabsTab>
+      <TabsIndicator class="ui-segment-indicator" />
+    </TabsList>
+    <template v-for="option in options" :key="option.value">
+      <TabsPanel v-if="$slots[option.value]" :value="option.value" class="ui-tabs-panel">
+        <slot :name="option.value" />
+      </TabsPanel>
+    </template>
+  </Tabs>
+</template>

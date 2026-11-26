@@ -1,0 +1,57 @@
+<script setup lang="ts">
+import { computed, type PropType } from "vue"
+import { Field, FieldDescription, FieldLabel } from "@ui-sdk/vue/field"
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@ui-sdk/vue/segmented-control"
+import { normalizeOptions, type ListOption } from "./options"
+import { segmentsMeta, type SegmentSize, type SegmentVariant } from "./segments.meta"
+import UiIcon from "./UiIcon.vue"
+
+/*
+ * Pick one of a few options: UI SDK's SegmentedControl, styled by the
+ * shared segments core (segments.css) with equal-width items. Works like a
+ * radio group (one value, one tab stop, arrow keys). `items` takes list
+ * options: strings or { value, label, icon?, disabled? }. The default slot
+ * is the visible label; without one, pass aria-label. Other attrs
+ * (defaultValue, v-model:value, disabled, readOnly, required, name, loop,
+ * orientation, @value-change…) go to SegmentedControl.
+ */
+defineOptions({ inheritAttrs: false })
+
+const props = defineProps({
+  items: { type: Array as PropType<ListOption[]>, required: true },
+  variant: { type: String as PropType<SegmentVariant>, default: segmentsMeta.defaults.variant },
+  size: { type: String as PropType<SegmentSize>, default: segmentsMeta.defaults.size },
+  description: { type: String, default: undefined },
+})
+
+const options = computed(() => normalizeOptions(props.items))
+</script>
+
+<template>
+  <Field class="ui-field" :data-size="size">
+    <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
+    <SegmentedControl
+      v-bind="$attrs"
+      class="ui-segments ui-segmented-control"
+      :data-variant="variant"
+      :data-size="size"
+    >
+      <SegmentedControlIndicator class="ui-segment-indicator" />
+      <SegmentedControlItem
+        v-for="option in options"
+        :key="option.value"
+        :value="option.value"
+        :disabled="option.disabled"
+        class="ui-segment"
+      >
+        <UiIcon v-if="option.icon" :name="option.icon" />
+        <span>{{ option.label }}</span>
+      </SegmentedControlItem>
+    </SegmentedControl>
+    <FieldDescription v-if="description">{{ description }}</FieldDescription>
+  </Field>
+</template>

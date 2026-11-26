@@ -23,6 +23,7 @@
 @import "./components/control.css" layer(uikit.components);
 @import "./components/otp.css" layer(uikit.components);
 @import "./components/slider-input.css" layer(uikit.components);
+@import "./components/segments.css" layer(uikit.components);
 @import "./components/popup.css" layer(uikit.components);
 
 /*
