@@ -11,7 +11,7 @@ src/
     components/        one .css file per component
   components/          Ui*.vue: wrappers over UI SDK components, unstyled
   behaviours/          custom definePrimitive() behaviours (only where UI SDK has none)
-playground/            local preview of tokens and components
+playground/            pan/zoom canvas previewing tokens and components
 docs/                  developer reference
 ```
 
@@ -38,4 +38,5 @@ pnpm add github:DylanDuff/uikit
 
 - [Architecture](docs/architecture.md): layers, wrapping UI SDK components, cascade layers, theming, adding a component
 - [Tokens](docs/tokens.md): token reference
+- [Playground](docs/playground.md): canvas controls and adding sections
 - Components: [Button](docs/components/button.md)
