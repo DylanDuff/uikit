@@ -78,6 +78,18 @@
   /* A warning fill (meters past their warning threshold); non-text. */
   --ui-warning-solid: var(--ui-yellow-500);
 
+  /* Code: the block surface and syntax colours (each a hue's 800, the
+     text role, so they read on --ui-code-bg in both themes). */
+  --ui-code-bg: var(--ui-surface-muted);
+  --ui-code-keyword: var(--ui-rose-800);
+  --ui-code-string: var(--ui-lime-800);
+  --ui-code-literal: var(--ui-yellow-800);
+  --ui-code-function: var(--ui-blue-800);
+  --ui-code-type: var(--ui-cyan-800);
+  --ui-code-property: var(--ui-text);
+  --ui-code-comment: var(--ui-text-muted);
+  --ui-code-punctuation: var(--ui-text-muted);
+
   /* Type: composites --ui-type-{style}-{weight} and .ui-text-* classes are generated (scales.css, typography.css). */
 
   /* Spacing roles: gaps between siblings, insets inside containers. */
