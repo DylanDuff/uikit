@@ -47,7 +47,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `sections/PaletteSection.vue` | Neutral plus every hue in `tokens.json` as shade ramps (new hues appear automatically). Accent has no ramp of its own; the hue it references is tagged `accent` |
 | `PaletteControls.vue` | Colour section editor, built from kit components (`UiSelect`, `UiSlider`, `UiButton`, `UiCodeBlock` for the copyable CSS): **Accent From** (which scale accent references) and the neutral tint knobs. Writes `:root` inline styles. Not persisted |
 | `accent.ts` | The shared accent source: `accentHue` ref, `accentHues`, `accentDeclarations(hue)`; applies the `--ui-accent-*` overrides to `:root` |
-| `AccentInkwells.vue` | Bottom-centre inkwell toolbar (UI SDK `RadioGroup`, so arrow keys move the selection); bound to `accentHue` |
+| `AccentInkwells.vue` | Bottom-centre inkwell toolbar: the kit's `UiInkwellGroup` with `paletteInkwells`, bound to `accentHue` |
 | `VariantGrid.vue` | Every size × variant from a component's meta, in the section's state |
 
 ## Accent source
