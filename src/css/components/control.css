@@ -1,14 +1,16 @@
 /*
  * Text-like controls: the input and the select (dropdown) trigger share one
- * surface. State: [data-disabled] [data-readonly] [aria-invalid="true"]
+ * surface: a light rim and a clean, soft drop shadow (no inner shadow).
+ * State: [data-disabled] [data-readonly] [aria-invalid="true"]
  * (set by the Field), [data-open] on an open select trigger,
  * [data-filled] / [data-placeholder]. Variants: outline (default), filled.
  * Sizes use the shared --ui-control-height-* and type styles.
  */
 .ui-control {
   --ui-control-bg: var(--ui-surface-raised);
-  --ui-control-rim: var(--ui-border-strong);
-  --ui-control-rim-hover: var(--ui-border-hover);
+  --ui-control-rim: var(--ui-border);
+  --ui-control-rim-hover: var(--ui-border-strong);
+  --ui-control-shadow: var(--ui-shadow-xs);
   --ui-control-ring: 0 0 transparent;
   --ui-control-height: var(--ui-control-height-md);
   --ui-control-font-size: var(--ui-font-size-body);
@@ -30,10 +32,7 @@
   font: inherit;
   font-size: var(--ui-control-font-size);
   text-align: start;
-  /* Slightly recessed: the opposite of a button's lift. */
-  box-shadow:
-    inset 0 1px 2px color-mix(in oklab, var(--ui-shade) 6%, transparent),
-    var(--ui-control-ring);
+  box-shadow: var(--ui-control-shadow), var(--ui-control-ring);
   outline: none;
   transition:
     background-color var(--ui-duration-fast) var(--ui-ease-out),
@@ -81,6 +80,8 @@
   --ui-control-bg: var(--ui-surface-muted);
   --ui-control-rim: transparent;
   --ui-control-rim-hover: var(--ui-border);
+  /* Sits flush in its surface: no lift. */
+  --ui-control-shadow: 0 0 transparent;
 }
 
 /* Sizes */
