@@ -1,0 +1,8 @@
+# Single package; this file only carries pnpm settings.
+
+# UI SDK is in fast-moving beta (first published 2026-11-12). It is the one
+# dependency allowed past the global 15-day minimum release age so we can
+# track the latest beta. Remove these once UI SDK reaches a stable release.
+minimumReleaseAgeExclude:
+  - "@ui-sdk/core"
+  - "@ui-sdk/vue"

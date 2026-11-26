@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Agent / tooling directories
+.claude/
+.conductor/
+.codex/
