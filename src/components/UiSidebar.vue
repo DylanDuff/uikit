@@ -31,7 +31,8 @@ export type SidebarEntry = SidebarItem | { type: "separator" } | { type: "group"
  * `v-model:collapsed` turns it into an icon rail: labels move to
  * aria-label/title, nested lists hide, and pressing a parent expands the
  * sidebar onto that section. `toggle` shows a collapse button in the
- * header. Slots: #header and #footer ({ collapsed, toggle }). Emits
+ * header. `theme` pins it to light or dark tokens via [data-theme],
+ * whatever the page's theme. Slots: #header and #footer ({ collapsed, toggle }). Emits
  * `select` with an item's value (links also navigate).
  */
 const props = defineProps({
@@ -43,6 +44,8 @@ const props = defineProps({
   toggle: { type: Boolean, default: false },
   /** Names the navigation landmark. */
   label: { type: String, default: "Main" },
+  /** Pin the sidebar to a theme whatever the page's (e.g. a dark sidebar on a light page). */
+  theme: { type: String as PropType<"light" | "dark">, default: undefined },
 })
 
 const emit = defineEmits<{ select: [value: string] }>()
@@ -81,7 +84,13 @@ const railName = (item: SidebarItem) => (collapsed.value ? { "aria-label": item.
 </script>
 
 <template>
-  <nav class="ui-sidebar" :aria-label="label" :data-variant="variant" :data-collapsed="collapsed || undefined">
+  <nav
+    class="ui-sidebar"
+    :aria-label="label"
+    :data-variant="variant"
+    :data-collapsed="collapsed || undefined"
+    :data-theme="theme"
+  >
     <div v-if="$slots.header || toggle" class="ui-sidebar-header">
       <slot name="header" :collapsed="collapsed" :toggle="toggleCollapsed" />
       <button
