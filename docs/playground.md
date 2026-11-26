@@ -13,7 +13,7 @@
 | `Shift+0` | Zoom to 100% |
 | `=` / `-` | Zoom in / out |
 
-Page tabs float top-left (Foundations / Components; the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
+Page tabs float top-left (Foundations / Inputs / Blocks; the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
 
 ## Section states
 
@@ -39,7 +39,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
 | `canvas/CanvasToolbar.vue` | Floating toolbar pill pinned to a bottom corner (`position` is `"start"` or `"end"`) |
 | `canvas/CanvasZoomControls.vue` | Zoom buttons for the bottom-right toolbar |
-| `pages.ts` | Pages (Foundations, Components), each with its sections: id, title, x, y, content component, controls |
+| `pages.ts` | Pages (Foundations, Inputs, Blocks), each with its sections: id, title, x, y, content component, controls |
 | `canvas/CanvasPages.vue` | Page tabs (top-left); saves each page's camera when leaving and restores it on return, fitting on first visit |
 | `sections/*Section.vue` | Section content |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
@@ -50,7 +50,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 
 ## Adding a section
 
-1. **Component:** add `componentSection("Name", UiName, nameMeta, x, y)` to the Components page in `pages.ts`. It renders `VariantGrid` with the meta's states as a dropdown; no section file is needed.
+1. **Component:** add `componentSection("Name", UiName, nameMeta, x, y)` to the Inputs page (controls people use to enter or pick values) or the Blocks page (display pieces and composites: chips, avatars, tables, overlays…) in `pages.ts`. It renders `VariantGrid` with the meta's states as a dropdown; no section file is needed.
 2. **Anything else:** create `sections/<Name>Section.vue` and add an entry (`component`, optional `props` and `controls`) to the right page.
 3. Pick world coordinates that don't overlap existing sections.
 
@@ -59,5 +59,6 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 - World coordinates: Panzoom's transform is `scale(s) translate(x, y)` with origin `0 0`, so `screen = s * (world + translate)`.
 - Keyboard focus on an off-screen control pans the canvas to centre it.
 - The stage must never scroll: browsers scroll `overflow: hidden` containers to reveal a focused child, and restore that offset on reload. That once dragged the toolbar off-screen. `onStageScroll` resets any scroll immediately, and overlays live outside the stage.
+- **Layout:** sections sit in rows with 80px between columns and 96px between rows, measured at each section's largest state (every picker combination), so no state makes sections overlap. Place a new section from measurements, not guesses.
 - `.canvas-no-pan` on an element (or ancestor) stops drags there from panning, so components stay interactive.
 - The dot grid is a CSS background driven by `--canvas-scale`, `--canvas-x`, `--canvas-y`.
