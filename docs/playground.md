@@ -13,7 +13,7 @@
 | `Shift+0` | Zoom to 100% |
 | `=` / `-` | Zoom in / out |
 
-The toolbar has the same zoom controls and the light/dark switch. Zoom is clamped to 10–400%.
+The toolbar has the same zoom controls and the light/dark switch. Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
 
 ## Section states
 

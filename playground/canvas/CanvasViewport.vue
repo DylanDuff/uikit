@@ -13,7 +13,7 @@ import { canvasKey } from "./controller"
  *   Shift+1 fit, Shift+0 100%, = / - zoom in/out
  * Anything inside `.canvas-no-pan` (section bodies, overlays) never starts a pan.
  */
-const minScale = 0.1
+const minScale = 0.4
 const maxScale = 4
 const zoomStep = 1.25
 const fitPadding = 64
