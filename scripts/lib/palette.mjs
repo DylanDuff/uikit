@@ -3,7 +3,15 @@
  * generator (writes CSS + JSON) and the contrast check.
  */
 import { clampToGamut, parseOklch } from "./color.mjs"
-import { darkChroma, darkLightness, hues, neutral, neutralDarkWeight, stops } from "../palette.config.mjs"
+import {
+  darkChroma,
+  hueDarkLightness,
+  hues,
+  neutral,
+  neutralDarkLightness,
+  neutralDarkWeight,
+  stops,
+} from "../palette.config.mjs"
 
 export { stops }
 export const themes = ["light", "dark"]
@@ -19,7 +27,7 @@ export function buildHues() {
           stop,
           {
             light: light[stop],
-            dark: clampToGamut({ l: darkLightness[stop], c: peakChroma * darkChroma[stop], h: light[stop].h }),
+            dark: clampToGamut({ l: hueDarkLightness[stop], c: peakChroma * darkChroma[stop], h: light[stop].h }),
           },
         ])
       )
@@ -35,7 +43,7 @@ export function buildNeutral() {
       stop,
       {
         light: { lightness: neutral[stop].lightness, weight: neutral[stop].lightWeight },
-        dark: { lightness: darkLightness[stop], weight: neutralDarkWeight[stop] },
+        dark: { lightness: neutralDarkLightness[stop], weight: neutralDarkWeight[stop] },
       },
     ])
   )

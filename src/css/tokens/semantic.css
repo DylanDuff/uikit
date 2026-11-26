@@ -4,8 +4,7 @@
  * Palette stops have the same job in both themes and switch value with the
  * active `color-scheme` (see palette.css), so most roles map to ONE stop.
  * light-dark() remains only where the themes genuinely differ: elevation
- * (raised surfaces get lighter in dark) and text on solid fills (white on
- * light, dark ink on dark's softer solids).
+ * (raised surfaces get lighter in dark), the handle, and danger text.
  *
  * Light by default (the OS preference is deliberately ignored); opt into
  * dark with [data-theme="dark"] on any ancestor. Light values follow
@@ -45,9 +44,9 @@
   --ui-text-placeholder: var(--ui-neutral-400);
   --ui-text-disabled: var(--ui-neutral-300);
 
-  /* Text on solid fills: white on light's deep solids, ink on dark's soft ones. */
-  --ui-text-on-accent: light-dark(var(--ui-white), var(--ui-neutral-50));
-  --ui-text-on-danger: light-dark(var(--ui-white), var(--ui-neutral-50));
+  /* Text on solid fills: solids are deep in both themes, so white. */
+  --ui-text-on-accent: var(--ui-white);
+  --ui-text-on-danger: var(--ui-white);
 
   /* Borders */
   --ui-border: var(--ui-neutral-200);
@@ -65,7 +64,8 @@
   /* Danger */
   --ui-danger: var(--ui-red-600);
   --ui-danger-hover: var(--ui-red-700);
-  --ui-danger-text: var(--ui-red-700);
+  /* Dark 700 is a deep solid hover, too dim as text on the page; 800 is the coloured-text stop. */
+  --ui-danger-text: light-dark(var(--ui-red-700), var(--ui-red-800));
   --ui-danger-surface: var(--ui-red-100);
 
   /* Success / warning: status text on its own surface */

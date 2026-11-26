@@ -7,18 +7,31 @@
  *   300 strong border · 400 subtle text · 500 muted text/focus ·
  *   600 solid fill · 700 solid hover · 800 status text · 900/950 text
  * Light values are Tailwind v4's OKLCH palette (MIT). Dark values are
- * generated: lightness from darkLightness, chroma = the hue's peak light
+ * generated: lightness from neutralDarkLightness / hueDarkLightness, chroma = the hue's peak light
  * chroma × darkChroma, hue from the same light stop, clamped to sRGB.
- * Dark solids (600) sit at 64%: the lightest level where sRGB still allows
- * vivid colour while dark text on them stays AA.
+ * Dark solids (600) sit at 55%: deep and vivid, with white text, so the
+ * primary colour reads the same in both themes.
  */
 
 export const stops = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"]
 
-/** Dark-theme lightness per stop (0..1). 50 = #121212 page background. */
-export const darkLightness = {
+/**
+ * Dark-theme lightness per stop (0..1) for neutrals, which carry the text
+ * roles: 500 muted text and up must read on the #121212 page (50).
+ */
+export const neutralDarkLightness = {
   50: 0.182, 100: 0.225, 200: 0.27, 300: 0.33, 400: 0.52, 500: 0.62,
   600: 0.64, 700: 0.69, 800: 0.8, 900: 0.9, 950: 0.97,
+}
+
+/**
+ * Dark-theme lightness per stop for coloured hues, which carry the solid
+ * roles: 600 is a deep, vivid solid that takes white text (blue 5.18:1,
+ * red 5.45:1) and 700 its slightly lighter hover. 800+ carry coloured text.
+ */
+export const hueDarkLightness = {
+  50: 0.182, 100: 0.225, 200: 0.27, 300: 0.33, 400: 0.48, 500: 0.52,
+  600: 0.55, 700: 0.57, 800: 0.8, 900: 0.9, 950: 0.97,
 }
 
 /**
