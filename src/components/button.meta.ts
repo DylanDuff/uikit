@@ -10,6 +10,7 @@ export const buttonMeta = defineMeta({
     pending: { props: { onClick: pendingForever }, press: true },
     disabled: { props: { disabled: true } },
     "focusable disabled": { props: { disabled: true, focusableWhenDisabled: true } },
+    invalid: { props: { "aria-invalid": "true" } },
     link: { asLink: true },
   },
 })

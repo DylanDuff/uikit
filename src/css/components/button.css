@@ -2,14 +2,25 @@
  * Button. State comes from UI SDK attributes:
  *   [data-pending]  async @click handler still running
  *   [data-disabled] disabled (native or focusable-when-disabled)
+ *   [aria-invalid]  invalid, e.g. a submit for a form with errors
  * Variants and sizes come from the wrapper: [data-variant], [data-size].
+ *
+ * Tactile feel: solid variants are lit from above (--ui-shadow-control),
+ * with a rim one shade darker than the fill (background clipped inside the
+ * border so the rim stays crisp). Pressing drops the button 1px and
+ * flattens its shadow. Focus adds a 3px soft ring.
  */
 .ui-button {
   --ui-button-bg: var(--ui-accent);
   --ui-button-bg-hover: var(--ui-accent-hover);
   --ui-button-text: var(--ui-text-on-accent);
-  --ui-button-border: transparent;
+  /* Rim: the fill, one shade darker. */
+  --ui-button-border: color-mix(in oklab, var(--ui-button-bg), var(--ui-shade) 15%);
   --ui-button-border-hover: var(--ui-button-border);
+  --ui-button-shadow: var(--ui-shadow-control);
+  --ui-button-shadow-pressed: var(--ui-shadow-control-pressed);
+  /* Outer ring for focus / invalid; a transparent no-op otherwise. */
+  --ui-button-ring: 0 0 transparent;
   --ui-button-height: 2.25rem;
   --ui-button-padding: var(--ui-space-4);
   --ui-button-font-size: var(--ui-text-sm);
@@ -23,6 +34,8 @@
   border: 1px solid var(--ui-button-border);
   border-radius: var(--ui-radius-md);
   background: var(--ui-button-bg);
+  background-clip: padding-box;
+  box-shadow: var(--ui-button-shadow), var(--ui-button-ring);
   color: var(--ui-button-text);
   font-size: var(--ui-button-font-size);
   font-weight: var(--ui-weight-medium);
@@ -34,7 +47,8 @@
   transition:
     background-color var(--ui-duration-fast) var(--ui-ease-out),
     border-color var(--ui-duration-fast) var(--ui-ease-out),
-    scale var(--ui-duration-fast) var(--ui-ease-out);
+    box-shadow var(--ui-duration-fast) var(--ui-ease-out),
+    translate var(--ui-duration-fast) var(--ui-ease-out);
 }
 
 @media (hover: hover) {
@@ -44,11 +58,29 @@
   }
 }
 
-.ui-button:active:not([data-disabled], [data-pending]) {
-  scale: 0.97;
+/* Press: sink 1px and flatten. Not for menu triggers, which open instead. */
+.ui-button:active:not([data-disabled], [data-pending], [aria-haspopup]) {
+  --ui-button-shadow: var(--ui-button-shadow-pressed);
+  translate: 0 1px;
+}
+
+.ui-button:focus-visible {
+  outline: none;
+  border-color: var(--ui-focus-ring);
+  --ui-button-ring: 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+}
+
+.ui-button[aria-invalid="true"] {
+  border-color: light-dark(var(--ui-danger), color-mix(in oklch, var(--ui-danger) 50%, transparent));
+  --ui-button-ring: 0 0 0 3px
+    light-dark(
+      color-mix(in oklch, var(--ui-danger) 20%, transparent),
+      color-mix(in oklch, var(--ui-danger) 40%, transparent)
+    );
 }
 
 .ui-button[data-disabled] {
+  --ui-button-shadow: var(--ui-shadow-control-none);
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -64,12 +96,17 @@
   --ui-button-text: var(--ui-text);
   --ui-button-border: var(--ui-border);
   --ui-button-border-hover: var(--ui-border-hover);
+  --ui-button-shadow: var(--ui-shadow-control-subtle);
+  --ui-button-shadow-pressed: var(--ui-shadow-control-none);
 }
 
 .ui-button[data-variant="ghost"] {
   --ui-button-bg: transparent;
   --ui-button-bg-hover: var(--ui-surface-hover);
   --ui-button-text: var(--ui-text);
+  --ui-button-border: transparent;
+  --ui-button-shadow: var(--ui-shadow-control-none);
+  --ui-button-shadow-pressed: var(--ui-shadow-control-none);
 }
 
 .ui-button[data-variant="danger"] {
