@@ -195,3 +195,53 @@
 .ui-combobox-trigger[data-open] .ui-icon {
   rotate: 180deg;
 }
+
+/* Number input ---------------------------------------------------------- */
+/* The steppers sit together after the value (DOM order: − then +). */
+.ui-number-steppers {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Inline: − + side by side at the right edge. */
+.ui-number-control[data-steppers="inline"] {
+  padding-inline-end: var(--ui-space-1);
+}
+
+/* Stacked: up over down chevrons, flush against the right edge. */
+.ui-number-control[data-steppers="stacked"] {
+  padding-inline-end: 0;
+}
+
+.ui-number-control[data-steppers="stacked"] .ui-number-steppers {
+  flex-direction: column-reverse;
+  align-self: stretch;
+  border-inline-start: 1px solid var(--ui-control-rim);
+}
+
+.ui-number-control[data-steppers="stacked"] .ui-control-button {
+  flex: 1;
+  inline-size: calc(var(--ui-control-height) * 0.75);
+  block-size: auto;
+  border-radius: 0;
+}
+
+/* + renders on top, so its lower edge divides the pair. */
+.ui-number-control[data-steppers="stacked"] .ui-control-button + .ui-control-button {
+  border-block-end: 1px solid var(--ui-control-rim);
+}
+
+.ui-number-control[data-steppers="stacked"] .ui-icon {
+  --ui-icon-size: 0.75rem;
+}
+
+.ui-number-control .ui-control-input {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Drag-to-scrub label. */
+.ui-number-scrub {
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
