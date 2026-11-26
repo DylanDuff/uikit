@@ -3,6 +3,7 @@ import type { SectionControls } from "./canvas/sectionState"
 import tokens from "@uikit/tokens/tokens.json"
 import UiButton from "@uikit/components/UiButton.vue"
 import UiCheckbox from "@uikit/components/UiCheckbox.vue"
+import UiColorPicker from "@uikit/components/UiColorPicker.vue"
 import UiCombobox from "@uikit/components/UiCombobox.vue"
 import UiInput from "@uikit/components/UiInput.vue"
 import UiNumberInput from "@uikit/components/UiNumberInput.vue"
@@ -21,6 +22,7 @@ import UiSwitch from "@uikit/components/UiSwitch.vue"
 import UiInkwellGroup from "@uikit/components/UiInkwellGroup.vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { checkboxMeta } from "@uikit/components/checkbox.meta"
+import { colorPickerMeta } from "@uikit/components/color-picker.meta"
 import { comboboxMeta } from "@uikit/components/combobox.meta"
 import { inputMeta } from "@uikit/components/input.meta"
 import { numberInputMeta } from "@uikit/components/number-input.meta"
@@ -112,6 +114,7 @@ export const pages: CanvasPage[] = [
       componentSection("OTP input", UiOtpInput, otpInputMeta, 624, 966),
       componentSection("Number input", UiNumberInput, numberInputMeta, 1456, 966),
       componentSection("Slider input", UiSliderInput, sliderInputMeta, 2080, 966),
+      componentSection("Colour picker", UiColorPicker, colorPickerMeta, 2936, 966),
       // Segmented control and tabs share one look and meta: one section, a behaviour picker.
       {
         id: "segments",
