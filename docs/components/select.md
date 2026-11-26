@@ -20,8 +20,8 @@ The default slot is the label. Other attrs go to `Select`: `value`, `defaultValu
 
 **Behaviour (from UI SDK):** a button trigger. Arrow keys, typeahead, Enter and Escape work. Disabled items are skipped. The list opens in the browser's top layer and flips away from viewport edges.
 
-**Look:** the trigger shares `.ui-control` with the input, and its chevron rotates when open. The list is a raised card (`--ui-radius-card`, `--ui-shadow-lg`) at least as wide as the trigger (`--anchor-width`) and capped by `--available-height`. It fades and scales from `--transform-origin`. Items highlight with `--ui-surface-hover`, and the selected one shows an accent check.
+**Look:** the trigger shares `.ui-control` with the input, and its chevron rotates when open. The list uses the shared [popup layer](popups.md) (`.ui-popup .ui-popup-list`, `.ui-popup-item`): a raised card at least as wide as the trigger, with an item highlight and an accent check on the selected item.
 
-**Note:** because the list renders in the top layer, it isn't scaled by the playground canvas zoom. It shows at screen size, as a native dropdown would.
+**Note:** the list renders in the top layer at screen size, as a native dropdown does. The playground corrects its anchor width for the canvas zoom (see [popups.md](popups.md)).
 
-**Hooks:** `.ui-select-trigger` (`[data-open]`, `[data-placeholder]`), `.ui-select-value`, `.ui-select-chevron`, `.ui-select-content` (`[data-starting-style]`, `[data-ending-style]`, `[data-side]`), `.ui-select-item` (`[data-highlighted]`, `[data-selected]`, `[data-disabled]`), `.ui-select-item-indicator`.
+**Hooks:** `.ui-select-trigger` (`[data-open]`, `[data-placeholder]`), `.ui-select-value`, `.ui-select-chevron`; list classes are in [popups.md](popups.md).
