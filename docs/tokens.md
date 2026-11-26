@@ -8,7 +8,7 @@ Colour follows [BoardUI's colour system](https://www.boardui.com/components/colo
 
 | Group | Tokens |
 | --- | --- |
-| Base | `--ui-white`, `--ui-black` |
+| Base | `--ui-white`, `--ui-black`, `--ui-base` (tintable page white, see below) |
 | Neutral | `--ui-neutral-{50…950}` plus `--ui-neutral-925` (`#121212`, BoardUI's dark canvas) |
 | Hues | `--ui-{blue,red,lime,yellow}-{50…950}`: only hues the semantic layer uses. Copy others from Tailwind's `theme.css` when needed |
 | Accent | `--ui-accent-{50…950}` → `blue`. Re-tint the kit by pointing this ramp at another hue |
@@ -19,14 +19,38 @@ Colour follows [BoardUI's colour system](https://www.boardui.com/components/colo
 | Elevation | `--ui-shadow-{sm,md,lg}` |
 | Z-index | `--ui-z-{dropdown,overlay,modal,toast,tooltip}` |
 
+## Neutral tint and base white
+
+Neutrals are pure grey by default. Three knobs on `:root` tint them, Anthropic-style, toward a hue from the palette:
+
+| Knob | Default | Effect |
+| --- | --- | --- |
+| `--ui-tint` | `var(--ui-accent-500)` | Colour whose **hue** every neutral stop takes |
+| `--ui-tint-chroma` | `0` | Tint strength. `0` = pure grey; ~`0.005`–`0.012` is a subtle tint |
+| `--ui-base-lightness` | `100%` | Lightness of `--ui-base`, the white that light-mode `--ui-surface` and `--ui-surface-raised` use. Below 100% gives an off-white |
+
+```css
+/* Warm off-white */
+:root {
+  --ui-tint: var(--ui-yellow-600);
+  --ui-tint-chroma: 0.008;
+  --ui-base-lightness: 98.5%;
+}
+```
+
+- Built with relative colour syntax: `oklch(from var(--ui-tint) <stop L> var(--ui-tint-chroma) h)`. Each stop keeps its Tailwind lightness, so contrast ratios barely move.
+- Override on `:root` only. The neutrals resolve there, so setting the knobs on a subtree has no effect.
+- `--ui-white` stays pure white, e.g. for text on accent fills.
+- The playground's palette section has live controls that print the CSS to paste.
+
 ## Semantic (`semantic.css`)
 
 Components consume these colour tokens, never primitive colours.
 
 | Token | Light | Dark | BoardUI role |
 | --- | --- | --- | --- |
-| `--ui-surface` | white | neutral-925 | background/full |
-| `--ui-surface-raised` | white | neutral-800 | background/primary/default |
+| `--ui-surface` | base | neutral-925 | background/full |
+| `--ui-surface-raised` | base | neutral-800 | background/primary/default |
 | `--ui-surface-muted` | neutral-100 | neutral-900 | background/secondary/default |
 | `--ui-surface-tertiary` | neutral-200 | neutral-800 | background/tertiary/default |
 | `--ui-surface-hover` | neutral-100 | neutral-700 / 60% | background/primary/hover |
