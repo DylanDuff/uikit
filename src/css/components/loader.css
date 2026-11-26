@@ -1,0 +1,173 @@
+/*
+ * Loader (UiLoader): one SVG on the 24 grid whose shapes animate with CSS.
+ * Knobs on the root: --ui-loader-size, --ui-loader-stroke (24-grid units),
+ * --ui-loader-duration (one cycle). [data-tone] picks the colour.
+ *
+ * Every shape's resting style is a sensible still frame: the reduced-motion
+ * reset (reset.css) runs each animation once in 0.01ms, so that's what
+ * people who ask for less motion see. Staggered shapes read their place
+ * from --ui-loader-index (set inline).
+ */
+.ui-loader {
+  --ui-loader-size: var(--ui-space-6);
+  --ui-loader-stroke: 2.5;
+  --ui-loader-duration: 0.9s;
+
+  display: inline-block;
+  flex-shrink: 0;
+  inline-size: var(--ui-loader-size);
+  block-size: var(--ui-loader-size);
+  color: var(--ui-loader-color, currentColor);
+  stroke-width: var(--ui-loader-stroke);
+  overflow: visible;
+}
+
+.ui-loader[data-size="sm"] {
+  --ui-loader-size: var(--ui-space-4);
+}
+
+.ui-loader[data-size="lg"] {
+  --ui-loader-size: var(--ui-space-8);
+  --ui-loader-stroke: 2;
+}
+
+.ui-loader[data-tone="accent"] {
+  --ui-loader-color: var(--ui-accent);
+}
+
+.ui-loader[data-tone="muted"] {
+  --ui-loader-color: var(--ui-text-muted);
+}
+
+/* Rotating shapes turn about the middle of the grid. */
+.ui-loader-spin {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: ui-loader-rotate var(--ui-loader-duration) linear infinite;
+}
+
+/* Ring: a quarter arc running round a faint track. */
+.ui-loader-track {
+  opacity: 0.2;
+}
+
+/* Arc: one stroke that grows and shrinks as it turns. */
+.ui-loader[data-variant="arc"] {
+  --ui-loader-duration: 1.6s;
+}
+
+.ui-loader-arc {
+  stroke-dasharray: 30 100;
+  animation: ui-loader-dash 1.2s var(--ui-ease-in-out) infinite;
+}
+
+/* Spokes: eight strokes, each fading as the bright one passes. */
+.ui-loader[data-variant="spokes"] {
+  --ui-loader-duration: 0.8s;
+}
+
+.ui-loader-spoke {
+  opacity: calc(1 - var(--ui-loader-index) * 0.11);
+  animation: ui-loader-fade var(--ui-loader-duration) linear infinite;
+  animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 8 - var(--ui-loader-duration));
+}
+
+/* Dots: three dots that hop in turn. */
+.ui-loader[data-variant="dots"] {
+  --ui-loader-duration: 1s;
+}
+
+.ui-loader-dot {
+  animation: ui-loader-hop var(--ui-loader-duration) var(--ui-ease-in-out) infinite;
+  animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 6);
+}
+
+/* Bars: an equaliser, each bar stretching from its middle. */
+.ui-loader-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 1 0.6;
+  animation: ui-loader-stretch var(--ui-loader-duration) var(--ui-ease-in-out) infinite;
+  animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 6 - var(--ui-loader-duration));
+}
+
+/* Pulse: a dot sending out two rings, half a cycle apart. */
+.ui-loader[data-variant="pulse"] {
+  --ui-loader-duration: 1.6s;
+}
+
+.ui-loader-wave {
+  transform-box: view-box;
+  transform-origin: center;
+  opacity: 0.3;
+  animation: ui-loader-wave var(--ui-loader-duration) var(--ui-ease-out) infinite;
+  animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 2);
+}
+
+.ui-loader-wave + .ui-loader-wave {
+  opacity: 0;
+}
+
+@keyframes ui-loader-rotate {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes ui-loader-dash {
+  0% {
+    stroke-dasharray: 1 100;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 60 100;
+    stroke-dashoffset: -15;
+  }
+  100% {
+    stroke-dasharray: 60 100;
+    stroke-dashoffset: -99;
+  }
+}
+
+@keyframes ui-loader-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+
+@keyframes ui-loader-hop {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  30% {
+    translate: 0 -4px;
+    opacity: 0.5;
+  }
+}
+
+@keyframes ui-loader-stretch {
+  0%,
+  100% {
+    scale: 1 0.35;
+  }
+  50% {
+    scale: 1 1;
+  }
+}
+
+@keyframes ui-loader-wave {
+  from {
+    scale: 0.33;
+    opacity: 0.8;
+  }
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}

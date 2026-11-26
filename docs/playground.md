@@ -43,6 +43,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/CanvasPages.vue` | Page list (top-left, vertical); saves each page's camera when leaving and restores it on return, fitting on first visit |
 | `sections/*Section.vue` | Section content |
 | `sections/IconsSection.vue` | Icons page: every entry in `src/components/icons.ts` at 2x with its name; new icons appear automatically (see [icons](components/icon.md)) |
+| Icons page, beside it | `componentSection`s for the animated SVGs: **Loading indicators** (`UiLoader`, [loader](components/loader.md)) and **Menu toggle** (`UiMenuToggle`, [menu toggle](components/menu-toggle.md)); click a toggle to see it animate |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
 | `sections/SpacingSection.vue`, `RadiusSection.vue` | Scales from `tokens.json`, plus semantic roles measured live via `useMeasuredTokens.ts` |
 | `sections/PaletteSection.vue` | Neutral plus every hue in `tokens.json` as shade ramps (new hues appear automatically). Accent has no ramp of its own; the hue it references is tagged `accent` |
