@@ -32,6 +32,7 @@
 @import "./components/command.css" layer(uikit.components);
 @import "./components/accordion.css" layer(uikit.components);
 @import "./components/code.css" layer(uikit.components);
+@import "./components/sidebar.css" layer(uikit.components);
 @import "./components/popup.css" layer(uikit.components);
 
 /*

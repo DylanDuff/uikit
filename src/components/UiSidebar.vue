@@ -1,0 +1,168 @@
+<script setup lang="ts">
+import { computed, reactive, type PropType } from "vue"
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/vue/collapsible"
+import type { IconName } from "./icons"
+import { isSeparatorSegment, toSegments, type ListEntry } from "./options"
+import UiIcon from "./UiIcon.vue"
+
+/** A navigation item: a link (`href`) or a button; `items` nest a collapsible sub-list. */
+export interface SidebarItem {
+  value: string
+  label: string
+  icon?: IconName
+  href?: string
+  /** A count or short tag at the end, e.g. 12 or "New". */
+  badge?: string | number
+  /** Display text for a keyboard shortcut, e.g. "G I". */
+  shortcut?: string
+  disabled?: boolean
+  items?: SidebarItem[]
+}
+
+/** What `items` accepts: items, `{ type: "separator" }` and `{ type: "group", label?, items }`. */
+export type SidebarEntry = SidebarItem | { type: "separator" } | { type: "group"; label?: string; items: SidebarItem[] }
+
+/*
+ * App navigation: a <nav> of items (icon, label, badge or shortcut) in
+ * labelled groups with separators. Items with `items` open a nested list
+ * (UI SDK's Collapsible). `current` marks the page (aria-current), and a
+ * parent opens on its own while one of its children is current.
+ * `v-model:collapsed` turns it into an icon rail: labels move to
+ * aria-label/title, nested lists hide, and pressing a parent expands the
+ * sidebar onto that section. `toggle` shows a collapse button in the
+ * header. Slots: #header and #footer ({ collapsed, toggle }). Emits
+ * `select` with an item's value (links also navigate).
+ */
+const props = defineProps({
+  items: { type: Array as PropType<SidebarEntry[]>, required: true },
+  current: { type: String, default: undefined },
+  /** sidebar: a full-height panel with an edge rule; inset: a floating card. */
+  variant: { type: String as PropType<"sidebar" | "inset">, default: "sidebar" },
+  /** Show the built-in collapse toggle in the header. */
+  toggle: { type: Boolean, default: false },
+  /** Names the navigation landmark. */
+  label: { type: String, default: "Main" },
+})
+
+const emit = defineEmits<{ select: [value: string] }>()
+const collapsed = defineModel<boolean>("collapsed", { default: false })
+
+// Groups and separators reuse the list segmentation (extra item fields are kept).
+const segments = computed(() => toSegments(props.items as unknown as ListEntry[]))
+const asItems = (items: unknown[]) => items as SidebarItem[]
+
+const opened = reactive<Record<string, boolean>>({})
+const holdsCurrent = (item: SidebarItem) => !!item.items?.some((child) => child.value === props.current)
+const isOpen = (item: SidebarItem) => opened[item.value] ?? holdsCurrent(item)
+
+function setOpen(item: SidebarItem, open: boolean) {
+  // In the rail a parent can't show its list: expand the sidebar onto it instead.
+  if (collapsed.value) {
+    collapsed.value = false
+    opened[item.value] = true
+    return
+  }
+  opened[item.value] = open
+}
+
+function toggleCollapsed() {
+  collapsed.value = !collapsed.value
+}
+
+function select(item: SidebarItem) {
+  if (!item.disabled) {
+    emit("select", item.value)
+  }
+}
+
+/** In the rail, the label is the item's accessible name and its tooltip. */
+const railName = (item: SidebarItem) => (collapsed.value ? { "aria-label": item.label, title: item.label } : {})
+</script>
+
+<template>
+  <nav class="ui-sidebar" :aria-label="label" :data-variant="variant" :data-collapsed="collapsed || undefined">
+    <div v-if="$slots.header || toggle" class="ui-sidebar-header">
+      <slot name="header" :collapsed="collapsed" :toggle="toggleCollapsed" />
+      <button
+        v-if="toggle"
+        type="button"
+        class="ui-sidebar-toggle"
+        :aria-label="collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'"
+        :aria-expanded="!collapsed"
+        @click="toggleCollapsed"
+      >
+        <UiIcon name="panel-left" />
+      </button>
+    </div>
+
+    <div class="ui-sidebar-body">
+      <template v-for="(segment, index) in segments" :key="index">
+        <hr v-if="isSeparatorSegment(segment)" class="ui-sidebar-separator" />
+        <div v-else class="ui-sidebar-group" :role="segment.label ? 'group' : undefined" :aria-label="segment.label">
+          <div v-if="segment.label" class="ui-sidebar-group-label" aria-hidden="true">{{ segment.label }}</div>
+          <ul class="ui-sidebar-list">
+            <li v-for="item in asItems(segment.items)" :key="item.value">
+              <!-- A parent: its nested list opens in a Collapsible. -->
+              <Collapsible
+                v-if="item.items?.length"
+                :open="isOpen(item) && !collapsed"
+                class="ui-sidebar-parent"
+                @open-change="(open: boolean) => setOpen(item, open)"
+              >
+                <CollapsibleTrigger
+                  class="ui-sidebar-item"
+                  :disabled="item.disabled"
+                  :data-holds-current="holdsCurrent(item) || undefined"
+                  v-bind="railName(item)"
+                >
+                  <UiIcon v-if="item.icon" :name="item.icon" class="ui-sidebar-icon" />
+                  <span class="ui-sidebar-label">{{ item.label }}</span>
+                  <UiIcon name="chevron-down" class="ui-sidebar-chevron" />
+                </CollapsibleTrigger>
+                <CollapsiblePanel class="ui-sidebar-subpanel">
+                  <ul class="ui-sidebar-sublist">
+                    <li v-for="child in item.items" :key="child.value">
+                      <component
+                        :is="child.href ? 'a' : 'button'"
+                        :href="child.href"
+                        :type="child.href ? undefined : 'button'"
+                        class="ui-sidebar-item ui-sidebar-subitem"
+                        :aria-current="child.value === current ? 'page' : undefined"
+                        :aria-disabled="child.disabled || undefined"
+                        @click="select(child)"
+                      >
+                        <span class="ui-sidebar-label">{{ child.label }}</span>
+                        <span v-if="child.badge !== undefined" class="ui-sidebar-badge">{{ child.badge }}</span>
+                      </component>
+                    </li>
+                  </ul>
+                </CollapsiblePanel>
+              </Collapsible>
+
+              <component
+                :is="item.href ? 'a' : 'button'"
+                v-else
+                :href="item.href"
+                :type="item.href ? undefined : 'button'"
+                class="ui-sidebar-item"
+                :aria-current="item.value === current ? 'page' : undefined"
+                :aria-disabled="item.disabled || undefined"
+                v-bind="railName(item)"
+                @click="select(item)"
+              >
+                <UiIcon v-if="item.icon" :name="item.icon" class="ui-sidebar-icon" />
+                <span class="ui-sidebar-label">{{ item.label }}</span>
+                <span v-if="item.badge !== undefined" class="ui-sidebar-badge">{{ item.badge }}</span>
+                <kbd v-else-if="item.shortcut" class="ui-sidebar-shortcut">{{ item.shortcut }}</kbd>
+              </component>
+            </li>
+          </ul>
+        </div>
+      </template>
+    </div>
+
+    <div v-if="$slots.footer" class="ui-sidebar-footer">
+      <slot name="footer" :collapsed="collapsed" :toggle="toggleCollapsed" />
+    </div>
+  </nav>
+</template>
