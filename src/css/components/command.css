@@ -1,0 +1,147 @@
+/*
+ * Command (list) and command palette (in a dialog). The list is the shared
+ * popup layer (popup.css): .ui-popup surface, .ui-popup-item rows with
+ * icon, label (matched letters marked), description and shortcut, groups
+ * and separators. This file adds the search header, the list's scroll
+ * area, the palette's dialog, backdrop and trigger.
+ *   .ui-command            the surface (.ui-popup)
+ *   .ui-command-search     search icon + .ui-command-input, ruled off below
+ *   .ui-command-list       the results; scrolls past --ui-command-max-height
+ *   .ui-command-dialog     the palette: centred near the top, over .ui-dialog-backdrop
+ *   .ui-command-trigger    the button that opens it, with its shortcut
+ * Knobs: --ui-command-width, --ui-command-max-height.
+ */
+.ui-command {
+  --ui-command-width: 32rem;
+  --ui-command-max-height: 20rem;
+
+  display: grid;
+  inline-size: min(var(--ui-command-width), 100%);
+  padding: 0;
+  overflow: hidden;
+}
+
+.ui-command-search {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-gap-sm);
+  padding-inline: var(--ui-space-3);
+  border-block-end: 1px solid var(--ui-popup-border);
+  color: var(--ui-text-muted);
+}
+
+.ui-command-input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: var(--ui-control-height-lg);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-text);
+  font: inherit;
+  outline: none;
+}
+
+.ui-command-input::placeholder {
+  color: var(--ui-text-placeholder);
+}
+
+.ui-command-list {
+  max-block-size: var(--ui-command-max-height);
+  overflow-y: auto;
+  padding: var(--ui-popup-inset);
+  scroll-padding-block: var(--ui-popup-inset);
+}
+
+/* An empty list holds nothing; don't leave its padding behind. */
+.ui-command-list:not(:has(.ui-popup-item)) {
+  padding: 0;
+}
+
+.ui-command-empty {
+  padding: var(--ui-space-6) var(--ui-space-3);
+  text-align: center;
+}
+
+/* Matched letters (fuzzy search) are marked by CommandItemText. */
+.ui-command mark {
+  background: none;
+  color: inherit;
+  font-weight: var(--ui-weight-semibold);
+}
+
+/* Pending: a command whose action is still running. */
+.ui-command .ui-popup-item[data-pending] {
+  opacity: 0.6;
+}
+
+/* Palette ---------------------------------------------------------------- */
+.ui-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in oklab, var(--ui-black) 24%, transparent);
+  transition: opacity var(--ui-duration-normal) var(--ui-ease-out);
+}
+
+.ui-dialog-backdrop:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+.ui-command-dialog {
+  position: fixed;
+  inset-block-start: 15vh;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: min(32rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition:
+    opacity var(--ui-duration-normal) var(--ui-ease-out),
+    scale var(--ui-duration-normal) var(--ui-ease-out);
+}
+
+.ui-command-dialog:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.ui-command-dialog .ui-command {
+  inline-size: 100%;
+}
+
+.ui-command-dialog-title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Trigger: a secondary button with a search icon and its shortcut. */
+.ui-command-trigger {
+  gap: var(--ui-gap-sm);
+  min-inline-size: 14rem;
+  justify-content: flex-start;
+  color: var(--ui-text-muted);
+}
+
+.ui-command-trigger-text {
+  flex: 1;
+  text-align: start;
+}
+
+.ui-command-trigger-shortcut {
+  color: var(--ui-text-subtle);
+  font-size: var(--ui-font-size-caption-1);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-dialog-backdrop,
+  .ui-command-dialog {
+    transition: none;
+  }
+}

@@ -29,6 +29,7 @@
 @import "./components/avatar.css" layer(uikit.components);
 @import "./components/table.css" layer(uikit.components);
 @import "./components/token-input.css" layer(uikit.components);
+@import "./components/command.css" layer(uikit.components);
 @import "./components/popup.css" layer(uikit.components);
 
 /*
