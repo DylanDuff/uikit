@@ -46,6 +46,7 @@ import TableSection from "./sections/TableSection.vue"
 import PromptSection from "./sections/PromptSection.vue"
 import CodeSection from "./sections/CodeSection.vue"
 import SidebarSection from "./sections/SidebarSection.vue"
+import BrowserSection from "./sections/BrowserSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
@@ -152,6 +153,8 @@ export const pages: CanvasPage[] = [
         component: SidebarSection,
         controls: { variant: ["sidebar", "inset"], width: ["expanded", "collapsed"] },
       },
+      // A browser window drawn around content.
+      { id: "browser", title: "Browser frame", x: 3481, y: 0, component: BrowserSection },
     ],
   },
 ]
