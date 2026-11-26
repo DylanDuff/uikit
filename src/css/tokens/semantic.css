@@ -1,14 +1,17 @@
 /*
  * Semantic tokens: what components consume. Theming happens here only.
  *
- * Every colour token is defined once with light-dark(light, dark); the
- * active `color-scheme` picks the value. Light by default (the OS
- * preference is deliberately ignored); opt into dark with
- * [data-theme="dark"] on any ancestor.
+ * Palette stops have the same job in both themes and switch value with the
+ * active `color-scheme` (see palette.css), so most roles map to ONE stop.
+ * light-dark() remains only where the themes genuinely differ: elevation
+ * (raised surfaces get lighter in dark) and text on solid fills (white on
+ * light, dark ink on dark's softer solids).
  *
- * Values follow BoardUI's light/dark mapping (boardui.com/components/color);
- * the BoardUI token each role mirrors is noted alongside. Deviation: solid
- * accent fills use accent-600, not 500, so white text meets AA.
+ * Light by default (the OS preference is deliberately ignored); opt into
+ * dark with [data-theme="dark"] on any ancestor. Light values follow
+ * BoardUI's mapping; deviations are listed in docs/tokens.md.
+ *
+ * After changing anything here, run `pnpm check:contrast`.
  */
 :root {
   color-scheme: light;
@@ -24,60 +27,47 @@
 
 :root {
   /* Surfaces */
-  /* Light surfaces use the tintable base white (see --ui-base). */
-  --ui-surface: light-dark(var(--ui-base), var(--ui-neutral-925)); /* background/full */
-  --ui-surface-raised: light-dark(var(--ui-base), var(--ui-neutral-800)); /* background/primary/default */
-  --ui-surface-muted: light-dark(var(--ui-neutral-100), var(--ui-neutral-900)); /* background/secondary/default */
-  --ui-surface-tertiary: light-dark(var(--ui-neutral-200), var(--ui-neutral-800)); /* background/tertiary/default */
-  --ui-surface-hover: light-dark(
-    var(--ui-neutral-100),
-    color-mix(in oklch, var(--ui-neutral-700) 60%, transparent)
-  ); /* background/primary/hover */
-  --ui-surface-active: light-dark(var(--ui-neutral-200), var(--ui-neutral-800)); /* background/primary/active */
-  --ui-surface-disabled: light-dark(var(--ui-neutral-100), var(--ui-neutral-800)); /* background/primary/disabled */
+  --ui-surface: var(--ui-base); /* page white / dark page background */
+  --ui-surface-raised: light-dark(var(--ui-base), var(--ui-neutral-100));
+  --ui-surface-muted: var(--ui-neutral-100);
+  --ui-surface-tertiary: var(--ui-neutral-200);
+  --ui-surface-hover: light-dark(var(--ui-neutral-100), var(--ui-neutral-200));
+  --ui-surface-active: light-dark(var(--ui-neutral-200), var(--ui-neutral-300));
+  --ui-surface-disabled: var(--ui-neutral-100);
 
   /* Draggable handles (slider thumbs, switch knobs): light in both themes. */
-  --ui-handle: light-dark(var(--ui-neutral-0), var(--ui-neutral-100));
+  --ui-handle: light-dark(var(--ui-neutral-0), var(--ui-neutral-950));
 
   /* Text */
-  --ui-text: light-dark(var(--ui-neutral-950), var(--ui-neutral-50)); /* text/primary */
-  --ui-text-muted: light-dark(var(--ui-neutral-500), var(--ui-neutral-400)); /* text/secondary (dark lightened from 500 for AA) */
-  --ui-text-subtle: light-dark(var(--ui-neutral-400), var(--ui-neutral-600)); /* text/tertiary */
-  --ui-text-placeholder: var(--ui-neutral-400); /* text/placeholder */
-  --ui-text-disabled: light-dark(var(--ui-neutral-300), var(--ui-neutral-800)); /* text/disabled */
+  --ui-text: var(--ui-neutral-950);
+  --ui-text-muted: var(--ui-neutral-500);
+  --ui-text-subtle: var(--ui-neutral-400);
+  --ui-text-placeholder: var(--ui-neutral-400);
+  --ui-text-disabled: var(--ui-neutral-300);
 
-  /* Fill/text pairs below are AA (>= 4.5:1) in both themes; recheck on change. */
-  --ui-text-on-accent: var(--ui-white);
-  --ui-text-on-danger: var(--ui-white);
+  /* Text on solid fills: white on light's deep solids, ink on dark's soft ones. */
+  --ui-text-on-accent: light-dark(var(--ui-white), var(--ui-neutral-50));
+  --ui-text-on-danger: light-dark(var(--ui-white), var(--ui-neutral-50));
 
   /* Borders */
-  --ui-border: light-dark(var(--ui-neutral-200), var(--ui-neutral-800)); /* separator */
-  --ui-border-strong: light-dark(var(--ui-neutral-300), var(--ui-neutral-700)); /* border/checkbox/default */
-  --ui-border-hover: light-dark(var(--ui-neutral-300), var(--ui-neutral-500)); /* border/button/hover */
+  --ui-border: var(--ui-neutral-200);
+  --ui-border-strong: var(--ui-neutral-300);
+  --ui-border-hover: var(--ui-neutral-400);
 
   /* Accent */
   --ui-accent: var(--ui-accent-600);
   --ui-accent-hover: var(--ui-accent-700);
-  --ui-focus-ring: var(--ui-accent-500); /* border/focus-ring */
+  --ui-focus-ring: var(--ui-accent-500);
 
   /* Danger */
   --ui-danger: var(--ui-red-600);
   --ui-danger-hover: var(--ui-red-700);
-  --ui-danger-text: light-dark(var(--ui-red-600), var(--ui-red-400)); /* foreground/icon/error */
-  --ui-danger-surface: light-dark(
-    var(--ui-red-100),
-    color-mix(in oklch, var(--ui-red-950) 60%, transparent)
-  ); /* background/tertiary/error */
+  --ui-danger-text: var(--ui-red-700);
+  --ui-danger-surface: var(--ui-red-100);
 
-  /* Success / warning: text on its own surface (state, status/*) */
-  --ui-success: light-dark(var(--ui-lime-800), var(--ui-lime-500));
-  --ui-success-surface: light-dark(
-    var(--ui-lime-200),
-    color-mix(in oklch, var(--ui-lime-950) 60%, transparent)
-  );
-  --ui-warning: light-dark(var(--ui-yellow-800), var(--ui-yellow-500));
-  --ui-warning-surface: light-dark(
-    var(--ui-yellow-200),
-    color-mix(in oklch, var(--ui-yellow-950) 60%, transparent)
-  );
+  /* Success / warning: status text on its own surface */
+  --ui-success: var(--ui-lime-800);
+  --ui-success-surface: var(--ui-lime-100);
+  --ui-warning: var(--ui-yellow-800);
+  --ui-warning-surface: var(--ui-yellow-100);
 }
