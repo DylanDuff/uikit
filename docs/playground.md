@@ -37,7 +37,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/sectionState.ts` | Section header controls: `controls: { name: options[] }` in `sections.ts` become dropdowns; read with `useSectionControl(name)` (`useSectionState()` = the component `state` control) |
 | `OptionSwitcher.vue` | Segmented button group; with `icons`, icon-only (theme switch) |
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
-| `canvas/CanvasToolbar.vue` | Floating toolbar pill pinned to a bottom corner (`position="start" | "end"`) |
+| `canvas/CanvasToolbar.vue` | Floating toolbar pill pinned to a bottom corner (`position` is `"start"` or `"end"`) |
 | `canvas/CanvasZoomControls.vue` | Zoom buttons for the bottom-right toolbar |
 | `icons.ts`, `Icon.vue` | Custom toolbar icons: 16px grid, 1.5px round strokes, `currentColor` |
 | `sections.ts` | Registry: id, title, x, y, content component |
