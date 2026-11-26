@@ -40,7 +40,6 @@
     box-shadow var(--ui-duration-fast) var(--ui-ease-out);
 }
 
-.ui-input::placeholder,
 .ui-select-trigger[data-placeholder] .ui-select-value {
   color: var(--ui-text-placeholder);
 }
@@ -183,10 +182,40 @@
   cursor: not-allowed;
 }
 
-/* Combobox: input + chevron. */
-.ui-combobox-control {
+/* An icon button at either edge sits a small inset from the rim (it has
+   its own hit area), instead of the frame's text inset. */
+.ui-control:has(> .ui-control-button:first-child) {
+  padding-inline-start: var(--ui-space-1);
+}
+
+.ui-control:has(> .ui-control-button:last-child) {
   padding-inline-end: var(--ui-space-1);
 }
+
+/* Input pieces: prefix icon, clear button, text affixes (#start/#end). */
+.ui-input {
+  cursor: text;
+}
+
+.ui-input-icon,
+.ui-input-affix {
+  flex-shrink: 0;
+  color: var(--ui-text-muted);
+}
+
+.ui-input-affix {
+  white-space: nowrap;
+}
+
+.ui-control[data-size="sm"] .ui-input-icon {
+  --ui-icon-size: 0.875rem;
+}
+
+.ui-control[data-size="lg"] .ui-input-icon {
+  --ui-icon-size: 1.125rem;
+}
+
+/* Combobox: input + chevron. */
 
 .ui-combobox-trigger .ui-icon {
   transition: rotate var(--ui-duration-fast) var(--ui-ease-out);
