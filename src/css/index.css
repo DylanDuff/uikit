@@ -35,7 +35,9 @@
 @import "./components/sidebar.css" layer(uikit.components);
 @import "./components/browser.css" layer(uikit.components);
 @import "./components/app-shell.css" layer(uikit.components);
+@import "./components/site-header.css" layer(uikit.components);
 @import "./components/app-shell.css" layer(uikit.components);
+@import "./components/site-header.css" layer(uikit.components);
 @import "./components/popup.css" layer(uikit.components);
 
 /*
