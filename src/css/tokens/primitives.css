@@ -65,6 +65,14 @@
   --ui-shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.06);
   --ui-shadow-md: 0 4px 12px oklch(0% 0 0 / 0.08), 0 1px 3px oklch(0% 0 0 / 0.06);
   --ui-shadow-lg: 0 12px 32px oklch(0% 0 0 / 0.12), 0 2px 6px oklch(0% 0 0 / 0.06);
+  /*
+   * Floating popups: a short, soft drop plus a crisp contact shadow. Kept
+   * light so it doesn't muddy the page around the popup; the border does
+   * most of the edge work. Stronger in dark so it still reads on near-black.
+   */
+  --ui-shadow-popup:
+    0 6px 16px -6px light-dark(oklch(0% 0 0 / 0.1), oklch(0% 0 0 / 0.45)),
+    0 1px 2px light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.3));
 
   /*
    * Control depth: makes solid controls look lit from above. A 1px top

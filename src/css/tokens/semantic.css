@@ -91,7 +91,7 @@
   --ui-popup-bg: var(--ui-surface-raised);
   --ui-popup-border: var(--ui-border);
   --ui-popup-radius: var(--ui-radius-card);
-  --ui-popup-shadow: var(--ui-shadow-lg);
+  --ui-popup-shadow: var(--ui-shadow-popup);
   --ui-popup-inset: var(--ui-space-1);
   --ui-popup-item-highlight: var(--ui-surface-hover);
   --ui-popup-item-radius: var(--ui-radius-chip);
