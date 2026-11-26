@@ -72,3 +72,7 @@ The Components page has a **Popups** section of working, always-open previews, o
 - **Popover:** the panel with working action buttons.
 
 The live components (with real top-layer popups) are in the Select and Combobox variant sections. On the canvas those popups are scaled by the zoom around `--transform-origin` (the point where the popup meets its trigger), so they stay proportional to their trigger. `--anchor-width` is divided by `--canvas-scale` because UI SDK measures it from the zoomed trigger. Outside the canvas none of this applies.
+
+## Also on this layer
+
+The [token input](token-input.md)'s suggestions (`TriggerMenu`) and the [command list and palette](command.md) (`Command`) render the same `.ui-popup-item` rows through `PopupItemContent`. Options can carry a `description` (muted, after the label) and `keywords` (extra search matches). A list anchored to a caret sets `--ui-popup-min-width`, since popup lists otherwise match their anchor's width.
