@@ -10,7 +10,7 @@ import { useSectionState } from "./canvas/sectionState"
  */
 const props = defineProps<{ component: Component; meta: ComponentMeta }>()
 
-const label = props.meta.name.charAt(0).toUpperCase() + props.meta.name.slice(1)
+const label = props.meta.label ?? props.meta.name.charAt(0).toUpperCase() + props.meta.name.slice(1)
 const state = useSectionState()
 const preset = computed(() => props.meta.states[state.value] ?? {})
 const grid = ref<HTMLElement>()

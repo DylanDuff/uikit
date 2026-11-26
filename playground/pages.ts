@@ -5,6 +5,7 @@ import UiButton from "@uikit/components/UiButton.vue"
 import UiCheckbox from "@uikit/components/UiCheckbox.vue"
 import UiCombobox from "@uikit/components/UiCombobox.vue"
 import UiInput from "@uikit/components/UiInput.vue"
+import UiOtpInput from "@uikit/components/UiOtpInput.vue"
 import UiRadioGroup from "@uikit/components/UiRadioGroup.vue"
 import UiSelect from "@uikit/components/UiSelect.vue"
 import UiSlider from "@uikit/components/UiSlider.vue"
@@ -13,6 +14,7 @@ import { buttonMeta } from "@uikit/components/button.meta"
 import { checkboxMeta } from "@uikit/components/checkbox.meta"
 import { comboboxMeta } from "@uikit/components/combobox.meta"
 import { inputMeta } from "@uikit/components/input.meta"
+import { otpInputMeta } from "@uikit/components/otp-input.meta"
 import type { ComponentMeta } from "@uikit/components/meta"
 import { radioMeta } from "@uikit/components/radio.meta"
 import { selectMeta } from "@uikit/components/select.meta"
@@ -79,6 +81,7 @@ export const pages: CanvasPage[] = [
       componentSection("Input", UiInput, inputMeta, 0, 816),
       componentSection("Select", UiSelect, selectMeta, 624, 816),
       componentSection("Combobox", UiCombobox, comboboxMeta, 1248, 816),
+      componentSection("OTP input", UiOtpInput, otpInputMeta, 0, 1224),
       // Popover, select menu and combobox list share one popup layer (popup.css).
       { id: "popups", title: "Popups", x: 1072, y: 300, component: PopupsSection },
     ],
