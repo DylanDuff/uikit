@@ -100,6 +100,52 @@
   gap: var(--ui-space-1);
 }
 
+.playground-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ui-text-muted);
+}
+
+.playground-select select {
+  appearance: none;
+  /* Hug the selected label, not the longest option. */
+  field-sizing: content;
+  height: 1.75rem;
+  padding-inline: var(--ui-space-2) var(--ui-space-6);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-md);
+  background: transparent;
+  color: inherit;
+  font-size: var(--ui-text-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--ui-duration-fast) var(--ui-ease-out),
+    border-color var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+@media (hover: hover) {
+  .playground-select:hover {
+    color: var(--ui-text);
+  }
+
+  .playground-select select:hover {
+    background: var(--ui-surface-hover);
+  }
+}
+
+.playground-select select:focus-visible {
+  border-color: var(--ui-border-hover);
+}
+
+.playground-select-chevron {
+  position: absolute;
+  right: var(--ui-space-2);
+  width: 0.875rem;
+  height: 0.875rem;
+  pointer-events: none;
+}
+
 .variant-grid {
   display: grid;
   grid-template-columns: auto repeat(var(--variant-columns), auto);

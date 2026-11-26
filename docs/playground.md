@@ -17,7 +17,7 @@ The toolbar has the same zoom controls and the light/dark switch. Zoom is clampe
 
 ## Section states
 
-A section whose registry entry lists `states` shows a picker in its header. Choosing one puts **every component in the section** into that state. The states come from the component's meta (`states` in `src/components/<name>.meta.ts`), each a `StatePreset`:
+A section whose registry entry lists `states` shows a dropdown in its header. Choosing one puts **every component in the section** into that state. The states come from the component's meta (`states` in `src/components/<name>.meta.ts`), each a `StatePreset`:
 
 | Field | Effect |
 | --- | --- |
@@ -35,7 +35,8 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/controller.ts` | `CanvasController` type, `useCanvas()` for overlays |
 | `canvas/CanvasSection.vue` | Framed section at fixed world coordinates; header (title + state picker) stays a constant screen size |
 | `canvas/sectionState.ts` | Provides the section's selected state; `useSectionState()` reads it |
-| `OptionSwitcher.vue` | Segmented button group (theme switch, state picker) |
+| `OptionSwitcher.vue` | Segmented button group (theme switch) |
+| `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
 | `canvas/CanvasToolbar.vue` | Zoom + theme overlay |
 | `sections.ts` | Registry: id, title, x, y, content component |
 | `sections/*Section.vue` | Section content |

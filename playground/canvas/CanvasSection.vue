@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { readonly, ref, provide } from "vue"
-import OptionSwitcher from "../OptionSwitcher.vue"
+import OptionSelect from "../OptionSelect.vue"
 import { sectionStateKey } from "./sectionState"
 
 /*
@@ -18,7 +18,7 @@ provide(sectionStateKey, readonly(state))
   <section class="canvas-section" :style="{ left: `${x}px`, top: `${y}px` }" :aria-label="title">
     <header class="canvas-section-header">
       <h2 class="canvas-section-title">{{ title }}</h2>
-      <OptionSwitcher
+      <OptionSelect
         v-if="states && states.length > 1"
         v-model="state"
         class="canvas-no-pan"
