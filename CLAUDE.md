@@ -17,7 +17,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Layer order is declared once in `src/css/index.css`: `ui-sdk, uikit.tokens, uikit.base, uikit.components`. `ui-sdk` **must** be first: UI SDK injects runtime CSS into it.
 - Style state via UI SDK's attributes (`[data-pending]`, `[data-disabled]`, `[data-state]`, `[data-starting-style]`/`[data-ending-style]` for popup transitions); each component's attributes are listed in its UI SDK doc. Use `[data-show="idle|pending"]` for pending content swaps.
 - Theming: colour tokens use `light-dark()`; the theme is switched by `color-scheme` via `[data-theme]`. Light is the default and the OS preference is deliberately ignored; dark is opt-in with `[data-theme="dark"]`. Never write a separate dark-mode block of overrides.
-- Neutrals are tintable: every `--ui-neutral-*` and `--ui-base` derive their hue from `--ui-tint` at `--ui-tint-chroma` (default 0, pure grey). Keep new neutral stops in that relative-colour form, and use `--ui-base` (not `--ui-white`) for light surfaces.
+- Neutrals are tintable: every `--ui-neutral-*` and `--ui-base` derive their hue from `--ui-tint`, with chroma `--ui-tint-chroma × a per-stop weight` (default 0, pure grey). Keep new neutral stops in that relative-colour form with a weight. `--ui-neutral-0`/`--ui-white` are always pure white; light surfaces use `--ui-base`.
 - Variants, sizes and previewable states are declared once in `src/components/<name>.meta.ts` (`defineMeta`); the Vue wrapper types its props from it.
 - No `!important` except the reduced-motion reset and the UI SDK SSR `hidden` rule.
 - No CSS preprocessors, utility frameworks, CSS-in-JS or CSS Modules.

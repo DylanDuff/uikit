@@ -9,7 +9,7 @@ Colour follows [BoardUI's colour system](https://www.boardui.com/components/colo
 | Group | Tokens |
 | --- | --- |
 | Base | `--ui-white`, `--ui-black`, `--ui-base` (tintable page white, see below) |
-| Neutral | `--ui-neutral-{50…950}` plus `--ui-neutral-925` (`#121212`, BoardUI's dark canvas) |
+| Neutral | `--ui-neutral-0` (pure white, never tinted), `--ui-neutral-{50…950}` plus `--ui-neutral-925` (BoardUI's dark canvas). Tintable, see below |
 | Hues | `--ui-{blue,red,lime,yellow}-{50…950}`: only hues the semantic layer uses. Copy others from Tailwind's `theme.css` when needed |
 | Accent | `--ui-accent-{50…950}` → `blue`. Re-tint the kit by pointing this ramp at another hue |
 | Space | `--ui-space-{0,1,2,3,4,5,6,8,10,12,16}` (4px base, rem) |
@@ -21,26 +21,32 @@ Colour follows [BoardUI's colour system](https://www.boardui.com/components/colo
 
 ## Neutral tint and base white
 
-Neutrals are pure grey by default. Three knobs on `:root` tint them, Anthropic-style, toward a hue from the palette:
+Neutrals are pure grey by default. Three knobs on `:root` tint them toward a hue from the palette:
 
 | Knob | Default | Effect |
 | --- | --- | --- |
-| `--ui-tint` | `var(--ui-accent-500)` | Colour whose **hue** every neutral stop takes |
-| `--ui-tint-chroma` | `0` | Tint strength. `0` = pure grey; ~`0.005`–`0.012` is a subtle tint |
+| `--ui-tint` | `var(--ui-accent-500)` | Colour whose **hue** every neutral stop takes. Hue drifts along Tailwind scales, so pick a specific stop |
+| `--ui-tint-chroma` | `0` | Peak tint strength (at 200/300). `0` = pure grey |
 | `--ui-base-lightness` | `100%` | Lightness of `--ui-base`, the white that light-mode `--ui-surface` and `--ui-surface-raised` use. Below 100% gives an off-white |
 
 ```css
-/* Warm off-white */
+/* Warm ivory: --ui-base = #faf9f5, matching anthropic.com */
 :root {
-  --ui-tint: var(--ui-yellow-600);
-  --ui-tint-chroma: 0.008;
-  --ui-base-lightness: 98.5%;
+  --ui-tint: var(--ui-yellow-300); /* hue 98, as Anthropic's greys (95-100) */
+  --ui-tint-chroma: 0.0135;
+  --ui-base-lightness: 98.2%;
 }
 ```
 
+Strength tapers per stop, modelled on Anthropic's warm grey scale (strongest in the light greys, nearly grey in the darks):
+
+| Stop | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 925 | 950 | base |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| × chroma | 0.4 | 0.7 | 1 | 1 | 0.95 | 0.75 | 0.5 | 0.38 | 0.27 | 0.19 | 0.17 | 0.15 | 0.4 |
+
 - Built with relative colour syntax: `oklch(from var(--ui-tint) <stop L> var(--ui-tint-chroma) h)`. Each stop keeps its Tailwind lightness, so contrast ratios barely move.
 - Override on `:root` only. The neutrals resolve there, so setting the knobs on a subtree has no effect.
-- `--ui-white` stays pure white, e.g. for text on accent fills.
+- `--ui-neutral-0` and `--ui-white` are always pure white, whatever the tint.
 - The playground's palette section has live controls that print the CSS to paste.
 
 ## Semantic (`semantic.css`)
