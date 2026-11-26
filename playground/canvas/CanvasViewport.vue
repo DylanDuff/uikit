@@ -134,6 +134,40 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 
+// The stage must never scroll: browsers scroll overflow:hidden containers
+// to reveal a focused child, and restore that offset on reload. Undo it.
+function onStageScroll() {
+  viewport.value!.scrollTop = 0
+  viewport.value!.scrollLeft = 0
+}
+
+// Keyboard focus on an off-screen control pans the canvas to centre it.
+const focusMargin = 48
+
+function onFocusIn(event: FocusEvent) {
+  const target = event.target
+  if (!panzoom || !(target instanceof Element) || !world.value?.contains(target)) {
+    return
+  }
+  // The browser has already scrolled the stage to reveal the target; undo
+  // that first so we measure (and pan from) the real position.
+  onStageScroll()
+  const view = viewport.value!.getBoundingClientRect()
+  const rect = target.getBoundingClientRect()
+  const visible =
+    rect.left >= view.left + focusMargin &&
+    rect.right <= view.right - focusMargin &&
+    rect.top >= view.top + focusMargin &&
+    rect.bottom <= view.bottom - focusMargin
+  if (visible) {
+    return
+  }
+  const current = panzoom.getScale()
+  const deltaX = view.left + view.width / 2 - (rect.left + rect.width / 2)
+  const deltaY = view.top + view.height / 2 - (rect.top + rect.height / 2)
+  panzoom.pan(deltaX / current, deltaY / current, { relative: true, animate: true })
+}
+
 function onChange(event: Event) {
   const { scale: nextScale, x, y } = (event as CustomEvent<PanzoomEventDetail>).detail
   scale.value = nextScale
@@ -159,6 +193,9 @@ onMounted(() => {
   viewport.value!.addEventListener("wheel", onWheel, { passive: false })
   viewport.value!.addEventListener("gesturestart", onGestureStart)
   viewport.value!.addEventListener("gesturechange", onGestureChange)
+  viewport.value!.addEventListener("focusin", onFocusIn)
+  viewport.value!.addEventListener("scroll", onStageScroll)
+  onStageScroll()
   window.addEventListener("keydown", onKeydown)
 })
 
@@ -168,13 +205,14 @@ onBeforeUnmount(() => {
   viewport.value?.removeEventListener("wheel", onWheel)
   viewport.value?.removeEventListener("gesturestart", onGestureStart)
   viewport.value?.removeEventListener("gesturechange", onGestureChange)
+  viewport.value?.removeEventListener("focusin", onFocusIn)
+  viewport.value?.removeEventListener("scroll", onStageScroll)
   window.removeEventListener("keydown", onKeydown)
 })
 </script>
 
 <template>
   <div
-    ref="viewport"
     class="canvas"
     :style="{
       '--canvas-scale': scale,
@@ -182,8 +220,12 @@ onBeforeUnmount(() => {
       '--canvas-y': `${offset.y * scale}px`,
     }"
   >
-    <div ref="world" class="canvas-world">
-      <slot />
+    <!-- The stage is Panzoom's parent; overlays sit outside it so nothing
+         that happens to the stage (e.g. a stray scroll) can move them. -->
+    <div ref="viewport" class="canvas-stage">
+      <div ref="world" class="canvas-world">
+        <slot />
+      </div>
     </div>
     <slot name="overlay" />
   </div>

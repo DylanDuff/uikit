@@ -48,6 +48,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Variant grids are generated from `src/components/<name>.meta.ts` by `VariantGrid.vue`; adding a variant to the meta (plus its CSS rule) makes it appear.
 - Preview states (default, pending, disabled, …) are `StatePreset`s in the meta's `states`; the section header picker applies one to every component in the section. Don't hand-build per-state demo rows.
 - Anything inside `.canvas-no-pan` never starts a drag-pan (section bodies, toolbar).
+- Overlays (toolbar) must live outside `.canvas-stage`; the stage's scroll is forced to 0 (focus would otherwise scroll it and shift everything inside).
 - Panzoom applies its start transform in a `setTimeout` after construction: pass initial position via `startScale/startX/startY`, never call `pan()` straight after creating it.
 - `PaletteSection.vue` builds its ramps from `src/tokens/palette.json`, so new hues appear automatically.
 - Playground CSS (`playground.css`) is not part of the kit.

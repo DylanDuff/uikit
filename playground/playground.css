@@ -15,7 +15,15 @@
   background-position: var(--canvas-x) var(--canvas-y);
 }
 
+.canvas-stage {
+  position: absolute;
+  inset: 0;
+}
+
 .canvas-world {
+  /* Explicit layering: the transformed world (and its counter-scaled
+     section headers) sits below overlays, whatever the compositor does. */
+  z-index: 0;
   position: absolute;
   inset: 0 auto auto 0;
   width: 0;
@@ -63,6 +71,7 @@
 }
 
 .canvas-toolbar {
+  z-index: 1;
   position: absolute;
   top: var(--ui-space-3);
   left: 50%;

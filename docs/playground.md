@@ -31,7 +31,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 
 | File | Role |
 | --- | --- |
-| `canvas/CanvasViewport.vue` | Panzoom setup, input handling, provides the `CanvasController` |
+| `canvas/CanvasViewport.vue` | Panzoom setup, input handling, provides the `CanvasController`. Renders `.canvas` (dot grid) > `.canvas-stage` (Panzoom's parent) > `.canvas-world`, with overlays outside the stage |
 | `canvas/controller.ts` | `CanvasController` type, `useCanvas()` for overlays |
 | `canvas/CanvasSection.vue` | Framed section at fixed world coordinates; header (title + state picker) stays a constant screen size |
 | `canvas/sectionState.ts` | Provides the section's selected state; `useSectionState()` reads it |
@@ -52,5 +52,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 ## Notes
 
 - World coordinates: Panzoom's transform is `scale(s) translate(x, y)` with origin `0 0`, so `screen = s * (world + translate)`.
+- Keyboard focus on an off-screen control pans the canvas to centre it.
+- The stage must never scroll: browsers scroll `overflow: hidden` containers to reveal a focused child, and restore that offset on reload. That once dragged the toolbar off-screen. `onStageScroll` resets any scroll immediately, and overlays live outside the stage.
 - `.canvas-no-pan` on an element (or ancestor) stops drags there from panning, so components stay interactive.
 - The dot grid is a CSS background driven by `--canvas-scale`, `--canvas-x`, `--canvas-y`.
