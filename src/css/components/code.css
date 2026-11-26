@@ -1,0 +1,167 @@
+/*
+ * Code block: a figure with an optional header (filename or language +
+ * copy button) over a <pre> of lines. Syntax colours come from the
+ * --ui-code-* tokens (semantic.css), applied by the classes code.ts
+ * writes: keyword, string, literal, function, type, property, comment,
+ * punctuation, invalid.
+ *   .ui-code             [data-line-numbers] [data-wrap] [data-language]
+ *   .ui-code-header      caption + .ui-code-copy ([data-copied])
+ *   .ui-code-pre         scrolls sideways (or wraps), up to --ui-code-max-height
+ *   .ui-code-line        [data-highlighted]; .ui-code-gutter (number) + .ui-code-text
+ * Knobs: --ui-code-max-height, --ui-code-font-size, --ui-code-line-height,
+ * --ui-code-inset.
+ */
+.ui-code {
+  --ui-code-max-height: 28rem;
+  --ui-code-font-size: var(--ui-font-size-body-2);
+  --ui-code-line-height: 1.25rem;
+  --ui-code-inset: var(--ui-space-4);
+
+  display: grid;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-code-bg);
+  color: var(--ui-text);
+}
+
+.ui-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-gap-sm);
+  min-block-size: 2.25rem;
+  padding-inline: var(--ui-code-inset) var(--ui-space-1);
+  border-block-end: 1px solid var(--ui-border);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-caption-1);
+  line-height: var(--ui-line-height-caption-1);
+}
+
+.ui-code-copy {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-chip);
+  background: none;
+  color: var(--ui-text-muted);
+  cursor: pointer;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+@media (hover: hover) {
+  .ui-code-copy:hover {
+    background: var(--ui-surface-hover);
+    color: var(--ui-text);
+  }
+}
+
+.ui-code-copy:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ui-focus-ring);
+}
+
+.ui-code-copy[data-copied] {
+  color: var(--ui-success);
+}
+
+.ui-code-pre {
+  max-block-size: var(--ui-code-max-height);
+  margin: 0;
+  overflow: auto;
+  padding-block: var(--ui-space-3);
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-code-font-size);
+  line-height: var(--ui-code-line-height);
+  tab-size: 2;
+  outline: none;
+}
+
+.ui-code-pre:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ui-focus-ring);
+}
+
+/* Lines stretch to the widest one, so highlights run the full width when scrolled. */
+.ui-code-body {
+  display: grid;
+  min-inline-size: max-content;
+  font: inherit;
+}
+
+.ui-code-line {
+  display: flex;
+  min-block-size: var(--ui-code-line-height);
+  padding-inline: var(--ui-code-inset);
+}
+
+.ui-code-line[data-highlighted] {
+  background: color-mix(in oklab, var(--ui-accent) 10%, transparent);
+  box-shadow: inset 2px 0 var(--ui-accent);
+}
+
+.ui-code-gutter {
+  flex-shrink: 0;
+  min-inline-size: 2ch;
+  margin-inline-end: var(--ui-space-4);
+  color: var(--ui-text-subtle);
+  text-align: end;
+  user-select: none;
+}
+
+.ui-code-text {
+  white-space: pre;
+}
+
+.ui-code[data-wrap] .ui-code-body {
+  min-inline-size: 0;
+}
+
+.ui-code[data-wrap] .ui-code-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Syntax ----------------------------------------------------------------- */
+.ui-code-keyword {
+  color: var(--ui-code-keyword);
+}
+
+.ui-code-string {
+  color: var(--ui-code-string);
+}
+
+.ui-code-literal {
+  color: var(--ui-code-literal);
+}
+
+.ui-code-function {
+  color: var(--ui-code-function);
+}
+
+.ui-code-type {
+  color: var(--ui-code-type);
+}
+
+.ui-code-property {
+  color: var(--ui-code-property);
+}
+
+.ui-code-comment {
+  color: var(--ui-code-comment);
+  font-style: italic;
+}
+
+.ui-code-punctuation {
+  color: var(--ui-code-punctuation);
+}
+
+.ui-code-invalid {
+  color: var(--ui-danger-text);
+  text-decoration: underline wavy;
+}
