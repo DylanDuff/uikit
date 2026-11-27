@@ -69,6 +69,7 @@ import OffCanvasSection from "./sections/OffCanvasSection.vue"
 import MorphMenuSection from "./sections/MorphMenuSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
+import TooltipSection from "./sections/TooltipSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
 import IconsSection from "./sections/IconsSection.vue"
 import EasingSection from "./sections/EasingSection.vue"
@@ -213,6 +214,8 @@ export const pages: CanvasPage[] = [
       { id: "number", title: "Number", x: 3244, y: 1404, component: NumberSection },
       // A browser window drawn around content.
       { id: "browser", title: "Browser frame", x: 3481, y: 0, component: BrowserSection },
+      // UiTooltip: static specimens plus live triggers (grouping, shortcuts, touch).
+      { id: "tooltip", title: "Tooltip", x: 2170, y: 1782, component: TooltipSection },
     ],
   },
   {

@@ -52,10 +52,10 @@ function gridSize(zoom: number) {
  * restyles every one of them (~75ms per frame on the Inputs page). So:
  *   - the dot grid is its own leaf element, positioned by direct style writes;
  *   - --canvas-scale is set by one rule matching only the elements that read
- *     it (section headers, live popups), so a zoom restyles just those.
+ *     it (section headers, live popups and tooltips), so a zoom restyles just those.
  */
 const zoomSheet = new CSSStyleSheet()
-zoomSheet.replaceSync(".canvas-section-header, .canvas .ui-popup { --canvas-scale: 1; }")
+zoomSheet.replaceSync(".canvas-section-header, .canvas .ui-popup, .canvas-world .ui-tooltip { --canvas-scale: 1; }")
 const zoomRule = zoomSheet.cssRules[0] as CSSStyleRule
 
 function applyCamera(zoom: number, x: number, y: number) {
