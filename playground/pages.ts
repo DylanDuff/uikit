@@ -24,6 +24,8 @@ import UiInkwellGroup from "@uikit/components/UiInkwellGroup.vue"
 import UiLink from "@uikit/components/UiLink.vue"
 import UiLoader from "@uikit/components/UiLoader.vue"
 import UiMenuToggle from "@uikit/components/UiMenuToggle.vue"
+import UiCalendar from "@uikit/components/UiCalendar.vue"
+import UiDateWheel from "@uikit/components/UiDateWheel.vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { checkboxMeta } from "@uikit/components/checkbox.meta"
 import { colorPickerMeta } from "@uikit/components/color-picker.meta"
@@ -48,6 +50,8 @@ import { inkwellMeta } from "@uikit/components/inkwell.meta"
 import { linkMeta } from "@uikit/components/link.meta"
 import { loaderMeta } from "@uikit/components/loader.meta"
 import { menuToggleMeta } from "@uikit/components/menu-toggle.meta"
+import { calendarMeta } from "@uikit/components/calendar.meta"
+import { dateWheelMeta } from "@uikit/components/date-wheel.meta"
 import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
@@ -149,6 +153,9 @@ export const pages: CanvasPage[] = [
       },
       // Token input and command palette share the popup list layer.
       { id: "prompt", title: "Token input & command", x: 0, y: 2062, component: PromptSection },
+      // Dates: the desktop month grid, and iOS-style drums.
+      componentSection("Calendar", UiCalendar, calendarMeta, 1201, 1374),
+      componentSection("Date wheel", UiDateWheel, dateWheelMeta, 0, 2772),
     ],
   },
   {

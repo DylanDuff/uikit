@@ -1,0 +1,269 @@
+/*
+ * Calendar (desktop month grid) on UI SDK's Calendar. A header of ghost
+ * icon buttons (.ui-button) around the month heading, then one table per
+ * month. State from UI SDK:
+ *   root      [data-mode] [data-disabled] [data-readonly]
+ *   nav       [data-disabled] at min / max
+ *   day (td)  [data-selected] [data-today] [data-outside] [data-disabled]
+ *             [data-unavailable] [data-range-start] [data-range-middle]
+ *             [data-range-end] [data-preview] (a range being picked)
+ * The td carries the range band; its .ui-calendar-day-label carries the
+ * fill (hover, selected), so a range reads as one strip with solid ends.
+ * Variants: card (raised surface with a rim), plain (no frame).
+ * Sizes: day cells are --ui-control-height-{sm,md,lg}, text caption-1 /
+ * body / headline.
+ */
+.ui-calendar {
+  --ui-calendar-cell: var(--ui-control-height-md);
+  --ui-calendar-font-size: var(--ui-font-size-body);
+  --ui-calendar-heading-size: var(--ui-font-size-body);
+  --ui-calendar-inset: var(--ui-inset-control);
+  /* Days, nav buttons and selects: the control radius. */
+  --ui-calendar-nested-radius: var(--ui-radius-control);
+  /* Nested radius: the frame wraps its controls (inner + inset + rim). */
+  --ui-calendar-radius: calc(var(--ui-calendar-nested-radius) + var(--ui-calendar-inset) + 1px);
+  --ui-calendar-bg: var(--ui-surface-raised);
+  --ui-calendar-rim: var(--ui-border);
+  --ui-calendar-shadow: var(--ui-shadow-xs);
+  --ui-calendar-band: color-mix(in oklch, var(--ui-accent) 14%, transparent);
+  --ui-calendar-preview-band: color-mix(in oklch, var(--ui-accent) 8%, transparent);
+  --ui-button-radius: var(--ui-calendar-nested-radius);
+
+  display: inline-grid;
+  gap: var(--ui-gap-sm);
+  inline-size: max-content;
+  padding: var(--ui-calendar-inset);
+  border: 1px solid var(--ui-calendar-rim);
+  border-radius: var(--ui-calendar-radius);
+  background: var(--ui-calendar-bg);
+  background-clip: padding-box;
+  box-shadow: var(--ui-calendar-shadow);
+  color: var(--ui-text);
+  font-size: var(--ui-calendar-font-size);
+}
+
+.ui-calendar[data-variant="plain"] {
+  --ui-calendar-inset: 0px;
+  --ui-calendar-bg: transparent;
+  --ui-calendar-rim: transparent;
+  --ui-calendar-shadow: 0 0 transparent;
+}
+
+.ui-calendar[data-size="sm"] {
+  --ui-calendar-cell: var(--ui-control-height-sm);
+  --ui-calendar-font-size: var(--ui-font-size-caption-1);
+  --ui-calendar-heading-size: var(--ui-font-size-caption-1);
+}
+
+.ui-calendar[data-size="lg"] {
+  --ui-calendar-cell: var(--ui-control-height-lg);
+  --ui-calendar-font-size: var(--ui-font-size-headline);
+  --ui-calendar-heading-size: var(--ui-font-size-headline);
+}
+
+.ui-calendar[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Header ------------------------------------------------------------------ */
+.ui-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-gap-xs);
+}
+
+.ui-calendar-heading {
+  flex: 1;
+  margin: 0;
+  font-size: var(--ui-calendar-heading-size);
+  font-weight: var(--ui-weight-semibold);
+  text-align: center;
+}
+
+.ui-calendar-selects {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: var(--ui-gap-xs);
+}
+
+/* A native select drawn as a ghost control, with the kit's chevron. */
+.ui-calendar-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ui-text);
+
+  > .ui-icon {
+    position: absolute;
+    inset-inline-end: var(--ui-space-2);
+    --ui-icon-size: var(--ui-icon-size-compact);
+    color: var(--ui-text-muted);
+    pointer-events: none;
+  }
+}
+
+.ui-calendar-select-input {
+  block-size: var(--ui-calendar-cell);
+  margin: 0;
+  padding-inline: var(--ui-space-2) calc(var(--ui-space-2) * 2 + 1em);
+  border: 0;
+  border-radius: var(--ui-calendar-nested-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--ui-calendar-heading-size);
+  font-weight: var(--ui-weight-semibold);
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-motion-hover),
+    box-shadow var(--ui-motion-hover);
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--ui-focus-ring);
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+}
+
+@media (hover: hover) {
+  .ui-calendar-select-input:hover:not([data-disabled]) {
+    background: var(--ui-surface-hover);
+  }
+}
+
+/* Grid -------------------------------------------------------------------- */
+.ui-calendar-months {
+  display: flex;
+  gap: var(--ui-gap-xl);
+}
+
+.ui-calendar-grid {
+  border-collapse: separate;
+  /* Rows a hair apart, so a range reads as one strip per week. */
+  border-spacing: 0 2px;
+  margin-block: -2px;
+}
+
+.ui-calendar-weekday {
+  block-size: var(--ui-calendar-cell);
+  padding: 0;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-caption-1);
+  font-weight: var(--ui-weight-medium);
+  text-align: center;
+}
+
+.ui-calendar-day {
+  inline-size: var(--ui-calendar-cell);
+  block-size: var(--ui-calendar-cell);
+  padding: 0;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ui-calendar-day-label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  border-radius: var(--ui-calendar-nested-radius);
+  transition:
+    background-color var(--ui-motion-hover),
+    color var(--ui-motion-hover);
+}
+
+@media (hover: hover) {
+  .ui-calendar-day:hover:not([data-disabled], [data-selected]) .ui-calendar-day-label {
+    background: var(--ui-surface-hover);
+  }
+}
+
+.ui-calendar-day:focus-visible .ui-calendar-day-label {
+  box-shadow:
+    0 0 0 2px var(--ui-calendar-bg, var(--ui-surface)),
+    0 0 0 4px var(--ui-focus-ring);
+}
+
+.ui-calendar-day[data-outside] {
+  color: var(--ui-text-subtle);
+}
+
+/* Today: a dot under the number (the selected fill keeps it, in its ink). */
+.ui-calendar-day[data-today] .ui-calendar-day-label {
+  font-weight: var(--ui-weight-semibold);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 14%;
+    inset-inline-start: 50%;
+    inline-size: 4px;
+    block-size: 4px;
+    margin-inline-start: -2px;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-accent);
+  }
+}
+
+.ui-calendar-day[data-selected] .ui-calendar-day-label {
+  background: var(--ui-accent);
+  color: var(--ui-text-on-accent);
+  font-weight: var(--ui-weight-semibold);
+
+  &::after {
+    background: currentColor;
+  }
+}
+
+.ui-calendar-day:is([data-disabled], [data-unavailable]) {
+  color: var(--ui-text-disabled);
+  cursor: not-allowed;
+}
+
+.ui-calendar-day[data-unavailable] .ui-calendar-day-label {
+  text-decoration: line-through;
+}
+
+.ui-calendar[data-readonly] .ui-calendar-day {
+  cursor: default;
+}
+
+/* Range: the band on the cells, solid ends on the labels. */
+.ui-calendar-day:is([data-range-middle], [data-range-start]:not([data-range-end]), [data-range-end]:not([data-range-start])) {
+  background: var(--ui-calendar-band);
+}
+
+.ui-calendar-day[data-preview]:not([data-selected]) {
+  background: var(--ui-calendar-preview-band);
+}
+
+/* Middle days in the band: no fill of their own, ink stays text colour. */
+.ui-calendar-day[data-range-middle] .ui-calendar-day-label {
+  background: transparent;
+  color: var(--ui-text);
+  font-weight: inherit;
+}
+
+.ui-calendar-day[data-range-middle][data-today] .ui-calendar-day-label::after {
+  background: var(--ui-accent);
+}
+
+/* The band rounds at the range's ends and at each week's edges. */
+.ui-calendar-day:is([data-range-start], :first-child) {
+  border-start-start-radius: var(--ui-calendar-nested-radius);
+  border-end-start-radius: var(--ui-calendar-nested-radius);
+}
+
+.ui-calendar-day:is([data-range-end], :last-child) {
+  border-start-end-radius: var(--ui-calendar-nested-radius);
+  border-end-end-radius: var(--ui-calendar-nested-radius);
+}
