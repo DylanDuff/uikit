@@ -44,7 +44,7 @@ Solid variants (primary, danger) look lit from above, rebuilt in vanilla CSS fro
 - **Focus:** border turns `--ui-focus-ring` plus a 3px ring at 50%.
 - **Invalid:** `aria-invalid="true"` gives a danger border and a 3px danger ring (20% light, 40% dark).
 
-Secondary has no lighting: it uses the inputs' clean drop shadow (`--ui-shadow-xs`), flattened when pressed. Ghost has none. All control shadows share a five-layer shape so states animate into each other.
+Secondary has no lighting: it uses the inputs' clean drop shadow (`--ui-shadow-resting`), flattened when pressed. Ghost has none. All control shadows share a five-layer shape so states animate into each other.
 
 Every layer has separate light and dark strengths (`light-dark()`). Dark solids are vivid mid-tones on a near-black page, so in dark the highlight is stronger (white 50% / 45% glow vs 20% / 30%) and the shadows much deeper (black 60% / 50% vs 16% / 12%). Secondary in dark gets a faint white top edge, a rim light.
 
