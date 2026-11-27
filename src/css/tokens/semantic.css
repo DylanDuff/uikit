@@ -144,6 +144,18 @@
   --ui-chart-baseline: var(--ui-border-strong);
   --ui-chart-tick: var(--ui-text-muted);
 
+  /* Scrollbars (.ui-scrollbar, scrollbar.css): a slim thumb that shows
+     while its scroller is hovered or holds focus, and widens under the
+     pointer. The gutter is fixed; the thumb is inset inside it. */
+  --ui-scrollbar-thumb: var(--ui-border-hover);
+  --ui-scrollbar-thumb-hover: var(--ui-text-muted);
+  --ui-scrollbar-size: var(--ui-space-3);
+  --ui-scrollbar-thumb-size: var(--ui-space-1);
+  --ui-scrollbar-thumb-size-hover: var(--ui-space-2);
+  /* Its fade, for scrollers that declare transitions of their own:
+     `transition: opacity …, var(--ui-scrollbar-transition)`. */
+  --ui-scrollbar-transition: --ui-scrollbar-thumb-current var(--ui-motion-hover);
+
   /* Type: composites --ui-type-{style}-{weight} and .ui-text-* classes are generated (scales.css, typography.css). */
 
   /* Spacing roles: gaps between siblings, insets inside containers. */
@@ -269,6 +281,8 @@
   --ui-border: color-mix(in oklab, var(--ui-neutral-950) 10%, transparent);
   --ui-border-strong: color-mix(in oklab, var(--ui-neutral-950) 16%, transparent);
   --ui-border-hover: color-mix(in oklab, var(--ui-neutral-950) 26%, transparent);
+  /* The hovered scrollbar thumb stays a tint too (text-muted is opaque here). */
+  --ui-scrollbar-thumb-hover: color-mix(in oklab, var(--ui-neutral-950) 45%, transparent);
 
   /* Edges: a white translucent rim inside a dark hairline ring and a soft
      dark glow, so a pane separates from whatever is below it. Set once

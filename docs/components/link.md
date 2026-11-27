@@ -43,3 +43,8 @@ Icons share `IconLabel.vue` and `iconLabelProps` with [UiButton](button.md) and 
 ## Local custom properties
 
 `--ui-link-color`, `--ui-link-color-hover`, `--ui-link-underline`, `--ui-link-font-size`. Variants and sizes only reassign these.
+
+
+## In prose
+
+Plain elements inside [`.ui-prose`](prose.md) share this component's rules: the prose selectors are listed beside this component's own in its CSS file, so change them together.

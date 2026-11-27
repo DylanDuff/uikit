@@ -106,7 +106,7 @@ const parts = { icon: CommandItemIcon, text: CommandItemText, shortcut: CommandS
     </div>
     <CommandEmpty class="ui-popup-empty ui-command-empty">{{ emptyText }}</CommandEmpty>
     <!-- Render from the list's state so it follows the page and the ranked, filtered collection. -->
-    <CommandList v-slot="{ state }" class="ui-command-list">
+    <CommandList v-slot="{ state }" class="ui-command-list ui-scrollbar">
       <template v-for="(segment, index) in state.items as ListSegment[]" :key="`${command.page}/${index}`">
         <CommandSeparator v-if="isSeparatorSegment(segment)" class="ui-popup-separator" />
         <CommandGroup v-else class="ui-popup-group">

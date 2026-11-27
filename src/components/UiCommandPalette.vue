@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@ui-sdk/vue/dialog"
-import { buttonMeta, type ButtonSize, type ButtonVariant } from "./button.meta"
+import { useShortcut } from "@ui-sdk/vue/shortcuts"
 import type { ListEntry } from "./options"
 import UiCommand from "./UiCommand.vue"
 import UiIcon from "./UiIcon.vue"
@@ -22,15 +22,15 @@ import { themeProps } from "./theme"
  * presses and returning focus. `v-model:open` controls it. `title` names
  * the dialog for screen readers (visually hidden). `emptyItems` and the
  * `#preview` slot pass to UiCommand (recent commands; a pane showing the
- * highlighted one, which widens the palette). `variant` and `size` style
- * the trigger as a button (secondary, md).
+ * highlighted one, which widens the palette). `:trigger="false"` drops
+ * the button: the shortcut alone opens it (or `v-model:open`), e.g. for an
+ * app-wide search that has no place on screen.
  */
 const props = defineProps({
   ...themeProps,
   items: { type: Array as PropType<ListEntry[]>, required: true },
   emptyItems: { type: Array as PropType<ListEntry[]>, default: undefined },
-  variant: { type: String as PropType<ButtonVariant>, default: "secondary" },
-  size: { type: String as PropType<ButtonSize>, default: buttonMeta.defaults.size },
+  trigger: { type: Boolean, default: true },
   shortcut: { type: String, default: "mod+k" },
   triggerText: { type: String, default: "Search…" },
   title: { type: String, default: "Command palette" },
@@ -40,6 +40,12 @@ const props = defineProps({
 
 const emit = defineEmits<{ action: [value: string] }>()
 const open = defineModel<boolean>("open", { default: false })
+
+// The trigger carries the shortcut; without one, register it here.
+useShortcut(
+  () => (props.trigger ? null : props.shortcut),
+  () => (open.value = true)
+)
 
 function run(value: string) {
   open.value = false
@@ -57,10 +63,11 @@ const commandProps = () => ({
 <template>
   <Dialog v-model:open="open">
     <DialogTrigger
+      v-if="trigger"
       :shortcut="shortcut"
       class="ui-button ui-command-trigger"
-      :data-variant="variant"
-      :data-size="size"
+      data-variant="secondary"
+      data-size="md"
       :data-theme="theme"
     >
       <UiIcon name="search" />

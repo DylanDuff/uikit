@@ -3,13 +3,15 @@ import { computed } from "vue"
 import UiCommandPalette from "@uikit/components/UiCommandPalette.vue"
 import { usePageNavigation } from "../canvas/navigation"
 import { recent, remember } from "./recent"
+import { searchOpen } from "./searchOpen"
 import SearchPreview from "./SearchPreview.vue"
 import { emptyItems, searchItems, targetOf } from "./searchIndex"
 
 /*
  * Search the canvas: the kit's command palette over every page and
- * section (searchIndex.ts), opened by its toolbar button or ⌘K / Ctrl+K
- * anywhere. Picking a page opens it; picking a section opens its page and
+ * section (searchIndex.ts), with no button on the canvas: ⌘K / Ctrl+K
+ * opens it anywhere, and on phones the page menu's Search row does
+ * (searchOpen.ts). Picking a page opens it; picking a section opens its page and
  * glides the camera to it (navigation.ts). Picks are remembered (recent.ts)
  * and listed first while the search is empty.
  */
@@ -34,9 +36,9 @@ function go(value: string) {
 <template>
   <UiCommandPalette
     :items="searchItems"
+    v-model:open="searchOpen"
     :empty-items="startItems"
-    variant="ghost"
-    trigger-text="Search"
+    :trigger="false"
     title="Search the playground"
     placeholder="Search pages and components…"
     @action="go"

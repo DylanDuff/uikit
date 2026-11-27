@@ -16,8 +16,12 @@
  * Knobs: --ui-table-row-height, --ui-table-inset, --ui-table-rule,
  * --ui-table-head-bg, --ui-table-stripe, --ui-table-hover,
  * --ui-table-selected.
+ * A plain <table> in prose (.ui-prose table without a class) shares the
+ * plain variant's knobs, column headers and row rules; prose.css lets its
+ * cells wrap.
  */
-.ui-table-wrap {
+.ui-table-wrap,
+.ui-prose :where(table:not([class])) {
   --ui-table-row-height: 2.75rem;
   --ui-table-inset: var(--ui-space-3);
   --ui-table-rule: var(--ui-border);
@@ -82,7 +86,8 @@
   white-space: nowrap;
 }
 
-.ui-table thead th {
+.ui-table thead th,
+.ui-prose :where(table:not([class])) :where(thead th) {
   block-size: calc(var(--ui-table-row-height) * 0.8);
   border-block-end: 1px solid var(--ui-table-rule);
   background: var(--ui-table-head-bg);
@@ -92,7 +97,8 @@
   line-height: var(--ui-line-height-caption-1);
 }
 
-.ui-table tbody tr + tr td {
+.ui-table tbody tr + tr td,
+.ui-prose :where(table:not([class])) :where(tbody tr + tr) > :where(td, th) {
   border-block-start: 1px solid var(--ui-table-rule);
 }
 

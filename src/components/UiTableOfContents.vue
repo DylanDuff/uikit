@@ -78,7 +78,7 @@ onBeforeUnmount(() => observer?.disconnect())
 <template>
   <TocRoot
     v-bind="$attrs"
-    class="ui-toc"
+    class="ui-toc ui-scrollbar"
     :data-theme="theme"
     :data-variant="variant"
     :data-size="size"

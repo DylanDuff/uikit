@@ -79,6 +79,7 @@ import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TooltipSection from "./sections/TooltipSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
+import ProseSection from "./sections/ProseSection.vue"
 import IconsSection from "./sections/IconsSection.vue"
 import LoaderResultsSection from "./sections/LoaderResultsSection.vue"
 import EasingSection from "./sections/EasingSection.vue"
@@ -92,6 +93,7 @@ import SparklineSection from "./sections/SparklineSection.vue"
 import ThemesSection from "./sections/ThemesSection.vue"
 import CarouselSection from "./sections/CarouselSection.vue"
 import ShadowsSection from "./sections/ShadowsSection.vue"
+import ScrollbarsSection from "./sections/ScrollbarsSection.vue"
 import TableOfContentsSection from "./sections/TableOfContentsSection.vue"
 import { chartHues } from "./charts/sampleData"
 
@@ -141,6 +143,15 @@ export const pages: CanvasPage[] = [
         component: TypographySection,
         controls: { weight: Object.keys(tokens.typography.weights), font: Object.keys(tokens.typography.fonts) },
       },
+      {
+        id: "prose",
+        title: "Prose",
+        x: 3554,
+        y: 0,
+        component: ProseSection,
+        controls: { size: ["md", "sm", "lg"], font: ["sans", "serif"] },
+        docs: "docs/components/prose.md",
+      },
       { id: "palette", title: "Colour palette", x: 1224, y: 0, component: PaletteSection, docs: "docs/tokens.md" },
       { id: "radius", title: "Radius", x: 2160, y: 0, component: RadiusSection, docs: "docs/tokens.md" },
       { id: "spacing", title: "Spacing", x: 2160, y: 384, component: SpacingSection, docs: "docs/tokens.md" },
@@ -158,6 +169,16 @@ export const pages: CanvasPage[] = [
         component: ShadowsSection,
         controls: { theme: ["light", "dark", "glass"] },
         docs: "docs/tokens.md",
+      },
+      // The one scrollbar every scroller uses (.ui-scrollbar).
+      {
+        id: "scrollbars",
+        title: "Scrollbars",
+        x: 2160,
+        y: 2267,
+        component: ScrollbarsSection,
+        controls: { thumbs: ["on hover", "always shown"], theme: ["light", "dark", "glass"] },
+        docs: "docs/components/scrollbar.md",
       },
     ],
   },

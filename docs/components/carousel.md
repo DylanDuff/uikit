@@ -51,7 +51,7 @@ UI SDK also ships a scripted Carousel (`@ui-sdk/vue/carousel`: looping, autoplay
 | Feature | Chrome / Edge | Safari | Firefox | Without it |
 | --- | --- | --- | --- | --- |
 | Scroll snap, swipe, keyboard scroll | yes | yes | yes | (baseline) |
-| `::scroll-button()`, `::scroll-marker`, `:target-current` | 135+ | no | no | no buttons or dots; the track shows a thin scrollbar instead |
+| `::scroll-button()`, `::scroll-marker`, `:target-current` | 135+ | no | no | no buttons or dots; the track shows the kit scrollbar (`.ui-scrollbar`) instead |
 | `container-type: scroll-state` (caption reveal) | 133+ | no | no | captions always show |
 | Anchor positioning, `anchor-scope` | 125+ / 131+ | 26+ | check current support | only used to place generated controls, so it never applies without them |
 

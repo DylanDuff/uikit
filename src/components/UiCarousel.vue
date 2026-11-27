@@ -56,7 +56,7 @@ const slideLabel = (item: unknown, index: number) => props.itemLabel(item, index
     :data-theme="theme"
     :style="icons"
   >
-    <div class="ui-carousel-track" role="region" aria-roledescription="carousel" :aria-label="label" tabindex="0">
+    <div class="ui-carousel-track ui-scrollbar" role="region" aria-roledescription="carousel" :aria-label="label" tabindex="0">
       <div
         v-for="(item, index) in items"
         :key="itemKey ? itemKey(item, index) : index"

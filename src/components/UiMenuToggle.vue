@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, type PropType } from "vue"
+import { computed, ref, useAttrs, watch, type PropType } from "vue"
 import { Button } from "@ui-sdk/vue/button"
 import type { ButtonVariant } from "./button.meta"
 import MenuToggleIcon from "./MenuToggleIcon.vue"
@@ -19,7 +19,11 @@ import { themeProps } from "./theme"
  *
  * `v-model:expanded` controls it; `defaultExpanded` starts it open when
  * uncontrolled. Other attrs (disabled, aria-controls, @click…) go to Button.
+ * A caller's @click joins the toggle in one handler: two listeners would
+ * reach Button as an array, which it doesn't run (e.g. under UiTooltip).
  */
+defineOptions({ inheritAttrs: false })
+
 const props = defineProps({
   ...themeProps,
   variant: { type: String as PropType<MenuToggleVariant>, default: menuToggleMeta.defaults.variant },
@@ -41,7 +45,18 @@ watch(
   }
 )
 
-function toggle() {
+const attrs = useAttrs()
+// Everything but @click, which toggle() runs.
+const buttonAttrs = computed(() => {
+  const { onClick: _click, ...rest } = attrs
+  return rest
+})
+
+function toggle(event: MouseEvent) {
+  const click = attrs.onClick as ((event: MouseEvent) => void) | ((event: MouseEvent) => void)[] | undefined
+  for (const handler of [click ?? []].flat()) {
+    handler(event)
+  }
   const next = !open.value
   if (props.expanded === undefined) {
     open.value = next
@@ -52,6 +67,7 @@ function toggle() {
 
 <template>
   <Button
+    v-bind="buttonAttrs"
     :data-theme="theme"
     class="ui-button ui-menu-toggle"
     :data-variant="buttonVariant"

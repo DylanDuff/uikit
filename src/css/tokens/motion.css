@@ -100,6 +100,11 @@
   --ui-motion-count-duration: var(--ui-duration-moderate);
   --ui-motion-count: var(--ui-motion-count-duration) var(--ui-motion-count-ease);
 
+  /* swap preset: Labels sliding out as new ones slide in, and the box resizing to fit: tooltip content (Copy to Copied) */
+  --ui-motion-swap-ease: var(--ui-ease-spring-smooth);
+  --ui-motion-swap-duration: var(--ui-duration-moderate);
+  --ui-motion-swap: var(--ui-motion-swap-duration) var(--ui-motion-swap-ease);
+
   /* reveal preset: Content entering the page: lists, cards, scroll reveals */
   --ui-motion-reveal-ease: var(--ui-ease-out);
   --ui-motion-reveal-duration: var(--ui-duration-slow);

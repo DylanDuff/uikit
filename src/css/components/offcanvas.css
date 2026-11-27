@@ -165,7 +165,6 @@
   /* Links slide in sideways past the nav's edge; hidden (not auto) on x
    * so that never shows a scrollbar. Long menus still scroll on y. */
   overflow: hidden auto;
-  scrollbar-width: thin;
 }
 
 .ui-offcanvas-links {

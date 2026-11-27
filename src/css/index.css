@@ -16,6 +16,7 @@
 @import "./base/reset.css" layer(uikit.base);
 @import "./base/typography.css" layer(uikit.base);
 @import "./components/icon.css" layer(uikit.components);
+@import "./components/scrollbar.css" layer(uikit.components);
 @import "./components/field.css" layer(uikit.components);
 @import "./components/button.css" layer(uikit.components);
 @import "./components/menu-toggle.css" layer(uikit.components);
@@ -57,6 +58,7 @@
 @import "./components/tooltip.css" layer(uikit.components);
 @import "./components/toast.css" layer(uikit.components);
 @import "./components/text-entry.css" layer(uikit.components);
+@import "./components/prose.css" layer(uikit.components);
 
 /*
  * UI SDK only injects its CSS after hydration; this keeps closed content

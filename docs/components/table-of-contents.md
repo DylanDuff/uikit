@@ -110,4 +110,4 @@ The primitive writes the current link's box onto the indicator as `--toc-indicat
 
 ## Playground
 
-Blocks page, "Table of contents": a docs article scrolling inside a `UiBrowserFrame` with the nav in a sticky side column (`TableOfContentsSection.vue`). Pickers set the variant, size, sub-items (always shown, or only for the active section: `collapse`) and depth (all levels, or top level: `depth=1`).
+Blocks page, "Table of contents": the [prose](prose.md) sample article (`SampleArticle.vue`, `UiProse` at `sm`) scrolling inside a `UiBrowserFrame` with the nav in a sticky side column (`TableOfContentsSection.vue`). Pickers set the variant, size, sub-items (always shown, or only for the active section: `collapse`) and depth (all levels, or top level: `depth=1`).
