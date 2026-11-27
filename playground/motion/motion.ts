@@ -34,7 +34,7 @@ interface EasingToken {
   purpose: string
   css: string
   samples: Point[]
-  spring?: { duration: { ms: number } }
+  spring?: { bounce: number }
 }
 
 interface PresetToken {
@@ -49,15 +49,13 @@ interface PresetToken {
 export const easings = tokens.motion.easings as unknown as Record<string, EasingToken>
 export const presets = tokens.motion.presets as unknown as Record<string, PresetToken>
 
-/* Curves with no duration of their own play over a second, so their shapes compare. */
-const curvePreviewMs = 1000
+/* Easings have no duration of their own: each plays over a second, so their shapes compare. */
+const easingPreviewMs = 1000
 
 export function easingPreview(name: string): MotionPreview {
-  const easing = easings[name]
-  const ms = easing.spring?.duration.ms ?? curvePreviewMs
   return {
-    samples: easing.samples,
-    enter: { duration: easing.spring ? `var(--ui-duration-${name})` : `${ms}ms`, ease: `var(--ui-ease-${name})`, ms },
+    samples: easings[name].samples,
+    enter: { duration: `${easingPreviewMs}ms`, ease: `var(--ui-ease-${name})`, ms: easingPreviewMs },
   }
 }
 

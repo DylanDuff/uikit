@@ -178,7 +178,6 @@ const motionCss = [
     "",
     `  /* ${name} easing: ${easing.purpose} */`,
     `  --ui-ease-${name}: ${easing.css};`,
-    ...(easing.spring ? [`  --ui-duration-${name}: ${easing.spring.duration.ms}ms; /* settle time */`] : []),
   ]),
   ...Object.entries(motion.presets).flatMap(([name, preset]) => [
     "",

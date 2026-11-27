@@ -6,6 +6,7 @@ import UiChip from "@uikit/components/UiChip.vue"
 import UiOffCanvas from "@uikit/components/UiOffCanvas.vue"
 import UiSiteHeader from "@uikit/components/UiSiteHeader.vue"
 import type { NavLink } from "@uikit/components/navigation"
+import SampleDock, { type SampleDockOptions } from "./SampleDock.vue"
 
 /*
  * A sample marketing page in a browser frame, shared by the Site header
@@ -17,11 +18,14 @@ import type { NavLink } from "@uikit/components/navigation"
  * - menu: the header's end holds a UiOffCanvas menu, kept in the frame
  *   (inline, teleported into the viewport around the scrolling page, since
  *   the sticky, blurred header would otherwise contain it).
+ * `dock` replaces the header's links with a UiMorphMenu floating over
+ * the page (SampleDock), sticky at its bottom or over the header's band.
  */
 defineProps({
   cta: { type: String as PropType<"absorb" | "always" | "menu">, default: "absorb" },
   side: { type: String as PropType<"start" | "end">, default: "end" },
   variant: { type: String as PropType<"panel" | "floating">, default: "panel" },
+  dock: { type: Object as PropType<SampleDockOptions>, default: undefined },
 })
 
 const links: NavLink[] = [
@@ -48,8 +52,9 @@ const features = [
     <!-- The viewport holds the off-canvas menu; the page scrolls inside it. -->
     <div ref="viewport" class="sample-site-viewport">
     <div class="sample-site-page">
+      <SampleDock v-if="dock?.side === 'top'" :dock="dock" :links="links" v-model:current="current" />
       <UiSiteHeader
-        :items="cta === 'menu' ? [] : links.slice(0, 4)"
+        :items="cta === 'menu' || dock ? [] : links.slice(0, 4)"
         :current="current"
         :absorb="cta === 'absorb' ? heroCta : undefined"
         @select="(value: string) => (current = value)"
@@ -105,6 +110,7 @@ const features = [
       <section class="sample-site-band">
         <div v-for="block in 4" :key="block" class="sample-site-art" />
       </section>
+      <SampleDock v-if="dock?.side === 'bottom'" :dock="dock" :links="links" v-model:current="current" />
     </div>
     </div>
   </UiBrowserFrame>

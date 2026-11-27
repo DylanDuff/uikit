@@ -32,17 +32,14 @@
   /* drawer easing: iOS-style sheet curve for long travel */
   --ui-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* spring-smooth easing: Physical, no bounce: morphs, drags released */
-  --ui-ease-spring-smooth: linear(0, 0.003 0.8%, 0.011 1.7%, 0.023 2.5%, 0.039 3.3%, 0.079 5%, 0.154 7.5%, 0.35 13.3%, 0.457 16.7%, 0.553 20%, 0.636 23.3%, 0.707 26.7%, 0.766 30%, 0.814 33.3%, 0.861 37.5%, 0.898 41.7%, 0.93 46.7%, 0.955 52.5%, 0.971 58.3%, 0.983 65%, 0.991 73.3%, 1);
-  --ui-duration-spring-smooth: 590ms; /* settle time */
+  /* spring-smooth easing: Physical, no overshoot: drags released, size changes */
+  --ui-ease-spring-smooth: linear(0, 0.003 0.8%, 0.011 1.7%, 0.023 2.5%, 0.039 3.3%, 0.079 5%, 0.153 7.5%, 0.349 13.3%, 0.455 16.7%, 0.551 20%, 0.634 23.3%, 0.705 26.7%, 0.764 30%, 0.812 33.3%, 0.86 37.5%, 0.897 41.7%, 0.929 46.7%, 0.954 52.5%, 0.971 58.3%, 0.983 65%, 0.991 73.3%, 1);
 
-  /* spring-snappy easing: Quick, a hint of overshoot: shape morphs, menus */
-  --ui-ease-spring-snappy: linear(0, 0.003 0.8%, 0.01 1.7%, 0.021 2.5%, 0.055 4.2%, 0.098 5.8%, 0.177 8.3%, 0.413 15%, 0.525 18.3%, 0.624 21.7%, 0.69 24.2%, 0.765 27.5%, 0.827 30.8%, 0.876 34.2%, 0.914 37.5%, 0.949 41.7%, 0.972 45.8%, 0.99 50.8%, 1 55.8%, 1.006 67.5%, 1);
-  --ui-duration-spring-snappy: 490ms; /* settle time */
+  /* spring easing: A slight overshoot (about 0.5%): shape morphs, menus */
+  --ui-ease-spring: linear(0, 0.003 0.8%, 0.01 1.7%, 0.021 2.5%, 0.054 4.2%, 0.098 5.8%, 0.176 8.3%, 0.409 15%, 0.519 18.3%, 0.618 21.7%, 0.683 24.2%, 0.758 27.5%, 0.819 30.8%, 0.869 34.2%, 0.907 37.5%, 0.943 41.7%, 0.967 45.8%, 0.986 50.8%, 0.997 55.8%, 1.003 61.7%, 1.005 68.3%, 1);
 
   /* spring-bouncy easing: Visible bounce, rare moments only: success, drag-to-dismiss */
-  --ui-ease-spring-bouncy: linear(0, 0.004 0.8%, 0.014 1.7%, 0.029 2.5%, 0.05 3.3%, 0.104 5%, 0.135 5.8%, 0.205 7.5%, 0.476 13.3%, 0.587 15.8%, 0.655 17.5%, 0.717 19.2%, 0.8 21.7%, 0.868 24.2%, 0.923 26.7%, 0.966 29.2%, 0.988 30.8%, 1.006 32.5%, 1.026 35%, 1.038 37.5%, 1.044 40%, 1.046 42.5%, 1.042 47.5%, 1.013 61.7%, 1.002 70.8%, 0.998 82.5%, 1);
-  --ui-duration-spring-bouncy: 820ms; /* settle time */
+  --ui-ease-spring-bouncy: linear(0, 0.004 0.8%, 0.014 1.7%, 0.029 2.5%, 0.05 3.3%, 0.103 5%, 0.135 5.8%, 0.205 7.5%, 0.475 13.3%, 0.586 15.8%, 0.654 17.5%, 0.716 19.2%, 0.799 21.7%, 0.867 24.2%, 0.923 26.7%, 0.965 29.2%, 0.988 30.8%, 1.006 32.5%, 1.025 35%, 1.037 37.5%, 1.044 40%, 1.046 43.3%, 1.04 48.3%, 1.012 62.5%, 1.003 70%, 0.998 81.7%, 1);
 
   /* hover preset: Hover tints, link underlines, colour changes */
   --ui-motion-hover-ease: var(--ui-ease-standard);
@@ -104,10 +101,13 @@
   --ui-motion-reveal: var(--ui-motion-reveal-duration) var(--ui-motion-reveal-ease);
   --ui-motion-reveal-stagger: 50ms;
 
-  /* morph preset: Shape and layout morphs that should feel alive */
-  --ui-motion-morph-ease: var(--ui-ease-spring-snappy);
-  --ui-motion-morph-duration: var(--ui-duration-spring-snappy);
+  /* morph preset: Shapes that spring between sizes: the morph menu */
+  --ui-motion-morph-ease: var(--ui-ease-spring);
+  --ui-motion-morph-duration: 300ms;
   --ui-motion-morph: var(--ui-motion-morph-duration) var(--ui-motion-morph-ease);
+  --ui-motion-morph-exit-duration: 420ms;
+  --ui-motion-morph-exit: var(--ui-motion-morph-exit-duration) var(--ui-motion-morph-ease);
+  --ui-motion-morph-stagger: 15ms;
 
   /* spin preset: Spinners */
   --ui-motion-spin-ease: var(--ui-ease-linear);

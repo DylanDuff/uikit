@@ -165,6 +165,7 @@ CSS has no functions yet, so each container writes the formula once, as a knob i
 | `.ui-accordion[data-variant="contained"]` | (inline) | card − space-1 | items |
 | `.ui-sidebar[data-variant="inset"]` | `--ui-sidebar-nested-radius` | sidebar radius − inset − 1px | the collapse toggle, header/footer controls (e.g. a workspace switcher) |
 | `.ui-offcanvas[data-variant="floating"]` | `--ui-offcanvas-nested-radius` | `--ui-offcanvas-outer-radius` − gutter (unset: panel radius) | the card itself |
+| `.ui-morph-menu` | `--ui-morph-menu-dock-radius`, `--ui-morph-menu-nested-radius` | pill radius − dock inset; pill radius − panel inset | the toggle and dock buttons; the panel's rows |
 | `.ui-app-shell[data-framed][data-variant="inset"]` | `--ui-app-shell-frame-radius` | card + gutter + 1px (outward) | the shell's own corners |
 | `.ui-code` | (inline) | card − space-1 − 1px | `.ui-code-copy` |
 | `.ui-color-picker-panel` | (inline) | popup − panel inset − 1px | the area's top corners |
@@ -176,7 +177,7 @@ CSS has no functions yet, so each container writes the formula once, as a knob i
 
 Built like typography: two primitive scales and a family of presets, one per job, generated into `src/css/tokens/motion.css` (and `tokens.json` under `motion`) from `motion` in `scripts/tokens.config.mjs`. Presets share one ease-out family and one duration scale, so they feel related, and each is tuned to how often it's seen and what it's for. The values follow Emil Kowalski's guidance (the aiforui.dev `animate` and `choreograph` skills):
 
-- UI motion stays under 300ms; only drawers and page reveals run longer.
+- UI motion stays under 300ms; only drawers, page reveals and spring morphs run longer.
 - Enters and exits both ease out. Never `ease-in` on UI: it delays the moment the user is watching.
 - Exits are quicker than entrances (roughly half): the user has already moved on.
 - Hover and colour use plain `ease`; constant motion (spinners, sweeps) is `linear`.
@@ -195,11 +196,11 @@ Built like typography: two primitive scales and a family of presets, one per job
 | `out` | `cubic-bezier(0.23, 1, 0.32, 1)` | The default: entering, exiting, responding |
 | `in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Moving between two places on screen |
 | `drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | iOS-style sheet curve for long travel |
-| `spring-smooth` | spring, duration 0.4s, bounce 0 | Physical, no bounce: morphs, drags released |
-| `spring-snappy` | spring, 0.35s, bounce 0.15 | Quick, a hint of overshoot |
-| `spring-bouncy` | spring, 0.5s, bounce 0.3 | Visible bounce, rare moments only |
+| `spring-smooth` | spring, bounce 0 | Physical, no overshoot: drags released, size changes |
+| `spring` | spring, bounce 0.14 | A slight overshoot (about 0.5%): shape morphs, menus |
+| `spring-bouncy` | spring, bounce 0.3 | Visible bounce, rare moments only |
 
-Springs use Apple's parameters (perceptual `duration`, `bounce` = 1 − damping ratio). The generator solves each spring, samples it into a `linear()` easing (simplified to within 0.2% of the curve) and emits the time it takes to settle as `--ui-duration-spring-*`. Always pair a spring easing with its own duration. A `linear()` spring can't carry velocity through an interruption the way a JS spring does; use a JS spring (Motion) for drags and gestures.
+The generator solves each spring (`bounce` = 1 − damping ratio, as in Motion) and samples it into a `linear()` easing, simplified to within 0.2% of the curve and normalised so the spring has come to rest (within 0.1%) at 100%. A transition's duration is then its time to rest, so a spring takes any duration. A `linear()` spring can't carry velocity through an interruption the way a JS spring does; use a JS spring (Motion) for drags and gestures.
 
 **Presets** `--ui-motion-{name}`: each is `<duration> <easing>`, ready for a transition, plus `-duration` and `-ease` longhands, `-exit` / `-exit-duration` where it has an exit phase, and `-stagger` where items enter in sequence.
 
@@ -215,7 +216,7 @@ Springs use Apple's parameters (perceptual `duration`, `bounce` = 1 − damping 
 | `expand` | out | 250 | | | Accordions, disclosures, sidebar collapse |
 | `move` | in-out | 250 | | | Indicators and elements travelling on screen |
 | `reveal` | out | 350 | | 50 | Content entering the page |
-| `morph` | spring-snappy | 490 (settle) | | | Shape and layout morphs |
+| `morph` | spring | 300 | 420 | 15 | Shapes that spring between sizes (the morph menu); a collapse rests later, so its exit is longer |
 | `spin` | linear | 700 loop | | | Spinners |
 | `pulse` | out | 2000 loop | | | Live status dots |
 | `shimmer` | in-out | 1400 loop | | | Indeterminate progress, skeletons |

@@ -249,11 +249,11 @@ export const radius = { none: 0, xs: 2, sm: 4, md: 8, lg: 12, xl: 16, "2xl": 20,
  * under ~300ms in total, hover uses plain `ease` (standard), loops are linear.
  *
  * Easings are cubic-bezier() points [x1, y1, x2, y2], a CSS keyword, or a
- * spring. Springs use Apple's parameters: `duration` is the perceptual
- * duration in seconds and `bounce` 0 settles without overshoot (keep it
- * 0.1-0.3). Each spring becomes a linear() easing plus
- * --ui-duration-{spring}: the time it takes to settle, which the easing is
- * sampled over.
+ * spring. A spring is a damped spring's shape as linear(), normalised so it
+ * has come to rest (within 0.1%) at 100%: the transition's duration is its
+ * time to rest, so any duration works. `bounce` is how far it overshoots
+ * (damping ratio = 1 - bounce, as in Motion); 0 settles without
+ * overshoot, keep it under 0.3.
  */
 export const motion = {
   durations: {
@@ -270,15 +270,15 @@ export const motion = {
     out: { bezier: [0.23, 1, 0.32, 1], purpose: "The default. Strong ease-out for entering, exiting and responding" },
     "in-out": { bezier: [0.77, 0, 0.175, 1], purpose: "Moving between two places already on screen" },
     drawer: { bezier: [0.32, 0.72, 0, 1], purpose: "iOS-style sheet curve for long travel" },
-    "spring-smooth": { spring: { duration: 0.4, bounce: 0 }, purpose: "Physical, no bounce: morphs, drags released" },
-    "spring-snappy": { spring: { duration: 0.35, bounce: 0.15 }, purpose: "Quick, a hint of overshoot: shape morphs, menus" },
-    "spring-bouncy": { spring: { duration: 0.5, bounce: 0.3 }, purpose: "Visible bounce, rare moments only: success, drag-to-dismiss" },
+    "spring-smooth": { spring: { bounce: 0 }, purpose: "Physical, no overshoot: drags released, size changes" },
+    spring: { spring: { bounce: 0.14 }, purpose: "A slight overshoot (about 0.5%): shape morphs, menus" },
+    "spring-bouncy": { spring: { bounce: 0.3 }, purpose: "Visible bounce, rare moments only: success, drag-to-dismiss" },
   },
   /*
-   * Presets: `duration` and `exit` name a duration step (or the easing's
-   * own spring duration when omitted), `stagger` is the per-item delay in
-   * ms for lists entering one after another. Loops give `ms` directly: a
-   * loop's period is not a UI duration.
+   * Presets: `duration` and `exit` name a duration step, or give ms where a
+   * preset is tuned off the scale (morph, loops); `stagger` is the
+   * per-item delay in ms for lists entering one after another. Loops set
+   * `loop`: their duration is a period, not a UI duration.
    */
   presets: {
     hover: { easing: "standard", duration: "fast", purpose: "Hover tints, link underlines, colour changes" },
@@ -291,9 +291,10 @@ export const motion = {
     expand: { easing: "out", duration: "moderate", purpose: "Accordions, disclosures, sidebars collapsing" },
     move: { easing: "in-out", duration: "moderate", purpose: "Indicators and elements travelling on screen" },
     reveal: { easing: "out", duration: "slow", stagger: 50, purpose: "Content entering the page: lists, cards, scroll reveals" },
-    morph: { easing: "spring-snappy", purpose: "Shape and layout morphs that should feel alive" },
-    spin: { easing: "linear", ms: 700, loop: true, purpose: "Spinners" },
-    pulse: { easing: "out", ms: 2000, loop: true, purpose: "Live status dots, attention pulses" },
-    shimmer: { easing: "in-out", ms: 1400, loop: true, purpose: "Indeterminate progress, skeleton sweeps" },
+    // A collapsing spring rests later than an expanding one, so morph's exit is the longer phase.
+    morph: { easing: "spring", duration: 300, exit: 420, stagger: 15, purpose: "Shapes that spring between sizes: the morph menu" },
+    spin: { easing: "linear", duration: 700, loop: true, purpose: "Spinners" },
+    pulse: { easing: "out", duration: 2000, loop: true, purpose: "Live status dots, attention pulses" },
+    shimmer: { easing: "in-out", duration: 1400, loop: true, purpose: "Indeterminate progress, skeleton sweeps" },
   },
 }

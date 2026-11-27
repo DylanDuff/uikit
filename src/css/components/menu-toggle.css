@@ -1,0 +1,200 @@
+/*
+ * Menu toggle (UiMenuToggle): a kit icon-only button (button.css) holding
+ * one SVG of three lines. [aria-expanded="true"] moves the lines, with CSS
+ * transitions on their transforms or strokes, into the open drawing;
+ * [data-animation] picks how:
+ *   squeeze  lines meet in the middle, then turn into a close mark
+ *   spin     the lines cross while the whole drawing turns half a turn
+ *   rotate   the outer lines swing from their left ends into a close mark
+ *   arrow    the outer lines fold into an arrowhead and turn to point back
+ *   draw     the lines rub out one by one and a close mark draws in
+ * Knob: --ui-menu-toggle-duration (one step; squeeze and draw take two).
+ * Reduced motion: the reset (reset.css) makes every step instant.
+ *
+ * Lines are 16 long on the 24 grid, 5 apart (Solar's menu icon). Turning
+ * into a close mark they stretch to --ui-menu-toggle-cross-scale so the
+ * mark spans Solar's close icon (5 to 19).
+ */
+.ui-menu-toggle {
+  --ui-menu-toggle-duration: var(--ui-duration-normal);
+  --ui-menu-toggle-cross-scale: 1.24;
+  --ui-menu-toggle-ease: var(--ui-ease-in-out);
+}
+
+.ui-menu-toggle-lines,
+.ui-menu-toggle-line {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ui-menu-toggle-lines {
+  transform-box: view-box;
+  transition: rotate var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease);
+}
+
+/* Default (spin, rotate, arrow): every part moves at once. */
+.ui-menu-toggle-line {
+  transition:
+    translate var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease),
+    rotate var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease),
+    scale var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease),
+    opacity var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease),
+    stroke-dashoffset var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease);
+}
+
+/* The close mark: squeeze and spin. Outer lines meet at the middle and cross. */
+.ui-menu-toggle:is([data-animation="squeeze"], [data-animation="spin"])[aria-expanded="true"] {
+  & [data-line="top"] {
+    translate: 0 5px;
+    rotate: 45deg;
+    scale: var(--ui-menu-toggle-cross-scale) 1;
+  }
+
+  & [data-line="middle"] {
+    opacity: 0;
+  }
+
+  & [data-line="bottom"] {
+    translate: 0 -5px;
+    rotate: -45deg;
+    scale: var(--ui-menu-toggle-cross-scale) 1;
+  }
+}
+
+/* Squeeze: two steps, meet then cross; closing runs them in reverse. */
+.ui-menu-toggle[data-animation="squeeze"] .ui-menu-toggle-line {
+  transition:
+    rotate var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease),
+    scale var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease),
+    translate var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease) var(--ui-menu-toggle-duration),
+    opacity 0s linear var(--ui-menu-toggle-duration);
+}
+
+.ui-menu-toggle[data-animation="squeeze"][aria-expanded="true"] .ui-menu-toggle-line {
+  transition:
+    translate var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease),
+    rotate var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease) var(--ui-menu-toggle-duration),
+    scale var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease) var(--ui-menu-toggle-duration),
+    opacity 0s linear var(--ui-menu-toggle-duration);
+}
+
+/* Spin: the drawing turns half a turn as the lines cross. */
+.ui-menu-toggle[data-animation="spin"] {
+  --ui-menu-toggle-duration: var(--ui-duration-slow);
+}
+
+.ui-menu-toggle:is([data-animation="spin"], [data-animation="arrow"])[aria-expanded="true"] .ui-menu-toggle-lines {
+  rotate: 0.5turn;
+}
+
+/*
+ * Rotate: outer lines swing about their left ends, then shift so the mark
+ * is centred (the offsets put each stretched line's middle at 12, 12);
+ * the middle line slides out to the left.
+ */
+.ui-menu-toggle[data-animation="rotate"] .ui-menu-toggle-line {
+  transform-origin: left center;
+}
+
+.ui-menu-toggle[data-animation="rotate"][aria-expanded="true"] {
+  & [data-line="top"] {
+    translate: 1px -2px;
+    rotate: 45deg;
+    scale: var(--ui-menu-toggle-cross-scale) 1;
+  }
+
+  & [data-line="middle"] {
+    scale: 0 1;
+    opacity: 0;
+  }
+
+  & [data-line="bottom"] {
+    translate: 1px 2px;
+    rotate: -45deg;
+    scale: var(--ui-menu-toggle-cross-scale) 1;
+  }
+}
+
+/*
+ * Arrow: outer lines shorten and fold about their right ends into the
+ * head of an arrow pointing right along the middle line; the half turn
+ * of the drawing leaves it pointing back (left).
+ */
+.ui-menu-toggle[data-animation="arrow"] {
+  --ui-menu-toggle-duration: var(--ui-duration-slow);
+}
+
+.ui-menu-toggle[data-animation="arrow"] .ui-menu-toggle-line {
+  transform-origin: right center;
+}
+
+.ui-menu-toggle[data-animation="arrow"][aria-expanded="true"] {
+  & [data-line="top"] {
+    translate: 0 5px;
+    rotate: 45deg;
+    scale: 0.55 1;
+  }
+
+  & [data-line="bottom"] {
+    translate: 0 -5px;
+    rotate: -45deg;
+    scale: 0.55 1;
+  }
+}
+
+/*
+ * Draw: strokes rub out and draw in with stroke-dashoffset (every path has
+ * pathLength 1; a dash of 1 then a gap of 2, so an offset of 1.1 hides the
+ * stroke, round caps and all). Opening rubs the lines out top to bottom,
+ * then draws the close mark; closing does the reverse.
+ */
+.ui-menu-toggle[data-animation="draw"] {
+  --ui-menu-toggle-duration: var(--ui-duration-fast);
+  --ui-menu-toggle-stagger: 40ms;
+
+  & .ui-menu-toggle-line,
+  & .ui-menu-toggle-cross {
+    stroke-dasharray: 1 2;
+    transition: stroke-dashoffset var(--ui-menu-toggle-duration) var(--ui-menu-toggle-ease);
+  }
+
+  & [data-line="middle"] {
+    --ui-menu-toggle-step: 1;
+  }
+
+  & [data-line="bottom"] {
+    --ui-menu-toggle-step: 2;
+  }
+
+  & .ui-menu-toggle-cross + .ui-menu-toggle-cross {
+    --ui-menu-toggle-step: 1;
+  }
+
+  /* Closed: the mark rubs out first, then the lines draw back in. */
+  & .ui-menu-toggle-cross {
+    stroke-dashoffset: 1.1;
+    transition-delay: calc(var(--ui-menu-toggle-step, 0) * var(--ui-menu-toggle-stagger));
+  }
+
+  & .ui-menu-toggle-line {
+    transition-delay: calc(
+      var(--ui-menu-toggle-duration) + 2 * var(--ui-menu-toggle-stagger) - var(--ui-menu-toggle-step, 0) *
+        var(--ui-menu-toggle-stagger)
+    );
+  }
+}
+
+.ui-menu-toggle[data-animation="draw"][aria-expanded="true"] {
+  & .ui-menu-toggle-line {
+    stroke-dashoffset: 1.1;
+    transition-delay: calc(var(--ui-menu-toggle-step, 0) * var(--ui-menu-toggle-stagger));
+  }
+
+  & .ui-menu-toggle-cross {
+    stroke-dashoffset: 0;
+    transition-delay: calc(
+      var(--ui-menu-toggle-duration) + 2 * var(--ui-menu-toggle-stagger) + var(--ui-menu-toggle-step, 0) *
+        var(--ui-menu-toggle-stagger)
+    );
+  }
+}

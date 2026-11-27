@@ -43,6 +43,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/CanvasPages.vue` | Page list (top-left, vertical); saves each page's camera when leaving and restores it on return, fitting on first visit |
 | `sections/*Section.vue` | Section content |
 | `sections/IconsSection.vue` | Icons page: every entry in `src/components/icons.ts` at 2x with its name; new icons appear automatically (see [icons](components/icon.md)) |
+| Icons page, beside it | `componentSection`s for the animated SVGs: **Loading indicators** (`UiLoader`, [loader](components/loader.md)) and **Menu toggle** (`UiMenuToggle`, [menu toggle](components/menu-toggle.md)); click a toggle to see it animate |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
 | `sections/SpacingSection.vue`, `RadiusSection.vue` | Scales from `tokens.json`, plus semantic roles measured live via `useMeasuredTokens.ts` |
 | `sections/EasingSection.vue`, `MotionPresetsSection.vue` | Motion from `tokens.json`: every easing and preset as a `motion/MotionSpecimen.vue` (curve graph with a dot riding it, ball on a rail; plays on mount, hover and replay). `motion/motion.ts` turns tokens into previews and drives replay; transitions use the real `--ui-ease-*` / `--ui-motion-*` tokens |
@@ -72,5 +73,5 @@ Not every hue suits white text on its 600/700 solids: lime, yellow and cyan fall
 - **Layout:** sections sit in rows with 80px between columns and 96px between rows, measured at each section's largest state (every picker combination), so no state makes sections overlap. Place a new section from measurements, not guesses.
 - `.canvas-no-pan` on an element (or ancestor) stops drags there from panning, so components stay interactive.
 - `.canvas-scroll` on an element lets the wheel scroll content inside it (the nearest scrollable ancestor of the pointer within it) instead of panning, until that content reaches its end; then the canvas pans again. The sample pages on the Layouts page use it.
-- `sections/SampleApp.vue` (an app shell with a sidebar) and `sections/SampleSite.vue` (a marketing page in a browser frame) are shared sample content: the Sidebar, App shell, Site header and Off-canvas menu sections are thin wrappers that map their pickers onto them.
+- `sections/SampleApp.vue` (an app shell with a sidebar) and `sections/SampleSite.vue` (a marketing page in a browser frame) are shared sample content: the Sidebar, App shell, Site header, Off-canvas menu and Morph menu sections are thin wrappers that map their pickers onto them (the Morph menu docks a UiMorphMenu over SampleSite through `SampleDock.vue`).
 - The dot grid is a CSS background driven by `--canvas-scale`, `--canvas-x`, `--canvas-y`.

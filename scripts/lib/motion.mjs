@@ -1,19 +1,19 @@
 /*
  * Resolves the motion config in scripts/tokens.config.mjs: durations as
  * they are, easings as CSS values plus sampled curves (for graphs and the
- * raw-data API). Springs are solved analytically and written as linear().
+ * raw-data API). Springs are solved analytically and written as linear(),
+ * normalised so the spring has come to rest at 100%.
  */
 import { motion } from "../tokens.config.mjs"
 
 const round = (value, places = 3) => Number(value.toFixed(places))
 
 /*
- * Position of a unit spring released from 0 towards 1, at `time` seconds.
- * Apple's parameters: the perceptual `duration` is the undamped period and
- * `bounce` is 1 - damping ratio.
+ * Position of a unit spring released from 0 towards 1 at `time`, measured
+ * in undamped periods. `bounce` is 1 - damping ratio.
  */
-function springPosition({ duration, bounce }, time) {
-  const omega = (2 * Math.PI) / duration
+function springPosition({ bounce }, time) {
+  const omega = 2 * Math.PI
   const dampingRatio = 1 - bounce
   if (dampingRatio >= 1) {
     return 1 - Math.exp(-omega * time) * (1 + omega * time)
@@ -23,14 +23,14 @@ function springPosition({ duration, bounce }, time) {
   return 1 - Math.exp(-decay * time) * (Math.cos(damped * time) + (decay / damped) * Math.sin(damped * time))
 }
 
-/** Seconds until the spring stays within `tolerance` of its target, to 10ms. */
+/** Periods until the spring stays within `tolerance` of its target. */
 function settleTime(spring, tolerance = 0.001) {
-  const step = 0.001
+  const step = 0.0005
   let settled = 0
   for (let time = 0; time < 10; time += step) {
     if (Math.abs(springPosition(spring, time) - 1) > tolerance) settled = time
   }
-  return Math.ceil((settled + step) * 100) / 100
+  return settled + step
 }
 
 /** Point on a cubic-bezier easing at curve parameter `t` (not time). */
@@ -84,29 +84,20 @@ function resolveEasing({ purpose, keyword, bezier, spring }) {
     return [x, index === count ? 1 : springPosition(spring, x * duration)]
   })
   const samples = simplify(raw).map(([x, y]) => [round(x), round(y)])
-  return {
-    kind: "spring",
-    purpose,
-    css: linearCss(samples),
-    spring: { ...spring, duration: { ms: Math.round(duration * 1000) } },
-    samples,
-  }
+  return { kind: "spring", purpose, css: linearCss(samples), spring, samples }
 }
 
 /*
  * A preset's phases: `enter` always, `exit` when it has one. Each phase is
- * a duration (step name or the spring's own) plus the preset's easing.
+ * a duration (a step name, or ms off the scale) plus the preset's easing.
  */
-function resolvePreset({ easing, duration, exit, stagger, ms, loop, purpose }, easings) {
-  const springDuration = easings[easing].spring?.duration.ms
-  const phase = (step) => ({
-    duration: step ?? easing, // a spring's settle time is --ui-duration-{easing}
-    ms: step ? motion.durations[step].ms : springDuration,
-  })
-  if (loop) return { purpose, easing, loop: true, enter: { duration: null, ms } }
+function resolvePreset({ easing, duration, exit, stagger, loop, purpose }) {
+  const phase = (value) =>
+    typeof value === "number" ? { duration: null, ms: value } : { duration: value, ms: motion.durations[value].ms }
   return {
     purpose,
     easing,
+    ...(loop ? { loop: true } : {}),
     enter: phase(duration),
     ...(exit ? { exit: phase(exit) } : {}),
     ...(stagger ? { stagger: { ms: stagger } } : {}),
@@ -116,7 +107,7 @@ function resolvePreset({ easing, duration, exit, stagger, ms, loop, purpose }, e
 export function buildMotion() {
   const easings = Object.fromEntries(Object.entries(motion.easings).map(([name, easing]) => [name, resolveEasing(easing)]))
   const presets = Object.fromEntries(
-    Object.entries(motion.presets).map(([name, preset]) => [name, resolvePreset(preset, easings)])
+    Object.entries(motion.presets).map(([name, preset]) => [name, resolvePreset(preset)])
   )
   return { durations: motion.durations, easings, presets }
 }

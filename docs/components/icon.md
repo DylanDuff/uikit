@@ -54,4 +54,4 @@
 
 1. Add or change the entry in `icons.ts`: paste the Solar Linear icon's inner markup (from Figma or Iconify's `solar:<name>-linear`), drop `fill`, `stroke` and `stroke-width`, and note the source. A short comment saying where it is used helps.
 2. Check it on the playground's **Icons** page, which lists every entry at 2x with its name; new entries appear there without any other change.
-3. Don't inline `<svg>` icons in components or the playground; add them to the registry instead. (The avatar's generated placeholder image in `avatar.meta.ts` is an image, not an icon.)
+3. Don't inline `<svg>` icons in components or the playground; add them to the registry instead. (The avatar's generated placeholder image in `avatar.meta.ts` is an image, not an icon. Animated drawings are components that own their SVG: [loader](loader.md) and [menu toggle](menu-toggle.md), shown on the Icons page beside the set.)
