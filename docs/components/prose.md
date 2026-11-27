@@ -45,6 +45,7 @@ Only **plain elements** (no `class`): anything with a class belongs to a compone
 | Task lists (`li > input[type=checkbox]:first-child`) | The box replaces the bullet, drawn like UiCheckbox: recessed, accent fill with the registry tick when checked. Markdown's `disabled` boxes stay full strength (they're read-only, not unavailable). |
 | `blockquote` | 3px `--ui-border-strong` rule, muted; a `footer`/`cite` sits half a gap below in the small role. |
 | `table` | UiTable's plain knobs, column headers and row rules (shared rules in `table.css`) in the small role; cells wrap and top-align, and a wide table scrolls sideways. Use `UiTable` for interactive tables. |
+| Scrollers | Plain `pre` and `table` get the kit's slim scrollbar: `scrollbar.css` lists them beside `.ui-scrollbar`, since they can't take the class. |
 | `figure`, `figcaption`, `img`, `video`, `iframe` | Media are blocks at most 100% wide with the card radius; captions muted in the small role. |
 | `hr` | A hairline with two flow gaps either side. |
 | `details` / `summary` | A raised card with a chevron that turns over; opens by height on the `expand` preset where `interpolate-size` is supported (snaps elsewhere). |
