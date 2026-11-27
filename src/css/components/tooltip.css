@@ -1,0 +1,150 @@
+/*
+ * Tooltips: UiTooltip's content, and the surface the chart tooltips map
+ * their --vis-tooltip-* knobs onto (chart.css). Both read the
+ * --ui-tooltip-* tokens (semantic.css), so they change together.
+ *
+ *   .ui-tooltip              the bubble: [data-side] [data-instant] [data-rich]
+ *     .ui-tooltip-arrow        optional pointer (UI SDK TooltipArrow)
+ *     .ui-tooltip-shortcut     the platform's keys (TooltipShortcut)
+ *     .ui-tooltip-title        rich content: the heading line (also the chart tooltips' title)
+ *     .ui-tooltip-description  rich content: muted body text
+ *
+ * UI SDK shows the content in the top layer, flipped and shifted to stay
+ * on screen, with --transform-origin at the trigger and data-starting-style
+ * / data-ending-style for the motion. A tooltip that opens at once (the
+ * next one in a group) gets [data-instant] and skips it.
+ */
+.ui-tooltip {
+  --ui-tooltip-arrow-size: 0.5rem;
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  gap: var(--ui-gap-sm);
+  inline-size: max-content;
+  max-inline-size: min(18rem, var(--available-width, 18rem));
+  margin: 0;
+  padding: var(--ui-tooltip-padding);
+  border: 1px solid var(--ui-tooltip-border);
+  border-radius: var(--ui-tooltip-radius);
+  background: var(--ui-tooltip-bg);
+  color: var(--ui-tooltip-text);
+  font: var(--ui-type-caption-1-medium);
+  letter-spacing: var(--ui-tracking-caption-1);
+  box-shadow: var(--ui-tooltip-shadow);
+  overflow-wrap: break-word;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--ui-motion-tooltip),
+    scale var(--ui-motion-tooltip);
+}
+
+.ui-tooltip:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  scale: 0.96;
+}
+
+/* Exits are quicker than entrances: the pointer has already moved on. */
+.ui-tooltip[data-ending-style] {
+  transition-duration: var(--ui-motion-tooltip-exit-duration);
+}
+
+/* The next tooltip in a group reads as the same one moving: no fade. */
+.ui-tooltip[data-instant] {
+  transition: none;
+}
+
+/* Rich content stacks; a little roomier, and wraps sooner. */
+.ui-tooltip[data-rich] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-gap-xs);
+  max-inline-size: min(16rem, var(--available-width, 16rem));
+  padding: var(--ui-tooltip-rich-padding);
+  font: var(--ui-type-caption-1-regular);
+}
+
+.ui-tooltip-title {
+  color: var(--ui-tooltip-text);
+  font-weight: var(--ui-weight-medium);
+}
+
+.ui-tooltip-description {
+  margin: 0;
+  color: var(--ui-tooltip-muted);
+}
+
+.ui-tooltip-shortcut {
+  color: var(--ui-tooltip-muted);
+  font-weight: var(--ui-weight-regular);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ui-tooltip[data-rich] .ui-tooltip-shortcut {
+  align-self: flex-start;
+}
+
+/*
+ * Arrow: a square turned 45°, bordered on its two outer edges and filled
+ * with the surface, so it reads as part of the bubble. UI SDK sets its
+ * left/top along the edge; this places it across the edge per side.
+ */
+.ui-tooltip-arrow {
+  box-sizing: border-box;
+  inline-size: var(--ui-tooltip-arrow-size);
+  block-size: var(--ui-tooltip-arrow-size);
+  border: 1px solid var(--ui-tooltip-border);
+  border-radius: 0 0 2px;
+  background: var(--ui-tooltip-bg);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  rotate: 45deg;
+}
+
+.ui-tooltip-arrow[data-side="top"] {
+  top: calc(100% - var(--ui-tooltip-arrow-size) / 2);
+}
+
+.ui-tooltip-arrow[data-side="bottom"] {
+  bottom: calc(100% - var(--ui-tooltip-arrow-size) / 2);
+  rotate: 225deg;
+}
+
+.ui-tooltip-arrow[data-side="left"] {
+  left: calc(100% - var(--ui-tooltip-arrow-size) / 2);
+  rotate: -45deg;
+}
+
+.ui-tooltip-arrow[data-side="right"] {
+  right: calc(100% - var(--ui-tooltip-arrow-size) / 2);
+  rotate: 135deg;
+}
+
+/* [data-static] shows a tooltip inline and always open (canvas specimens). */
+.ui-tooltip[data-static] {
+  position: relative;
+  inset: auto;
+}
+
+.ui-tooltip[data-static] .ui-tooltip-arrow {
+  position: absolute;
+}
+
+.ui-tooltip[data-static] .ui-tooltip-arrow:is([data-side="top"], [data-side="bottom"]) {
+  left: calc(50% - var(--ui-tooltip-arrow-size) / 2);
+}
+
+.ui-tooltip[data-static] .ui-tooltip-arrow:is([data-side="left"], [data-side="right"]) {
+  top: calc(50% - var(--ui-tooltip-arrow-size) / 2);
+}
+
+/* A held finger shows the tooltip (UiTooltip touch="long-press"): no iOS callout. */
+[data-long-press] {
+  -webkit-touch-callout: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tooltip:is([data-starting-style], [data-ending-style]) {
+    scale: none;
+  }
+}
