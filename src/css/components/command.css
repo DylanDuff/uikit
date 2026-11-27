@@ -9,11 +9,17 @@
  *   .ui-command-list       the results; scrolls past --ui-command-max-height
  *   .ui-command-dialog     the palette: centred near the top, over .ui-dialog-backdrop
  *   .ui-command-trigger    the button that opens it, with its shortcut
- * Knobs: --ui-command-width, --ui-command-max-height.
+ * Knobs: --ui-command-width, --ui-command-max-height, --ui-command-item-padding.
+ *
+ * Roomier than the other popups: a palette is read and scanned, not just
+ * picked from, so its list inset, rows, headings and search get more air.
+ * The popup's nested-radius formula follows the larger inset.
  */
 .ui-command {
   --ui-command-width: 32rem;
-  --ui-command-max-height: 20rem;
+  --ui-command-max-height: 24rem;
+  --ui-command-item-padding: var(--ui-space-2) var(--ui-space-3);
+  --ui-popup-inset: var(--ui-space-2);
 
   display: grid;
   inline-size: min(var(--ui-command-width), 100%);
@@ -24,8 +30,9 @@
 .ui-command-search {
   display: flex;
   align-items: center;
-  gap: var(--ui-gap-sm);
-  padding-inline: var(--ui-space-3);
+  gap: var(--ui-gap-md);
+  padding-inline: var(--ui-space-5);
+  padding-block: var(--ui-space-1);
   border-block-end: 1px solid var(--ui-popup-border);
   color: var(--ui-text-muted);
 }
@@ -59,8 +66,32 @@
 }
 
 .ui-command-empty {
-  padding: var(--ui-space-6) var(--ui-space-3);
+  padding: var(--ui-space-8) var(--ui-space-3);
   text-align: center;
+}
+
+/* Rows, headings and dividers: more air than the shared popup list. */
+.ui-command .ui-popup-item {
+  --ui-popup-item-gap: var(--ui-gap-md);
+
+  padding: var(--ui-command-item-padding);
+}
+
+/* Icon-less rows line up with labels after an icon (popup.css), at this padding. */
+.ui-command.ui-popup:has(.ui-popup-item-icon) .ui-popup-item:not(:has(.ui-popup-item-icon)) {
+  padding-inline-start: calc(var(--ui-space-3) + var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
+}
+
+.ui-command .ui-popup-group-label {
+  padding: var(--ui-space-2) var(--ui-space-3) var(--ui-space-1);
+}
+
+.ui-command .ui-popup-group:first-child .ui-popup-group-label {
+  padding-block-start: var(--ui-space-1);
+}
+
+.ui-command .ui-popup-separator {
+  margin-block: var(--ui-space-2);
 }
 
 /* Matched letters (fuzzy search) are marked by CommandItemText. */
