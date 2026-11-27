@@ -225,8 +225,6 @@
 }
 
 .ui-sidebar-chevron {
-  --ui-icon-size: 0.875rem;
-
   color: var(--ui-text-subtle);
   rotate: -90deg;
   transition: rotate var(--ui-sidebar-duration) var(--ui-motion-expand-ease);

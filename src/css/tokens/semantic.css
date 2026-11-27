@@ -125,6 +125,16 @@
   --ui-popup-item-highlight: var(--ui-surface-hover);
   --ui-popup-item-radius: var(--ui-radius-chip);
 
+  /*
+   * Icon sizes: two roles, both relative to the text they sit with, so a
+   * component's sm/md/lg sizes carry their icons along. Solar's 24px grid
+   * has ~2px padding, so a glyph beside text is 1.25em; compact
+   * affordances squeezed into tight spots (sort arrows, stacked steppers,
+   * remove buttons) are 1em.
+   */
+  --ui-icon-size-text: 1.25em;
+  --ui-icon-size-compact: 1em;
+
   /* Control heights: buttons, inputs, select triggers share them per size. */
   --ui-control-height-sm: 1.75rem;
   --ui-control-height-md: 2.25rem;

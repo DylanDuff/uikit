@@ -229,8 +229,6 @@
 .playground-select-chevron {
   position: absolute;
   right: var(--ui-space-2);
-  width: 0.875rem;
-  height: 0.875rem;
   pointer-events: none;
 }
 

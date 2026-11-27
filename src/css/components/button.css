@@ -145,14 +145,9 @@
 }
 
 /*
- * Icons follow the label size (Solar's 24px grid has ~8% padding on each
- * side, so 1.25em draws a glyph about as tall as the text's line), and sit
- * a step closer to the label to make up for that padding.
+ * Icons are the --ui-icon-size-text role (1.25em of the label), and sit a
+ * step closer to the label to make up for Solar's built-in padding.
  */
-.ui-button > .ui-icon {
-  --ui-icon-size: 1.25em;
-}
-
 .ui-button:is([data-icon-start], [data-icon-end]) {
   gap: var(--ui-gap-xs);
 }
@@ -175,5 +170,5 @@
 
 /* Pending: the kit's arc loader, at the button's icon size, in its text colour. */
 .ui-button .ui-button-loader {
-  --ui-loader-size: var(--ui-icon-size, 1rem);
+  --ui-loader-size: var(--ui-icon-size, var(--ui-icon-size-text));
 }

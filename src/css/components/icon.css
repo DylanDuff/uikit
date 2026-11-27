@@ -1,7 +1,10 @@
-/* UiIcon: 1em square by default so it scales with the surrounding text. */
+/*
+ * UiIcon: sized by the --ui-icon-size-text role (1.25em of the surrounding
+ * text) unless a context sets --ui-icon-size, normally to a role.
+ */
 .ui-icon {
-  inline-size: var(--ui-icon-size, 1rem);
-  block-size: var(--ui-icon-size, 1rem);
+  inline-size: var(--ui-icon-size, var(--ui-icon-size-text));
+  block-size: var(--ui-icon-size, var(--ui-icon-size-text));
   flex-shrink: 0;
   /* In the 24px grid's units: 1.5 is Solar's weight (1px at 16px). */
   stroke-width: var(--ui-icon-stroke, 1.5);

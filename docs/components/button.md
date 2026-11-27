@@ -25,7 +25,7 @@ Icons render through `IconLabel.vue`, shared with [UiLink](link.md); the props c
 
 With `icon`, the button is a square (`inline-size` = its height, no padding, `[data-icon-only]`) and the slot text becomes a visually hidden label (`.ui-visually-hidden`), so it always has an accessible name. While pending, the spinner replaces the icon.
 
-**Optical alignment:** an icon reads lighter than a word and Solar's grid has built-in padding, so with `icon-start` / `icon-end` (`[data-icon-start]` / `[data-icon-end]`) the icon side's padding drops to 75% and the gap to `--ui-gap-xs`. Icons are `1.25em` (they follow the size's font), centred on the label's line box, which lines up with the cap height at these sizes. Icon-only buttons centre the icon in the square. Icon-only works with every variant and size; the playground's Button section previews it, and icons before/after, from its state picker.
+**Optical alignment:** an icon reads lighter than a word and Solar's grid has built-in padding, so with `icon-start` / `icon-end` (`[data-icon-start]` / `[data-icon-end]`) the icon side's padding drops to 75% and the gap to `--ui-gap-xs`. Icons use the `--ui-icon-size-text` role (`1.25em`, so they follow the size's font), centred on the label's line box, which lines up with the cap height at these sizes. Icon-only buttons centre the icon in the square. Icon-only works with every variant and size; the playground's Button section previews it, and icons before/after, from its state picker.
 
 ## Behaviour (from UI SDK)
 
