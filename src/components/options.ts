@@ -8,7 +8,8 @@ import type { IconName } from "./icons"
  * as in the command palette) and keywords (extra words search matches).
  * Segmented controls and tabs also read `iconOnly` (show only the icon;
  * the label becomes its hidden accessible name) and `badge` (a count or
- * short label in a chip after the label).
+ * short label in a chip after the label). Command lists read `items`:
+ * choosing the option opens them as a nested page.
  */
 export type ListOption =
   | string
@@ -22,6 +23,7 @@ export type ListOption =
       keywords?: string[]
       iconOnly?: boolean
       badge?: string | number
+      items?: ListEntry[]
     }
 
 /** A divider between segments. */
@@ -49,6 +51,7 @@ export interface NormalizedOption {
   keywords?: string[]
   iconOnly?: boolean
   badge?: string | number
+  items?: ListEntry[]
 }
 
 export interface NormalizedGroup {
