@@ -201,13 +201,28 @@
   color: var(--ui-text-muted);
 }
 
-/* Presets */
-/* Presets spread edge to edge across the panel. */
+/* Presets: the beads share the panel width equally and grow to fill it,
+   edge to edge. The only gap between beads is each one's selection-ring
+   gutter (target minus bead), so the row stays tight at any panel size. */
 .ui-color-picker-panel .ui-inkwell-group {
   flex-wrap: nowrap;
-  justify-content: space-between;
-  /* Pull the end beads out by their hit-target gutter (sm: 24px target, 16px bead). */
+  gap: 0;
+  /* Pull the end beads out by half that gutter (target − bead is 0.5rem
+     at every inkwell size), so they meet the edges. */
   margin-inline: -0.25rem;
+}
+
+.ui-color-picker-panel .ui-inkwell {
+  flex: 1 1 0;
+  inline-size: auto;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+.ui-color-picker-panel .ui-inkwell::before {
+  inline-size: calc(100% - (var(--ui-inkwell-target) - var(--ui-inkwell-size)));
+  block-size: auto;
+  aspect-ratio: 1;
 }
 
 .ui-color-picker-panel [data-slot="color-picker-swatch-item"] {

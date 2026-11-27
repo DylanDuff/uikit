@@ -40,7 +40,7 @@ UI SDK (from `0.1.0-beta.17`) ships every primitive this needs, so the kit adds 
 - `ColorPickerPanel.vue`: area, eyedropper beside the hue and opacity sliders, the fields, the presets.
 - `ColorPickerFields.vue`: the format dropdown (`UiSelect`: Hex, RGB, HSL, HSB) and one `.ui-control` frame of value inputs with hairline dividers, plus opacity. Formats are `colorFieldFormats` in the meta.
 
-The panel reuses shared layers: it's a `.ui-popup` (popup.css), the presets are `.ui-inkwell` beads (inkwell.css, `flat`, `sm`, `square` by default via `swatchShape`, filled from `--color-picker-color`, selected via `[data-selected]`), and the eyedropper is a `.ui-control-button`.
+The panel reuses shared layers: it's a `.ui-popup` (popup.css), the presets are `.ui-inkwell` beads (inkwell.css, `flat`, `sm`, `square` by default via `swatchShape`, sized to share the panel width edge to edge with only their ring gutter between them, filled from `--color-picker-color`, selected via `[data-selected]`), and the eyedropper is a `.ui-control-button`.
 
 ## Props
 
