@@ -57,3 +57,8 @@ Fields and meters in cells drop their minimum widths.
 **Look:** column headers are muted caption text, rows have hairline rules, and cells are vertically centred and don't wrap; a wide table scrolls inside `.ui-table-scroll`. Hover is half-strength `--ui-surface-hover`, a hint lighter than stripes. Selection is accent at 8%, and still shows on striped rows. The card's column-header row uses `--ui-surface-hover`: muted in light, one step up in dark (where muted equals raised).
 
 **Knobs** (on `.ui-table-wrap`): `--ui-table-row-height`, `--ui-table-inset`, `--ui-table-rule`, `--ui-table-head-bg`, `--ui-table-stripe`, `--ui-table-hover` and `--ui-table-selected`.
+
+
+## In prose
+
+Plain elements inside [`.ui-prose`](prose.md) share this component's rules: the prose selectors are listed beside this component's own in its CSS file, so change them together.

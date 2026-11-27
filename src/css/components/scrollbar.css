@@ -1,6 +1,7 @@
 /*
  * Scrollbars: one look for every scroller in the kit. Add .ui-scrollbar to
- * the element that scrolls (overflow: auto); nothing else.
+ * the element that scrolls (overflow: auto); nothing else. Plain <pre> and
+ * <table> in prose can't take a class, so each rule lists them too.
  *
  *   - Slim: a --ui-scrollbar-thumb-size thumb inset in a
  *     --ui-scrollbar-size gutter.
@@ -34,29 +35,34 @@
   initial-value: transparent;
 }
 
-.ui-scrollbar {
+.ui-scrollbar,
+.ui-prose :where(pre, table):where(:not([class])) {
   --ui-scrollbar-thumb-current: transparent;
 
   transition: var(--ui-scrollbar-transition);
 }
 
-.ui-scrollbar:is(:hover, :focus-within, [data-scrollbar-visible]) {
+.ui-scrollbar:is(:hover, :focus-within, [data-scrollbar-visible]),
+.ui-prose :where(pre, table):where(:not([class])):is(:hover, :focus-within, [data-scrollbar-visible]) {
   --ui-scrollbar-thumb-current: var(--ui-scrollbar-thumb);
 }
 
 @media (hover: none) {
-  .ui-scrollbar {
+  .ui-scrollbar,
+  .ui-prose :where(pre, table):where(:not([class])) {
     --ui-scrollbar-thumb-current: var(--ui-scrollbar-thumb);
   }
 }
 
 /* Stops the inherited fade at the first level (a nested .ui-scrollbar's own rule wins). */
-:where(.ui-scrollbar) > * {
+:where(.ui-scrollbar) > *,
+:where(.ui-prose :where(pre, table):where(:not([class]))) > * {
   --ui-scrollbar-thumb-current: transparent;
 }
 
 @supports selector(::-webkit-scrollbar) {
-  .ui-scrollbar::-webkit-scrollbar {
+  .ui-scrollbar::-webkit-scrollbar,
+  .ui-prose :where(pre, table):where(:not([class]))::-webkit-scrollbar {
     /* Physical by definition: the vertical bar's width, the horizontal's height. */
     width: var(--ui-scrollbar-size);
     height: var(--ui-scrollbar-size);
@@ -64,25 +70,31 @@
   }
 
   .ui-scrollbar::-webkit-scrollbar-track,
-  .ui-scrollbar::-webkit-scrollbar-corner {
+  .ui-scrollbar::-webkit-scrollbar-corner,
+  .ui-prose :where(pre, table):where(:not([class]))::-webkit-scrollbar-track,
+  .ui-prose :where(pre, table):where(:not([class]))::-webkit-scrollbar-corner {
     background: transparent;
   }
 
-  .ui-scrollbar::-webkit-scrollbar-thumb {
+  .ui-scrollbar::-webkit-scrollbar-thumb,
+  .ui-prose :where(pre, table):where(:not([class]))::-webkit-scrollbar-thumb {
     border: calc((var(--ui-scrollbar-size) - var(--ui-scrollbar-thumb-size)) / 2) solid transparent;
     border-radius: var(--ui-radius-pill);
     background: var(--ui-scrollbar-thumb-current) padding-box;
   }
 
   .ui-scrollbar::-webkit-scrollbar-thumb:hover,
-  .ui-scrollbar::-webkit-scrollbar-thumb:active {
+  .ui-scrollbar::-webkit-scrollbar-thumb:active,
+  .ui-prose :where(pre, table):where(:not([class]))::-webkit-scrollbar-thumb:hover,
+  .ui-prose :where(pre, table):where(:not([class]))::-webkit-scrollbar-thumb:active {
     border-width: calc((var(--ui-scrollbar-size) - var(--ui-scrollbar-thumb-size-hover)) / 2);
     background-color: var(--ui-scrollbar-thumb-hover);
   }
 }
 
 @supports not selector(::-webkit-scrollbar) {
-  .ui-scrollbar {
+  .ui-scrollbar,
+  .ui-prose :where(pre, table):where(:not([class])) {
     scrollbar-width: thin;
     scrollbar-color: var(--ui-scrollbar-thumb-current) transparent;
   }

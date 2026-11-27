@@ -10,6 +10,47 @@ export function scrollParent(element: Element): Element {
   return document.scrollingElement ?? document.documentElement
 }
 
+const isDocumentScroller = (scroller: Element) =>
+  scroller === document.scrollingElement || scroller === document.documentElement
+
+/** Height of a box on screen over its layout height: the zoom it's drawn at. */
+export function scaleOf(element: Element): number {
+  const height = (element as HTMLElement).offsetHeight || element.clientHeight
+  return height ? element.getBoundingClientRect().height / height : 1
+}
+
+export const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches
+
+/**
+ * The scrollTop that brings `target`'s top to the top of `scroller`, less
+ * the target's scroll-margin-top. Measured from bounding rects and divided
+ * by the scroller's zoom, so it holds inside transformed (zoomed) frames.
+ */
+export function scrollTopFor(scroller: Element, target: Element): number {
+  const isDocument = isDocumentScroller(scroller)
+  const scale = isDocument ? 1 : scaleOf(scroller)
+  const viewportTop = isDocument ? 0 : scroller.getBoundingClientRect().top
+  const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+  return scroller.scrollTop + (target.getBoundingClientRect().top - viewportTop) / scale - margin
+}
+
+/**
+ * Follows an in-page link inside its own scroller: scrolls only that
+ * scroller (smoothly unless reduced motion is preferred) and moves focus
+ * to the target without a jump. Unlike a native jump it leaves outer
+ * scrollers and the URL alone. Returns whether the scroller moves.
+ */
+export function scrollToTarget(scroller: Element, target: HTMLElement): boolean {
+  const top = scrollTopFor(scroller, target)
+  const moves = Math.abs(top - scroller.scrollTop) > 1
+  scroller.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" })
+  if (!target.hasAttribute("tabindex")) {
+    target.setAttribute("tabindex", "-1")
+  }
+  target.focus({ preventScroll: true })
+  return moves
+}
+
 /*
  * Tracks a sticky bar against the content scrolling under it:
  * - `scrolled`: its scroller has moved off the top.
