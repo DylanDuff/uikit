@@ -11,8 +11,11 @@ import { nextTick, ref, watch } from "vue"
  * The width is measured, not transitioned from `auto`: the outgoing text
  * leaves the flow (absolute) as soon as it starts leaving, the new natural
  * width is read, and the label is pinned at the old width for one frame
- * before transitioning to the new. Each text is held at its own width
- * meanwhile, so neither rewraps as the label passes through. offsetWidth is layout size, so canvas
+ * before transitioning to the new. Each text is held at its own exact
+ * width meanwhile (with fractions: a rounded width wraps), centred, so
+ * neither rewraps as the label passes through and any clipping is even
+ * on both sides. The old text leaves on the quicker exit timing, so it's
+ * gone before a shrinking label cuts into it. offsetWidth is layout size, so canvas
  * zoom doesn't skew it. Reduced motion, or a closed (unmeasurable)
  * tooltip, swaps the text at once.
  */
@@ -25,11 +28,18 @@ const shown = ref(props.text)
 /** Bumped per change, so the old and new text are separate elements for the Transition. */
 const version = ref(0)
 
+/**
+ * Layout width with its fraction (offsetWidth rounds, and a text pinned a
+ * fraction narrower than it needs wraps); unscaled by canvas zoom.
+ */
+const layoutWidth = (element: Element) => parseFloat(getComputedStyle(element).inlineSize) || 0
+
 const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** Drops the pinned widths: the label's, and the incoming text's. */
 function settle(element: HTMLElement) {
   element.style.removeProperty("inline-size")
+  delete element.dataset.swapping
   for (const text of element.children) {
     ;(text as HTMLElement).style.removeProperty("inline-size")
   }
@@ -39,7 +49,7 @@ watch(
   () => props.text,
   async (next) => {
     const element = label.value
-    const from = element?.offsetWidth ?? 0
+    const from = element ? layoutWidth(element) : 0
     shown.value = next
     version.value++
     if (!element || !from || reduced()) {
@@ -48,14 +58,15 @@ watch(
     settle(element)
     // The leaving text is out of the flow by now (its leave classes are set during the patch).
     await nextTick()
-    const to = element.offsetWidth
-    if (to === from) {
+    const to = layoutWidth(element)
+    if (Math.abs(to - from) < 0.5) {
       return
     }
     // Both texts keep their final wrapping while the label resizes between them.
     ;(element.lastElementChild as HTMLElement | null)?.style.setProperty("inline-size", `${to}px`)
     element.style.inlineSize = `${from}px`
-    void element.offsetWidth
+    element.dataset.swapping = to > from ? "grow" : "shrink"
+    void element.offsetWidth // Commit the old width so the transition starts from it.
     element.style.inlineSize = `${to}px`
   }
 )
@@ -66,7 +77,7 @@ watch(
  */
 function hide(element: Element) {
   const text = element as HTMLElement
-  text.style.inlineSize = `${text.offsetWidth}px`
+  text.style.inlineSize = `${layoutWidth(text)}px`
   text.setAttribute("aria-hidden", "true")
 }
 

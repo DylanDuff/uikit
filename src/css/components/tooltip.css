@@ -75,14 +75,26 @@
  */
 .ui-tooltip-label {
   position: relative;
-  display: inline-grid;
+  display: inline-flex;
+  /* unsafe: a text wider than the label overflows both sides evenly, not just the end. */
+  justify-content: unsafe center;
   overflow: clip;
-  overflow-clip-margin: 2px;
   transition: inline-size var(--ui-motion-swap);
 }
 
-.ui-tooltip-label-text {
-  grid-area: 1 / 1;
+/* While the width moves, each text keeps the width TooltipLabel pinned (no rewrapping). */
+.ui-tooltip-label[data-swapping] > .ui-tooltip-label-text {
+  flex-shrink: 0;
+}
+
+/*
+ * Whichever is wider leads, so text is never cut by the moving edge:
+ * growing, the box opens before the new text arrives; shrinking, the old
+ * text is on its way out before the box closes in.
+ */
+.ui-tooltip-label[data-swapping="grow"] > .ui-tooltip-swap-enter-active,
+.ui-tooltip-label[data-swapping="shrink"] {
+  transition-delay: calc(var(--ui-motion-swap-exit-duration) / 2);
 }
 
 .ui-tooltip-swap-enter-active,
@@ -92,10 +104,13 @@
     opacity var(--ui-motion-swap);
 }
 
+/* Out of the flow, held at its width and centred like the incoming text. */
 .ui-tooltip-swap-leave-active {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-start: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  transition-duration: var(--ui-motion-swap-exit-duration);
 }
 
 .ui-tooltip-swap-enter-from {

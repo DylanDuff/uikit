@@ -218,7 +218,7 @@ The generator solves each spring (`bounce` = 1 − damping ratio, as in Motion) 
 | `count` | spring-smooth | 250 | | | Digits rolling to a new value (`UiNumber`, NumberFlow; read in script, see [number](components/number.md)) |
 | `reveal` | out | 350 | | 50 | Content entering the page |
 | `morph` | spring | 300 | 420 | 15 | Shapes that spring between sizes (the morph menu); a collapse rests later, so its exit is longer |
-| `swap` | spring-smooth | 250 | | | A label sliding to new text while its box resizes to fit: tooltip content changes (see [tooltip](components/tooltip.md#content-changes)) |
+| `swap` | spring-smooth | 250 | 150 | | A label sliding to new text while its box resizes to fit: tooltip content changes (see [tooltip](components/tooltip.md#content-changes)) |
 | `sway` | spring-bouncy | 700 | | | Hanging labels swinging back upright after a drag: the slider's value tooltip (see [slider](components/slider.md#value-tooltip)) |
 | `toast` | spring | 400 | 200 | | Toasts entering, restacking, fanning out and springing back from a swipe (see [toast](components/toast.md)) |
 | `spin` | linear | 700 loop | | | Spinners |
