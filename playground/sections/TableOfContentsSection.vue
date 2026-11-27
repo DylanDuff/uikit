@@ -9,10 +9,13 @@ import { useSectionControl } from "../canvas/sectionState"
  * A docs page in a browser frame: a long article scrolling inside the
  * frame, with a sticky UiTableOfContents read from its h2/h3 headings.
  * The spy watches the frame's scroller (not the window); scroll the page
- * or press an entry. Pickers set the variant and size.
+ * or press an entry. Pickers set the variant, size, how many levels show,
+ * and whether sub-entries show only for the section being read.
  */
 const variant = useSectionControl("variant", "rail")
 const size = useSectionControl("size", "md")
+const depth = useSectionControl("depth", "all levels")
+const subItems = useSectionControl("sub-items", "always shown")
 
 const page = ref<HTMLElement | null>(null)
 const article = ref<HTMLElement | null>(null)
@@ -77,10 +80,31 @@ const blocks: Block[] = [
     ],
   },
   {
+    heading: "Presets",
+    level: 3,
+    paragraphs: [
+      "Hover and press are quick; popovers and dialogs take a little longer; drawers follow the drag. Staggers sit between 30 and 80ms per item.",
+    ],
+  },
+  {
+    heading: "Springs",
+    level: 3,
+    paragraphs: [
+      "Springs are generated as linear() curves that rest at 100%, so they take any duration and never overshoot their final state.",
+    ],
+  },
+  {
     heading: "Theming",
     level: 2,
     paragraphs: [
       "Light is the default; dark and glass are opt-in on any subtree through data-theme. Glass is a material over the light scheme: translucent panes, a white rim and a backdrop blur on floating surfaces.",
+    ],
+  },
+  {
+    heading: "Glass",
+    level: 3,
+    paragraphs: [
+      "Floating and navigation surfaces blur what's behind them; content cards and controls stay flat so text over them keeps its contrast.",
     ],
   },
   {
@@ -108,6 +132,8 @@ const blocks: Block[] = [
           :container="page"
           :variant="variant as TableOfContentsVariant"
           :size="size as TableOfContentsSize"
+          :depth="depth === 'top level' ? 1 : Infinity"
+          :collapse="subItems === 'active section'"
         />
       </aside>
     </div>
