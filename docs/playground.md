@@ -10,11 +10,23 @@
 | Pinch, or Ctrl/Cmd + wheel | Zoom toward the cursor |
 | Drag on empty canvas (mouse, or one finger) | Pan |
 | Two-finger pinch (touch, anywhere, even over a section) | Zoom around the fingers and pan with them |
+| `⌘K` / `Ctrl+K` | Search pages and components (see [Search](#search)) |
 | `Shift+1` | Zoom to fit |
 | `Shift+0` | Zoom to 100% |
 | `=` / `-` | Zoom in / out |
 
 The page list floats top-left as a vertical list, each page with a leading icon (`icon` on its `pages.ts` entry): Foundations / Inputs / Blocks / Charts / Layouts / Icons (the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, each named by its `UiTooltip`, with keyboard shortcuts on the zoom controls): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the theme switch bottom-left (light, dark, glass; see [Glass backdrop](#glass-backdrop)). Bottom-centre, the primary colour inkwells: one swatch per palette hue (its 600 solid); picking one points the accent aliases at that hue, so every showcased component's primary colour follows it (see [Accent source](#accent-source)). Toolbars use `md` buttons (36px, body text, icons follow), `lg` inkwells and sit `space-4` from the edges: the closest scale steps to the old `sm` toolbars at 125%. Zoom is clamped to 10–400%; zoom-to-fit stops at 40% on wide screens (text stays legible) and goes down to 10% on phones so a whole page fits. Below 40% section headers shrink with the canvas rather than staying screen-size, and the dot grid doubles its spacing whenever dots would sit closer than 12 screen px.
+
+## Search
+
+`⌘K` / `Ctrl+K` anywhere, or the **Search** button top-centre (just a magnifier on phones), opens the kit's [command palette](components/command.md) over an index of the whole canvas (`search/`):
+
+- **Index** (`search/searchIndex.ts`): built from `pages.ts`, so a section is searchable as soon as it's placed. Each page is a group of its sections; a section also matches its id, its header picker names and, for component sections, its meta's variants. Values say what to do: `page:<page>`, `section:<page>/<section>`, and `browse:<page>` (a nested page).
+- **Empty search:** **Recent** (the last five results opened, `search/recent.ts`, kept in `localStorage` when it's available), then **Pages**. Choosing a page opens a nested page in the palette: *Show <page>*, then its sections. The chevron in the search row, Backspace in the empty field or Escape goes back. Typing searches everything.
+- **Preview** (wide screens; below 48rem the palette is the list alone): the highlighted section renders live, shrunk to fit and inert (`search/SectionPreview.vue`, header pickers at their first option), above its details: page, variants, sizes, picker options, states and a **Docs** link to its reference on GitHub (`docs` on its `pages.ts` entry; `componentSection` defaults it to `docs/components/<meta name>.md`). A page shows its outline. The preview follows the highlight 60ms behind, so holding an arrow key doesn't mount every section on the way.
+- **Jumping** (`canvas/navigation.ts`, shared with the page list): a section on the current page glides into view with the `move` motion preset (`CanvasController.focusSection`, reduced motion jumps); one on another page switches page and cuts to it. Either way the section is framed up to 100% and spotlit: a focus-coloured ring that fades with the `pulse` preset (`[data-spotlight]`, sized in screen px).
+
+The command palette demo on the Inputs page uses `⌘J` / `Ctrl+J`, so the two don't share a shortcut.
 
 ## Glass backdrop
 
@@ -66,10 +78,12 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/sectionState.ts` | Section header controls: `controls: { name: options[] }` in `pages.ts` become dropdowns; read with `useSectionControl(name)` (`useSectionState()` = the component `state` control) |
 | `OptionSwitcher.vue` | Segmented button group; with `icons`, icon-only (theme switch); with `icons` + `labelled`, the icon before the visible name; with `vertical`, a stacked full-width list (page list) |
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
-| `canvas/CanvasToolbar.vue` | Floating toolbar pill; `position` (`top-start`, `bottom-start`, `bottom-center`, `bottom-end`) names its cell in the overlay grid |
+| `canvas/CanvasToolbar.vue` | Floating toolbar pill; `position` (`top-start`, `top-center`, `bottom-start`, `bottom-center`, `bottom-end`) names its cell in the overlay grid |
+| `canvas/navigation.ts` | `usePageNavigation(page)`: `showPage` (each page keeps its camera) and `showSection` (switch page if needed, then `focusSection`) for the page list and search |
+| `search/CanvasSearch.vue`, `SearchPreview.vue`, `SectionPreview.vue`, `searchIndex.ts`, `recent.ts` | The ⌘K search palette (see [Search](#search)) |
 | `canvas/CanvasZoomControls.vue` | Zoom buttons for the bottom-right toolbar |
-| `pages.ts` | Pages (Foundations, Inputs, Blocks, Charts, Layouts, Icons), each with a page-list icon and its sections: id, title, x, y, content component, controls |
-| `canvas/CanvasPages.vue` | Page list (top-left, vertical; behind a menu toggle on phones); saves each page's camera when leaving and restores it on return, fitting on first visit |
+| `pages.ts` | Pages (Foundations, Inputs, Blocks, Charts, Layouts, Icons), each with a page-list icon and its sections: id, title, x, y, content component, controls, docs |
+| `canvas/CanvasPages.vue` | Page list (top-left, vertical; behind a menu toggle on phones); switches with `usePageNavigation`, which saves each page's camera when leaving and restores it on return, fitting on first visit |
 | `sections/*Section.vue` | Section content |
 | `sections/{Line,Area,Bar,Donut}ChartSection.vue`, `SparklineSection.vue`, `HeatmapSection.vue` | Charts page: each [chart](components/chart.md) with sample data from `charts/sampleData.ts` (deterministic). Pickers: line curve; area layout (stacked / overlapping) and curve; bar layout (grouped / stacked) and orientation. Sparklines sit in playground-only stat tiles (`.chart-stat`), bleeding over the tile's sides and bottom (border included below the line). Heatmap: a year of contributions; pickers set the hue (any chart slot, `chartHues`) and the first weekday |
 | `sections/IconsSection.vue` | Icons page: every entry in `src/components/icons.ts` at 2x with its name; new icons appear automatically (see [icons](components/icon.md)) |
@@ -95,7 +109,7 @@ Not every hue suits white text on its 600/700 solids: lime, yellow and cyan fall
 ## Adding a section
 
 1. **Component:** add `componentSection("Name", UiName, nameMeta, x, y)` to the Inputs page (controls people use to enter or pick values) or the Blocks page (display pieces and composites: chips, avatars, tables, overlays…) in `pages.ts`. Page-level presets (app shells, site headers, menus) go on the Layouts page. It renders `VariantGrid` with the meta's states as a dropdown; no section file is needed.
-2. **Anything else:** create `sections/<Name>Section.vue` and add an entry (`component`, optional `props` and `controls`) to the right page.
+2. **Anything else:** create `sections/<Name>Section.vue` and add an entry (`component`, optional `props`, `controls` and `docs`) to the right page.
 3. Pick world coordinates that don't overlap existing sections.
 
 ## Notes
@@ -109,5 +123,5 @@ Not every hue suits white text on its 600/700 solids: lime, yellow and cyan fall
 - `sections/SampleApp.vue` (an app shell with a sidebar) and `sections/SampleSite.vue` (a marketing page in a browser frame) are shared sample content: the Sidebar, App shell, Site header and Off-canvas menu sections are thin wrappers that map their pickers onto them.
 - **Camera changes must stay cheap.** The world holds thousands of live components, and an inherited custom property changed on any ancestor of it restyles every one of them: setting `--canvas-x/y` on `.canvas` each frame once cost ~75ms of style recalc per pan frame on the Inputs page (about 13fps). So `applyCamera` in `CanvasViewport.vue`:
   - positions the dot grid by writing `background-size` / `background-position` straight onto `.canvas-grid`, a leaf element behind the stage;
-  - sets `--canvas-scale` through one adopted stylesheet rule that matches only its readers (`.canvas-section-header`, `.canvas .ui-popup`), and only when the zoom changes. A new reader of `--canvas-scale` must be added to that rule's selector.
+  - sets `--canvas-scale` through one adopted stylesheet rule that matches only its readers (`.canvas-section-header`, `.canvas .ui-popup`, `.canvas-world .ui-tooltip`, `.canvas-section[data-spotlight]`), and only when the zoom changes. A new reader of `--canvas-scale` must be added to that rule's selector.
   - Never bind camera values into the template or onto an ancestor of the world.

@@ -210,6 +210,11 @@ body {
   align-self: start;
 }
 
+.canvas-toolbar[data-position="top-center"] {
+  grid-area: top-center;
+  align-self: start;
+}
+
 .canvas-toolbar[data-position="bottom-start"] {
   grid-area: bottom-start;
   justify-self: start;
@@ -252,10 +257,10 @@ body {
     --canvas-overlay-gap: var(--ui-space-3);
 
     grid-template:
-      "top-start top-end" auto
-      ". ." 1fr
-      "bottom-center bottom-end" auto
-      / minmax(0, 1fr) auto;
+      "top-start top-center top-end" auto
+      ". . ." 1fr
+      "bottom-center bottom-center bottom-end" auto
+      / minmax(0, 1fr) auto auto;
   }
 
   .canvas-toolbar[data-position="top-start"] {
@@ -1535,4 +1540,163 @@ body {
   display: flex;
   justify-content: flex-end;
   gap: var(--ui-gap-sm);
+}
+
+/*
+ * Search (top-centre toolbar): the kit's command palette over every page
+ * and section (search/). The trigger is a ghost button with its shortcut.
+ */
+.canvas-toolbar .ui-command-trigger {
+  min-inline-size: 15rem;
+}
+
+/* Phones: just the magnifier (no keyboard to show a shortcut for). */
+@media (max-width: 40rem) {
+  .canvas-toolbar .ui-command-trigger {
+    min-inline-size: 0;
+    inline-size: var(--ui-control-height-md);
+    padding: 0;
+    justify-content: center;
+  }
+
+  .canvas-toolbar .ui-command-trigger-shortcut {
+    display: none;
+  }
+
+  /* Hidden, but still the button's name. */
+  .canvas-toolbar .ui-command-trigger-text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Preview pane: a live, shrunk section on a muted stage, then its details. */
+.search-preview-stage {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  background: var(--ui-surface-pane);
+  border-block-end: 1px solid var(--ui-popup-border);
+}
+
+.section-preview {
+  position: absolute;
+  inset: var(--ui-space-4);
+  overflow: hidden;
+}
+
+/* Centred whatever its size; scale (set from script) shrinks it about its centre. */
+.section-preview-content {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: max-content;
+  translate: -50% -50%;
+}
+
+.search-preview-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-gap-sm);
+  padding: var(--ui-space-4);
+  color: var(--ui-text-muted);
+  text-align: center;
+  --ui-icon-size: 2.5rem;
+}
+
+.search-preview-page-title {
+  font: var(--ui-type-title-3-medium);
+  color: var(--ui-text);
+}
+
+.search-preview-page-sections {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ui-space-1) var(--ui-space-3);
+  max-inline-size: 28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--ui-type-caption-1-regular);
+}
+
+.search-preview-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-gap-sm);
+  padding: var(--ui-space-3) var(--ui-space-4) var(--ui-space-4);
+}
+
+.search-preview-title {
+  margin: 0;
+  font: var(--ui-type-headline-medium);
+}
+
+.search-preview-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  font: var(--ui-type-caption-1-regular);
+}
+
+.search-preview-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ui-gap-md);
+  padding-block: var(--ui-space-1);
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.search-preview-detail dt {
+  color: var(--ui-text-muted);
+}
+
+.search-preview-detail dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-preview-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ui-gap-md);
+  margin-block-start: var(--ui-space-1);
+}
+
+/*
+ * Spotlight: a section the search jumped to gets a focus-coloured ring
+ * that fades (the pulse preset). Sized in screen px whatever the zoom,
+ * so it reads at 40% too (it's a --canvas-scale reader, CanvasViewport).
+ */
+.canvas-section[data-spotlight] {
+  --canvas-spotlight-width: calc(3px / var(--canvas-scale, 1));
+
+  animation: canvas-spotlight var(--ui-motion-pulse);
+}
+
+@keyframes canvas-spotlight {
+  from,
+  40% {
+    outline: var(--canvas-spotlight-width) solid var(--ui-focus-ring);
+    outline-offset: calc(var(--canvas-spotlight-width) * 2);
+  }
+
+  to {
+    outline: var(--canvas-spotlight-width) solid transparent;
+    outline-offset: calc(var(--canvas-spotlight-width) * 2);
+  }
 }
