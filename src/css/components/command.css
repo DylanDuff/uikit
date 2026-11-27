@@ -131,6 +131,12 @@
 
 .ui-command-dialog .ui-command {
   inline-size: 100%;
+  /*
+   * Over the dim backdrop the hairline border muddies the edge; the
+   * shadow and the surface against the dim define it. Transparent (not
+   * removed) keeps the 1px the nested radius counts. Inline lists keep it.
+   */
+  border-color: transparent;
 }
 
 .ui-command-dialog-title {
