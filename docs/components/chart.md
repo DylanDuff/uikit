@@ -64,7 +64,7 @@ Slot `#actions` sits at the end of the header (filters, a range picker).
 
 **Donut:** `data`, `category` (part name field), `value` (number field), `color` (optional field holding a CSS colour per row), `title`, `description`, `label`, `variant`, `centerLabel` (under the total, default "Total"), `height` (200), `arcWidth` (24), `format`. The centre shows the visible total; the legend shows each part's share.
 
-**Sparkline:** `data`, `x`, `y` (one field), `seriesLabel` (tooltip name), `color` (default `var(--ui-chart-1)`), `height` (48), `curve`, `xFormat`, `yFormat`. No axes, grid or legend; it still scrubs. Name it with `aria-label` and say what the trend means in nearby text.
+**Sparkline:** `data`, `x`, `y` (one field), `seriesLabel` (tooltip name), `color` (default `var(--ui-chart-1)`), `height` (48), `curve`, `xFormat`, `yFormat`. No axes, grid, legend or side/bottom padding (the plot runs to its box's edges, so it can bleed to a card's edges); it still scrubs. To bleed in a card, cancel the card's inline inset on the sparkline, drop the card's bottom padding and clip the sparkline's `svg` to the card's inner bottom corners with `clip-path: inset(0 round 0 0 r r)` (r = card radius − border); clip the svg, not the card, so the tooltip can overflow. The playground's stat tiles (`.chart-stat`) do this. Name it with `aria-label` and say what the trend means in nearby text.
 
 ## Colour
 

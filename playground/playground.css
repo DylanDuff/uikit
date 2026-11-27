@@ -1192,13 +1192,32 @@ body {
   inline-size: 18rem;
 }
 
+/*
+ * The sparkline bleeds to the tile's sides and bottom: it cancels the
+ * inline inset, and its plot is clipped to the tile's inner bottom corners
+ * (card radius minus the 1px border). Clipping the svg, not the tile,
+ * leaves the tooltip free to overflow.
+ */
 .chart-stat {
+  --chart-stat-inset: var(--ui-inset-card);
+  --chart-stat-nested-radius: calc(var(--ui-radius-card) - 1px);
+
   display: grid;
   gap: var(--ui-gap-sm);
-  padding: var(--ui-inset-card);
+  padding: var(--chart-stat-inset) var(--chart-stat-inset) 0;
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-card);
   background: var(--ui-surface-raised);
+}
+
+.chart-stat .ui-sparkline {
+  inline-size: auto;
+  margin-block-start: var(--ui-gap-sm);
+  margin-inline: calc(var(--chart-stat-inset) * -1);
+}
+
+.chart-stat .ui-sparkline svg {
+  clip-path: inset(0 round 0 0 var(--chart-stat-nested-radius) var(--chart-stat-nested-radius));
 }
 
 .chart-stat-title {
