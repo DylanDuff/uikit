@@ -18,6 +18,8 @@ export const dateWheelMeta = defineMeta({
     "en-GB": { props: { defaultValue: today, locale: "en-GB" } },
     disabled: { props: { defaultValue: today, disabled: true } },
     "read only": { props: { defaultValue: today, readOnly: true } },
+    // The playground draws wheels flat (provideWheelProjection); this shows the real 3D drum.
+    "real 3D": { props: { defaultValue: today, projection: "3d" } },
   },
 })
 

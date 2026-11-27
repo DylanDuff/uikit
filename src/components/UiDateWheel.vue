@@ -14,6 +14,7 @@ import {
 } from "@ui-sdk/core/date"
 import { dateWheelMeta, type DateWheelSize, type DateWheelVariant } from "./date-wheel.meta"
 import WheelColumn, { type WheelOption } from "./WheelColumn.vue"
+import type { WheelProjection } from "./wheel"
 import { themeProps } from "./theme"
 
 /*
@@ -44,6 +45,8 @@ const props = defineProps({
   readOnly: { type: Boolean, default: false },
   name: { type: String, default: undefined },
   description: { type: String, default: undefined },
+  /** Real 3D (default) or flat drums, see wheel.ts. Unset follows provideWheelProjection. */
+  projection: { type: String as PropType<WheelProjection>, default: undefined },
 })
 
 const emit = defineEmits<{ "update:value": [value: string]; "value-change": [value: string] }>()
@@ -141,6 +144,7 @@ const columns = computed(() => {
         :value="String(parts[column.field])"
         :disabled="disabled"
         :read-only="readOnly"
+        :projection="projection"
         :aria-label="column.label"
         :data-column="column.field"
         @update:value="(next: string) => choose(column.field, next)"

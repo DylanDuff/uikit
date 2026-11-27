@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
+import { provideWheelProjection } from "@uikit/components/wheel"
 import AccentInkwells from "./AccentInkwells.vue"
 import CanvasPhoto from "./backdrop/CanvasPhoto.vue"
 import CanvasPages from "./canvas/CanvasPages.vue"
@@ -18,6 +19,11 @@ const pageId = ref(pageFromHash())
 const page = computed(() => pages.find((entry) => entry.id === pageId.value)!)
 
 watch(pageId, (id) => history.replaceState(null, "", `#${id}`), { immediate: true })
+
+// Wheels draw flat on the canvas: real 3D gives every option a GPU layer,
+// which every pan and zoom frame pays for (docs/playground.md, Performance).
+// The date wheel's "real 3D" state shows the default drum.
+provideWheelProjection("flat")
 </script>
 
 <template>

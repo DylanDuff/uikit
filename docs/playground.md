@@ -139,6 +139,6 @@ The world holds thousands of live components, and every frame of a pan or zoom h
 | The toolbar's zoom percentage updates once the camera rests (`controller.scale`), not per frame. | Its NumberFlow digits restarted their roll on every frame of a pinch. | `markMoving` |
 | `[data-moving]` rules name elements by class. Never put `*` or a descendant combinator inside `:is()` after it. | `:is(.ui-loader, .ui-loader *)` made the toggle restyle the whole canvas twice per gesture (~7,000 elements). | `playground.css` |
 | Looping loaders pause (`animation-play-state`) while the camera moves. | ~100 SVG loaders on Icons repainting every frame under the pan. | `playground.css` |
-| No 3D transforms on repeated content. | The date wheel's `rotateX` / `perspective` made ~1,000 GPU layers on Inputs; it now draws its 2D projection (`docs/components/date-wheel.md`). | `wheel.css` |
+| No 3D transforms on repeated content on the canvas. | The date wheel's real 3D drum made ~3,000 GPU layers on Inputs. The kit keeps it as the default; the playground draws wheels flat with `provideWheelProjection("flat")` (`docs/components/date-wheel.md`). | `App.vue`, `wheel.css` |
 | A drag-pan captures its pointer. | Content sliding under the cursor changed `:hover` (restyle and repaint) and hit-tested every frame. | `gestures.ts` |
 
