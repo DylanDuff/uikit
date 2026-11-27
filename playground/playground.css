@@ -36,12 +36,18 @@ body {
   display: none;
 }
 
-/* Dot grid: tracks pan and zoom (size and position written by CanvasViewport). */
+/*
+ * Dot grid: one cell larger than the canvas on each axis, and slid by a
+ * transform of less than one cell (CanvasViewport's applyCamera), so a pan
+ * moves an already-painted layer instead of repainting the whole screen.
+ * Only a zoom (new cell size) repaints it.
+ */
 .canvas-grid {
   position: absolute;
-  inset: 0;
+  inset: 0 auto auto 0;
   pointer-events: none;
   background-image: radial-gradient(circle, var(--canvas-dot) 1px, transparent 1px);
+  will-change: transform;
 }
 
 
@@ -76,6 +82,35 @@ body {
 [data-theme="glass"] .canvas[data-moving] :is(.canvas-section, .canvas-section-title) {
   background-color: color-mix(in oklab, var(--ui-surface-solid) 90%, transparent);
   backdrop-filter: none;
+}
+
+/*
+ * Looping loaders hold still while the camera moves ([data-moving]): they
+ * animate SVG geometry, which repaints every frame, and the Icons page has
+ * about a hundred. Paused, not stopped, so they pick up where they were.
+ * The rule names each animated part by class: anything broader (`*`)
+ * makes the toggle restyle the whole canvas.
+ */
+.canvas[data-moving]
+  :is(.ui-loader-spin, .ui-loader-arc, .ui-loader-spoke, .ui-loader-dot, .ui-loader-bar, .ui-loader-wave, .ui-loader-cell, .ui-loader-band) {
+  animation-play-state: paused;
+}
+
+/*
+ * The zoom (set by CanvasViewport's applyCamera on just its readers) and
+ * the header's clamp of it don't inherit: a zoom then restyles each reader,
+ * not every control inside it.
+ */
+@property --canvas-scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --canvas-header-zoom {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
 }
 
 /*

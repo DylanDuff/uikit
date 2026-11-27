@@ -9,6 +9,7 @@ export interface CanvasCamera {
 
 /** What the canvas viewport exposes to overlays such as the toolbar. */
 export interface CanvasController {
+  /** Zoom, updated once the camera rests (not every frame). */
   scale: Readonly<Ref<number>>
   zoomIn: () => void
   zoomOut: () => void
