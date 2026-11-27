@@ -69,7 +69,7 @@ function onGripUp(event: PointerEvent) {
       <Textarea
         v-bind="$attrs"
         :auto-resize="autoResize"
-        class="ui-control ui-textarea"
+        class="ui-control ui-textarea ui-scrollbar"
         :data-variant="variant"
         :data-size="size"
         :data-auto-resize="autoResize || undefined"

@@ -91,6 +91,7 @@ import SparklineSection from "./sections/SparklineSection.vue"
 import ThemesSection from "./sections/ThemesSection.vue"
 import CarouselSection from "./sections/CarouselSection.vue"
 import ShadowsSection from "./sections/ShadowsSection.vue"
+import ScrollbarsSection from "./sections/ScrollbarsSection.vue"
 import TableOfContentsSection from "./sections/TableOfContentsSection.vue"
 import { chartHues } from "./charts/sampleData"
 
@@ -166,6 +167,16 @@ export const pages: CanvasPage[] = [
         component: ShadowsSection,
         controls: { theme: ["light", "dark", "glass"] },
         docs: "docs/tokens.md",
+      },
+      // The one scrollbar every scroller uses (.ui-scrollbar).
+      {
+        id: "scrollbars",
+        title: "Scrollbars",
+        x: 2160,
+        y: 2267,
+        component: ScrollbarsSection,
+        controls: { thumbs: ["on hover", "always shown"], theme: ["light", "dark", "glass"] },
+        docs: "docs/components/scrollbar.md",
       },
     ],
   },

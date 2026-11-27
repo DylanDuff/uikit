@@ -34,7 +34,7 @@ const optionOf = (item: BreadcrumbItem): NormalizedOption => ({
       </MenuTrigger>
     </UiTooltip>
     <MenuContent
-      class="ui-popup ui-popup-list ui-breadcrumb-menu"
+      class="ui-popup ui-popup-list ui-scrollbar ui-breadcrumb-menu"
       align="start"
       :side-offset="6"
       :data-size="size"

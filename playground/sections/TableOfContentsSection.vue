@@ -25,7 +25,7 @@ const article = useTemplateRef<ComponentPublicInstance>("article")
 
 <template>
   <UiBrowserFrame url="https://docs.acme.com/guides/tokens" title="Acme docs: design tokens" class="toc-demo canvas-scroll">
-    <div ref="page" class="toc-demo-page">
+    <div ref="page" class="toc-demo-page ui-scrollbar">
       <SampleArticle ref="article" size="sm" class="toc-demo-article" />
       <aside class="toc-demo-aside">
         <UiTableOfContents

@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed } from "vue"
-import { currentPhoto, imageUrl } from "../backdrop/photos"
 import { useSectionControl } from "../canvas/sectionState"
+import ThemeStage from "./ThemeStage.vue"
 
 /*
  * Elevation, built like motion: a primitive scale, then one role per job.
@@ -39,8 +38,6 @@ const roles: ShadowSpecimen[] = [
 ]
 
 const theme = useSectionControl("theme", "light")
-// The stage is about 1000px wide: 2000 covers it at 2x.
-const photo = computed(() => `url("${imageUrl(currentPhoto.value, 2000)}")`)
 const groups = [
   { title: "Scale", items: scale },
   { title: "Roles", items: roles },
@@ -48,12 +45,7 @@ const groups = [
 </script>
 
 <template>
-  <div
-    class="theme-stage shadow-stage"
-    :data-theme="theme"
-    :data-photo="theme === 'glass' || undefined"
-    :style="theme === 'glass' ? { backgroundImage: photo } : undefined"
-  >
+  <ThemeStage :theme="theme" class="shadow-stage">
     <div v-for="group in groups" :key="group.title" class="shadow-group">
       <h3 class="shadow-group-title ui-text-body-semibold">{{ group.title }}</h3>
       <div class="shadow-grid">
@@ -64,5 +56,5 @@ const groups = [
         </div>
       </div>
     </div>
-  </div>
+  </ThemeStage>
 </template>

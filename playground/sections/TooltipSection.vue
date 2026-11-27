@@ -10,7 +10,8 @@ import type { IconName } from "@uikit/components/icons"
  * real thing lives in the top layer, where it can't sit inline); the rest
  * are live. Hover along the toolbar to see grouping (the next tooltip
  * opens at once), Tab through it for focus, hold a finger on any trigger
- * on a phone, and tap the info button.
+ * on a phone, and tap the info button. Pressing "Copy link" swaps its
+ * tooltip's text, which slides and resizes.
  */
 const sides = ["top", "right", "bottom", "left"] as const
 
@@ -23,6 +24,15 @@ const tools: { icon: IconName; label: string; shortcut: string }[] = [
 ]
 
 const title = ref("")
+
+/* Content change: the label slides to the new text and the bubble resizes. */
+const copied = ref(false)
+let copiedTimer: ReturnType<typeof setTimeout> | undefined
+function copyLink() {
+  copied.value = true
+  clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => (copied.value = false), 1500)
+}
 </script>
 
 <template>
@@ -65,6 +75,13 @@ const title = ref("")
           <span class="ui-tooltip-title">Make private</span>
           <p class="ui-tooltip-description">Only you and people you invite can open it.</p>
         </template>
+      </UiTooltip>
+    </div>
+
+    <code class="variant-grid-heading">content change</code>
+    <div class="tooltip-specimens">
+      <UiTooltip :content="copied ? 'Link copied to clipboard' : 'Copy link'" :close-on-press="false" type="label">
+        <UiButton variant="secondary" :icon-start="copied ? 'check' : 'copy'" @click="copyLink">Copy link</UiButton>
       </UiTooltip>
     </div>
 

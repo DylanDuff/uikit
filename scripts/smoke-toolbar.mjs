@@ -1,6 +1,7 @@
 /*
  * Smoke test: the playground's toolbar controls respond to clicks (zoom,
- * theme, page list, primary colour, search), and ⌘K / Ctrl+K searches. Every one sits inside a UiTooltip,
+ * theme, page list, primary colour), ⌘K / Ctrl+K searches, and on a
+ * phone the page menu's Search row opens search. Every one sits inside a UiTooltip,
  * whose trigger merging once broke UiButton clicks, so this guards that.
  *
  * Run `pnpm build` first, then `pnpm smoke`. It serves dist/playground on
@@ -78,8 +79,6 @@ async function closePalette() {
   await page.keyboard.press("Escape")
   await page.waitForTimeout(200)
 }
-await expectChange("search button", paletteOpen, () => page.getByRole("button", { name: "Search", exact: true }).click())
-await closePalette()
 await expectChange("search shortcut", paletteOpen, () => page.keyboard.press("ControlOrMeta+k"))
 await expectChange(
   "search jumps to a section",
@@ -90,6 +89,14 @@ await expectChange(
     await page.keyboard.press("Enter")
   }
 )
+
+await closePalette()
+
+// Phones have no ⌘K: the collapsed page menu ends in a Search row.
+await page.setViewportSize({ width: 390, height: 844 })
+await page.waitForTimeout(300)
+await page.getByRole("button", { name: "Pages" }).click()
+await expectChange("phone search row", paletteOpen, () => page.getByRole("button", { name: "Search", exact: true }).click())
 
 await browser.close()
 server.close()

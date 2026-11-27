@@ -19,7 +19,7 @@ The page list floats top-left as a vertical list, each page with a leading icon 
 
 ## Search
 
-`⌘K` / `Ctrl+K` anywhere, or the **Search** button top-centre (just a magnifier on phones), opens the kit's [command palette](components/command.md) over an index of the whole canvas (`search/`):
+`⌘K` / `Ctrl+K` anywhere opens the kit's [command palette](components/command.md) over an index of the whole canvas (`search/`). There's no search button on the canvas (`:trigger="false"`); phones, which have no shortcut, get a **Search** row at the end of the collapsed page menu (`.canvas-pages-search`), and both share the open state in `search/searchOpen.ts`.
 
 - **Index** (`search/searchIndex.ts`): built from `pages.ts`, so a section is searchable as soon as it's placed. Each page is a group of its sections; a section also matches its id, its header picker names and, for component sections, its meta's variants. Values say what to do: `page:<page>`, `section:<page>/<section>`, and `browse:<page>` (a nested page).
 - **Empty search:** **Recent** (the last five results opened, `search/recent.ts`, kept in `localStorage` when it's available), then **Pages**. Choosing a page opens a nested page in the palette: *Show <page>*, then its sections. The chevron in the search row, Backspace in the empty field or Escape goes back. Typing searches everything.
@@ -49,7 +49,7 @@ The toolbars live in `.canvas-overlay`, a grid over the canvas, outside `.canvas
 
 Below `40rem` (`narrowQuery` in `canvas/controller.ts`, mirrored by the media query in `playground.css`):
 
-- The page list collapses to a `UiMenuToggle` beside the current page's name; picking a page closes it.
+- The page list collapses to a `UiMenuToggle` beside the current page's name; picking a page closes it. The list ends in a **Search** row, since phones have no ⌘K.
 - The theme switch moves top-right; the bottom row is the primary colours (scrolling sideways) and a compact zoom toolbar (percentage and fit; pinch replaces the step buttons, `.canvas-zoom-step`).
 - Toolbars respect safe-area insets (`viewport-fit=cover` in `index.html`); the kit already turns off tap highlight and double-tap zoom page-wide (see [touch](touch.md)); the stage is `touch-action: none` and `html, body` have `overscroll-behavior: none`, so the page itself never scrolls, bounces or zooms. Safari's `gesture*` events are cancelled on the whole canvas.
 
@@ -78,9 +78,9 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `canvas/sectionState.ts` | Section header controls: `controls: { name: options[] }` in `pages.ts` become dropdowns; read with `useSectionControl(name)` (`useSectionState()` = the component `state` control) |
 | `OptionSwitcher.vue` | Segmented button group; with `icons`, icon-only (theme switch); with `icons` + `labelled`, the icon before the visible name; with `vertical`, a stacked full-width list (page list) |
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
-| `canvas/CanvasToolbar.vue` | Floating toolbar pill; `position` (`top-start`, `top-center`, `bottom-start`, `bottom-center`, `bottom-end`) names its cell in the overlay grid |
+| `canvas/CanvasToolbar.vue` | Floating toolbar pill; `position` (`top-start`, `bottom-start`, `bottom-center`, `bottom-end`) names its cell in the overlay grid |
 | `canvas/navigation.ts` | `usePageNavigation(page)`: `showPage` (each page keeps its camera) and `showSection` (switch page if needed, then `focusSection`) for the page list and search |
-| `search/CanvasSearch.vue`, `SearchPreview.vue`, `SectionPreview.vue`, `searchIndex.ts`, `recent.ts` | The ⌘K search palette (see [Search](#search)) |
+| `search/CanvasSearch.vue`, `SearchPreview.vue`, `SectionPreview.vue`, `searchIndex.ts`, `recent.ts`, `searchOpen.ts` | The ⌘K search palette (see [Search](#search)) |
 | `canvas/CanvasZoomControls.vue` | Zoom buttons for the bottom-right toolbar |
 | `pages.ts` | Pages (Foundations, Inputs, Blocks, Charts, Layouts, Icons), each with a page-list icon and its sections: id, title, x, y, content component, controls, docs |
 | `canvas/CanvasPages.vue` | Page list (top-left, vertical; behind a menu toggle on phones); switches with `usePageNavigation`, which saves each page's camera when leaving and restores it on return, fitting on first visit |
@@ -89,6 +89,8 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `sections/IconsSection.vue` | Icons page: every entry in `src/components/icons.ts` at 2x with its name; new icons appear automatically (see [icons](components/icon.md)) |
 | Icons page, beside it | `componentSection`s for the animated SVGs: **Loading indicators** (`UiLoader`, [loader](components/loader.md)) and **Menu toggle** (`UiMenuToggle`, [menu toggle](components/menu-toggle.md)); click a toggle to see it animate. **Loader results** (`sections/LoaderResultsSection.vue`): the spinners resolving to success, warning and error, with Replay |
 | `sections/ThemesSection.vue`, `ThemeSample.vue` | Foundations: the same card (input, segmented control, switch, buttons, chip) pinned to light, dark and glass with `[data-theme]`, each on its own theme's page; glass stands on the current backdrop photo |
+| `sections/ThemeStage.vue` | A stage pinned to one theme (glass on the backdrop photo); used by Themes, Shadows and Scrollbars |
+| `sections/ScrollbarsSection.vue` | Foundations: vertical, horizontal and two-axis `.ui-scrollbar` scrollers on a pinned theme, thumbs on hover or always shown |
 | `theme.ts`, `ThemeSwitcher.vue` | The canvas theme (`pageTheme`, applied to the root) and its switch; in glass the switch adds the photo credit |
 | `backdrop/photos.ts`, `CanvasPhoto.vue`, `PhotoCredit.vue` | The glass backdrop: photo list and URLs, the canvas photo, credit and shuffle |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |

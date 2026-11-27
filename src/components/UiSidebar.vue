@@ -100,7 +100,7 @@ function select(item: SidebarItem) {
       </UiTooltip>
     </div>
 
-    <div class="ui-sidebar-body">
+    <div class="ui-sidebar-body ui-scrollbar">
       <template v-for="(segment, index) in segments" :key="index">
         <hr v-if="isSeparatorSegment(segment)" class="ui-sidebar-separator" />
         <div v-else class="ui-sidebar-group" :role="segment.label ? 'group' : undefined" :aria-label="segment.label">
