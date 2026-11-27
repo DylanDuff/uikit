@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PropType } from "vue"
+import { computed, type PropType } from "vue"
 import { loaderMeta, type LoaderSize, type LoaderTone, type LoaderVariant } from "./loader.meta"
 
 /*
@@ -23,6 +23,28 @@ const props = defineProps({
 const dots = [5, 12, 19]
 const bars = [6, 10, 14, 18]
 const spokes = Array.from({ length: 8 }, (_, index) => index * 45)
+
+/*
+ * Dot matrix: a 3 × 3 grid of dots that light in turn. Each variant gives
+ * every dot its step in the sequence (dots on one step light together):
+ *   matrix  a band of columns travelling left to right
+ *   sweep   diagonals, top left to bottom right
+ *   spiral  the outside ring clockwise from the top left, then the centre
+ */
+const matrixSteps: Record<string, (column: number, row: number) => number> = {
+  matrix: (column) => column,
+  sweep: (column, row) => column + row,
+  spiral: (column, row) => [[0, 1, 2], [7, 8, 3], [6, 5, 4]][row][column],
+}
+const matrixDots = computed(() => {
+  const step = matrixSteps[props.variant]
+  if (!step) {
+    return []
+  }
+  return [0, 1, 2].flatMap((row) =>
+    [0, 1, 2].map((column) => ({ x: 6 + column * 6, y: 6 + row * 6, step: step(column, row) }))
+  )
+})
 </script>
 
 <template>
@@ -89,6 +111,19 @@ const spokes = Array.from({ length: 8 }, (_, index) => index * 45)
         :style="{ '--ui-loader-index': index - 1 }"
       />
       <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
+    </template>
+    <template v-else-if="matrixDots.length">
+      <circle
+        v-for="dot in matrixDots"
+        :key="`${dot.x} ${dot.y}`"
+        class="ui-loader-cell"
+        :cx="dot.x"
+        :cy="dot.y"
+        r="2.25"
+        fill="currentColor"
+        stroke="none"
+        :style="{ '--ui-loader-index': dot.step }"
+      />
     </template>
   </svg>
 </template>

@@ -108,6 +108,33 @@
   opacity: 0;
 }
 
+/*
+ * Dot matrix (matrix, sweep, spiral): nine dots on a 3 × 3 grid. Each dot
+ * flashes on its step (--ui-loader-index, from UiLoader) and fades over the
+ * next few, so the lit dots trail behind; the cycle then rests before
+ * starting again. --ui-loader-step is the time between steps.
+ * Still frame: brightest on the first step, fading along the sequence.
+ */
+.ui-loader:is([data-variant="matrix"], [data-variant="sweep"], [data-variant="spiral"]) {
+  --ui-loader-duration: 1.4s;
+  --ui-loader-step: 0.14s;
+}
+
+.ui-loader[data-variant="sweep"] {
+  --ui-loader-step: 0.1s;
+}
+
+.ui-loader[data-variant="spiral"] {
+  --ui-loader-duration: 1.5s;
+  --ui-loader-step: 0.08s;
+}
+
+.ui-loader-cell {
+  opacity: max(0.2, 1 - var(--ui-loader-index) * 0.2);
+  animation: ui-loader-flash var(--ui-loader-duration) linear infinite;
+  animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-step) - var(--ui-loader-duration));
+}
+
 @keyframes ui-loader-rotate {
   to {
     rotate: 1turn;
@@ -169,5 +196,18 @@
   to {
     scale: 1;
     opacity: 0;
+  }
+}
+
+@keyframes ui-loader-flash {
+  0% {
+    opacity: 0.2;
+  }
+  6% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0.2;
   }
 }
