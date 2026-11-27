@@ -117,6 +117,8 @@
   font-size: var(--ui-calendar-heading-size);
   font-weight: var(--ui-weight-semibold);
   appearance: none;
+  /* As wide as the chosen option, not the longest one (where supported). */
+  field-sizing: content;
   outline: none;
   cursor: pointer;
   transition:
@@ -141,6 +143,9 @@
 /* Grid -------------------------------------------------------------------- */
 .ui-calendar-months {
   display: flex;
+  /* When the header is wider than the grids (selects at sm), centre them
+   * rather than leaving the spare width on the end side. */
+  justify-content: center;
   gap: var(--ui-gap-xl);
 }
 
