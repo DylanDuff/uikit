@@ -52,6 +52,7 @@ import { loaderMeta } from "@uikit/components/loader.meta"
 import { menuToggleMeta } from "@uikit/components/menu-toggle.meta"
 import { calendarMeta } from "@uikit/components/calendar.meta"
 import { dateWheelMeta } from "@uikit/components/date-wheel.meta"
+import { tableOfContentsMeta } from "@uikit/components/table-of-contents.meta"
 import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
@@ -84,6 +85,7 @@ import DonutChartSection from "./sections/DonutChartSection.vue"
 import HeatmapSection from "./sections/HeatmapSection.vue"
 import SparklineSection from "./sections/SparklineSection.vue"
 import ThemesSection from "./sections/ThemesSection.vue"
+import TableOfContentsSection from "./sections/TableOfContentsSection.vue"
 import { chartHues } from "./charts/sampleData"
 
 /*
@@ -245,6 +247,16 @@ export const pages: CanvasPage[] = [
         y: 2210,
         component: DialogSection,
         controls: { presentation: ["auto", "sheet", "dialog"] },
+      },
+      // A docs page scrolling in a frame, with a sticky scroll-spy table of contents.
+      {
+        id: "toc",
+        title: "Table of contents",
+        x: 0,
+        y: 2538,
+        component: TableOfContentsSection,
+        // The default size first: pickers start on their first option.
+        controls: { variant: [...tableOfContentsMeta.variants], size: ["md", "sm"] },
       },
     ],
   },
