@@ -27,6 +27,7 @@ import UiLoader from "@uikit/components/UiLoader.vue"
 import UiMenuToggle from "@uikit/components/UiMenuToggle.vue"
 import UiCalendar from "@uikit/components/UiCalendar.vue"
 import UiDateWheel from "@uikit/components/UiDateWheel.vue"
+import UiEditor from "@uikit/components/UiEditor.vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { checkboxMeta } from "@uikit/components/checkbox.meta"
 import { colorPickerMeta } from "@uikit/components/color-picker.meta"
@@ -54,6 +55,7 @@ import { loaderMeta } from "@uikit/components/loader.meta"
 import { menuToggleMeta } from "@uikit/components/menu-toggle.meta"
 import { calendarMeta } from "@uikit/components/calendar.meta"
 import { dateWheelMeta } from "@uikit/components/date-wheel.meta"
+import { editorMeta } from "@uikit/components/editor.meta"
 import { carouselMeta } from "@uikit/components/carousel.meta"
 import { tableOfContentsMeta } from "@uikit/components/table-of-contents.meta"
 import VariantGrid from "./VariantGrid.vue"
@@ -193,6 +195,8 @@ export const pages: CanvasPage[] = [
       // Dates: the desktop month grid, and iOS-style drums.
       componentSection("Calendar", UiCalendar, calendarMeta, 1201, 1374),
       componentSection("Date wheel", UiDateWheel, dateWheelMeta, 0, 2772),
+      // Rich text: Tiptap editing, UI SDK toolbar, prose-styled content.
+      componentSection("Rich text editor", UiEditor, editorMeta, 1201, 2772),
     ],
   },
   {
