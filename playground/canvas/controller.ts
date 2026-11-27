@@ -21,6 +21,9 @@ export interface CanvasController {
   setCamera: (camera: CanvasCamera) => void
 }
 
+/** Phone-width canvas: collapsed page list, compact toolbars. Matches the 40rem media queries in playground.css. */
+export const narrowQuery = "(max-width: 40rem)"
+
 export const canvasKey: InjectionKey<CanvasController> = Symbol("canvas")
 
 export function useCanvas(): CanvasController {

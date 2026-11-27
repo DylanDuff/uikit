@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, nextTick } from "vue"
+import { computed, nextTick, ref } from "vue"
+import UiIcon from "@uikit/components/UiIcon.vue"
+import UiMenuToggle from "@uikit/components/UiMenuToggle.vue"
 import type { IconName } from "@uikit/components/icons"
 import OptionSwitcher from "../OptionSwitcher.vue"
 import { useCanvas, type CanvasCamera } from "./controller"
@@ -7,12 +9,16 @@ import { useCanvas, type CanvasCamera } from "./controller"
 /*
  * Page list, stacked vertically. Each page keeps its own camera: leaving a page saves the
  * view, returning restores it, and a first visit fits the page.
+ *
+ * On narrow screens (playground.css) the list collapses behind a menu
+ * toggle beside the current page's name; picking a page closes it.
  */
 const props = defineProps<{ pages: readonly { id: string; title: string; icon: IconName }[] }>()
 const page = defineModel<string>({ required: true })
 
 const canvas = useCanvas()
 const cameras = new Map<string, CanvasCamera>()
+const expanded = ref(false)
 
 // The switcher works in titles; the model is the page id.
 const titles = computed(() => props.pages.map((entry) => entry.title))
@@ -23,6 +29,7 @@ const current = computed({
 })
 
 async function switchTo(id: string) {
+  expanded.value = false
   if (id === page.value) {
     return
   }
@@ -40,12 +47,19 @@ async function switchTo(id: string) {
 </script>
 
 <template>
-  <OptionSwitcher
-    v-model="current"
-    :options="titles"
-    :icons="icons"
-    label="Pages"
-    labelled
-    vertical
-  />
+  <div class="canvas-pages" :data-expanded="expanded">
+    <div class="canvas-pages-toggle">
+      <UiMenuToggle v-model:expanded="expanded" aria-controls="canvas-page-list">Pages</UiMenuToggle>
+      <span class="canvas-pages-current"><UiIcon :name="icons[current]" />{{ current }}</span>
+    </div>
+    <OptionSwitcher
+      id="canvas-page-list"
+      v-model="current"
+      :options="titles"
+      :icons="icons"
+      label="Pages"
+      labelled
+      vertical
+    />
+  </div>
 </template>
