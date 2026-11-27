@@ -23,8 +23,8 @@
   /* Nested radius: the frame wraps its controls (inner + inset + rim). */
   --ui-calendar-radius: calc(var(--ui-calendar-nested-radius) + var(--ui-calendar-inset) + 1px);
   --ui-calendar-bg: var(--ui-surface-raised);
-  --ui-calendar-rim: var(--ui-border);
-  --ui-calendar-shadow: var(--ui-shadow-xs);
+  --ui-calendar-rim: var(--ui-edge);
+  --ui-calendar-shadow: var(--ui-edge-shadow);
   --ui-calendar-band: color-mix(in oklch, var(--ui-accent) 14%, transparent);
   --ui-calendar-preview-band: color-mix(in oklch, var(--ui-accent) 8%, transparent);
   --ui-button-radius: var(--ui-calendar-nested-radius);

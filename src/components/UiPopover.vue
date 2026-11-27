@@ -2,6 +2,7 @@
 import type { PropType } from "vue"
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@ui-sdk/vue/popover"
 import type { ButtonSize, ButtonVariant } from "./button.meta"
+import { themeProps } from "./theme"
 
 /*
  * UI SDK's Popover: a non-modal dialog anchored to its trigger. The trigger
@@ -14,6 +15,7 @@ import type { ButtonSize, ButtonVariant } from "./button.meta"
 defineOptions({ inheritAttrs: false })
 
 defineProps({
+  ...themeProps,
   title: { type: String, default: undefined },
   description: { type: String, default: undefined },
   triggerVariant: { type: String as PropType<ButtonVariant>, default: "secondary" },
@@ -23,10 +25,10 @@ defineProps({
 
 <template>
   <Popover v-bind="$attrs">
-    <PopoverTrigger class="ui-button" :data-variant="triggerVariant" :data-size="size">
+    <PopoverTrigger class="ui-button" :data-variant="triggerVariant" :data-size="size" :data-theme="theme">
       <slot />
     </PopoverTrigger>
-    <PopoverContent class="ui-popup ui-popup-panel" :side-offset="8" :data-size="size">
+    <PopoverContent class="ui-popup ui-popup-panel" :side-offset="8" :data-size="size" :data-theme="theme">
       <PopoverTitle v-if="title" class="ui-popup-title">{{ title }}</PopoverTitle>
       <PopoverDescription v-if="description" class="ui-popup-description">{{ description }}</PopoverDescription>
       <slot name="content" />

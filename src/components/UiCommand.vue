@@ -16,6 +16,7 @@ import {
 import { isSeparatorSegment, toSegments, type ListEntry, type ListSegment } from "./options"
 import PopupItemContent from "./PopupItemContent.vue"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /*
  * A searchable list of commands: UI SDK's Command, drawn with the shared
@@ -31,6 +32,7 @@ import UiIcon from "./UiIcon.vue"
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   items: { type: Array as PropType<ListEntry[]>, required: true },
   placeholder: { type: String, default: "Type a command or search…" },
   /** Names the search field. */
@@ -43,7 +45,7 @@ const parts = { icon: CommandItemIcon, text: CommandItemText, shortcut: CommandS
 </script>
 
 <template>
-  <Command auto-highlight v-bind="$attrs" :items="segments" class="ui-popup ui-command">
+  <Command auto-highlight v-bind="$attrs" :items="segments" class="ui-popup ui-command" :data-theme="theme">
     <div class="ui-command-search">
       <UiIcon name="search" />
       <CommandInput class="ui-command-input" :placeholder="placeholder" :aria-label="label" />

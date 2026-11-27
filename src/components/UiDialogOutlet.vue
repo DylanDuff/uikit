@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { PropType } from "vue"
 import { DrawerOutlet, type DrawerController } from "@ui-sdk/vue/drawer"
+import { themeProps } from "./theme"
 
 /*
  * The page behind a sheet, stepping back as the sheet rises (iOS style):
@@ -10,6 +11,7 @@ import { DrawerOutlet, type DrawerController } from "@ui-sdk/vue/drawer"
  * `sheetController`. A centred dialog leaves it alone.
  */
 defineProps({
+  ...themeProps,
   controller: { type: Object as PropType<DrawerController<any, any>>, required: true },
 })
 
@@ -17,7 +19,7 @@ const keyframes = { scale: [1, 0.94], borderRadius: ["0px", "var(--ui-dialog-out
 </script>
 
 <template>
-  <DrawerOutlet class="ui-dialog-outlet" :controller="controller" :keyframes="keyframes">
+  <DrawerOutlet class="ui-dialog-outlet" :controller="controller" :keyframes="keyframes" :data-theme="theme">
     <slot />
   </DrawerOutlet>
 </template>

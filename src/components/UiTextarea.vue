@@ -4,6 +4,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/vue/fie
 import { Textarea } from "@ui-sdk/vue/textarea"
 import { textareaMeta, type TextareaSize, type TextareaVariant } from "./textarea.meta"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /*
  * UI SDK's Textarea (a native <textarea>) in a Field with label,
@@ -19,6 +20,7 @@ import UiIcon from "./UiIcon.vue"
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<TextareaVariant>, default: textareaMeta.defaults.variant },
   size: { type: String as PropType<TextareaSize>, default: textareaMeta.defaults.size },
   autoResize: { type: Boolean, default: false },
@@ -61,7 +63,7 @@ function onGripUp(event: PointerEvent) {
 </script>
 
 <template>
-  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid">
+  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid" :data-theme="theme">
     <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
     <div ref="frame" class="ui-textarea-frame">
       <Textarea

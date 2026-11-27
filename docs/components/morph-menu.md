@@ -21,7 +21,7 @@
 | `current` | the current link's `value`: `aria-current="page"` and a highlighted row | |
 | `title` | the toggle's label, the panel's title row and the navigation's name | `"Menu"` |
 | `side` | `bottom` (docked at the bottom, grows up) or `top` (grows down) | `bottom` |
-| `theme` | `light` or `dark`: pins the menu to a theme whatever the page's | |
+| `theme` | `light`, `dark` or `glass`: pins the menu to a theme whatever the page's (the kit-wide `theme` prop) | |
 | `numbered` | counts the links (1, 2, 3…) before their labels | `false` |
 | `toggleVariant` | the `UiMenuToggle` animation | `squeeze` |
 | `v-model:open` | open state | `false` |

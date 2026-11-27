@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PropType } from "vue"
+import { themeProps } from "./theme"
 
 /*
  * An app layout: a sidebar beside the page, which has an optional header
@@ -15,6 +16,7 @@ import type { PropType } from "vue"
  * radius: outer = inner + gap).
  */
 defineProps({
+  ...themeProps,
   variant: { type: String as PropType<"sidebar" | "inset">, default: "sidebar" },
   /** A border and rounded corners of its own (previews, embeds), concentric with the inset card. */
   framed: { type: Boolean, default: false },
@@ -22,7 +24,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="ui-app-shell" :data-variant="variant" :data-framed="framed || undefined">
+  <div class="ui-app-shell" :data-variant="variant" :data-framed="framed || undefined" :data-theme="theme">
     <slot name="sidebar" />
     <div class="ui-app-shell-main">
       <header v-if="$slots.header" class="ui-app-shell-header">

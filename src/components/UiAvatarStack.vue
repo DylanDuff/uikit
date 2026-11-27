@@ -4,6 +4,7 @@ import { type AvatarSize, type AvatarVariant } from "./avatar.meta"
 import type { StatusDotVariant } from "./status-dot.meta"
 import UiAvatar from "./UiAvatar.vue"
 import UiNumber from "./UiNumber.vue"
+import { themeProps } from "./theme"
 
 export interface AvatarStackPerson {
   name: string
@@ -21,6 +22,7 @@ export interface AvatarStackPerson {
  * "Project members").
  */
 const props = defineProps({
+  ...themeProps,
   people: { type: Array as PropType<AvatarStackPerson[]>, required: true },
   max: { type: Number, default: 4 },
   size: { type: String as PropType<AvatarSize>, default: "md" },
@@ -33,7 +35,7 @@ const hidden = computed(() => props.people.slice(shown.value.length))
 </script>
 
 <template>
-  <div class="ui-avatar-stack" role="group" :data-size="size">
+  <div class="ui-avatar-stack" role="group" :data-size="size" :data-theme="theme">
     <UiAvatar
       v-for="person in shown"
       :key="person.name"

@@ -5,7 +5,7 @@ import SampleApp from "./SampleApp.vue"
 
 /*
  * The sidebar in a small app frame (SampleApp). The pickers set the
- * sidebar's variant, its theme (page or pinned dark) and its starting width; the toggle and nested parents
+ * sidebar's variant, its theme (page, or pinned dark or glass) and its starting width; the toggle and nested parents
  * change it live. The floating (inset) sidebar sits in an inset shell, so
  * the page is a card beside it.
  */

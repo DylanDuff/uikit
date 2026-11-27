@@ -7,6 +7,7 @@ import UiIcon from "./UiIcon.vue"
 import UiLoader from "./UiLoader.vue"
 import { buttonHooks } from "./button"
 import { toastIcons, type ToastData } from "./toast"
+import { themeProps } from "./theme"
 
 /*
  * Where toasts show: a thin wrapper over UI SDK's ToastRegion, which owns
@@ -20,6 +21,7 @@ import { toastIcons, type ToastData } from "./toast"
  * call `toast()` (toast.ts) from anywhere.
  */
 defineProps({
+  ...themeProps,
   /** A queue from `createToaster()`; the shared `toast` by default. */
   toaster: { type: Function as unknown as PropType<Toaster<any>>, default: undefined },
   side: { type: String as PropType<"top" | "bottom">, default: "bottom" },
@@ -43,6 +45,7 @@ const dataOf = (data: unknown) => (data ?? {}) as ToastData
 <template>
   <ToastRegion
     class="ui-toaster"
+    :data-theme="theme"
     :toaster="toaster"
     :side="side"
     :align="align"

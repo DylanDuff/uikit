@@ -7,7 +7,7 @@ import SampleApp from "./SampleApp.vue"
  * App shell presets in a small app frame (SampleApp): a flush sidebar
  * beside the page, or the page as a rounded card on the sidebar's
  * backdrop. The width picker sets the sidebar's starting width, and the
- * theme picker pins the sidebar to dark tokens on a light page.
+ * theme picker pins the sidebar to dark or glass tokens whatever the page's.
  */
 const layout = useSectionControl("layout", "sidebar")
 const width = useSectionControl("width", "expanded")

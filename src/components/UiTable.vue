@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="Row extends Record<string, unknown>">
 import { computed, useId, type PropType } from "vue"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 export interface TableColumn {
   /** The row field this column shows, and its cell slot: `#cell-<key>`. */
@@ -39,6 +40,7 @@ export interface TableSort {
  * - `selected` (row keys) gives those rows [data-selected].
  */
 const props = defineProps({
+  ...themeProps,
   columns: { type: Array as PropType<TableColumn[]>, required: true },
   rows: { type: Array as PropType<Row[]>, required: true },
   rowKey: { type: String, default: "id" },
@@ -92,7 +94,7 @@ const titleId = useId()
 </script>
 
 <template>
-  <div class="ui-table-wrap" :data-variant="variant" :data-density="density">
+  <div class="ui-table-wrap" :data-variant="variant" :data-density="density" :data-theme="theme">
     <div v-if="title || $slots.toolbar" class="ui-table-header">
       <span v-if="title" :id="titleId" class="ui-table-title">{{ title }}</span>
       <div v-if="$slots.toolbar" class="ui-table-toolbar"><slot name="toolbar" /></div>

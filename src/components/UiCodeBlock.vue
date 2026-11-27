@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, type PropType } from "vue"
 import { highlightLines, type CodeLanguage } from "./code"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /*
  * A read-only code block: a <pre><code> with static syntax highlighting
@@ -11,6 +12,7 @@ import UiIcon from "./UiIcon.vue"
  * plain spans, so it renders on the server and selects like text.
  */
 const props = defineProps({
+  ...themeProps,
   code: { type: String, required: true },
   language: { type: String as PropType<CodeLanguage>, default: "text" },
   /** Shown in the header; falls back to the language. */
@@ -61,6 +63,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 
 <template>
   <figure
+    :data-theme="theme"
     class="ui-code"
     :data-line-numbers="lineNumbers || undefined"
     :data-wrap="wrap || undefined"

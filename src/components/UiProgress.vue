@@ -10,6 +10,7 @@ import {
 } from "@ui-sdk/vue/progress"
 import UiNumber from "./UiNumber.vue"
 import { progressMeta, type ProgressSize, type ProgressVariant } from "./progress.meta"
+import { themeProps } from "./theme"
 
 /*
  * A labelled bar in two modes on one look (progress.css):
@@ -28,6 +29,7 @@ import { progressMeta, type ProgressSize, type ProgressVariant } from "./progres
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   value: { type: Number as PropType<number | null>, default: null },
   meter: { type: Boolean, default: false },
   variant: { type: String as PropType<ProgressVariant>, default: progressMeta.defaults.variant },
@@ -79,6 +81,7 @@ function shownNumber(state: { value: number | null; percent: number | null }) {
 
 <template>
   <component
+    :data-theme="theme"
     :is="parts.root"
     v-bind="$attrs"
     :value="rootValue"

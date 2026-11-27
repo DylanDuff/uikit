@@ -11,6 +11,7 @@ import {
 } from "@ui-sdk/vue/slider"
 import UiNumber from "./UiNumber.vue"
 import { sliderMeta, type SliderSize, type SliderVariant } from "./slider.meta"
+import { themeProps } from "./theme"
 
 /*
  * Wraps UI SDK's Slider parts into one component. Pass a number for one
@@ -25,6 +26,7 @@ defineOptions({ inheritAttrs: false })
 type Value = number | number[]
 
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<SliderVariant>, default: sliderMeta.defaults.variant },
   size: { type: String as PropType<SliderSize>, default: sliderMeta.defaults.size },
   value: { type: [Number, Array] as PropType<Value>, default: undefined },
@@ -57,7 +59,7 @@ const thumbCount = computed(() => {
 </script>
 
 <template>
-  <Field class="ui-field ui-slider-field" :data-size="size">
+  <Field class="ui-field ui-slider-field" :data-size="size" :data-theme="theme">
     <Slider v-bind="{ ...$attrs, ...valueBinding }" class="ui-slider" :data-variant="variant" :data-size="size">
       <div v-if="$slots.default || showValue" class="ui-slider-header">
         <FieldLabel v-if="$slots.default"><slot /></FieldLabel>

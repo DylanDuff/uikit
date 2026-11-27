@@ -3,6 +3,7 @@ import VisArea from "@unovis/vue/components/area"
 import ChartFrame from "./ChartFrame.vue"
 import ChartXY from "./ChartXY.vue"
 import { chartMarks, curveTypes, areaChartProps, useSeriesChart } from "./chart"
+import { themeProps } from "./theme"
 
 /*
  * An area chart (Unovis Area): each series a translucent band under a 2px
@@ -11,13 +12,14 @@ import { chartMarks, curveTypes, areaChartProps, useSeriesChart } from "./chart"
  * Area from zero, overlapping. The crosshair snaps to the nearest x. See
  * docs/components/chart.md.
  */
-const props = defineProps(areaChartProps)
+const props = defineProps({ ...areaChartProps, ...themeProps })
 
 const { keys, hidden, toggle, visible, showLegend, table } = useSeriesChart(props)
 </script>
 
 <template>
   <ChartFrame
+    :data-theme="theme"
     :title="title"
     :description="description"
     :label="label"

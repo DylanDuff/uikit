@@ -5,6 +5,7 @@ import ButtonContent from "./ButtonContent.vue"
 import { buttonHooks } from "./button"
 import { iconLabelProps } from "./icons"
 import { buttonMeta, type ButtonSize, type ButtonVariant } from "./button.meta"
+import { themeProps } from "./theme"
 
 /*
  * Thin wrapper over UI SDK's Button. Behaviour (pending, disabled, link
@@ -14,6 +15,7 @@ import { buttonMeta, type ButtonSize, type ButtonVariant } from "./button.meta"
  * @click fall through to Button. Variants/sizes are declared in button.meta.ts.
  */
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<ButtonVariant>, default: buttonMeta.defaults.variant },
   size: { type: String as PropType<ButtonSize>, default: buttonMeta.defaults.size },
   ...iconLabelProps,
@@ -21,7 +23,7 @@ const props = defineProps({
 </script>
 
 <template>
-  <Button class="ui-button" v-bind="buttonHooks(props)">
+  <Button class="ui-button" v-bind="buttonHooks(props)" :data-theme="theme">
     <template v-if="$slots.render" #render="slotProps">
       <slot name="render" v-bind="slotProps" />
     </template>

@@ -23,6 +23,7 @@ import {
 import { normalizeOptions, type ListOption, type NormalizedOption } from "./options"
 import PopupItemContent from "./PopupItemContent.vue"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /**
  * A trigger: a character that opens suggestions, and the tokens they insert.
@@ -57,6 +58,7 @@ export interface TokenTrigger {
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   triggers: { type: Array as PropType<TokenTrigger[]>, required: true },
   placeholder: { type: String, default: undefined },
   /** Show a remove button on each token (Backspace always removes). */
@@ -98,7 +100,7 @@ const parts = { icon: TriggerMenuItemIcon, text: "span" }
 </script>
 
 <template>
-  <Field class="ui-field ui-control-field" :invalid="invalid">
+  <Field class="ui-field ui-control-field" :invalid="invalid" :data-theme="theme">
     <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
     <div class="ui-control ui-token-input">
       <TokenInput v-bind="$attrs">

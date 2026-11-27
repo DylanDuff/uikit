@@ -128,6 +128,7 @@
   border-radius: var(--ui-toast-radius);
   background: var(--ui-toast-bg);
   box-shadow: var(--ui-toast-shadow);
+  backdrop-filter: var(--ui-backdrop);
   color: var(--ui-toast-text);
   outline: none;
   translate:
