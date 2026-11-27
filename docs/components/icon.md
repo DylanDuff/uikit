@@ -30,6 +30,8 @@ Contexts pick a role by setting `--ui-icon-size: var(--ui-icon-size-<role>)`; ne
 | `chevron-down/up/left/right` | `alt-arrow-down/up/left/right` |
 | `chevrons-up-down` | `chevrons-up-down` |
 | `resize-grip` | none: the kit's own two diagonals, scaled to 24 |
+| `slash`, `dot` | none: the kit's own breadcrumb separators (a leaning stroke, a filled dot) |
+| `menu-dots` | `menu-dots` (the breadcrumb's collapsed-items button) |
 | `refresh` | `restart` |
 | `lock` | `lock` |
 | `share` | `upload-minimalistic` (Solar's `share` is the three-node glyph) |

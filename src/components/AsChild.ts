@@ -77,12 +77,41 @@ function elementRef(ref: RefCallback): RefCallback {
  * from the start (one that mounts later, like InputClear, is never seen:
  * wrap the element it renders instead).
  */
+type Handler = (...args: unknown[]) => unknown
+
+/**
+ * Vue merges two listeners for one event into an array. Elements take
+ * that, but a component may read `onClick` as a prop that must be one
+ * function (UI SDK's Button treats it as an action and shows pending
+ * while its promise runs), so arrays become one function that calls each
+ * in order and returns the child's own result.
+ */
+function joinListeners(vnode: VNode): VNode {
+  const props = vnode.props
+  if (!props || typeof vnode.type === "string") {
+    return vnode
+  }
+  for (const key in props) {
+    const value = props[key]
+    if (/^on[A-Z]/.test(key) && Array.isArray(value)) {
+      const handlers = value as Handler[]
+      props[key] = (...args: unknown[]) => {
+        const results = handlers.map((handler) => handler?.(...args))
+        return results.find((result) => result !== undefined)
+      }
+    }
+  }
+  return vnode
+}
+
 export const AsChild: FunctionalComponent<{ props: Record<string, unknown> }> = ({ props }, { slots }) => {
   const child = firstElement(slots.default?.())
   if (!child) {
     return null
   }
   const { ref } = props
-  return cloneVNode(child, typeof ref === "function" ? { ...props, ref: elementRef(ref as RefCallback) } : props, true)
+  return joinListeners(
+    cloneVNode(child, typeof ref === "function" ? { ...props, ref: elementRef(ref as RefCallback) } : props, true)
+  )
 }
 AsChild.props = ["props"]

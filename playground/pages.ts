@@ -22,6 +22,7 @@ import UiSlider from "@uikit/components/UiSlider.vue"
 import UiSwitch from "@uikit/components/UiSwitch.vue"
 import UiInkwellGroup from "@uikit/components/UiInkwellGroup.vue"
 import UiLink from "@uikit/components/UiLink.vue"
+import UiBreadcrumb from "@uikit/components/UiBreadcrumb.vue"
 import UiLoader from "@uikit/components/UiLoader.vue"
 import UiMenuToggle from "@uikit/components/UiMenuToggle.vue"
 import UiCalendar from "@uikit/components/UiCalendar.vue"
@@ -48,6 +49,7 @@ import { sliderMeta } from "@uikit/components/slider.meta"
 import { switchMeta } from "@uikit/components/switch.meta"
 import { inkwellMeta } from "@uikit/components/inkwell.meta"
 import { linkMeta } from "@uikit/components/link.meta"
+import { breadcrumbMeta } from "@uikit/components/breadcrumb.meta"
 import { loaderMeta } from "@uikit/components/loader.meta"
 import { menuToggleMeta } from "@uikit/components/menu-toggle.meta"
 import { calendarMeta } from "@uikit/components/calendar.meta"
@@ -206,6 +208,8 @@ export const pages: CanvasPage[] = [
       { id: "avatar-stack", title: "Avatar stack", x: 660, y: 484, component: AvatarStackSection },
       componentSection("Progress", UiProgress, progressMeta, 1216, 484),
       componentSection("Link", UiLink, linkMeta, 1936, 484),
+      // Separator variants × sizes; the state picker shows icons, collapsing, truncation and the compact layouts.
+      componentSection("Breadcrumb", UiBreadcrumb, breadcrumbMeta, 1250, 2210),
       // Tables holding other components; pickers set variant, density and stripes on all of them.
       {
         id: "tables",
