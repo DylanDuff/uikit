@@ -19,6 +19,8 @@ export interface CanvasController {
   /** Current view, e.g. to restore when returning to a page. */
   camera: () => CanvasCamera
   setCamera: (camera: CanvasCamera) => void
+  /** Centre and frame the section with this id on the current page, then spotlight it. */
+  focusSection: (id: string, animate?: boolean) => void
 }
 
 /** Phone-width canvas: collapsed page list, compact toolbars. Matches the 40rem media queries in playground.css. */

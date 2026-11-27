@@ -7,6 +7,7 @@ import CanvasSection from "./canvas/CanvasSection.vue"
 import CanvasToolbar from "./canvas/CanvasToolbar.vue"
 import CanvasViewport from "./canvas/CanvasViewport.vue"
 import CanvasZoomControls from "./canvas/CanvasZoomControls.vue"
+import CanvasSearch from "./search/CanvasSearch.vue"
 import { pages } from "./pages"
 import { pageTheme } from "./theme"
 import ThemeSwitcher from "./ThemeSwitcher.vue"
@@ -26,6 +27,7 @@ watch(pageId, (id) => history.replaceState(null, "", `#${id}`), { immediate: tru
     </template>
     <CanvasSection
       v-for="section in page.sections"
+      :id="section.id"
       :key="`${page.id}/${section.id}`"
       :title="section.title"
       :x="section.x"
@@ -37,6 +39,9 @@ watch(pageId, (id) => history.replaceState(null, "", `#${id}`), { immediate: tru
     <template #overlay>
       <CanvasToolbar position="top-start" label="Pages">
         <CanvasPages v-model="pageId" :pages="pages" />
+      </CanvasToolbar>
+      <CanvasToolbar position="top-center" label="Search">
+        <CanvasSearch v-model="pageId" />
       </CanvasToolbar>
       <CanvasToolbar position="bottom-start" label="Theme">
         <ThemeSwitcher />

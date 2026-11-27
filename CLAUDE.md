@@ -52,7 +52,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - `pnpm fonts`: copy Geist woff2 files + licence from the `geist` dev dependency into `src/fonts/geist/` (it blocks deep imports). Restart the dev server after adding font files; Vite caches the filesystem.
 - `pnpm tokens`: regenerate palette.css, scales.css and tokens.json from `scripts/tokens.config.mjs`.
 - `pnpm check:contrast`: WCAG check of semantic pairs, both themes (the project's automated test).
-- `pnpm smoke`: after `pnpm build`, clicks the playground toolbar controls with Playwright (not a dependency; a global install works with `NODE_PATH=$(npm root -g)`).
+- `pnpm smoke`: after `pnpm build`, clicks the playground toolbar controls (and searches with ⌘K) with Playwright (not a dependency; a global install works with `NODE_PATH=$(npm root -g)`).
 - `pnpm typecheck`, `pnpm lint` (oxlint), `pnpm format` (oxfmt).
 - `@uikit/*` aliases `src/*` in the playground.
 
@@ -70,6 +70,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Panzoom applies its start transform in a `setTimeout` after construction: pass initial position via `startScale/startX/startY`, never call `pan()` straight after creating it.
 - Token sections (palette, typography, spacing, radius) read `src/tokens/tokens.json`; semantic spacing/radius role values are measured from the rendered CSS (`useMeasuredTokens`), never re-typed.
 - Glass in the playground: the theme switch (`theme.ts`) adds an Unsplash photo behind the canvas (`backdrop/`: curated list with credits, hotlinked from images.unsplash.com, mounted only in glass) and a credit + shuffle in the theme toolbar. `CanvasViewport` sets `[data-moving]` on `.canvas` while the camera moves; glass sections drop their blur then. Never re-blur per frame or toggle theme tokens on an ancestor of the world for it. See `docs/playground.md` (Glass backdrop).
+- Search: ⌘K / the top-centre button opens `search/CanvasSearch.vue`, the kit's command palette over an index built from `pages.ts` (`searchIndex.ts`; sections' `docs` field links their reference), with live previews, recents and nested page browsing; jumps go through `canvas/navigation.ts` (`usePageNavigation`, shared with the page list) and `CanvasController.focusSection` (glide with the `move` preset, spotlight ring). See `docs/playground.md` (Search).
 - Playground CSS (`playground.css`) is not part of the kit. Playground controls that a kit component covers use that component (e.g. the tint editor uses UiSelect, UiSlider, UiCodeBlock); `OptionSelect` is only the section-header picker.
 
 ## Docs
