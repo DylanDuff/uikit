@@ -66,7 +66,7 @@ const frame = ref<HTMLElement>()
           <UiIcon name="chevron-down" />
         </ComboboxTrigger>
       </div>
-      <ComboboxContent class="ui-popup ui-popup-list" :anchor="frame" :side-offset="4" :data-size="size">
+      <ComboboxContent class="ui-popup ui-popup-list ui-scrollbar" :anchor="frame" :side-offset="4" :data-size="size">
         <ComboboxEmpty class="ui-popup-empty">{{ emptyText }}</ComboboxEmpty>
         <!-- Render from the list's state so it follows the filtered collection. -->
         <ComboboxList v-slot="{ state }">

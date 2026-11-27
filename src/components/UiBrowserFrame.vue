@@ -59,7 +59,7 @@ const host = computed(() => {
         </span>
       </span>
     </div>
-    <div class="ui-browser-page">
+    <div class="ui-browser-page ui-scrollbar">
       <slot />
     </div>
   </figure>

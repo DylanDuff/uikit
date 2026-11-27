@@ -264,6 +264,10 @@ Built like motion: a primitive scale, then one role per job, all in `primitives.
 
 Components that compose a shadow (a ring plus a role, like `.ui-control`'s `var(--ui-control-shadow), var(--ui-control-ring)`) keep each part a token. One-off rings in a component's own colour (avatar rings, chart swatches, the inkwell's colour ring, the calendar's two-ring offset focus) stay local. Add or retune a role here, never per component.
 
+## Scrollbars
+
+`--ui-scrollbar-size` (12px gutter), `--ui-scrollbar-thumb-size` (4px at rest), `--ui-scrollbar-thumb-size-hover` (8px under the pointer), `--ui-scrollbar-thumb` / `--ui-scrollbar-thumb-hover` (colours) and `--ui-scrollbar-transition` (the fade, on the `hover` preset), consumed by `.ui-scrollbar`. Table and mechanics in [components/scrollbar.md](components/scrollbar.md).
+
 ## Themes: light, dark and glass
 
 `[data-theme="light|dark|glass"]` on any element (or a component's `theme` prop, `src/components/theme.ts`) pins its subtree to a theme; light is the default. Light and dark are colour schemes: every stop is `light-dark()`, so they switch with `color-scheme`. **Glass** is a material on the light scheme: frosted panels over whatever is behind them (a photo, a canvas). Its block at the end of `semantic.css` is the one place roles are overridden; the roles and the elevation shadows are declared on `:root` and again on every `[data-theme]`, so a light or dark subtree inside glass resets them.

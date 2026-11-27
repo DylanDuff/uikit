@@ -89,6 +89,8 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `sections/IconsSection.vue` | Icons page: every entry in `src/components/icons.ts` at 2x with its name; new icons appear automatically (see [icons](components/icon.md)) |
 | Icons page, beside it | `componentSection`s for the animated SVGs: **Loading indicators** (`UiLoader`, [loader](components/loader.md)) and **Menu toggle** (`UiMenuToggle`, [menu toggle](components/menu-toggle.md)); click a toggle to see it animate. **Loader results** (`sections/LoaderResultsSection.vue`): the spinners resolving to success, warning and error, with Replay |
 | `sections/ThemesSection.vue`, `ThemeSample.vue` | Foundations: the same card (input, segmented control, switch, buttons, chip) pinned to light, dark and glass with `[data-theme]`, each on its own theme's page; glass stands on the current backdrop photo |
+| `sections/ThemeStage.vue` | A stage pinned to one theme (glass on the backdrop photo); used by Themes, Shadows and Scrollbars |
+| `sections/ScrollbarsSection.vue` | Foundations: vertical, horizontal and two-axis `.ui-scrollbar` scrollers on a pinned theme, thumbs on hover or always shown |
 | `theme.ts`, `ThemeSwitcher.vue` | The canvas theme (`pageTheme`, applied to the root) and its switch; in glass the switch adds the photo credit |
 | `backdrop/photos.ts`, `CanvasPhoto.vue`, `PhotoCredit.vue` | The glass backdrop: photo list and URLs, the canvas photo, credit and shuffle |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |

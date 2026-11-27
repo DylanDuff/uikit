@@ -39,7 +39,8 @@
   transition:
     background-color var(--ui-motion-hover),
     border-color var(--ui-motion-hover),
-    box-shadow var(--ui-motion-hover);
+    box-shadow var(--ui-motion-hover),
+    var(--ui-scrollbar-transition); /* textareas scroll */
 }
 
 .ui-select-trigger[data-placeholder] .ui-select-value {

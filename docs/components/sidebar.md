@@ -45,7 +45,7 @@ const nav: SidebarEntry[] = [
 - **Current item:** lifts onto `--ui-surface-selected` with `--ui-shadow-resting` and medium weight, as a selected segment does. Its badge turns accent.
 - **Parents of the current item:** full text colour.
 - **Disabled items:** the disabled text colour.
-- **Body:** scrolls with a thin scrollbar.
+- **Body:** scrolls with the kit scrollbar (`.ui-scrollbar`, [scrollbar.md](scrollbar.md)).
 - **Motion:** the width, the nested panels and the chevron animate, and all stop under reduced motion.
 
 **Animated digits:** numeric badges roll when the count changes; text badges ("New") don't. See [Number](number.md).

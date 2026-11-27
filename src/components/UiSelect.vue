@@ -60,7 +60,7 @@ const segments = computed(() => toSegments(props.items))
         <SelectValue class="ui-select-value" />
         <UiIcon name="chevron-down" class="ui-select-chevron" />
       </SelectTrigger>
-      <SelectContent class="ui-popup ui-popup-list" :side-offset="4" :data-size="size">
+      <SelectContent class="ui-popup ui-popup-list ui-scrollbar" :side-offset="4" :data-size="size">
         <template v-for="(segment, index) in segments" :key="index">
           <SelectSeparator v-if="isSeparatorSegment(segment)" class="ui-popup-separator" />
           <SelectGroup v-else class="ui-popup-group">

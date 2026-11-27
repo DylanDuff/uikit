@@ -104,9 +104,9 @@ const parts = { icon: TriggerMenuItemIcon, text: "span" }
     <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
     <div class="ui-control ui-token-input">
       <TokenInput v-bind="$attrs">
-        <TokenInputEditor class="ui-token-input-editor" :placeholder="placeholder" />
+        <TokenInputEditor class="ui-token-input-editor ui-scrollbar" :placeholder="placeholder" />
         <TriggerMenu :triggers="menuTriggers" auto-highlight>
-          <TriggerMenuContent v-slot="{ state: menu }" class="ui-popup ui-popup-list ui-token-menu" :side-offset="6">
+          <TriggerMenuContent v-slot="{ state: menu }" class="ui-popup ui-popup-list ui-scrollbar ui-token-menu" :side-offset="6">
             <TriggerMenuEmpty v-if="triggerFor(menu.trigger)?.emptyText" class="ui-popup-empty">
               {{ triggerFor(menu.trigger)?.emptyText }}
             </TriggerMenuEmpty>
