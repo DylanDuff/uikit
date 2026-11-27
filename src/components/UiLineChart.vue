@@ -3,6 +3,7 @@ import VisLine from "@unovis/vue/components/line"
 import ChartFrame from "./ChartFrame.vue"
 import ChartXY from "./ChartXY.vue"
 import { chartMarks, curveTypes, lineChartProps, useSeriesChart } from "./chart"
+import { themeProps } from "./theme"
 
 /*
  * A line chart (Unovis Line): one 2px line per series over a shared x,
@@ -10,13 +11,14 @@ import { chartMarks, curveTypes, lineChartProps, useSeriesChart } from "./chart"
  * series. Two or more series get a legend whose items toggle them. See
  * docs/components/chart.md.
  */
-const props = defineProps(lineChartProps)
+const props = defineProps({ ...lineChartProps, ...themeProps })
 
 const { keys, hidden, toggle, visible, showLegend, table } = useSeriesChart(props)
 </script>
 
 <template>
   <ChartFrame
+    :data-theme="theme"
     :title="title"
     :description="description"
     :label="label"

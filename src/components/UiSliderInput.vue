@@ -9,6 +9,7 @@ import {
 } from "@ui-sdk/vue/number-input"
 import AnimatedNumberField from "./AnimatedNumberField.vue"
 import { sliderInputMeta, type SliderInputSize, type SliderInputVariant } from "./slider-input.meta"
+import { themeProps } from "./theme"
 
 /*
  * A number field that is also a slider: UI SDK's NumberInput with the label
@@ -23,6 +24,7 @@ import { sliderInputMeta, type SliderInputSize, type SliderInputVariant } from "
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<SliderInputVariant>, default: sliderInputMeta.defaults.variant },
   size: { type: String as PropType<SliderInputSize>, default: sliderInputMeta.defaults.size },
   defaultValue: { type: Number as PropType<number | null>, default: null },
@@ -139,7 +141,7 @@ function onMouseDown(event: MouseEvent) {
 </script>
 
 <template>
-  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid">
+  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid" :data-theme="theme">
     <NumberInput
       v-bind="$attrs"
       v-model:value="value"

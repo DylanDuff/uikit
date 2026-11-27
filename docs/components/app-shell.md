@@ -29,7 +29,7 @@
 **Presets:**
 - **Sidebar:** `variant="sidebar"` with a `UiSidebar variant="sidebar"`.
 - **Sidebar with a rounded content container:** `variant="inset"` with a `UiSidebar variant="sidebar"`. The shell takes the muted backdrop and the sidebar drops its rule and background onto it, so only the page reads as a card.
-- **Dark sidebar on a light page:** either preset with `UiSidebar theme="dark"`. In the inset shell the backdrop takes the sidebar's theme too, since it reads as the sidebar's surface, while the page card returns to the page's theme (`color-scheme: var(--ui-scheme)`). On a dark page nothing changes. Playground: the App shell and Sidebar sections' theme picker.
+- **Dark sidebar on a light page:** either preset with `UiSidebar theme="dark"`. In the inset shell the backdrop takes the sidebar's theme too, since it reads as the sidebar's surface, while the page card returns to the page's theme (`color-scheme: var(--ui-scheme)`). On a dark page nothing changes. `theme="glass"` frosts the sidebar; the inset backdrop stays the page's (glass is a material, not a colour scheme, so the `:has()` switch only covers light and dark). Playground: the App shell and Sidebar sections' theme picker.
 - **Floating sidebar and page:** `variant="inset"` with a `UiSidebar variant="inset"`. Both are cards on the backdrop (Blocks → Sidebar, inset).
 
 **Sizing:** the shell fills its container (`block-size: 100%`). Give it `100dvh` for a full-window app, or size the frame around it. The header doesn't scroll; the content does.

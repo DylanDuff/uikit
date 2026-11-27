@@ -16,6 +16,26 @@ body {
   background-color: var(--ui-surface-muted);
 }
 
+/* Glass: an Unsplash photo covers the canvas (backdrop/CanvasPhoto.vue) and fades in once loaded. */
+.canvas-photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--ui-motion-reveal);
+}
+
+.canvas-photo[data-loaded] {
+  opacity: 1;
+}
+
+[data-theme="glass"] .canvas-grid {
+  display: none;
+}
+
 /* Dot grid: tracks pan and zoom (size and position written by CanvasViewport). */
 .canvas-grid {
   position: absolute;
@@ -39,9 +59,23 @@ body {
   position: absolute;
   padding: var(--ui-inset-panel);
   background: var(--ui-surface);
-  border: 1px solid var(--ui-border);
+  border: 1px solid var(--ui-edge);
   border-radius: var(--ui-radius-card);
-  box-shadow: var(--ui-shadow-sm);
+  box-shadow: var(--ui-edge-shadow);
+  /* Glass: each section is a pane over the photo. */
+  backdrop-filter: var(--ui-backdrop);
+}
+
+/*
+ * Glass while the camera moves ([data-moving], CanvasViewport.vue): the
+ * sections and their title chips drop the blur and turn near-opaque, so a
+ * pan or zoom doesn't re-filter every pane's backdrop each frame. The
+ * rules name only those elements, so toggling the attribute restyles just
+ * them.
+ */
+[data-theme="glass"] .canvas[data-moving] :is(.canvas-section, .canvas-section-title) {
+  background-color: color-mix(in oklab, var(--ui-surface-solid) 90%, transparent);
+  backdrop-filter: none;
 }
 
 /*
@@ -86,6 +120,16 @@ body {
   font-weight: var(--ui-weight-medium);
   color: var(--ui-text-muted);
   white-space: nowrap;
+}
+
+/* On a photo the bare title wouldn't read: glass gives it a chip of its own. */
+[data-theme="glass"] .canvas-section-title {
+  padding: 0.125rem var(--ui-space-2);
+  border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-surface-raised);
+  box-shadow: var(--ui-edge-shadow);
+  backdrop-filter: var(--ui-backdrop);
 }
 
 .canvas-section-body {
@@ -150,9 +194,10 @@ body {
   min-width: 0;
   padding: var(--ui-space-1);
   background: var(--ui-surface-raised);
-  border: 1px solid var(--ui-border);
+  border: 1px solid var(--ui-edge);
   border-radius: var(--ui-radius-card);
   box-shadow: var(--ui-shadow-md);
+  backdrop-filter: var(--ui-backdrop);
   cursor: auto;
   pointer-events: auto;
   /* Nested radius: buttons sit space-1 inside the 1px rim. */
@@ -255,6 +300,44 @@ body {
 .inkwells {
   flex-wrap: var(--canvas-inkwell-wrap, wrap);
   padding-inline: var(--ui-space-1);
+}
+
+/* Glass backdrop photo credit (theme toolbar): shuffle, then "Photo by … on Unsplash". */
+.photo-credit {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-1);
+  min-width: 0;
+  padding-inline-start: var(--ui-space-1);
+  border-inline-start: 1px solid var(--ui-border);
+  margin-inline-start: var(--ui-space-1);
+}
+
+.photo-credit-text {
+  margin: 0;
+  padding-inline-end: var(--ui-space-2);
+  font: var(--ui-type-caption-1-regular);
+  color: var(--ui-text-muted);
+  white-space: nowrap;
+}
+
+.photo-credit-text a {
+  color: var(--ui-text);
+  text-decoration: underline;
+  text-decoration-color: var(--ui-border-strong);
+  text-underline-offset: 0.15em;
+}
+
+.photo-credit-text a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Phones: the toolbar sits top-right; the credit drops below the switch. */
+@media (max-width: 40rem) {
+  .canvas-toolbar[data-position="bottom-start"] {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
 }
 
 .canvas-toolbar-percent {
@@ -1290,6 +1373,7 @@ body {
   display: flex;
   gap: var(--ui-gap-xs);
   margin-block-start: var(--ui-space-2);
+}
 
 /* Dialog examples (DialogSection): one card per example, each with its trigger. */
 .dialog-examples {
@@ -1360,4 +1444,74 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--ui-space-6);
+}
+
+/* Themes section (Foundations): one stage per theme, each holding a ThemeSample card. */
+.theme-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 25rem);
+  gap: var(--ui-gap-xl);
+}
+
+.theme-column {
+  display: grid;
+  gap: var(--ui-gap-sm);
+}
+
+.theme-column-title {
+  font: var(--ui-type-caption-1-regular);
+  color: var(--ui-text-subtle);
+}
+
+/* The theme's own page under its card; glass stands on the backdrop photo. */
+.theme-stage {
+  display: grid;
+  place-items: center;
+  padding: var(--ui-space-10) var(--ui-space-8);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
+}
+
+.theme-stage[data-photo] {
+  background: var(--ui-neutral-300) center / cover;
+}
+
+.theme-sample {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--ui-gap-lg);
+  inline-size: 100%;
+  padding: var(--ui-inset-card);
+  border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-radius-panel);
+  background: var(--ui-surface-raised);
+  box-shadow: var(--ui-shadow-md);
+  backdrop-filter: var(--ui-backdrop);
+  color: var(--ui-text);
+  /* Nested radius: buttons in the card's corners. */
+  --ui-button-radius: calc(var(--ui-radius-panel) - var(--ui-inset-card) - 1px);
+}
+
+.theme-sample-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-gap-md);
+}
+
+.theme-sample-heading h3,
+.theme-sample-muted {
+  margin: 0;
+}
+
+.theme-sample-muted {
+  margin-block-start: calc(var(--ui-gap-lg) * -1 + var(--ui-gap-xs));
+  color: var(--ui-text-muted);
+}
+
+.theme-sample-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ui-gap-sm);
 }

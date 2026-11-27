@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { ref, watchEffect } from "vue"
+import { themes } from "@uikit/components/theme"
+import PhotoCredit from "./backdrop/PhotoCredit.vue"
 import OptionSwitcher from "./OptionSwitcher.vue"
+import { pageTheme } from "./theme"
 
-const themes = ["light", "dark"] as const
-const theme = ref<(typeof themes)[number]>("light")
-
-watchEffect(() => {
-  document.documentElement.dataset.theme = theme.value
-})
+/* The canvas theme; in glass, the backdrop photo's credit and shuffle join it. */
 </script>
 
 <template>
-  <OptionSwitcher v-model="theme" :options="themes" :icons="{ light: 'sun', dark: 'moon' }" label="Theme" />
+  <OptionSwitcher
+    v-model="pageTheme"
+    :options="themes"
+    :icons="{ light: 'sun', dark: 'moon', glass: 'glass' }"
+    label="Theme"
+  />
+  <PhotoCredit v-if="pageTheme === 'glass'" />
 </template>

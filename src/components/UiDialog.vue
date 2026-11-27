@@ -6,6 +6,7 @@ import { dialogMeta, type DialogPresentationSetting, type DialogSize } from "./d
 import { dialogParts, dialogPresentationKey, type DialogPresentation } from "./dialog"
 import { compactQuery, useMediaQuery } from "./media"
 import UiDialogClose from "./UiDialogClose.vue"
+import { themeProps } from "./theme"
 
 /*
  * An adaptive modal dialog: centred on wide screens, a bottom sheet below
@@ -31,6 +32,7 @@ import UiDialogClose from "./UiDialogClose.vue"
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   title: { type: String, required: true },
   description: { type: String, default: undefined },
   presentation: { type: String as PropType<DialogPresentationSetting>, default: "auto" },
@@ -80,6 +82,7 @@ const rootProps = computed(() =>
       class="ui-button ui-dialog-trigger"
       :data-variant="triggerVariant"
       :data-size="triggerSize"
+      :data-theme="theme"
     >
       <slot name="trigger" />
     </component>
@@ -91,6 +94,7 @@ const rootProps = computed(() =>
       :data-size="size"
       :data-resizable="snapPoints?.length ? '' : undefined"
       :initial-focus="initialFocus"
+      :data-theme="theme"
     >
       <DrawerHandle v-if="sheet && resizable" class="ui-dialog-grip" aria-label="Resize" />
       <div v-else-if="sheet" class="ui-dialog-grip" aria-hidden="true" />

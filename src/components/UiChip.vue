@@ -5,6 +5,7 @@ import type { IconName } from "./icons"
 import type { StatusDotVariant } from "./status-dot.meta"
 import UiIcon from "./UiIcon.vue"
 import UiStatusDot from "./UiStatusDot.vue"
+import { themeProps } from "./theme"
 
 /*
  * A coloured label chip, as BoardUI's: a tint with same-hue text, for
@@ -15,6 +16,7 @@ import UiStatusDot from "./UiStatusDot.vue"
  * default slot is the text. Static: it's a label, not a control.
  */
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<ChipVariant>, default: chipMeta.defaults.variant },
   size: { type: String as PropType<ChipSize>, default: chipMeta.defaults.size },
   dot: { type: Boolean, default: false },
@@ -30,7 +32,7 @@ const dotVariant = computed(
 </script>
 
 <template>
-  <span class="ui-chip" :data-variant="variant" :data-size="size" :data-pill="pill || undefined">
+  <span class="ui-chip" :data-variant="variant" :data-size="size" :data-pill="pill || undefined" :data-theme="theme">
     <UiStatusDot v-if="dot" :variant="dotVariant" size="sm" />
     <UiIcon v-else-if="icon" :name="icon" />
     <slot />

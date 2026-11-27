@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/vue/avatar"
 import { avatarColorFor, avatarMeta, initialsOf, type AvatarSize, type AvatarVariant } from "./avatar.meta"
 import type { StatusDotVariant } from "./status-dot.meta"
 import UiStatusDot from "./UiStatusDot.vue"
+import { themeProps } from "./theme"
 
 /*
  * A person or team: UI SDK's Avatar (image with an initials fallback while
@@ -16,6 +17,7 @@ import UiStatusDot from "./UiStatusDot.vue"
  * loading state; pass `decorative` when a visible name sits beside it.
  */
 const props = defineProps({
+  ...themeProps,
   name: { type: String, required: true },
   src: { type: String, default: undefined },
   variant: { type: String as PropType<AvatarVariant>, default: avatarMeta.defaults.variant },
@@ -33,6 +35,7 @@ const label = computed(() => [props.name, props.statusLabel].filter(Boolean).joi
 <template>
   <!-- The name sits on this outer span: UI SDK's Avatar root drops aria-label. -->
   <span
+    :data-theme="theme"
     class="ui-avatar"
     :data-variant="tint"
     :data-size="size"

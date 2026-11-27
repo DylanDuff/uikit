@@ -21,6 +21,7 @@ import { comboboxMeta, type ComboboxSize, type ComboboxVariant } from "./combobo
 import { isSeparatorSegment, toSegments, type ListEntry, type ListSegment } from "./options"
 import PopupItemContent from "./PopupItemContent.vue"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /*
  * A searchable dropdown: UI SDK's Combobox in a Field. A bare input and a
@@ -34,6 +35,7 @@ import UiIcon from "./UiIcon.vue"
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<ComboboxVariant>, default: comboboxMeta.defaults.variant },
   size: { type: String as PropType<ComboboxSize>, default: comboboxMeta.defaults.size },
   /** Options, `{ type: "separator" }` dividers and `{ type: "group", label?, items }` segments. */
@@ -54,7 +56,7 @@ const frame = ref<HTMLElement>()
 </script>
 
 <template>
-  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid">
+  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid" :data-theme="theme">
     <Combobox auto-highlight v-bind="$attrs" :items="segments">
       <!-- ComboboxLabel (not FieldLabel) names the input; the Field still wires description and error. -->
       <ComboboxLabel v-if="$slots.default" class="ui-field-label"><slot /></ComboboxLabel>

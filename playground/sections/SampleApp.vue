@@ -6,6 +6,7 @@ import UiButton from "@uikit/components/UiButton.vue"
 import UiIcon from "@uikit/components/UiIcon.vue"
 import UiSidebar, { type SidebarEntry } from "@uikit/components/UiSidebar.vue"
 import { samplePortraits } from "@uikit/components/avatar.meta"
+import type { Theme } from "@uikit/components/theme"
 
 /*
  * A small sample app in a frame, shared by the Sidebar and App shell
@@ -16,7 +17,7 @@ import { samplePortraits } from "@uikit/components/avatar.meta"
 defineProps({
   shell: { type: String as PropType<"sidebar" | "inset">, default: "sidebar" },
   sidebar: { type: String as PropType<"sidebar" | "inset">, default: "sidebar" },
-  /** "page" follows the page's theme; light or dark pins the sidebar. */
+  /** "page" follows the page's theme; a theme name (light, dark, glass) pins the sidebar. */
   sidebarTheme: { type: String, default: "page" },
 })
 
@@ -66,7 +67,7 @@ const title = computed(() => flat(items).find((item) => item.value === current.v
           :items="items"
           :current="current"
           :variant="sidebar"
-          :theme="sidebarTheme === 'page' ? undefined : (sidebarTheme as 'light' | 'dark')"
+          :theme="sidebarTheme === 'page' ? undefined : (sidebarTheme as Theme)"
           toggle
           @select="(value: string) => (current = value)"
         >

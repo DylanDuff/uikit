@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { PropType } from "vue"
 import { statusDotMeta, type StatusDotSize, type StatusDotVariant } from "./status-dot.meta"
+import { themeProps } from "./theme"
 
 /*
  * A status dot: a solid dot (the hue's 500) in a soft halo (its 100), as
@@ -11,6 +12,7 @@ import { statusDotMeta, type StatusDotSize, type StatusDotVariant } from "./stat
  * reduced motion).
  */
 defineProps({
+  ...themeProps,
   variant: { type: String as PropType<StatusDotVariant>, default: statusDotMeta.defaults.variant },
   size: { type: String as PropType<StatusDotSize>, default: statusDotMeta.defaults.size },
   pulse: { type: Boolean, default: false },
@@ -19,6 +21,7 @@ defineProps({
 
 <template>
   <span
+    :data-theme="theme"
     class="ui-status-dot"
     :data-variant="variant"
     :data-size="size"

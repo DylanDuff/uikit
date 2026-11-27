@@ -3,6 +3,7 @@ import { ref } from "vue"
 import UiMorphMenu from "@uikit/components/UiMorphMenu.vue"
 import type { MenuToggleVariant } from "@uikit/components/menu-toggle.meta"
 import type { NavLink } from "@uikit/components/navigation"
+import type { Theme } from "@uikit/components/theme"
 import { useSectionControl } from "../canvas/sectionState"
 
 /*
@@ -36,7 +37,7 @@ const current = ref("work")
           :items="links"
           :current="current"
           :side="side"
-          :theme="theme === 'dark' ? 'dark' : undefined"
+          :theme="theme === 'page' ? undefined : (theme as Theme)"
           :toggle-variant="toggle as MenuToggleVariant"
           numbered
           @select="(value: string) => (current = value)"

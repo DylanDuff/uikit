@@ -71,15 +71,15 @@
 
 /* Inset: the page is a rounded card on the sidebar's backdrop. */
 .ui-app-shell[data-variant="inset"] {
-  --ui-app-shell-bg: var(--ui-surface-muted);
+  --ui-app-shell-bg: var(--ui-surface-pane);
 }
 
 .ui-app-shell[data-variant="inset"] .ui-app-shell-main {
   margin: var(--ui-app-shell-gutter);
   overflow: hidden;
-  border: 1px solid var(--ui-border);
+  border: 1px solid var(--ui-edge);
   border-radius: var(--ui-app-shell-card-radius);
-  box-shadow: var(--ui-shadow-xs);
+  box-shadow: var(--ui-edge-shadow);
 }
 
 /* A floating sidebar matches the card: same radius, same gutter. */
@@ -91,7 +91,7 @@
 /* Framed: a border and corners of its own, concentric with the inset card
  * (outer radius = card radius + gutter + the frame's 1px border). */
 .ui-app-shell[data-framed] {
-  border: 1px solid var(--ui-border);
+  border: 1px solid var(--ui-edge);
   border-radius: var(--ui-app-shell-frame-radius);
 }
 

@@ -6,6 +6,7 @@ import { buttonHooks } from "./button"
 import { iconLabelProps } from "./icons"
 import { buttonMeta, type ButtonSize, type ButtonVariant } from "./button.meta"
 import { loaderResultHold, type LoaderState } from "./loader.meta"
+import { themeProps } from "./theme"
 
 /*
  * Thin wrapper over UI SDK's Button. Behaviour (pending, disabled, link
@@ -22,6 +23,7 @@ import { loaderResultHold, type LoaderState } from "./loader.meta"
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<ButtonVariant>, default: buttonMeta.defaults.variant },
   size: { type: String as PropType<ButtonSize>, default: buttonMeta.defaults.size },
   feedback: { type: Boolean, default: false },
@@ -64,7 +66,7 @@ const buttonAttrs = computed(() => {
 </script>
 
 <template>
-  <Button class="ui-button" v-bind="{ ...buttonAttrs, ...buttonHooks(props) }">
+  <Button class="ui-button" v-bind="{ ...buttonAttrs, ...buttonHooks(props) }" :data-theme="theme">
     <template v-if="$slots.render" #render="slotProps">
       <slot name="render" v-bind="slotProps" />
     </template>

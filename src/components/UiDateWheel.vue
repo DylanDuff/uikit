@@ -14,6 +14,7 @@ import {
 } from "@ui-sdk/core/date"
 import { dateWheelMeta, type DateWheelSize, type DateWheelVariant } from "./date-wheel.meta"
 import WheelColumn, { type WheelOption } from "./WheelColumn.vue"
+import { themeProps } from "./theme"
 
 /*
  * An iOS-style date picker: month, day and year drums (WheelColumn, a
@@ -27,6 +28,7 @@ import WheelColumn, { type WheelOption } from "./WheelColumn.vue"
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<DateWheelVariant>, default: dateWheelMeta.defaults.variant },
   size: { type: String as PropType<DateWheelSize>, default: dateWheelMeta.defaults.size },
   /** The selected ISO date. Pass it (or v-model:value) to control the picker. */
@@ -120,7 +122,7 @@ const columns = computed(() => {
 </script>
 
 <template>
-  <FieldSet class="ui-field ui-date-wheel-field" :data-size="size">
+  <FieldSet class="ui-field ui-date-wheel-field" :data-size="size" :data-theme="theme">
     <FieldLegend v-if="$slots.default" :id="`${id}-legend`"><slot /></FieldLegend>
     <div
       v-bind="$attrs"

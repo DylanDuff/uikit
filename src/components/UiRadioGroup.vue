@@ -3,6 +3,7 @@ import { useId, type PropType } from "vue"
 import { FieldLegend, FieldSet } from "@ui-sdk/vue/field"
 import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/vue/radio"
 import { radioMeta, type RadioSize, type RadioVariant } from "./radio.meta"
+import { themeProps } from "./theme"
 
 export interface RadioOption {
   value: string
@@ -20,6 +21,7 @@ export interface RadioOption {
 defineOptions({ inheritAttrs: false })
 
 defineProps({
+  ...themeProps,
   variant: { type: String as PropType<RadioVariant>, default: radioMeta.defaults.variant },
   size: { type: String as PropType<RadioSize>, default: radioMeta.defaults.size },
   items: { type: Array as PropType<RadioOption[]>, required: true },
@@ -31,7 +33,7 @@ const id = useId()
 </script>
 
 <template>
-  <FieldSet class="ui-field ui-choice-field" :data-size="size" :data-invalid="invalid || undefined">
+  <FieldSet class="ui-field ui-choice-field" :data-size="size" :data-invalid="invalid || undefined" :data-theme="theme">
     <FieldLegend v-if="$slots.default" :id="`${id}-legend`"><slot /></FieldLegend>
     <RadioGroup
       v-bind="$attrs"

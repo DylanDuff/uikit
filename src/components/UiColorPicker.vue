@@ -17,6 +17,7 @@ import {
 import ColorChannelField from "./ColorChannelField.vue"
 import ColorPickerPanel from "./ColorPickerPanel.vue"
 import type { InkwellShape } from "./inkwell.meta"
+import { themeProps } from "./theme"
 
 /*
  * A Figma-style colour picker on UI SDK's ColorPicker. `popover` is a
@@ -31,6 +32,7 @@ import type { InkwellShape } from "./inkwell.meta"
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<ColorPickerVariant>, default: colorPickerMeta.defaults.variant },
   size: { type: String as PropType<ColorPickerSize>, default: colorPickerMeta.defaults.size },
   defaultValue: { type: String, default: "#000000" },
@@ -62,6 +64,7 @@ if (value.value === undefined) {
 
 <template>
   <ColorPicker
+    :data-theme="theme"
     v-bind="$attrs"
     v-model:value="value"
     space="hsv"

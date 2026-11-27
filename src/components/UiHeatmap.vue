@@ -7,6 +7,7 @@ import { Heatmap } from "@unovis/ts/components/heatmap"
 import type { HeatmapCellDatum } from "@unovis/ts/components/heatmap/types"
 import ChartFrame from "./ChartFrame.vue"
 import { chartColor, formatNumber, tooltipHtml, type ChartNumberFormat, type ChartRow } from "./chart"
+import { themeProps } from "./theme"
 
 /*
  * A calendar heatmap (Unovis Heatmap): one rounded square per day in
@@ -18,6 +19,7 @@ import { chartColor, formatNumber, tooltipHtml, type ChartNumberFormat, type Cha
  * starting at the latest week. See docs/components/chart.md.
  */
 const props = defineProps({
+  ...themeProps,
   data: { type: Array as PropType<ChartRow[]>, required: true },
   /** Row field holding each day's Date. */
   date: { type: String, required: true },
@@ -158,6 +160,7 @@ watch([days, fontLoads], () => requestAnimationFrame(showLatest))
 
 <template>
   <ChartFrame
+    :data-theme="theme"
     :title="title"
     :description="description"
     :label="label"

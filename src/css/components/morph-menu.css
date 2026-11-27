@@ -84,6 +84,7 @@
   box-shadow:
     0 0 0 1px var(--ui-morph-menu-ring),
     var(--ui-morph-menu-shadow);
+  backdrop-filter: var(--ui-backdrop);
   translate: -50% 0;
   transition-property: inline-size, block-size;
   transition-duration: var(--ui-morph-menu-spring);

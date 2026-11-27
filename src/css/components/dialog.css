@@ -49,9 +49,14 @@
   flex-direction: column;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--ui-border);
+  /*
+   * Always over the dim, which separates it enough: no hairline.
+   * Transparent (not removed) keeps the 1px in its box and radii.
+   */
+  border: 1px solid transparent;
   background: var(--ui-surface-raised);
   box-shadow: var(--ui-shadow-lg);
+  backdrop-filter: var(--ui-backdrop);
   color: var(--ui-text);
   font: var(--ui-type-body-regular);
   outline: none;
@@ -66,8 +71,6 @@
   block-size: fit-content;
   max-block-size: calc(var(--visual-viewport-height, 100dvh) - var(--ui-dialog-gutter) * 2);
   margin: auto;
-  /* Over the dim the hairline muddies the edge; transparent keeps its 1px. */
-  border-color: transparent;
   border-radius: var(--ui-dialog-radius);
   overflow: hidden;
   transform-origin: 50% 50%;

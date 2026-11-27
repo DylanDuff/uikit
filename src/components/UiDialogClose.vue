@@ -5,6 +5,7 @@ import ButtonContent from "./ButtonContent.vue"
 import { buttonHooks } from "./button"
 import { dialogParts, dialogPresentationKey } from "./dialog"
 import { iconLabelProps } from "./icons"
+import { themeProps } from "./theme"
 
 /*
  * A kit button that closes the enclosing UiDialog: its Dialog's or
@@ -14,6 +15,7 @@ import { iconLabelProps } from "./icons"
  * `size` defaults to md in a dialog and lg (a 44px touch target) in a sheet.
  */
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<ButtonVariant>, default: "secondary" },
   size: { type: String as PropType<ButtonSize>, default: undefined },
   ...iconLabelProps,
@@ -27,7 +29,7 @@ const hooks = computed(() =>
 </script>
 
 <template>
-  <component :is="close" class="ui-button" v-bind="hooks">
+  <component :is="close" class="ui-button" v-bind="hooks" :data-theme="theme">
     <ButtonContent :icon="icon" :icon-start="iconStart" :icon-end="iconEnd">
       <slot />
     </ButtonContent>
