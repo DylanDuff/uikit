@@ -7,6 +7,7 @@ import MenuToggleIcon from "./MenuToggleIcon.vue"
 import LinkOrButton from "./LinkOrButton.vue"
 import type { NavLink } from "./navigation"
 import UiIcon from "./UiIcon.vue"
+import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
 
 /*
@@ -85,9 +86,11 @@ function choose(item: NavLink) {
       >
         <div class="ui-offcanvas-header">
           <DialogTitle class="ui-offcanvas-title">{{ title }}</DialogTitle>
-          <DialogClose class="ui-offcanvas-close" :aria-label="`Close ${title}`">
-            <UiIcon name="x" />
-          </DialogClose>
+          <UiTooltip :content="`Close ${title}`" side="bottom" type="label">
+            <DialogClose class="ui-offcanvas-close">
+              <UiIcon name="x" />
+            </DialogClose>
+          </UiTooltip>
         </div>
         <nav v-if="items.length" class="ui-offcanvas-nav" :aria-label="title">
           <ul class="ui-offcanvas-links">

@@ -117,7 +117,7 @@ Shared in `chartMarks` (chart.ts) and chart.css: 2px lines, 4px rounded bar ends
 
 Unovis injects its defaults as unlayered `--vis-*` custom properties on `:root`; chart.css sets them on `.ui-chart`, which wins by inheritance whatever the layer. Unovis's dark theme (`html[data-theme="dark"]`) reassigns each knob from a `--vis-dark-*` twin on its own elements, so chart.css pins those twins to the same kit values: charts follow `color-scheme` and `light-dark()` like the rest of the kit, dark subtrees included.
 
-Type: ticks and legends are caption-1 in the surrounding typeface (`--ui-font-family`), tabular figures. The tooltip uses the popup surface tokens (`--ui-popup-bg`, border, shadow) and fades on `--ui-motion-tooltip`.
+Type: ticks and legends are caption-1 in the surrounding typeface (`--ui-font-family`), tabular figures. The tooltip shares UiTooltip's look: `--vis-tooltip-*` map onto the `--ui-tooltip-*` tokens (surface, border, radius, shadow, rich padding), the title is `.ui-tooltip-title`, series labels are muted, and it fades on `--ui-motion-tooltip`. See [Tooltip](tooltip.md).
 
 Unovis animates data changes with d3 transitions in JS, which CSS can't reach: `useChartDuration` reads `--ui-motion-move-duration` from the chart element and passes it as the container's `duration`, and passes 0 under `prefers-reduced-motion`.
 

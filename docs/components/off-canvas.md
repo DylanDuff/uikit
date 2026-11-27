@@ -33,7 +33,7 @@ Other attrs go to `Dialog`. The default slot replaces the trigger's content (the
 **Inline:** the panel and dim are positioned absolutely in their nearest positioned ancestor, and the dialog uses `modal="trap-focus"`, so the page around stays usable. A trigger in a sticky or blurred bar would trap them in that bar (both make a containing block), so pass the frame as `container`: the component teleports both parts there. Not inline, the dialog is fully modal and fixed to the window.
 
 **Look:**
-- **Panel:** `--ui-surface-raised` with `--ui-shadow-lg` and no visible border (it always sits over the dim; the 1px stays, transparent), `--ui-offcanvas-width` (26rem) wide, capped to the window. Header (muted title, round close button), the links, then the footer over a hairline.
+- **Panel:** `--ui-surface-raised` with `--ui-shadow-lg` and no visible border (it always sits over the dim; the 1px stays, transparent), `--ui-offcanvas-width` (26rem) wide, capped to the window. Header (muted title, round close button named by its "Close …" tooltip), the links, then the footer over a hairline.
 - **Links:** `title-2` semibold labels with a body-size muted description, bleeding into the panel's padding for their hover area (`--ui-radius-card`). The list scrolls between header and footer when it's taller than the window.
 - **Dim:** `--ui-shade` at 32% (`--ui-offcanvas-scrim`).
 - **Nested radius:** the floating card sits `--ui-offcanvas-gutter` from the edges of whatever it opens in. When that container is rounded (an inline preview frame, a rounded window), set `--ui-offcanvas-outer-radius` to its inner radius and the card's corners become outer − gutter (`--ui-offcanvas-nested-radius`), so they stay concentric. Left unset, the card keeps `--ui-radius-panel`.

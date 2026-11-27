@@ -166,6 +166,16 @@
   --ui-popup-item-highlight: var(--ui-surface-hover);
   --ui-popup-item-radius: var(--ui-radius-chip);
 
+  /* Tooltips (UiTooltip and the chart tooltips) share one surface: the popup's, with a control radius. See tooltip.css. */
+  --ui-tooltip-bg: var(--ui-popup-bg);
+  --ui-tooltip-border: var(--ui-popup-border);
+  --ui-tooltip-text: var(--ui-text);
+  --ui-tooltip-muted: var(--ui-text-muted);
+  --ui-tooltip-radius: var(--ui-radius-control);
+  --ui-tooltip-shadow: var(--ui-popup-shadow);
+  --ui-tooltip-padding: var(--ui-space-1) var(--ui-space-2);
+  --ui-tooltip-rich-padding: var(--ui-space-2) var(--ui-space-3); /* rich content and chart tooltips */
+
   /*
    * Icon sizes: two roles, both relative to the text they sit with, so a
    * component's sm/md/lg sizes carry their icons along. Solar's 24px grid

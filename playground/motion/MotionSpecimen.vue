@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import UiButton from "@uikit/components/UiButton.vue"
+import UiTooltip from "@uikit/components/UiTooltip.vue"
 import EasingGraph from "./EasingGraph.vue"
 import MotionTrack from "./MotionTrack.vue"
 import { useReplay, type MotionPreview } from "./motion"
@@ -25,7 +26,9 @@ const { phase, instant, play } = useReplay(() => props.preview)
     <div class="motion-specimen-info">
       <div class="motion-specimen-heading">
         <code class="motion-specimen-name">{{ name }}</code>
-        <UiButton variant="ghost" size="sm" icon="refresh" @click="play">Replay {{ name }}</UiButton>
+        <UiTooltip :content="`Replay ${name}`" type="label">
+          <UiButton variant="ghost" size="sm" icon="refresh" @click="play">Replay {{ name }}</UiButton>
+        </UiTooltip>
       </div>
       <code class="motion-specimen-metrics">{{ metrics }}</code>
       <span class="motion-specimen-purpose">{{ purpose }}</span>

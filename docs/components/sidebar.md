@@ -38,7 +38,7 @@ const nav: SidebarEntry[] = [
 
 **Nesting:** a parent's list opens in a Collapsible, and the chevron turns as it does. A parent opens on its own while one of its children is current; pressing it toggles from then on. Nested items sit under the parent's icon with a guide rule.
 
-**Collapsed (rail):** the width eases from `--ui-sidebar-width` (15rem) to `--ui-sidebar-rail-width` (3.25rem). Only icons show; each item's label becomes its `aria-label` and `title`. Group labels, badges, shortcuts and nested lists hide, while separators stay. Pressing a parent in the rail expands the sidebar onto that section, opened. The header and footer slots get `collapsed` (and `toggle`) to adapt, such as an avatar without the name.
+**Collapsed (rail):** the width eases from `--ui-sidebar-width` (15rem) to `--ui-sidebar-rail-width` (3.25rem). Only icons show; each item's label moves into a `UiTooltip` on its right, which names it (`type="label"`). The collapse toggle has one too ("Collapse sidebar" / "Expand sidebar"). Group labels, badges, shortcuts and nested lists hide, while separators stay. Pressing a parent in the rail expands the sidebar onto that section, opened. The header and footer slots get `collapsed` (and `toggle`) to adapt, such as an avatar without the name.
 
 **Look:**
 - **Surface:** `--ui-surface-pane` (the muted surface in light and dark, a frosted panel in glass), outlined with `--ui-edge` / `--ui-edge-shadow` and blurring what's behind it with `--ui-backdrop` (glass only); `--ui-surface-hover` on hover.

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiTooltip from "@uikit/components/UiTooltip.vue"
 import tokens from "@uikit/tokens/tokens.json"
 import { accentHue } from "../accent"
 import PaletteControls from "../PaletteControls.vue"
@@ -26,10 +27,12 @@ const baseShades = [
     <div class="palette-ramp">
       <code class="palette-name">base</code>
       <div class="palette-shades">
-        <div v-for="shade in baseShades" :key="shade.label" class="palette-shade" :title="shade.token">
-          <span class="palette-chip" :style="{ background: `var(${shade.token})` }" />
-          <code>{{ shade.label }}</code>
-        </div>
+        <UiTooltip v-for="shade in baseShades" :key="shade.label" :content="shade.token">
+          <div class="palette-shade">
+            <span class="palette-chip" :style="{ background: `var(${shade.token})` }" />
+            <code>{{ shade.label }}</code>
+          </div>
+        </UiTooltip>
       </div>
     </div>
     <div v-for="ramp in ramps" :key="ramp.name" class="palette-ramp">
@@ -38,10 +41,12 @@ const baseShades = [
         <span v-if="ramp.name === accentHue" class="palette-tag">accent</span>
       </code>
       <div class="palette-shades">
-        <div v-for="stop in ramp.stops" :key="stop" class="palette-shade" :title="`--ui-${ramp.name}-${stop}`">
-          <span class="palette-chip" :style="{ background: `var(--ui-${ramp.name}-${stop})` }" />
-          <code>{{ stop }}</code>
-        </div>
+        <UiTooltip v-for="stop in ramp.stops" :key="stop" :content="`--ui-${ramp.name}-${stop}`">
+          <div class="palette-shade">
+            <span class="palette-chip" :style="{ background: `var(--ui-${ramp.name}-${stop})` }" />
+            <code>{{ stop }}</code>
+          </div>
+        </UiTooltip>
       </div>
     </div>
   </div>

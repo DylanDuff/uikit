@@ -41,6 +41,8 @@ Avatars overlap by a quarter of their size, each with a 2px ring. Past `max`, th
 
 **Knobs:** `--ui-avatar-size`, `--ui-avatar-bg`, `--ui-avatar-text` and `--ui-avatar-ring`. The ring defaults to `--ui-surface-raised`; set it to whatever surface the avatars sit on.
 
+**Tooltips:** each avatar shows its name in a `UiTooltip`, and the `+N` overflow's tooltip lists the hidden people (it also names the overflow). Tooltip content sits between the avatars as hidden siblings, so the overlap rule is `.ui-avatar ~ .ui-avatar`. See [Tooltip](tooltip.md).
+
 **Animated digits:** the stack's `+N` overflow rolls when the count changes. See [Number](number.md).
 
 **Hooks:** `.ui-avatar` (`[data-variant]`, `[data-size]`), `.ui-avatar-media` (UI SDK's Avatar, `[data-loading-status]`), `.ui-avatar-image`, `.ui-avatar-fallback`, `.ui-avatar-status`, `.ui-avatar-stack` and `.ui-avatar-overflow`.

@@ -6,6 +6,7 @@ import { dialogMeta, type DialogPresentationSetting, type DialogSize } from "./d
 import { dialogParts, dialogPresentationKey, type DialogPresentation } from "./dialog"
 import { compactQuery, useMediaQuery } from "./media"
 import UiDialogClose from "./UiDialogClose.vue"
+import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
 
 /*
@@ -113,9 +114,11 @@ const rootProps = computed(() =>
         <slot name="footer" />
       </footer>
       <!-- Last, so focus starts on the content; placed in the header's corner. -->
-      <UiDialogClose v-if="closeButton" class="ui-dialog-dismiss" variant="ghost" size="sm" icon="x">
-        {{ closeLabel }}
-      </UiDialogClose>
+      <UiTooltip v-if="closeButton" :content="closeLabel" side="bottom" type="label">
+        <UiDialogClose class="ui-dialog-dismiss" variant="ghost" size="sm" icon="x">
+          {{ closeLabel }}
+        </UiDialogClose>
+      </UiTooltip>
     </component>
   </component>
 </template>

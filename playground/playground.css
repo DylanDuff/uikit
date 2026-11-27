@@ -724,6 +724,11 @@ body {
   transform: scale(var(--canvas-scale, 1));
 }
 
+/* Tooltips in the world zoom the same way; the toolbar's stay screen-size. */
+.canvas-world .ui-tooltip:not([data-static]) {
+  transform: scale(var(--canvas-scale, 1));
+}
+
 /* Modals (the command palette) aren't attached to anything: keep them screen-size. */
 .canvas [data-slot="dialog-content"] .ui-popup {
   transform: none;
@@ -1329,6 +1334,22 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Tooltip section: static specimens and live triggers in rows. */
+.tooltip-specimens {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-6);
+}
+
+.tooltip-toolbar {
+  display: flex;
+  gap: var(--ui-space-1);
+}
+
+.tooltip-meter {
+  font-size: var(--ui-font-size-caption-1);
+  color: var(--ui-text-muted);
+}
 /* Toasts (Blocks page) ----------------------------------------------------- */
 .toast-showcase {
   display: grid;

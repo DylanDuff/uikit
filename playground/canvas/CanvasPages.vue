@@ -2,6 +2,7 @@
 import { computed, nextTick, ref } from "vue"
 import UiIcon from "@uikit/components/UiIcon.vue"
 import UiMenuToggle from "@uikit/components/UiMenuToggle.vue"
+import UiTooltip from "@uikit/components/UiTooltip.vue"
 import type { IconName } from "@uikit/components/icons"
 import OptionSwitcher from "../OptionSwitcher.vue"
 import { useCanvas, type CanvasCamera } from "./controller"
@@ -49,7 +50,9 @@ async function switchTo(id: string) {
 <template>
   <div class="canvas-pages" :data-expanded="expanded">
     <div class="canvas-pages-toggle">
-      <UiMenuToggle v-model:expanded="expanded" aria-controls="canvas-page-list">Pages</UiMenuToggle>
+      <UiTooltip content="Pages" side="bottom" type="label">
+        <UiMenuToggle v-model:expanded="expanded" aria-controls="canvas-page-list">Pages</UiMenuToggle>
+      </UiTooltip>
       <span class="canvas-pages-current"><UiIcon :name="icons[current]" />{{ current }}</span>
     </div>
     <OptionSwitcher

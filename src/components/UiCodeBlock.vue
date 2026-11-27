@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, type PropType } from "vue"
 import { highlightLines, type CodeLanguage } from "./code"
 import UiIcon from "./UiIcon.vue"
+import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
 
 /*
@@ -71,16 +72,12 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
   >
     <figcaption v-if="!bare && (caption || copyable)" class="ui-code-header">
       <span class="ui-code-caption">{{ caption }}</span>
-      <button
-        v-if="copyable"
-        type="button"
-        class="ui-code-copy"
-        :data-copied="copied || undefined"
-        :aria-label="copied ? 'Copied' : 'Copy code'"
-        @click="copy"
-      >
-        <UiIcon :name="copied ? 'check' : 'copy'" />
-      </button>
+      <!-- The tooltip stays open on press and turns into "Copied". -->
+      <UiTooltip v-if="copyable" :content="copied ? 'Copied' : 'Copy code'" :close-on-press="false" type="label">
+        <button type="button" class="ui-code-copy" :data-copied="copied || undefined" @click="copy">
+          <UiIcon :name="copied ? 'check' : 'copy'" />
+        </button>
+      </UiTooltip>
     </figcaption>
     <pre class="ui-code-pre" tabindex="0"><code class="ui-code-body"><span
       v-for="(line, index) in lines"

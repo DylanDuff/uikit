@@ -5,6 +5,7 @@ import { Input, InputClear, InputGroup } from "@ui-sdk/vue/input"
 import type { IconName } from "./icons"
 import { inputMeta, type InputSize, type InputVariant } from "./input.meta"
 import UiIcon from "./UiIcon.vue"
+import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
 
 /*
@@ -45,8 +46,13 @@ defineProps({
       <UiIcon v-if="icon" :name="icon" class="ui-input-icon" />
       <slot name="start" />
       <Input v-bind="$attrs" class="ui-control-input" />
-      <InputClear v-if="clearable" class="ui-control-button ui-input-clear" :aria-label="clearLabel">
-        <UiIcon name="x" />
+      <!-- The clear button only renders while there's text, so the tooltip wraps the button it renders. -->
+      <InputClear v-if="clearable" class="ui-control-button ui-input-clear">
+        <template #render="{ props: clearProps }">
+          <UiTooltip :content="clearLabel" type="label">
+            <button v-bind="clearProps"><UiIcon name="x" /></button>
+          </UiTooltip>
+        </template>
       </InputClear>
       <slot name="end" />
     </InputGroup>

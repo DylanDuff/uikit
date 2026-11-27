@@ -16,7 +16,7 @@
 | `lineNumbers` | a gutter of line numbers (not selectable, hidden from screen readers) | `true` |
 | `highlight` | 1-based line numbers to mark (accent tint and a left bar) | `[]` |
 | `wrap` | wrap long lines instead of scrolling sideways | `false` |
-| `copyable` | a copy button in the header: a check and "Copied" for 1.5s | `true` |
+| `copyable` | a copy button in the header, named by its `UiTooltip`: a check and "Copied" for 1.5s (the tooltip stays open on press and changes to "Copied") | `true` |
 | `bare` | no header | `false` |
 
 **Copying:** uses the async clipboard, falling back to a selected hidden textarea with `execCommand("copy")` where that's refused (no permission, an insecure origin, embedded browsers).

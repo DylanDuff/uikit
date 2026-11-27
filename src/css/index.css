@@ -50,6 +50,7 @@
 @import "./components/offcanvas.css" layer(uikit.components);
 @import "./components/morph-menu.css" layer(uikit.components);
 @import "./components/popup.css" layer(uikit.components);
+@import "./components/tooltip.css" layer(uikit.components);
 @import "./components/toast.css" layer(uikit.components);
 @import "./components/text-entry.css" layer(uikit.components);
 

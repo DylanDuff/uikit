@@ -145,6 +145,9 @@ const pairs = [
   ["text", "surface-pane", AA, true],
   ["text-muted", "surface-pane", AA, true],
   ["text", "surface-selected", AA, true],
+  // Tooltips: text, muted titles and shortcuts on the tooltip surface.
+  ["tooltip-text", "tooltip-bg", AA, true],
+  ["tooltip-muted", "tooltip-bg", AA, true],
   ["text-on-accent", "accent", AA, true],
   ["text-on-accent", "accent-hover", AA, true],
   ["text-on-danger", "danger", AA, true],

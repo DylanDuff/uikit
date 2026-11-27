@@ -27,7 +27,7 @@ Two components on one core. Both are a row of items with an indicator that UI SD
 **Shared props:**
 - `items`: list options (`ListOption` from `options.ts`), either strings or `{ value, label, icon?, iconOnly?, badge?, disabled? }`. Items render through `SegmentContent.vue` (shared by both):
   - `icon` shows before the label, through the same `IconLabel.vue` as buttons and links. Icons are `aria-hidden` (as UI SDK's `TabsTabIcon` would make them), so they stay out of the accessible name.
-  - `iconOnly: true` (with `icon`) shows only the icon in a square item (`[data-icon-only]`); the label stays as visually hidden text, so the item keeps its accessible name without an `aria-label`.
+  - `iconOnly: true` (with `icon`) shows only the icon in a square item (`[data-icon-only]`); the label stays as visually hidden text and shows in a `UiTooltip` that names the item (`type="label"`), so it needs no `aria-label`.
   - `badge` (a number or short text) adds a small gray pill `UiChip` after the label (`.ui-segment-badge`); it is part of the accessible name ("Inbox 12").
 - `variant`:
   - `pill`: a muted track, with the selection lifted on `--ui-surface-selected` by a gentle `--ui-shadow-xs`. No button highlights.

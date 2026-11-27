@@ -14,6 +14,7 @@ import { panelControlSize, type ColorPickerSize, type ColorSwatch } from "./colo
 import ColorPickerFields from "./ColorPickerFields.vue"
 import type { InkwellShape } from "./inkwell.meta"
 import UiIcon from "./UiIcon.vue"
+import UiTooltip from "./UiTooltip.vue"
 
 /*
  * The body of a Figma-style picker: the saturation/brightness area, an
@@ -40,9 +41,11 @@ const value = defineModel<string>("value", { required: true })
     <ColorPickerAreaThumb class="ui-color-picker-thumb" />
   </ColorPickerArea>
   <div class="ui-color-picker-tools">
-    <ColorPickerEyeDropper class="ui-control-button ui-color-picker-eye-dropper" aria-label="Pick from screen">
-      <UiIcon name="pipette" />
-    </ColorPickerEyeDropper>
+    <UiTooltip content="Pick from screen" type="label">
+      <ColorPickerEyeDropper class="ui-control-button ui-color-picker-eye-dropper">
+        <UiIcon name="pipette" />
+      </ColorPickerEyeDropper>
+    </UiTooltip>
     <div class="ui-color-picker-sliders">
       <ColorPickerSlider channel="hue" class="ui-color-picker-slider">
         <ColorPickerSliderThumb class="ui-color-picker-thumb" />
@@ -62,16 +65,15 @@ const value = defineModel<string>("value", { required: true })
   />
   <template v-if="swatches.length">
     <ColorPickerSwatches class="ui-inkwell-group" :aria-label="swatchesLabel">
-      <ColorPickerSwatchItem
-        v-for="swatch in swatches"
-        :key="swatch.value"
-        :value="swatch.color"
-        class="ui-inkwell"
-        data-variant="flat"
-        data-size="sm"
-        :data-shape="swatchShape"
-        :title="swatch.label ?? swatch.value"
-      />
+      <UiTooltip v-for="swatch in swatches" :key="swatch.value" :content="swatch.label ?? swatch.value" type="label">
+        <ColorPickerSwatchItem
+          :value="swatch.color"
+          class="ui-inkwell"
+          data-variant="flat"
+          data-size="sm"
+          :data-shape="swatchShape"
+        />
+      </UiTooltip>
     </ColorPickerSwatches>
   </template>
 </template>
