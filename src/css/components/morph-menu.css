@@ -123,9 +123,9 @@
   padding: var(--ui-morph-menu-dock-inset);
   /* Back in after the panel has gone. */
   transition:
-    opacity var(--ui-motion-popover) var(--ui-duration-fast),
-    scale var(--ui-motion-popover) var(--ui-duration-fast),
-    filter var(--ui-motion-popover) var(--ui-duration-fast);
+    opacity var(--ui-motion-popover) var(--ui-motion-popover-exit-duration),
+    scale var(--ui-motion-popover) var(--ui-motion-popover-exit-duration),
+    filter var(--ui-motion-popover) var(--ui-motion-popover-exit-duration);
 }
 
 .ui-morph-menu[data-side="top"] .ui-morph-menu-dock {
