@@ -58,7 +58,7 @@
   border-start-start-radius: calc(var(--ui-popup-radius) - var(--ui-color-picker-inset) - 1px);
   border-start-end-radius: calc(var(--ui-popup-radius) - var(--ui-color-picker-inset) - 1px);
   background: var(--color-area-background);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-shade) 10%, transparent);
+  box-shadow: var(--ui-shadow-outline);
   cursor: crosshair;
   touch-action: none;
 }
@@ -96,7 +96,7 @@
   block-size: var(--ui-color-picker-slider-size);
   border-radius: var(--ui-radius-pill);
   background: var(--color-slider-background);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-shade) 10%, transparent);
+  box-shadow: var(--ui-shadow-outline);
   cursor: pointer;
   touch-action: none;
 }
@@ -128,7 +128,7 @@
 .ui-color-picker-thumb:focus-visible {
   box-shadow:
     0 0 0 1px color-mix(in oklab, var(--ui-shade) 20%, transparent),
-    0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 60%, transparent);
+    var(--ui-shadow-focus-halo);
 }
 
 /* Format dropdown + value fields */
@@ -260,7 +260,7 @@
   block-size: 70%;
   border-radius: var(--ui-radius-xs);
   background: linear-gradient(var(--color-picker-color), var(--color-picker-color)), var(--ui-color-picker-checker);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-shade) 15%, transparent);
+  box-shadow: var(--ui-shadow-outline);
 }
 
 .ui-color-picker-trigger > .ui-color-picker-alpha-field {

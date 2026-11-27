@@ -51,7 +51,7 @@ The sheet's drag never touches Vue reactivity: the Drawer writes transforms and 
 
 ## Look
 
-- **Dialog:** `--ui-surface-raised`, `--ui-shadow-lg`, `--ui-dialog-radius` (panel), centred with a `--ui-dialog-gutter` (16px) margin to the window, at most the visible height; the body scrolls. Footer actions sit in a row at the end (write them Cancel, then the primary).
+- **Dialog:** `--ui-surface-raised`, `--ui-shadow-overlay`, `--ui-dialog-radius` (panel), centred with a `--ui-dialog-gutter` (16px) margin to the window, at most the visible height; the body scrolls. Footer actions sit in a row at the end (write them Cancel, then the primary).
 - **Sheet:** full width up to 40rem, top corners `--ui-dialog-sheet-radius` (3xl, 24px), a 40×5px grip on `--ui-border-strong`. Footer actions stack full width with the last written (the primary) on top.
 - **No border:** a dialog always sits over the dim, which separates it, so its 1px border is transparent (kept for the box and radii).
 - **Dim:** `--ui-dialog-scrim`, `--ui-shade` at 24%. The command palette shares `.ui-dialog-backdrop` but has no `data-presentation`, so it stays instant.

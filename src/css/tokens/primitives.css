@@ -71,19 +71,65 @@
  */
 :root,
 [data-theme] {
-  /* Hairline lift for resting surfaces like inputs; stronger in dark so it shows on near-black. */
-  --ui-shadow-xs: 0 1px 2px light-dark(oklch(0% 0 0 / 0.05), oklch(0% 0 0 / 0.4));
-  --ui-shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.06);
-  --ui-shadow-md: 0 4px 12px oklch(0% 0 0 / 0.08), 0 1px 3px oklch(0% 0 0 / 0.06);
-  --ui-shadow-lg: 0 12px 32px oklch(0% 0 0 / 0.12), 0 2px 6px oklch(0% 0 0 / 0.06);
   /*
-   * Floating popups: a short, soft drop plus a crisp contact shadow. Kept
-   * light so it doesn't muddy the page around the popup; the border does
-   * most of the edge work. Stronger in dark so it still reads on near-black.
+   * Elevation scale, like the type and motion scales: one shadow per
+   * height, each a soft drop plus a tighter contact shadow, so levels read
+   * as one light source. Every level is light-dark(): on a near-black page
+   * a shadow needs far more opacity to read at all. Glass redefines the
+   * scale (semantic.css). `none` is a real shadow (`0 0 transparent`) so
+   * it can sit in a list and transition.
    */
-  --ui-shadow-popup:
+  --ui-shadow-none: 0 0 transparent;
+  /* Hairline lift: resting fields, toggles' raised parts, cards on a page. */
+  --ui-shadow-xs: 0 1px 2px light-dark(oklch(0% 0 0 / 0.05), oklch(0% 0 0 / 0.4));
+  /* Small handles and knobs that sit above their track. */
+  --ui-shadow-sm:
+    0 1px 3px light-dark(oklch(0% 0 0 / 0.08), oklch(0% 0 0 / 0.45)),
+    0 1px 2px light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.3));
+  /* Frames and cards that float a little: browser frames, sample cards. */
+  --ui-shadow-md:
+    0 4px 12px light-dark(oklch(0% 0 0 / 0.08), oklch(0% 0 0 / 0.5)),
+    0 1px 3px light-dark(oklch(0% 0 0 / 0.06), oklch(0% 0 0 / 0.35));
+  /* Overlays above the page: dialogs, drawers. */
+  --ui-shadow-lg:
+    0 12px 32px light-dark(oklch(0% 0 0 / 0.12), oklch(0% 0 0 / 0.6)),
+    0 2px 6px light-dark(oklch(0% 0 0 / 0.06), oklch(0% 0 0 / 0.4));
+  /* The highest: full-screen sheets, things dragged over everything. */
+  --ui-shadow-xl:
+    0 24px 48px -12px light-dark(oklch(0% 0 0 / 0.18), oklch(0% 0 0 / 0.7)),
+    0 4px 12px light-dark(oklch(0% 0 0 / 0.06), oklch(0% 0 0 / 0.4));
+
+  /*
+   * Elevation roles: what components use, one per job (like the motion
+   * presets). Change a role here and every surface doing that job follows.
+   */
+  /* Resting on the page: fields, segment indicators, raised list items. */
+  --ui-shadow-resting: var(--ui-shadow-xs);
+  /*
+   * Popovers, menus, tooltips, toasts: a short, soft drop plus a crisp
+   * contact shadow, kept light so it doesn't muddy the page around the
+   * popup (the border does most of the edge work). Not on the scale: it's
+   * shorter than md but as soft.
+   */
+  --ui-shadow-popover:
     0 6px 16px -6px light-dark(oklch(0% 0 0 / 0.1), oklch(0% 0 0 / 0.45)),
     0 1px 2px light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.3));
+  /* Dialogs and drawers over a dimmed page. */
+  --ui-shadow-overlay: var(--ui-shadow-lg);
+  /* Window and device frames, showcase cards. */
+  --ui-shadow-frame: var(--ui-shadow-md);
+  /*
+   * Focus: a 2px ring outside (or inside, for clipped or edge-to-edge
+   * parts) for items and links; a soft 3px halo for form controls and
+   * buttons, which also tint their rim.
+   */
+  --ui-shadow-focus: 0 0 0 2px var(--ui-focus-ring);
+  --ui-shadow-focus-inset: inset 0 0 0 2px var(--ui-focus-ring);
+  --ui-shadow-focus-halo: 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+  /* A recessed track or box: switches, segmented controls, checkboxes. */
+  --ui-shadow-well: inset 0 1px 2px color-mix(in oklab, var(--ui-shade) 10%, transparent);
+  /* A hairline drawn inside a colour field (swatches, picker areas) so it holds its edge on any page. */
+  --ui-shadow-outline: inset 0 0 0 1px color-mix(in oklab, var(--ui-shade) 12%, transparent);
 
   /*
    * Control depth: makes solid controls look lit from above. A 1px top

@@ -16,7 +16,8 @@ import { bindGestures, type CanvasGestures } from "./gestures"
  *   Shift+1 fit, Shift+0 100%, = / - zoom in/out
  * Anything inside `.canvas-no-pan` (section bodies, overlays) never starts a
  * one-pointer pan.
- * Inside `.canvas-scroll`, the wheel scrolls content natively until it
+ * Inside `.canvas-scroll`, the wheel scrolls content natively (along its
+ * main axis, so horizontal swipes scroll carousels) until it
  * reaches its end, then pans again (scroll chaining).
  */
 const minScale = 0.1
@@ -192,9 +193,19 @@ provide(canvasKey, controller)
 function scrollsContent(event: WheelEvent) {
   const target = event.target as Element
   const area = target.closest?.(".canvas-scroll")
+  // The wheel's main axis: horizontal swipes scroll carousels and wide tracks.
+  const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+  const delta = horizontal ? event.deltaX : event.deltaY
   for (let node: Element | null = target; area && node && area.contains(node); node = node.parentElement) {
-    if (/auto|scroll/.test(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight) {
-      return event.deltaY < 0 ? node.scrollTop > 0 : Math.ceil(node.scrollTop + node.clientHeight) < node.scrollHeight
+    const style = getComputedStyle(node)
+    const overflow = horizontal ? style.overflowX : style.overflowY
+    const [offset, size, extent] = horizontal
+      ? [Math.abs(node.scrollLeft), node.clientWidth, node.scrollWidth]
+      : [node.scrollTop, node.clientHeight, node.scrollHeight]
+    if (/auto|scroll/.test(overflow) && extent > size) {
+      // Right-to-left scrollers count scrollLeft down from 0.
+      const forward = horizontal && style.direction === "rtl" ? delta < 0 : delta > 0
+      return forward ? Math.ceil(offset + size) < extent : offset > 0
     }
   }
   return false

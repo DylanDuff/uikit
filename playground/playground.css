@@ -196,7 +196,7 @@ body {
   background: var(--ui-surface-raised);
   border: 1px solid var(--ui-edge);
   border-radius: var(--ui-radius-card);
-  box-shadow: var(--ui-shadow-md);
+  box-shadow: var(--ui-shadow-frame);
   backdrop-filter: var(--ui-backdrop);
   cursor: auto;
   pointer-events: auto;
@@ -1512,7 +1512,7 @@ body {
   border: 1px solid var(--ui-edge);
   border-radius: var(--ui-radius-panel);
   background: var(--ui-surface-raised);
-  box-shadow: var(--ui-shadow-md);
+  box-shadow: var(--ui-shadow-frame);
   backdrop-filter: var(--ui-backdrop);
   color: var(--ui-text);
   /* Nested radius: buttons in the card's corners. */
@@ -1699,4 +1699,163 @@ body {
     outline: var(--canvas-spotlight-width) solid transparent;
     outline-offset: calc(var(--canvas-spotlight-width) * 2);
   }
+}
+
+/* Shadows: every elevation level and role as a card, on a pinned theme. */
+.shadow-stage {
+  display: grid;
+  gap: var(--ui-space-8);
+  place-items: stretch;
+  inline-size: 1000px;
+  padding: var(--ui-space-10);
+}
+
+.shadow-group {
+  display: grid;
+  gap: var(--ui-gap-md);
+}
+
+.shadow-group-title {
+  margin: 0;
+  color: var(--ui-text);
+}
+
+.shadow-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--ui-space-8) var(--ui-space-6);
+}
+
+.shadow-specimen {
+  display: grid;
+  gap: var(--ui-gap-xs);
+  color: var(--ui-text);
+}
+
+.shadow-card {
+  block-size: 88px;
+  margin-block-end: var(--ui-gap-sm);
+  border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-surface-raised);
+  backdrop-filter: var(--ui-backdrop);
+}
+
+.shadow-use {
+  color: var(--ui-text-muted);
+}
+
+/* Carousel section */
+.carousel-examples {
+  display: grid;
+  grid-template-columns: 26rem 34rem;
+  gap: var(--ui-space-8) var(--ui-space-12);
+  align-items: start;
+}
+
+.carousel-example {
+  display: grid;
+  gap: var(--ui-gap-sm);
+  min-inline-size: 0;
+}
+
+.carousel-example-wide {
+  grid-column: 1 / -1;
+}
+
+.carousel-photo {
+  aspect-ratio: 16 / 10;
+}
+
+.carousel-photo-wide {
+  aspect-ratio: 3 / 1;
+}
+
+.carousel-card {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--ui-gap-sm);
+  block-size: 100%;
+  padding: var(--ui-inset-card);
+  border: 1px solid var(--ui-border);
+  border-radius: inherit;
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
+}
+
+.carousel-card :is(h3, p) {
+  margin: 0;
+}
+
+.carousel-card p {
+  color: var(--ui-text-muted);
+}
+
+/* Table of contents: a docs page scrolling inside a browser frame. */
+.toc-demo {
+  inline-size: 52rem;
+  block-size: 34rem;
+}
+
+.toc-demo-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  align-items: start;
+  gap: var(--ui-space-10);
+  block-size: 100%;
+  padding: var(--ui-space-10) var(--ui-space-8) 0;
+  box-sizing: border-box;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.toc-demo-article {
+  /* Room under the last section, as a docs page footer would give. */
+  padding-block-end: var(--ui-space-16);
+  max-inline-size: 36rem;
+}
+
+.toc-demo-title {
+  margin: 0;
+  font: var(--ui-type-title-1-bold);
+}
+
+.toc-demo-lede {
+  margin: var(--ui-space-2) 0 0;
+  color: var(--ui-text-muted);
+  font: var(--ui-type-headline-regular);
+}
+
+.toc-demo-h2,
+.toc-demo-h3 {
+  margin: var(--ui-space-10) 0 0;
+  scroll-margin-top: var(--ui-space-6);
+}
+
+.toc-demo-h2 {
+  font: var(--ui-type-title-3-semibold);
+}
+
+.toc-demo-h3 {
+  margin-block-start: var(--ui-space-6);
+  font: var(--ui-type-headline-semibold);
+}
+
+.toc-demo-paragraph {
+  margin: var(--ui-space-3) 0 0;
+  color: var(--ui-text-muted);
+  font: var(--ui-type-body-regular);
+}
+
+/* Stretched to the article's height so the nav has room to stick in. */
+.toc-demo-aside {
+  align-self: stretch;
+}
+
+/* Sticky offsets start inside the scroller's padding: stick where it starts. */
+.toc-demo .ui-toc {
+  --ui-toc-top: 0px;
 }

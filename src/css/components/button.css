@@ -69,7 +69,7 @@
 .ui-button:focus-visible {
   outline: none;
   border-color: var(--ui-focus-ring);
-  --ui-button-ring: 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+  --ui-button-ring: var(--ui-shadow-focus-halo);
 }
 
 .ui-button[aria-invalid="true"] {
@@ -99,8 +99,8 @@
   --ui-button-border: var(--ui-border);
   --ui-button-border-hover: var(--ui-border-hover);
   /* No lighting: the same clean drop shadow as inputs; pressing flattens it. */
-  --ui-button-shadow: var(--ui-shadow-xs);
-  --ui-button-shadow-pressed: 0 0 transparent;
+  --ui-button-shadow: var(--ui-shadow-resting);
+  --ui-button-shadow-pressed: var(--ui-shadow-none);
 }
 
 .ui-button[data-variant="ghost"] {

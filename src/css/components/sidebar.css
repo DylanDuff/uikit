@@ -168,13 +168,13 @@
 .ui-sidebar-item:focus-visible,
 .ui-sidebar-toggle:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--ui-focus-ring);
+  box-shadow: var(--ui-shadow-focus);
 }
 
 /* The current page lifts onto the selected surface. */
 .ui-sidebar-item[aria-current="page"] {
   background: var(--ui-surface-selected);
-  box-shadow: var(--ui-shadow-xs);
+  box-shadow: var(--ui-shadow-resting);
   color: var(--ui-text);
   font-weight: var(--ui-weight-medium);
 }

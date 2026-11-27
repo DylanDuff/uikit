@@ -46,7 +46,7 @@
 /* The slot typing goes to gets the focus treatment. */
 .ui-otp-slot[data-active] {
   --ui-control-rim: var(--ui-focus-ring);
-  --ui-control-ring: 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+  --ui-control-ring: var(--ui-shadow-focus-halo);
   z-index: 1;
 }
 

@@ -49,7 +49,7 @@ To tune, edit `darkLightness` / `darkChroma` in the config, run `pnpm tokens`, c
 | Space | `--ui-space-{0,1,2,3,4,5,6,8,10,12,16,20,24}` = n × 4px, plus `--ui-space-px` (generated) |
 | Radius | `--ui-radius-{none,xs,sm,md,lg,xl,2xl,3xl,full}` = 0/2/4/8/12/16/20/24px/pill (generated) |
 | Motion | `--ui-duration-*`, `--ui-ease-*`, presets `--ui-motion-*` (`motion.css`, generated, see Motion) |
-| Elevation | `--ui-shadow-{sm,md,lg}`; control depth `--ui-shadow-control`, `-pressed`, `-subtle`, `-none` (five layers each, so they animate) |
+| Elevation | Scale `--ui-shadow-{none,xs,sm,md,lg,xl}`, roles `--ui-shadow-{resting,popover,overlay,frame,well,outline,focus,focus-inset,focus-halo}`, control depth `--ui-shadow-control*` (see Shadows) |
 | Z-index | `--ui-z-{dropdown,overlay,modal,toast,tooltip}` |
 
 ## Neutral tint and base white
@@ -240,6 +240,30 @@ The generator solves each spring (`bounce` = 1 − damping ratio, as in Motion) 
 
 A component that wants a knob of its own maps it onto a preset (`--ui-accordion-duration: var(--ui-motion-expand-duration)`), like its other knobs. Reduced motion is handled once, in `base/reset.css`. Add or retune a preset in `tokens.config.mjs` and run `pnpm tokens`. The playground's Foundations page shows every easing (a curve graph with a dot riding it, and a ball on a rail) and every preset at its real timing.
 
+## Shadows
+
+Built like motion: a primitive scale, then one role per job, all in `primitives.css` on `:root, [data-theme]` so a pinned subtree resets them. Every layer has its own light and dark strength (`light-dark()`; dark needs much heavier drops to read on a near-black page). Glass overrides the scale and popover at the end of `semantic.css`: each adds `--ui-glass-shadow` (`0 0 0 1px` + `0 0 10px` black 30%) so panes separate from the photo. The playground's Foundations page shows every level and role on cards, in each theme.
+
+**Scale** `--ui-shadow-*`: `none` (flat, `0 0 transparent` so it still animates), `xs` contact, `sm` lifted, `md` raised, `lg` overlay, `xl` highest.
+
+**Roles**: components use these, never a hand-written shadow.
+
+| Role | Maps to | For |
+| --- | --- | --- |
+| `--ui-shadow-resting` | `xs` | Fields, segment indicators, the current sidebar item, raised list items |
+| `--ui-shadow-popover` | its own short, soft drop + contact | Menus, selects, tooltips, toasts, the morph menu (via `--ui-popup-shadow`) |
+| `--ui-shadow-overlay` | `lg` | Dialogs, off-canvas drawers over a dim |
+| `--ui-shadow-frame` | `md` | Browser frame, showcase cards |
+| `--ui-shadow-control`, `-pressed`, `-subtle`, `-none` | five layers each, so they animate | Solid buttons (lit from above), pressed, knobs and thumbs |
+| `--ui-shadow-well` | `inset 0 1px 2px` shade 10% | Switch tracks, segmented tracks, checkbox and radio boxes |
+| `--ui-shadow-outline` | `inset 0 0 0 1px` shade 12% | Hairline inside colour fields (picker area, swatches) |
+| `--ui-shadow-focus` | `0 0 0 2px` focus ring | Items, links, rows, nav |
+| `--ui-shadow-focus-inset` | `inset 0 0 0 2px` focus ring | Clipped or edge-to-edge parts (accordion trigger, code lines, wheels) |
+| `--ui-shadow-focus-halo` | `0 0 0 3px` focus ring 50% | Form controls and buttons (with a tinted rim) |
+| `--ui-edge-shadow` | `xs` (glass: `--ui-glass-shadow`) | Pane outlines, paired with `--ui-edge` |
+
+Components that compose a shadow (a ring plus a role, like `.ui-control`'s `var(--ui-control-shadow), var(--ui-control-ring)`) keep each part a token. One-off rings in a component's own colour (avatar rings, chart swatches, the inkwell's colour ring, the calendar's two-ring offset focus) stay local. Add or retune a role here, never per component.
+
 ## Themes: light, dark and glass
 
 `[data-theme="light|dark|glass"]` on any element (or a component's `theme` prop, `src/components/theme.ts`) pins its subtree to a theme; light is the default. Light and dark are colour schemes: every stop is `light-dark()`, so they switch with `color-scheme`. **Glass** is a material on the light scheme: frosted panels over whatever is behind them (a photo, a canvas). Its block at the end of `semantic.css` is the one place roles are overridden; the roles and the elevation shadows are declared on `:root` and again on every `[data-theme]`, so a light or dark subtree inside glass resets them.
@@ -259,7 +283,7 @@ A component that wants a knob of its own maps it onto a preset (`--ui-accordion-
 | `--ui-edge` | `--ui-glass-border` (white at 50%) | the outline of a pane or floating surface |
 | `--ui-edge-shadow` | `--ui-glass-shadow` | `0 0 0 1px` black 30% + `0 0 10px` black 30%: a dark ring outside the white rim, so the pane separates from the layer below |
 | `--ui-shadow-xs` / `-sm` | a specular `inset 0 1px 0` white edge + a soft drop | controls |
-| `--ui-shadow-md` / `-lg` / `-popup` | `--ui-glass-shadow` + a drop | floating layers |
+| `--ui-shadow-md` / `-lg` / `-xl` / `-popover` | `--ui-glass-shadow` + a drop | floating layers |
 | `--ui-backdrop` | `blur(--ui-glass-blur) saturate(--ui-glass-saturation) contrast(--ui-glass-contrast) brightness(--ui-glass-brightness)`: 24px, 180%, 0.6, 1.25 | `none` outside glass |
 
 New roles used by every theme:
@@ -337,4 +361,4 @@ Glass is translucent, so each pair is measured over the worst backdrops, pure bl
 - **Required (4.5:1):** text and muted text on `surface-pane`.
 - **Advisory (reported, not failing):** subtle/placeholder text (light 2.59, dark 3.40, glass 3.25) and `border-strong` (≈1.5) on surface. Both are BoardUI choices for de-emphasised text and decorative borders. Don't use them for anything that must be read or perceived.
 
-Shadow and z-index primitives may be used directly by components; for motion use the presets (see Motion). For type, spacing and radius prefer the roles above; raw steps are fine for component-specific sizing (e.g. a button's height).
+Z-index primitives may be used directly by components; for shadows use the roles (see Shadows) and for motion the presets (see Motion). For type, spacing and radius prefer the roles above; raw steps are fine for component-specific sizing (e.g. a button's height).

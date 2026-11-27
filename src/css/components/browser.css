@@ -28,7 +28,7 @@
   border: 1px solid var(--ui-edge);
   border-radius: var(--ui-radius-panel);
   background: var(--ui-browser-page-bg);
-  box-shadow: var(--ui-shadow-md);
+  box-shadow: var(--ui-shadow-frame);
 }
 
 .ui-browser-toolbar {
@@ -90,7 +90,7 @@
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-pill);
   background: var(--ui-surface-raised);
-  box-shadow: var(--ui-shadow-xs);
+  box-shadow: var(--ui-shadow-resting);
 }
 
 .ui-browser-capsule .ui-icon {

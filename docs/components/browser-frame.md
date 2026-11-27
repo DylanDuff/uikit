@@ -25,9 +25,9 @@
 - Size the frame from outside (`inline-size`, and `block-size` if it should crop).
 
 **Look:**
-- **Window:** a bordered panel (`--ui-radius-panel`, `--ui-shadow-md`) on `--ui-surface`.
+- **Window:** a bordered panel (`--ui-radius-panel`, `--ui-shadow-frame`) on `--ui-surface`.
 - **Toolbar:** on the raised surface with a hairline under it. It's a three-column grid (start | address | end), so the address stays centred.
-- **Capsules:** bordered pills (`--ui-radius-pill`, `--ui-shadow-xs`). Back and forward have a hairline divider, with forward dimmed; the list and reload icons are subtle too. The host is centred in text colour.
+- **Capsules:** bordered pills (`--ui-radius-pill`, `--ui-shadow-resting`). Back and forward have a hairline divider, with forward dimmed; the list and reload icons are subtle too. The host is centred in text colour.
 - **Traffic lights:** 12px dots in red-500, yellow-400 and lime-500. They're the one place this component names hues, because they picture a real window. They follow the theme's stops, so they're a little deeper in dark.
 
 **Hooks:** `.ui-browser` (`[data-minimal]`), `.ui-browser-toolbar`, `.ui-browser-start`, `.ui-browser-end`, `.ui-browser-lights`, `.ui-browser-light` (`[data-light="close|minimize|zoom"]`), `.ui-browser-capsule`, `.ui-browser-nav`, `.ui-browser-divider`, `.ui-browser-address`, `.ui-browser-host`, `.ui-browser-actions`, `.ui-browser-dim` and `.ui-browser-page`. Knobs: `--ui-browser-toolbar-height`, `--ui-browser-capsule-height`, `--ui-browser-address-width` and `--ui-browser-page-bg`.
