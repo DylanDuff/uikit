@@ -1245,3 +1245,66 @@ body {
   letter-spacing: var(--ui-tracking-title-2);
   font-variant-numeric: tabular-nums;
 }
+
+/* Dialog examples (DialogSection): one card per example, each with its trigger. */
+.dialog-examples {
+  display: grid;
+  grid-template-columns: repeat(5, 13rem);
+  gap: var(--ui-space-4);
+}
+
+.dialog-example {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--ui-gap-sm);
+  padding: var(--ui-space-4);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-surface);
+}
+
+.dialog-example-outlet {
+  background: var(--ui-surface-muted);
+}
+
+.dialog-example-title {
+  font: var(--ui-type-caption-1-regular);
+  color: var(--ui-text-subtle);
+}
+
+.dialog-example-note {
+  min-block-size: 3lh;
+  margin: 0 0 var(--ui-gap-sm);
+  color: var(--ui-text-muted);
+  font: var(--ui-type-body-2-regular);
+}
+
+.dialog-form {
+  display: grid;
+  gap: var(--ui-gap-lg);
+}
+
+.dialog-note {
+  margin: 0 0 var(--ui-gap-lg);
+  color: var(--ui-text-muted);
+}
+
+.dialog-places {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dialog-places li {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--ui-space-3);
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.dialog-place-detail {
+  color: var(--ui-text-muted);
+  font: var(--ui-type-body-2-regular);
+}
