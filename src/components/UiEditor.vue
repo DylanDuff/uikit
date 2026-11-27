@@ -120,7 +120,7 @@ defineExpose({ editor })
         :disabled="disabled"
         :theme="theme"
       />
-      <EditorContent :editor="editor" class="ui-editor-body" />
+      <EditorContent :editor="editor" class="ui-editor-body ui-scrollbar" />
     </div>
     <p v-if="description" :id="ids.description" class="ui-field-description">{{ description }}</p>
     <p v-if="invalid && error" :id="ids.error" class="ui-field-error">{{ error }}</p>

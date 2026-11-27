@@ -468,7 +468,12 @@ body {
   inline-size: 22rem;
 }
 
-.variant-grid-cell > :is(.ui-slider-field, .ui-control-field, .ui-progress) {
+/* The editor's toolbar sets its minimum; the text wraps at the cell. */
+.variant-grid-cell:has(> .ui-editor-field) {
+  inline-size: 34rem;
+}
+
+.variant-grid-cell > :is(.ui-slider-field, .ui-control-field, .ui-progress, .ui-editor-field) {
   inline-size: 100%;
 }
 

@@ -276,6 +276,14 @@
   .ui-editor-link-form .ui-field {
     min-inline-size: 0;
   }
+
+  /* iOS zooms into text under 16px while editing: small prose takes md's
+     body size here (text-entry.css floors only the editable root). */
+  .ui-prose.ui-editor-content[data-size="sm"] {
+    --ui-prose-base-size: var(--ui-font-size-headline);
+    --ui-prose-base-leading: 1.625rem;
+    --ui-prose-base-tracking: var(--ui-tracking-headline);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
