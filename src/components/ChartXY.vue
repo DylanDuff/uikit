@@ -111,7 +111,8 @@ const triggers = computed(() => (props.trigger ? { [props.trigger]: template } :
     :height="height"
     :duration="duration"
     :y-domain="yDomain"
-    :padding="axes ? { top: 8 } : { top: 4, bottom: 4 }"
+    :padding="axes ? { top: 8 } : { top: 4 }"
+    :bleed="axes ? undefined : { top: 0, right: 0, bottom: 0, left: 0 }"
     :prevent-empty-domain="true"
   >
     <slot :x="x" :y="y" :colors="colors" :color="color" />
