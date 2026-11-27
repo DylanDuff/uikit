@@ -294,6 +294,8 @@ export const motion = {
     reveal: { easing: "out", duration: "slow", stagger: 50, purpose: "Content entering the page: lists, cards, scroll reveals" },
     // A collapsing spring rests later than an expanding one, so morph's exit is the longer phase.
     morph: { easing: "spring", duration: 300, exit: 420, stagger: 15, purpose: "Shapes that spring between sizes: the morph menu" },
+    // Toasts entering, restacking, fanning out and snapping back from a swipe; a slight spring like morph.
+    toast: { easing: "spring", duration: 400, exit: "normal", purpose: "Toasts entering, restacking and leaving; released swipes" },
     spin: { easing: "linear", duration: 700, loop: true, purpose: "Spinners" },
     pulse: { easing: "out", duration: 2000, loop: true, purpose: "Live status dots, attention pulses" },
     shimmer: { easing: "in-out", duration: 1400, loop: true, purpose: "Indeterminate progress, skeleton sweeps" },

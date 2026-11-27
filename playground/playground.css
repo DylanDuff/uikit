@@ -1246,6 +1246,51 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Toasts (Blocks page) ----------------------------------------------------- */
+.toast-showcase {
+  display: grid;
+  gap: var(--ui-space-4);
+  inline-size: 26rem;
+}
+
+.toast-showcase-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-gap-sm);
+}
+
+.toast-showcase-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-gap-md);
+}
+
+.toast-showcase-hint {
+  color: var(--ui-text-muted);
+}
+
+/* Custom toast content (MessageToast.vue). */
+.message-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-gap-md);
+}
+
+.message-toast-text {
+  display: grid;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.message-toast-text > span {
+  color: var(--ui-text-muted);
+}
+
+.message-toast-buttons {
+  display: flex;
+  gap: var(--ui-gap-xs);
+  margin-block-start: var(--ui-space-2);
+
 /* Dialog examples (DialogSection): one card per example, each with its trigger. */
 .dialog-examples {
   display: grid;
