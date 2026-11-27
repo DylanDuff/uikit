@@ -261,7 +261,16 @@
 }
 
 /* Sparkline --------------------------------------------------------------- */
+/*
+ * The band is mixed opaque into --ui-chart-surface (UiSparkline), so it
+ * can sit over a card's border. The surface follows --ui-sparkline-surface
+ * when an ancestor sets it (e.g. a tile on --ui-surface-raised).
+ */
 .ui-sparkline {
+  --ui-chart-surface: var(--ui-sparkline-surface, var(--ui-surface));
+  --vis-area-fill-opacity: 1;
+  --vis-area-hover-fill-opacity: 1;
+
   display: block;
   inline-size: 100%;
 }
