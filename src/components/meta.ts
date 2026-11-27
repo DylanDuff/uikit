@@ -39,3 +39,6 @@ export const defineMeta = <const Variant extends string, const Size extends stri
 
 /** Never settles: keeps an async action (and its pending UI) running. */
 export const pendingForever = () => new Promise<never>(() => {})
+
+/** Settles after `ms`: a stand-in async action for previews. */
+export const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))

@@ -47,7 +47,7 @@ Every call returns the toast's id. Options are UI SDK's (`ToastOptions`); its do
 
 **Custom content:** `customToast(Component, props, options?, toaster?)` renders your component in place of the icon, title, description and buttons, and still stacks, times out, swipes and announces like any other. It receives the toast as a `toast` prop. Give `options` a `title` (and `description`): they're announced and name the toast, visually hidden. Inside, use UI SDK's `ToastAction` / `ToastClose` parts styled as buttons (`class="ui-button"`, `buttonHooks()` and `ButtonContent`, like UiDialogClose) so buttons dismiss, go pending and are reachable with the shortcut; label them from the `toast` prop's `action` / `cancel`. See `playground/toast/MessageToast.vue`.
 
-**Icons:** each type has one from the kit's set (`toastIcons`: success `check-circle`, info `info-circle`, warning `danger-triangle`, error `danger-circle`), loading shows `UiLoader` (arc); default toasts have none. `data: { icon: "star" }` picks another, `data: { icon: false }` hides it.
+**Icons:** each type has one from the kit's set (`toastIcons`: success `check-circle`, info `info-circle`, warning `danger-triangle`, error `danger-circle`), loading shows `UiLoader` (arc), and a toast that was loading and turns success, warning or error (`toast.promise`, `toast.update`) keeps that loader, which closes into the result's mark in the toast's icon colour instead of swapping to the type's icon; default toasts have none. `data: { icon: "star" }` picks another, `data: { icon: false }` hides it.
 
 **Separate queues:** `createToaster()` makes another queue with the same API; pass it to its own `<UiToaster :toaster="…">` (the playground section does this so its toasts don't mix with anything else).
 

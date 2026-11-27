@@ -25,6 +25,27 @@
   overflow: visible;
 }
 
+/*
+ * Results (ring, arc, spokes; UiLoader `state`). Knobs on the root:
+ * --ui-loader-{success,warning,error}-color (status tokens; set them to
+ * currentColor where the loader should keep its colour, as on a solid
+ * button), --ui-loader-close (closing into a ring: the morph preset, a
+ * spring) and --ui-loader-mark (each stroke of the mark drawing in:
+ * reveal), --ui-loader-mark-stagger between strokes.
+ */
+.ui-loader {
+  --ui-loader-success-color: var(--ui-success);
+  --ui-loader-warning-color: var(--ui-warning);
+  --ui-loader-error-color: var(--ui-danger-text);
+  --ui-loader-close-duration: var(--ui-motion-morph-duration);
+  --ui-loader-close-ease: var(--ui-motion-morph-ease);
+  --ui-loader-mark-duration: var(--ui-motion-reveal-duration);
+  --ui-loader-mark-ease: var(--ui-motion-reveal-ease);
+  --ui-loader-mark-stagger: var(--ui-motion-reveal-stagger);
+
+  transition: color var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
+}
+
 .ui-loader[data-size="sm"] {
   --ui-loader-size: var(--ui-space-4);
 }
@@ -70,6 +91,135 @@
   opacity: calc(1 - var(--ui-loader-index) * 0.11);
   animation: ui-loader-fade var(--ui-loader-duration) var(--ui-motion-spin-ease) infinite;
   animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 8 - var(--ui-loader-duration));
+}
+
+/*
+ * Resolving: the spinner closes into a full ring (the ring's arc grows
+ * round, turning on unseen; arc and spokes hand over to a ring that draws
+ * round from the top), then the state's mark draws in and the loader pops
+ * (success, warning) or shakes (error). Marks are strokes with pathLength
+ * 1 and a dash of 1 then a gap of 2: an offset of 1.1 hides one, round
+ * caps and all, 0 shows it. The warning's dot pops in with a spring.
+ */
+.ui-loader:is([data-state="success"], [data-state="warning"], [data-state="error"]) {
+  /* The mark waits for the ring to close. */
+  --ui-loader-mark-delay: var(--ui-loader-close-duration);
+}
+
+.ui-loader[data-state="success"] {
+  color: var(--ui-loader-success-color);
+}
+
+.ui-loader[data-state="warning"] {
+  color: var(--ui-loader-warning-color);
+}
+
+.ui-loader[data-state="error"] {
+  color: var(--ui-loader-error-color);
+}
+
+.ui-loader:is([data-state="success"], [data-state="warning"]) {
+  animation: ui-loader-pop var(--ui-motion-morph-duration) var(--ui-ease-out) var(--ui-loader-close-duration);
+}
+
+.ui-loader[data-state="error"] {
+  animation: ui-loader-shake var(--ui-motion-morph-duration) var(--ui-ease-out) var(--ui-loader-close-duration);
+}
+
+/* Ring: the arc grows round to meet itself as the track fades. */
+.ui-loader[data-variant="ring"] .ui-loader-spin {
+  transition: stroke-dasharray var(--ui-loader-close-duration) var(--ui-loader-close-ease);
+}
+
+.ui-loader[data-variant="ring"] .ui-loader-track {
+  transition: opacity var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
+}
+
+.ui-loader[data-variant="ring"]:not([data-state="loading"]) {
+  & .ui-loader-spin {
+    stroke-dasharray: 101 0;
+  }
+
+  & .ui-loader-track {
+    opacity: 0;
+  }
+}
+
+/*
+ * Arc: a transition can't start from where its grow-and-shrink animation
+ * is, so the arc fades as a full ring draws round from the top over it.
+ */
+.ui-loader-arc {
+  transition: opacity var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
+}
+
+.ui-loader[data-variant="arc"]:not([data-state="loading"]) .ui-loader-arc {
+  opacity: 0;
+}
+
+/*
+ * Spokes: gather into the middle one after another while a ring draws
+ * round them. Each spoke is turned into place with `rotate` (inline), so
+ * `scale` shrinks it along its own line towards the centre.
+ */
+.ui-loader-spoke {
+  transform-box: view-box;
+  transform-origin: center;
+  transition:
+    scale var(--ui-loader-close-duration) var(--ui-motion-toggle-ease),
+    opacity var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
+  transition-delay: calc(var(--ui-loader-index) * var(--ui-motion-morph-stagger));
+}
+
+.ui-loader[data-variant="spokes"]:not([data-state="loading"]) .ui-loader-spoke {
+  animation: none;
+  scale: 0.2;
+  opacity: 0;
+}
+
+.ui-loader-result-ring {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+  rotate: -90deg;
+  transform-box: view-box;
+  transform-origin: center;
+  transition: stroke-dashoffset var(--ui-loader-close-duration) var(--ui-loader-close-ease);
+}
+
+.ui-loader:is([data-variant="arc"], [data-variant="spokes"]):not([data-state="loading"]) .ui-loader-result-ring {
+  stroke-dashoffset: 0;
+}
+
+/* Marks: hidden while loading (and leaving quickly); the state's own draws in. */
+.ui-loader-mark-stroke {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+  transition: stroke-dashoffset var(--ui-motion-toggle);
+}
+
+.ui-loader-mark-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0;
+  transition: scale var(--ui-motion-toggle);
+}
+
+:is(
+    .ui-loader[data-state="success"] [data-mark="success"],
+    .ui-loader[data-state="warning"] [data-mark="warning"],
+    .ui-loader[data-state="error"] [data-mark="error"]
+  ) {
+  & .ui-loader-mark-stroke {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--ui-loader-mark-duration) var(--ui-loader-mark-ease);
+    transition-delay: calc(var(--ui-loader-mark-delay) + var(--ui-loader-index) * var(--ui-loader-mark-stagger));
+  }
+
+  & .ui-loader-mark-dot {
+    scale: 1;
+    transition: scale var(--ui-motion-morph-duration) var(--ui-ease-spring-bouncy);
+    transition-delay: calc(var(--ui-loader-mark-delay) + var(--ui-loader-mark-duration));
+  }
 }
 
 /* Dots: three dots that hop in turn. */
@@ -247,5 +397,36 @@
   }
   to {
     translate: 0 12px;
+  }
+}
+
+/* Reduced motion: a result shows at once (the reset zeroes durations, these zero the waits). */
+@media (prefers-reduced-motion: reduce) {
+  .ui-loader {
+    --ui-loader-close-duration: 0s;
+    --ui-loader-mark-duration: 0s;
+    --ui-loader-mark-stagger: 0s;
+  }
+
+  .ui-loader-spoke {
+    transition-delay: 0s;
+  }
+}
+
+/* A resolved loader's beat: success and warning pop, error shakes its head. */
+@keyframes ui-loader-pop {
+  50% {
+    scale: 1.12;
+  }
+}
+
+@keyframes ui-loader-shake {
+  20%,
+  60% {
+    translate: -1.5px 0;
+  }
+  40%,
+  80% {
+    translate: 1.5px 0;
   }
 }

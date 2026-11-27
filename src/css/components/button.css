@@ -172,3 +172,10 @@
 .ui-button .ui-button-loader {
   --ui-loader-size: var(--ui-icon-size, var(--ui-icon-size-text));
 }
+
+/* Feedback results keep the text colour on solid fills, where a status colour would clash. */
+.ui-button:is([data-variant="primary"], [data-variant="danger"]) .ui-button-loader {
+  --ui-loader-success-color: currentColor;
+  --ui-loader-warning-color: currentColor;
+  --ui-loader-error-color: currentColor;
+}

@@ -238,8 +238,12 @@
   color: var(--ui-toast-icon-color);
 }
 
+/* A loading toast's loader resolves in the toast's own icon colour, which follows its type. */
 .ui-toast-icon .ui-loader {
   --ui-loader-size: var(--ui-icon-size-text);
+  --ui-loader-success-color: currentColor;
+  --ui-loader-warning-color: currentColor;
+  --ui-loader-error-color: currentColor;
 }
 
 .ui-toast[data-type="success"] {
