@@ -12,7 +12,7 @@
   --ui-control-bg: var(--ui-surface-raised);
   --ui-control-rim: var(--ui-border);
   --ui-control-rim-hover: var(--ui-border-strong);
-  --ui-control-shadow: var(--ui-shadow-xs);
+  --ui-control-shadow: var(--ui-shadow-resting);
   --ui-control-ring: 0 0 transparent;
   --ui-control-height: var(--ui-control-height-md);
   --ui-control-font-size: var(--ui-font-size-body);
@@ -56,7 +56,7 @@
 .ui-control[data-open],
 .ui-control:has(> :focus-visible, > [data-open]) {
   --ui-control-rim: var(--ui-focus-ring);
-  --ui-control-ring: 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+  --ui-control-ring: var(--ui-shadow-focus-halo);
 }
 
 .ui-control[aria-invalid="true"],
@@ -85,7 +85,7 @@
   --ui-control-rim: transparent;
   --ui-control-rim-hover: var(--ui-border);
   /* Sits flush in its surface: no lift. */
-  --ui-control-shadow: 0 0 transparent;
+  --ui-control-shadow: var(--ui-shadow-none);
 }
 
 /* Sizes */

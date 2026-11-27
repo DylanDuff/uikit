@@ -34,7 +34,7 @@
 
 **Geometry:** the component measures the dock and the panel (`ResizeObserver`) and sets `--ui-morph-menu-dock-width/-height` and `--ui-morph-menu-panel-width/-height` on its root; CSS transitions the surface's size between them. The panel is `--ui-morph-menu-panel-max-width` (16.75rem) wide, capped to the window.
 
-**Look:** the popup surface (`--ui-popup-bg`, a 1px `--ui-popup-border` ring and `--ui-shadow-popup`), so it matches the kit's other floating layers; `theme="dark"` gives the near-black pill. Rows are `--ui-control-height-lg` (44px) with `body` medium labels; hover and the current row take `--ui-surface-hover`. The panel's row beside the toggle shows `title`.
+**Look:** the popup surface (`--ui-popup-bg`, a 1px `--ui-popup-border` ring and `--ui-shadow-popover`), so it matches the kit's other floating layers; `theme="dark"` gives the near-black pill. Rows are `--ui-control-height-lg` (44px) with `body` medium labels; hover and the current row take `--ui-surface-hover`. The panel's row beside the toggle shows `title`.
 
 **Nested radius:** the pill is round: `--ui-morph-menu-radius` = half the item size + the dock inset (26px). The toggle and the dock's buttons are concentric with it (`--ui-morph-menu-dock-radius`, radius − dock inset, so 44px circles), and the panel's rows too (`--ui-morph-menu-nested-radius`, radius − panel inset). The surface keeps its radius while it grows.
 

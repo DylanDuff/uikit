@@ -7,7 +7,7 @@ Popover panels, the select menu and the combobox list float above the page and a
 | `--ui-popup-bg` | `--ui-surface-raised` |
 | `--ui-popup-border` | `--ui-border` |
 | `--ui-popup-radius` | `--ui-radius-card` |
-| `--ui-popup-shadow` | `--ui-shadow-popup`: a short soft drop + crisp contact shadow, kept light so popups don't muddy the page (stronger in dark) |
+| `--ui-popup-shadow` | `--ui-shadow-popover`: a short soft drop + crisp contact shadow, kept light so popups don't muddy the page (stronger in dark) |
 | `--ui-popup-inset` | `--ui-space-1` (list padding) |
 | `--ui-popup-item-highlight` | `--ui-surface-hover` |
 | `--ui-popup-item-radius` | `--ui-radius-chip` (middle items) |

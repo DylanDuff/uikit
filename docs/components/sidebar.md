@@ -42,7 +42,7 @@ const nav: SidebarEntry[] = [
 
 **Look:**
 - **Surface:** `--ui-surface-pane` (the muted surface in light and dark, a frosted panel in glass), outlined with `--ui-edge` / `--ui-edge-shadow` and blurring what's behind it with `--ui-backdrop` (glass only); `--ui-surface-hover` on hover.
-- **Current item:** lifts onto `--ui-surface-selected` with `--ui-shadow-xs` and medium weight, as a selected segment does. Its badge turns accent.
+- **Current item:** lifts onto `--ui-surface-selected` with `--ui-shadow-resting` and medium weight, as a selected segment does. Its badge turns accent.
 - **Parents of the current item:** full text colour.
 - **Disabled items:** the disabled text colour.
 - **Body:** scrolls with a thin scrollbar.

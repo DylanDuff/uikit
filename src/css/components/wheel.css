@@ -87,7 +87,7 @@
   }
 
   &:focus-visible {
-    box-shadow: inset 0 0 0 2px var(--ui-focus-ring);
+    box-shadow: var(--ui-shadow-focus-inset);
   }
 }
 
@@ -109,7 +109,7 @@
   --ui-date-wheel-radius: calc(var(--ui-date-wheel-nested-radius) + var(--ui-date-wheel-inset) + 1px);
   --ui-date-wheel-bg: var(--ui-surface-raised);
   --ui-date-wheel-rim: var(--ui-border);
-  --ui-date-wheel-shadow: var(--ui-shadow-xs);
+  --ui-date-wheel-shadow: var(--ui-shadow-resting);
   /* A translucent fill of the text colour, like iOS: reads on any surface, both themes. */
   --ui-date-wheel-band: color-mix(in oklch, var(--ui-text) 7%, transparent);
 
@@ -161,7 +161,7 @@
   --ui-date-wheel-inset: 0px;
   --ui-date-wheel-bg: transparent;
   --ui-date-wheel-rim: transparent;
-  --ui-date-wheel-shadow: 0 0 transparent;
+  --ui-date-wheel-shadow: var(--ui-shadow-none);
 }
 
 .ui-date-wheel[data-size="sm"] {

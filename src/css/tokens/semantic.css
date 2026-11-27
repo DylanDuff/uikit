@@ -161,7 +161,7 @@
   --ui-popup-bg: var(--ui-surface-raised);
   --ui-popup-border: var(--ui-edge);
   --ui-popup-radius: var(--ui-radius-card);
-  --ui-popup-shadow: var(--ui-shadow-popup);
+  --ui-popup-shadow: var(--ui-shadow-popover);
   --ui-popup-inset: var(--ui-space-1);
   --ui-popup-item-highlight: var(--ui-surface-hover);
   --ui-popup-item-radius: var(--ui-radius-chip);
@@ -208,7 +208,7 @@
  * with --ui-glass-blur / --ui-glass-saturation on the [data-theme="glass"]
  * element (they resolve there). Pane edges are a white rim (--ui-edge)
  * inside the dark ring of --ui-glass-shadow (--ui-edge-shadow, and the
- * md / lg / popup shadows).
+ * md / lg / xl / popover shadows).
  *
  * The backdrop filter also compresses what's behind towards a light
  * mid-tone (--ui-glass-contrast / --ui-glass-brightness), so contrast holds
@@ -273,7 +273,7 @@
   /* Edges: a white translucent rim inside a dark hairline ring and a soft
      dark glow, so a pane separates from whatever is below it. Set once
      here: --ui-edge takes the rim; --ui-edge-shadow and the floating
-     shadows (md, lg, popup) carry the ring. */
+     shadows (md, lg, xl, popover) carry the ring. */
   --ui-glass-border: color-mix(in oklab, var(--ui-white) 50%, transparent);
   --ui-glass-shadow: 0 0 0 1px oklch(0% 0 0 / 0.3), 0 0 10px oklch(0% 0 0 / 0.3);
   --ui-edge: var(--ui-glass-border);
@@ -285,5 +285,6 @@
   --ui-shadow-sm: inset 0 1px 0 oklch(100% 0 0 / 0.55), 0 1px 3px oklch(0% 0 0 / 0.08);
   --ui-shadow-md: var(--ui-glass-shadow), 0 8px 24px oklch(0% 0 0 / 0.12);
   --ui-shadow-lg: var(--ui-glass-shadow), 0 16px 40px oklch(0% 0 0 / 0.16);
-  --ui-shadow-popup: var(--ui-glass-shadow), 0 12px 32px -8px oklch(0% 0 0 / 0.2);
+  --ui-shadow-xl: var(--ui-glass-shadow), 0 28px 56px -12px oklch(0% 0 0 / 0.22);
+  --ui-shadow-popover: var(--ui-glass-shadow), 0 12px 32px -8px oklch(0% 0 0 / 0.2);
 }

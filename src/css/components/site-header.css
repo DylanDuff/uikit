@@ -105,7 +105,7 @@
 
 .ui-site-header-link:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--ui-focus-ring);
+  box-shadow: var(--ui-shadow-focus);
 }
 
 /* The absorbable CTA ------------------------------------------------------
