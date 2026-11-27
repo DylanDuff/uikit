@@ -27,6 +27,7 @@ import UiLoader from "@uikit/components/UiLoader.vue"
 import UiMenuToggle from "@uikit/components/UiMenuToggle.vue"
 import UiCalendar from "@uikit/components/UiCalendar.vue"
 import UiDateWheel from "@uikit/components/UiDateWheel.vue"
+import UiEditor from "@uikit/components/UiEditor.vue"
 import { buttonMeta } from "@uikit/components/button.meta"
 import { checkboxMeta } from "@uikit/components/checkbox.meta"
 import { colorPickerMeta } from "@uikit/components/color-picker.meta"
@@ -54,6 +55,7 @@ import { loaderMeta } from "@uikit/components/loader.meta"
 import { menuToggleMeta } from "@uikit/components/menu-toggle.meta"
 import { calendarMeta } from "@uikit/components/calendar.meta"
 import { dateWheelMeta } from "@uikit/components/date-wheel.meta"
+import { editorMeta } from "@uikit/components/editor.meta"
 import { carouselMeta } from "@uikit/components/carousel.meta"
 import { tableOfContentsMeta } from "@uikit/components/table-of-contents.meta"
 import VariantGrid from "./VariantGrid.vue"
@@ -77,6 +79,7 @@ import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TooltipSection from "./sections/TooltipSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
+import ProseSection from "./sections/ProseSection.vue"
 import IconsSection from "./sections/IconsSection.vue"
 import LoaderResultsSection from "./sections/LoaderResultsSection.vue"
 import EasingSection from "./sections/EasingSection.vue"
@@ -139,6 +142,15 @@ export const pages: CanvasPage[] = [
         y: 0,
         component: TypographySection,
         controls: { weight: Object.keys(tokens.typography.weights), font: Object.keys(tokens.typography.fonts) },
+      },
+      {
+        id: "prose",
+        title: "Prose",
+        x: 3554,
+        y: 0,
+        component: ProseSection,
+        controls: { size: ["md", "sm", "lg"], font: ["sans", "serif"] },
+        docs: "docs/components/prose.md",
       },
       { id: "palette", title: "Colour palette", x: 1224, y: 0, component: PaletteSection, docs: "docs/tokens.md" },
       { id: "radius", title: "Radius", x: 2160, y: 0, component: RadiusSection, docs: "docs/tokens.md" },
@@ -204,6 +216,8 @@ export const pages: CanvasPage[] = [
       // Dates: the desktop month grid, and iOS-style drums.
       componentSection("Calendar", UiCalendar, calendarMeta, 1201, 1374),
       componentSection("Date wheel", UiDateWheel, dateWheelMeta, 0, 2772),
+      // Rich text: Tiptap editing, UI SDK toolbar, prose-styled content.
+      componentSection("Rich text editor", UiEditor, editorMeta, 1201, 2772),
     ],
   },
   {

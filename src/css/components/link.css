@@ -4,18 +4,16 @@
  *   [data-size]      sm caption-1, md body, lg headline
  *   [aria-disabled]  disabled: no href, disabled text colour
  * The underline sits faint under the text and turns solid on hover.
+ * Plain links in prose (.ui-prose a without a class) share the accent
+ * look below, but stay inline so they wrap with the text and take its size.
  */
-.ui-link {
+.ui-link,
+.ui-prose :where(a:not([class])) {
   --ui-link-color: var(--ui-link);
   --ui-link-color-hover: var(--ui-link-hover);
   --ui-link-underline: color-mix(in oklch, currentColor 35%, transparent);
-  --ui-link-font-size: var(--ui-font-size-body);
 
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
   color: var(--ui-link-color);
-  font-size: var(--ui-link-font-size);
   font-weight: var(--ui-weight-medium);
   text-decoration-line: underline;
   text-decoration-color: var(--ui-link-underline);
@@ -28,8 +26,18 @@
     text-decoration-color var(--ui-motion-hover);
 }
 
+.ui-link {
+  --ui-link-font-size: var(--ui-font-size-body);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-size: var(--ui-link-font-size);
+}
+
 @media (hover: hover) {
-  .ui-link:hover:not([aria-disabled]) {
+  .ui-link:hover:not([aria-disabled]),
+  .ui-prose :where(a:not([class])):hover {
     --ui-link-underline: currentColor;
     color: var(--ui-link-color-hover);
   }
