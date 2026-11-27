@@ -8,7 +8,8 @@
  *   rotate   the outer lines swing from their left ends into a close mark
  *   arrow    the outer lines fold into an arrowhead and turn to point back
  *   draw     the lines rub out one by one and a close mark draws in
- * Knob: --ui-menu-toggle-duration (one step; squeeze and draw take two).
+ * Knobs: --ui-menu-toggle-duration (one step; squeeze and draw take two)
+ * and --ui-menu-toggle-ease, from the toggle preset (spin and arrow: morph).
  * Reduced motion: the reset (reset.css) makes every step instant.
  *
  * Lines are 16 long on the 24 grid, 5 apart (Solar's menu icon). Turning
@@ -16,9 +17,9 @@
  * mark spans Solar's close icon (5 to 19).
  */
 .ui-menu-toggle {
-  --ui-menu-toggle-duration: var(--ui-duration-normal);
+  --ui-menu-toggle-duration: var(--ui-motion-toggle-duration);
   --ui-menu-toggle-cross-scale: 1.24;
-  --ui-menu-toggle-ease: var(--ui-ease-in-out);
+  --ui-menu-toggle-ease: var(--ui-motion-toggle-ease);
 }
 
 .ui-menu-toggle-lines,
@@ -78,9 +79,10 @@
     opacity 0s linear var(--ui-menu-toggle-duration);
 }
 
-/* Spin: the drawing turns half a turn as the lines cross. */
-.ui-menu-toggle[data-animation="spin"] {
-  --ui-menu-toggle-duration: var(--ui-duration-slow);
+/* Spin and arrow turn the whole drawing half a turn: the morph preset (a spring). */
+.ui-menu-toggle:is([data-animation="spin"], [data-animation="arrow"]) {
+  --ui-menu-toggle-duration: var(--ui-motion-morph-duration);
+  --ui-menu-toggle-ease: var(--ui-motion-morph-ease);
 }
 
 .ui-menu-toggle:is([data-animation="spin"], [data-animation="arrow"])[aria-expanded="true"] .ui-menu-toggle-lines {
@@ -120,10 +122,6 @@
  * head of an arrow pointing right along the middle line; the half turn
  * of the drawing leaves it pointing back (left).
  */
-.ui-menu-toggle[data-animation="arrow"] {
-  --ui-menu-toggle-duration: var(--ui-duration-slow);
-}
-
 .ui-menu-toggle[data-animation="arrow"] .ui-menu-toggle-line {
   transform-origin: right center;
 }
@@ -149,7 +147,6 @@
  * then draws the close mark; closing does the reverse.
  */
 .ui-menu-toggle[data-animation="draw"] {
-  --ui-menu-toggle-duration: var(--ui-duration-fast);
   --ui-menu-toggle-stagger: 40ms;
 
   & .ui-menu-toggle-line,

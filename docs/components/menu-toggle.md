@@ -31,6 +31,6 @@ The default slot is the visually hidden label ("Menu"). Keep it the same in both
 
 **Reduced motion:** the reset in `reset.css` makes every transition instant, so the icon swaps between the two drawings.
 
-**Hooks:** `.ui-menu-toggle` (plus `.ui-button` with `[data-variant]`, `[data-size]`, `[data-icon-only]`; `[data-animation]`, `[aria-expanded]`), `.ui-menu-toggle-icon`, `.ui-menu-toggle-lines` (the group that turns), `.ui-menu-toggle-line[data-line="top|middle|bottom"]`, `.ui-menu-toggle-cross` (`draw` only). Knobs: `--ui-menu-toggle-duration` (one step; `spin` and `arrow` use `--ui-duration-slow`, `draw` `--ui-duration-fast`), `--ui-menu-toggle-ease`, `--ui-menu-toggle-cross-scale`, `--ui-menu-toggle-stagger` (`draw`).
+**Hooks:** `.ui-menu-toggle` (plus `.ui-button` with `[data-variant]`, `[data-size]`, `[data-icon-only]`; `[data-animation]`, `[aria-expanded]`), `.ui-menu-toggle-icon`, `.ui-menu-toggle-lines` (the group that turns), `.ui-menu-toggle-line[data-line="top|middle|bottom"]`, `.ui-menu-toggle-cross` (`draw` only). Knobs: `--ui-menu-toggle-duration` and `--ui-menu-toggle-ease` (one step), from the `toggle` motion preset; `spin` and `arrow` use `morph` (a spring), `--ui-menu-toggle-cross-scale`, `--ui-menu-toggle-stagger` (`draw`).
 
 **Not yet wired in:** `UiOffCanvas` and `UiSiteHeader` still use the static `menu` icon; their trigger could become a `UiMenuToggle` bound to the dialog's open state later.
