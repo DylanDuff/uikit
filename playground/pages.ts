@@ -79,6 +79,7 @@ import BarChartSection from "./sections/BarChartSection.vue"
 import DonutChartSection from "./sections/DonutChartSection.vue"
 import HeatmapSection from "./sections/HeatmapSection.vue"
 import SparklineSection from "./sections/SparklineSection.vue"
+import ThemesSection from "./sections/ThemesSection.vue"
 import { chartHues } from "./charts/sampleData"
 
 /*
@@ -130,6 +131,8 @@ export const pages: CanvasPage[] = [
       // Motion is built like typography: easing primitives, then presets per job.
       { id: "easing", title: "Easing curves", x: 0, y: 1454, component: EasingSection },
       { id: "motion-presets", title: "Motion presets", x: 1224, y: 1454, component: MotionPresetsSection },
+      // Light, dark and glass side by side, each card pinned with [data-theme].
+      { id: "themes", title: "Themes", x: 2160, y: 902, component: ThemesSection },
     ],
   },
   {
@@ -183,7 +186,7 @@ export const pages: CanvasPage[] = [
         x: 3244,
         y: 892,
         component: MorphMenuSection,
-        controls: { theme: ["page", "dark"], toggle: [...menuToggleMeta.variants] },
+        controls: { theme: ["page", "dark", "glass"], toggle: [...menuToggleMeta.variants] },
       },
       componentSection("Avatar", UiAvatar, avatarMeta, 0, 484),
       { id: "avatar-stack", title: "Avatar stack", x: 660, y: 484, component: AvatarStackSection },
@@ -207,7 +210,7 @@ export const pages: CanvasPage[] = [
         x: 2503,
         y: 0,
         component: SidebarSection,
-        controls: { variant: ["sidebar", "inset"], theme: ["page", "dark"], width: ["expanded", "collapsed"] },
+        controls: { variant: ["sidebar", "inset"], theme: ["page", "dark", "glass"], width: ["expanded", "collapsed"] },
       },
       // UiNumber (NumberFlow): formats rolling between values.
       { id: "number", title: "Number", x: 3244, y: 1404, component: NumberSection },
@@ -256,7 +259,7 @@ export const pages: CanvasPage[] = [
         x: 0,
         y: 0,
         component: AppShellSection,
-        controls: { layout: ["sidebar", "inset content"], theme: ["page", "dark"], width: ["expanded", "collapsed"] },
+        controls: { layout: ["sidebar", "inset content"], theme: ["page", "dark", "glass"], width: ["expanded", "collapsed"] },
       },
       // Marketing pages in a browser frame; the pages scroll inside it.
       {
