@@ -8,12 +8,27 @@
 | --- | --- |
 | Trackpad scroll / mouse wheel | Pan |
 | Pinch, or Ctrl/Cmd + wheel | Zoom toward the cursor |
-| Drag on empty canvas | Pan |
+| Drag on empty canvas (mouse, or one finger) | Pan |
+| Two-finger pinch (touch, anywhere, even over a section) | Zoom around the fingers and pan with them |
 | `Shift+1` | Zoom to fit |
 | `Shift+0` | Zoom to 100% |
 | `=` / `-` | Zoom in / out |
 
-The page list floats top-left as a vertical list, each page with a leading icon (`icon` on its `pages.ts` entry): Foundations / Inputs / Blocks / Layouts / Icons (the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Bottom-centre, the primary colour inkwells: one swatch per palette hue (its 600 solid); picking one points the accent aliases at that hue, so every showcased component's primary colour follows it (see [Accent source](#accent-source)). Toolbars use `md` buttons (36px, body text, icons follow), `lg` inkwells and sit `space-4` from the edges: the closest scale steps to the old `sm` toolbars at 125%. Zoom is clamped to 40–400%; zoom-to-fit never goes below 40%.
+The page list floats top-left as a vertical list, each page with a leading icon (`icon` on its `pages.ts` entry): Foundations / Inputs / Blocks / Layouts / Icons (the current page is in the URL hash, and each page remembers its own zoom and position). Two more floating toolbars, icon-only (the kit's `UiIcon` set from `src/components/icons.ts`, with an `aria-label` and tooltip each): zoom controls bottom-right (out, percentage which resets to 100%, in, fit), and the light/dark switch bottom-left. Bottom-centre, the primary colour inkwells: one swatch per palette hue (its 600 solid); picking one points the accent aliases at that hue, so every showcased component's primary colour follows it (see [Accent source](#accent-source)). Toolbars use `md` buttons (36px, body text, icons follow), `lg` inkwells and sit `space-4` from the edges: the closest scale steps to the old `sm` toolbars at 125%. Zoom is clamped to 10–400%; zoom-to-fit stops at 40% on wide screens (text stays legible) and goes down to 10% on phones so a whole page fits. Below 40% section headers shrink with the canvas rather than staying screen-size, and the dot grid doubles its spacing whenever dots would sit closer than 12 screen px.
+
+## Layering
+
+The toolbars live in `.canvas-overlay`, a grid over the canvas, outside `.canvas-stage`. The stage (`z-index: 0; isolation: isolate`) and the overlay (`z-index: 1`, promoted with `will-change: transform`) are separate stacking contexts, and the overlay has its own compositing layer. Without that, WebKit could paint composited content inside the transformed world (Panzoom's animated transform, scroll-area thumbs' `translate3d`, the site header's `backdrop-filter`) over the toolbars, or flicker against them while the canvas moved. Keep new floating UI inside the overlay and never give the world or stage a z-index above it.
+
+## Phones
+
+Below `40rem` (`narrowQuery` in `canvas/controller.ts`, mirrored by the media query in `playground.css`):
+
+- The page list collapses to a `UiMenuToggle` beside the current page's name; picking a page closes it.
+- The theme switch moves top-right; the bottom row is the primary colours (scrolling sideways) and a compact zoom toolbar (percentage and fit; pinch replaces the step buttons, `.canvas-zoom-step`).
+- Toolbars respect safe-area insets (`viewport-fit=cover` in `index.html`) and use `touch-action: manipulation`; the stage is `touch-action: none` and `html, body` have `overscroll-behavior: none`, so the page itself never scrolls, bounces or zooms. Safari's `gesture*` events are cancelled on the whole canvas.
+
+To try it on a phone, open the dev server from the device over the LAN (Vite `--host`).
 
 ## Section states
 
@@ -31,16 +46,17 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 
 | File | Role |
 | --- | --- |
-| `canvas/CanvasViewport.vue` | Panzoom setup, input handling, provides the `CanvasController`. Renders `.canvas` (dot grid) > `.canvas-stage` (Panzoom's parent) > `.canvas-world`, with overlays outside the stage |
+| `canvas/CanvasViewport.vue` | Panzoom setup (transform only, `noBind`), wheel / keyboard / Safari gesture input, provides the `CanvasController`. Renders `.canvas` (dot grid) > `.canvas-stage` (Panzoom's parent) > `.canvas-world`, and `.canvas-overlay` (toolbar grid) beside the stage |
+| `canvas/gestures.ts` | Pointer input: one-pointer drag pan from empty canvas, two-touch pinch zoom + pan from anywhere; sets `data-panning` on the stage (grabbing cursor) |
 | `canvas/controller.ts` | `CanvasController` type, `useCanvas()` for overlays |
 | `canvas/CanvasSection.vue` | Framed section at fixed world coordinates; header (title + state picker) stays a constant screen size |
 | `canvas/sectionState.ts` | Section header controls: `controls: { name: options[] }` in `pages.ts` become dropdowns; read with `useSectionControl(name)` (`useSectionState()` = the component `state` control) |
 | `OptionSwitcher.vue` | Segmented button group; with `icons`, icon-only (theme switch); with `icons` + `labelled`, the icon before the visible name; with `vertical`, a stacked full-width list (page list) |
 | `OptionSelect.vue` | Label + chevron dropdown over a native `<select>` (section state picker) |
-| `canvas/CanvasToolbar.vue` | Floating toolbar pill; `position` is `top-start`, `bottom-start`, `bottom-center` or `bottom-end` |
+| `canvas/CanvasToolbar.vue` | Floating toolbar pill; `position` (`top-start`, `bottom-start`, `bottom-center`, `bottom-end`) names its cell in the overlay grid |
 | `canvas/CanvasZoomControls.vue` | Zoom buttons for the bottom-right toolbar |
 | `pages.ts` | Pages (Foundations, Inputs, Blocks, Layouts, Icons), each with a page-list icon and its sections: id, title, x, y, content component, controls |
-| `canvas/CanvasPages.vue` | Page list (top-left, vertical); saves each page's camera when leaving and restores it on return, fitting on first visit |
+| `canvas/CanvasPages.vue` | Page list (top-left, vertical; behind a menu toggle on phones); saves each page's camera when leaving and restores it on return, fitting on first visit |
 | `sections/*Section.vue` | Section content |
 | `sections/IconsSection.vue` | Icons page: every entry in `src/components/icons.ts` at 2x with its name; new icons appear automatically (see [icons](components/icon.md)) |
 | Icons page, beside it | `componentSection`s for the animated SVGs: **Loading indicators** (`UiLoader`, [loader](components/loader.md)) and **Menu toggle** (`UiMenuToggle`, [menu toggle](components/menu-toggle.md)); click a toggle to see it animate |
@@ -71,7 +87,7 @@ Not every hue suits white text on its 600/700 solids: lime, yellow and cyan fall
 - Keyboard focus on an off-screen control pans the canvas to centre it.
 - The stage must never scroll: browsers scroll `overflow: hidden` containers to reveal a focused child, and restore that offset on reload. That once dragged the toolbar off-screen. `onStageScroll` resets any scroll immediately, and overlays live outside the stage.
 - **Layout:** sections sit in rows with 80px between columns and 96px between rows, measured at each section's largest state (every picker combination), so no state makes sections overlap. Place a new section from measurements, not guesses.
-- `.canvas-no-pan` on an element (or ancestor) stops drags there from panning, so components stay interactive.
+- `.canvas-no-pan` on an element (or ancestor) stops one-pointer drags there from panning, so components stay interactive. A second touch still starts a pinch.
 - `.canvas-scroll` on an element lets the wheel scroll content inside it (the nearest scrollable ancestor of the pointer within it) instead of panning, until that content reaches its end; then the canvas pans again. The sample pages on the Layouts page use it.
 - `sections/SampleApp.vue` (an app shell with a sidebar) and `sections/SampleSite.vue` (a marketing page in a browser frame) are shared sample content: the Sidebar, App shell, Site header and Off-canvas menu sections are thin wrappers that map their pickers onto them.
 - The dot grid is a CSS background driven by `--canvas-scale`, `--canvas-x`, `--canvas-y`.
