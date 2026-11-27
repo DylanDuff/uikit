@@ -73,11 +73,17 @@ import TypographySection from "./sections/TypographySection.vue"
 import IconsSection from "./sections/IconsSection.vue"
 import EasingSection from "./sections/EasingSection.vue"
 import MotionPresetsSection from "./sections/MotionPresetsSection.vue"
+import LineChartSection from "./sections/LineChartSection.vue"
+import AreaChartSection from "./sections/AreaChartSection.vue"
+import BarChartSection from "./sections/BarChartSection.vue"
+import DonutChartSection from "./sections/DonutChartSection.vue"
+import SparklineSection from "./sections/SparklineSection.vue"
 
 /*
  * Canvas pages, like Figma pages: each page is its own canvas of sections
  * placed at fixed world coordinates (px at 100% zoom). Foundations holds
- * the token primitives; Inputs and Blocks hold components; Layouts holds
+ * the token primitives; Inputs and Blocks hold components; Charts holds
+ * the Unovis charts with sample data; Layouts holds
  * page-level presets (app shells, site headers, menus); Icons shows the
  * kit's icon set and its animated SVGs (loaders, menu toggles). Add a section by
  * creating sections/<Name>Section.vue and placing it on a page here.
@@ -205,6 +211,33 @@ export const pages: CanvasPage[] = [
       { id: "number", title: "Number", x: 3244, y: 1404, component: NumberSection },
       // A browser window drawn around content.
       { id: "browser", title: "Browser frame", x: 3481, y: 0, component: BrowserSection },
+    ],
+  },
+  {
+    id: "charts",
+    title: "Charts",
+    icon: "chart",
+    sections: [
+      // Unovis charts themed from kit tokens (chart.css); sample data in charts/sampleData.ts.
+      { id: "line-chart", title: "Line chart", x: 0, y: 0, component: LineChartSection, controls: { curve: ["smooth", "linear", "step"] } },
+      {
+        id: "area-chart",
+        title: "Area chart",
+        x: 720,
+        y: 0,
+        component: AreaChartSection,
+        controls: { layout: ["stacked", "overlapping"], curve: ["smooth", "linear", "step"] },
+      },
+      {
+        id: "bar-chart",
+        title: "Bar chart",
+        x: 0,
+        y: 560,
+        component: BarChartSection,
+        controls: { layout: ["grouped", "stacked"], orientation: ["vertical", "horizontal"] },
+      },
+      { id: "donut-chart", title: "Donut chart", x: 720, y: 560, component: DonutChartSection },
+      { id: "sparklines", title: "Sparklines", x: 1440, y: 0, component: SparklineSection },
     ],
   },
   {

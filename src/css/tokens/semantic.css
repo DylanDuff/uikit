@@ -103,6 +103,22 @@
   --ui-code-comment: var(--ui-text-muted);
   --ui-code-punctuation: var(--ui-text-muted);
 
+  /*
+   * Charts: six categorical series colours in a fixed order (never cycled),
+   * checked for colour-blind separation in both themes (docs/components/chart.md).
+   * Slot 1 follows the accent. Marks only: chart text stays in text colours.
+   */
+  --ui-chart-1: var(--ui-accent-600);
+  --ui-chart-2: var(--ui-rose-600);
+  --ui-chart-3: var(--ui-cyan-600);
+  --ui-chart-4: var(--ui-yellow-600);
+  --ui-chart-5: var(--ui-purple-700);
+  --ui-chart-6: var(--ui-lime-700);
+  /* Recessive structure: value grid, axis baseline, tick labels. */
+  --ui-chart-grid: var(--ui-border);
+  --ui-chart-baseline: var(--ui-border-strong);
+  --ui-chart-tick: var(--ui-text-muted);
+
   /* Type: composites --ui-type-{style}-{weight} and .ui-text-* classes are generated (scales.css, typography.css). */
 
   /* Spacing roles: gaps between siblings, insets inside containers. */

@@ -270,6 +270,8 @@ Components consume these colour tokens, never palette stops.
 | `--ui-success` / `-surface` | lime-800 / 100 | |
 | `--ui-warning` / `-surface` | yellow-800 / 100 | |
 | `--ui-warning-solid` | yellow-500 | a warning fill (meters past their warning threshold); non-text |
+| `--ui-chart-{1…6}` | accent-600, rose-600, cyan-600, yellow-600, purple-700, lime-700 | categorical chart series in a fixed order, checked for colour-blind separation; marks only (see [charts](components/chart.md)) |
+| `--ui-chart-grid` / `-baseline` / `-tick` | border / border-strong / text-muted | chart structure |
 | `--ui-code-bg`, `--ui-code-{keyword,string,literal,function,type}` | muted surface; rose / lime / yellow / blue / cyan-800 | code block surface and syntax colours (see [code block](components/code-block.md)) |
 
 `light-dark()` remains only for elevation, the handle and danger text. Everything else is one stop.
