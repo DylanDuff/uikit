@@ -42,6 +42,6 @@ Other attrs go to `Command`: `@action` (receives the value; return a Promise to 
 
 Typing ranks results with fuzzy matching. Matched letters are marked (`<mark>`, semibold), because the label is left to `CommandItemText` (`PopupItemContent`'s `labelledText`), which writes the marks itself. Groups and separators drop out when filtering empties them.
 
-**Look:** a `.ui-popup` surface with a search header ruled off below (search icon, borderless input at `--ui-control-height-lg`). The list scrolls past `--ui-command-max-height`, and an empty search shows a centred message. The palette sits 15vh from the top, centred, over a 24% black backdrop. Both fade and scale, or just appear under reduced motion. The trigger is a secondary button with a search icon and the shortcut.
+**Look:** a `.ui-popup` surface with a search header ruled off below (search icon, borderless input at `--ui-control-height-lg`). The list scrolls past `--ui-command-max-height`, and an empty search shows a centred message. The palette sits 15vh from the top, centred, over a 24% black backdrop. Both appear and disappear instantly, with no fade: the palette is opened from the keyboard many times a day, so animating it would only slow it down. The trigger is a secondary button with a search icon and the shortcut.
 
 **Hooks:** `.ui-command`, `.ui-command-search`, `.ui-command-input`, `.ui-command-list`, `.ui-command-empty`, `.ui-command-dialog`, `.ui-dialog-backdrop` and `.ui-command-trigger`. Knobs: `--ui-command-width` and `--ui-command-max-height`.
