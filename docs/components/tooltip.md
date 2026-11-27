@@ -20,7 +20,7 @@
 
 | Prop | Does | Default |
 | --- | --- | --- |
-| `content` | Plain text. The `#content` slot replaces it with rich content (stacked, roomier, `[data-rich]`) | |
+| `content` | Plain text; changes animate (see [Content changes](#content-changes)). The `#content` slot replaces it with rich content (stacked, roomier, `[data-rich]`) | |
 | `shortcut` | `"mod+s"` style keys: shown for the platform (`⌘S`, `Ctrl+S`) and set as the trigger's `aria-keyshortcuts`. It doesn't bind the keys | |
 | `side` | `top`, `right`, `bottom`, `left`. Flips when there's no room and shifts along the trigger to stay on screen (8px from the window edge) | `top` |
 | `align` | `start`, `center`, `end` along that side | `center` |
@@ -38,6 +38,23 @@ Other attrs go to UI SDK's `Tooltip`: `delay` (600ms), `closeDelay` (0), `type`,
 - The content is in the page from the start, hidden, and names or describes the trigger: it **names** a trigger with no name of its own and **describes** any other. An icon-only `UiButton` keeps its label as visually hidden text, so it already has a name: pass `type="label"` when the tooltip says the same thing, or screen readers hear it twice.
 - A natively disabled button gets no focus or pointer events. To explain why an action is unavailable, use `focusable-when-disabled` (aria-disabled) on the button and turn the tooltip off with `disabled` once it works (the playground's "explains disabled" row).
 - It renders in place and shows in the top layer, so no ancestor clips it.
+
+## Content changes
+
+When `content` changes while the tooltip is open, the old text slides up and out as the new one slides in from below, and the bubble's width springs to fit the new text (UI SDK keeps it placed on the trigger as it resizes, so a centred tooltip grows from its middle). This is `TooltipLabel.vue`, which `UiTooltip` renders for plain `content`; it's timed by the `swap` motion preset. Pair it with `:close-on-press="false"` so the tooltip stays open for the change:
+
+```vue
+<UiTooltip :content="copied ? 'Copied' : 'Copy code'" :close-on-press="false" type="label">
+  <button class="ui-code-copy" @click="copy"><UiIcon :name="copied ? 'check' : 'copy'" /></button>
+</UiTooltip>
+```
+
+- The width is measured rather than transitioned from `auto` (Safari can't): the leaving text drops out of the flow (absolute, `aria-hidden`), the new natural width is read with its fraction (`getComputedStyle`; `offsetWidth` rounds, and a text pinned a fraction too narrow wraps), then the label is pinned at the old width for a frame and transitions to the new one. Each text is held at its exact width and centred meanwhile (`flex-shrink: 0`, `justify-content: unsafe center`), so neither rewraps and any clipping is even on both sides. The pins clear when the width transition ends.
+- Whichever side is wider leads (`[data-swapping="grow|shrink"]`): growing, the box opens first and the new text is delayed by half the exit duration; shrinking, the old text leaves first (on the quicker `swap` exit duration) and the box closes after that same delay. So text is never cut by a moving edge.
+- UI SDK keeps the bubble placed through the resize (it re-measures every frame while the popup's size changes); the drift from the trigger's centre stays within 2px.
+- A change while the tooltip is closed, or with reduced motion, swaps the text at once.
+- Rich `#content` doesn't animate; it's free-form markup.
+- Classes: `.ui-tooltip-label` (the clipped box whose width animates, `[data-swapping]` while it does), `.ui-tooltip-label-text` (each text), and Vue's `.ui-tooltip-swap-*` transition classes.
 
 ## Trigger child
 
@@ -90,7 +107,7 @@ Motion: fade + `scale: 0.96` from `--transform-origin` on the `tooltip` preset (
 
 ## Playground
 
-The canvas zooms live tooltips inside `.canvas-world` like the other popups (`transform: scale(var(--canvas-scale))`, and `.canvas-world .ui-tooltip` reads the zoom rule in `CanvasViewport.vue`); the floating toolbars' tooltips stay screen-size. The Tooltip section on the Blocks page shows static specimens (sides with arrows, shortcut, rich) and live rows: a toolbar for grouping and shortcuts, arrow and rich triggers, a `touch="tap"` info button and an aria-disabled Publish button that explains itself.
+The canvas zooms live tooltips inside `.canvas-world` like the other popups (`transform: scale(var(--canvas-scale))`, and `.canvas-world .ui-tooltip` reads the zoom rule in `CanvasViewport.vue`); the floating toolbars' tooltips stay screen-size. The Tooltip section on the Blocks page shows static specimens (sides with arrows, shortcut, rich) and live rows: a toolbar for grouping and shortcuts, arrow and rich triggers, a "Copy link" button whose tooltip swaps to "Link copied to clipboard" (content changes), a `touch="tap"` info button and an aria-disabled Publish button that explains itself.
 
 ## Where it's used
 

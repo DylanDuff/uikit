@@ -10,8 +10,11 @@
  *   .ui-code-line        [data-highlighted]; .ui-code-gutter (number) + .ui-code-text
  * Knobs: --ui-code-max-height, --ui-code-font-size, --ui-code-line-height,
  * --ui-code-inset.
+ * A plain <pre> in prose (.ui-prose pre without a class) takes the frame
+ * and the scroller's metrics below; prose.css adds its inline padding.
  */
-.ui-code {
+.ui-code,
+.ui-prose :where(pre:not([class])) {
   --ui-code-max-height: 28rem;
   --ui-code-font-size: var(--ui-font-size-body-2);
   --ui-code-line-height: 1.25rem;
@@ -72,7 +75,8 @@
   color: var(--ui-success);
 }
 
-.ui-code-pre {
+.ui-code-pre,
+.ui-prose :where(pre:not([class])) {
   max-block-size: var(--ui-code-max-height);
   margin: 0;
   overflow: auto;
@@ -84,7 +88,8 @@
   outline: none;
 }
 
-.ui-code-pre:focus-visible {
+.ui-code-pre:focus-visible,
+.ui-prose :where(pre:not([class])):focus-visible {
   box-shadow: var(--ui-shadow-focus-inset);
 }
 

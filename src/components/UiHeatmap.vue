@@ -172,7 +172,7 @@ watch([days, fontLoads], () => requestAnimationFrame(showLatest))
   >
     <template #default="{ duration }">
       <div ref="frame" class="ui-heatmap-frame">
-        <div ref="scroller" class="ui-heatmap-scroll">
+        <div ref="scroller" class="ui-heatmap-scroll ui-scrollbar">
           <VisSingleContainer :key="fontLoads" :data="days" sizing="extend" :duration="duration">
             <VisHeatmap
               :value="cellValue"

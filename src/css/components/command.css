@@ -5,11 +5,14 @@
  * and separators. This file adds the search header, the list's scroll
  * area, the palette's dialog and trigger (its backdrop is dialog.css's).
  *   .ui-command            the surface (.ui-popup)
- *   .ui-command-search     search icon + .ui-command-input, ruled off below
+ *   .ui-command-search     search icon (.ui-command-back on a nested page) + .ui-command-input, ruled off below
  *   .ui-command-list       the results; scrolls past --ui-command-max-height
+ *   .ui-command-item-chevron  marks a command that opens a nested page
+ *   .ui-command-preview    [data-preview] a pane beside the list for the highlighted command
  *   .ui-command-dialog     the palette: centred near the top, over .ui-dialog-backdrop (dialog.css)
  *   .ui-command-trigger    the button that opens it, with its shortcut
- * Knobs: --ui-command-width, --ui-command-max-height, --ui-command-item-padding.
+ * Knobs: --ui-command-width, --ui-command-max-height, --ui-command-item-padding,
+ * --ui-command-preview-width.
  *
  * Roomier than the other popups: a palette is read and scanned, not just
  * picked from, so its list inset, rows, headings and search get more air.
@@ -59,6 +62,31 @@
   overflow-y: auto;
   padding: var(--ui-popup-inset);
   scroll-padding-block: var(--ui-popup-inset);
+}
+
+/* Back from a nested page: the search icon's slot, as a small ghost button. */
+.ui-command-back {
+  display: grid;
+  place-items: center;
+  margin-inline: calc(var(--ui-space-1) * -1);
+  padding: var(--ui-space-1);
+  border: 0;
+  border-radius: var(--ui-radius-control);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--ui-motion-hover), color var(--ui-motion-hover);
+}
+
+.ui-command-back:hover {
+  background: var(--ui-popup-item-highlight);
+  color: var(--ui-text);
+}
+
+.ui-command-item-chevron {
+  margin-inline-start: auto;
+  color: var(--ui-text-subtle);
+  --ui-icon-size: var(--ui-icon-size-compact);
 }
 
 /* An empty list holds nothing; don't leave its padding behind. */
@@ -160,4 +188,53 @@
   color: var(--ui-text-subtle);
   font-size: var(--ui-font-size-caption-1);
   font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Preview pane ------------------------------------------------------------
+ * With a #preview slot the surface becomes two panes: search across the
+ * top, results on the left, the highlighted command's preview on the
+ * right. The list keeps its full height so the pane doesn't jump as
+ * filtering shortens it. Below 48rem (compactQuery) the pane hides and
+ * the palette is the list alone.
+ */
+.ui-command[data-preview] {
+  --ui-command-width: 56rem;
+  --ui-command-preview-width: 60%;
+
+  grid-template:
+    "search search" auto
+    "list preview" var(--ui-command-max-height)
+    / minmax(0, 1fr) var(--ui-command-preview-width);
+}
+
+.ui-command[data-preview] .ui-command-search {
+  grid-area: search;
+}
+
+.ui-command[data-preview] :is(.ui-command-list, .ui-command-empty) {
+  grid-area: list;
+}
+
+.ui-command-preview {
+  grid-area: preview;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border-inline-start: 1px solid var(--ui-popup-border);
+}
+
+.ui-command-dialog:has(.ui-command[data-preview]) {
+  inline-size: min(56rem, calc(100vw - 2rem));
+}
+
+@media (max-width: 48rem) {
+  .ui-command[data-preview] {
+    grid-template: "search" auto "list" auto / minmax(0, 1fr);
+  }
+
+  .ui-command-preview {
+    display: none;
+  }
 }

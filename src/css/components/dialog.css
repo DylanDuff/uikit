@@ -225,7 +225,6 @@
   padding-inline: var(--ui-dialog-inset);
   overflow: hidden auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 
 /* A sheet's scroll hands over to the sheet at its ends, so it must chain. */

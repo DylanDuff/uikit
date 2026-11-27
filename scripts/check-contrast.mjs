@@ -180,6 +180,9 @@ const pairs = [
   ["text-subtle", "surface", NON_TEXT, false],
   ["text-placeholder", "surface", NON_TEXT, false],
   ["border-strong", "surface", NON_TEXT, false],
+  // Scrollbar thumbs: shown on hover only, so advisory.
+  ["scrollbar-thumb", "surface", NON_TEXT, false],
+  ["scrollbar-thumb-hover", "surface", NON_TEXT, false],
 ]
 
 let failures = 0

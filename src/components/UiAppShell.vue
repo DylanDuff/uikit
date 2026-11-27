@@ -30,7 +30,7 @@ defineProps({
       <header v-if="$slots.header" class="ui-app-shell-header">
         <slot name="header" />
       </header>
-      <main class="ui-app-shell-content">
+      <main class="ui-app-shell-content ui-scrollbar">
         <slot />
       </main>
     </div>

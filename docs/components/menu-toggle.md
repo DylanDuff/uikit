@@ -17,7 +17,7 @@ It's UI SDK's [`Button`](../../node_modules/@ui-sdk/vue/docs/components/button.m
 | `expanded` / `v-model:expanded` | controlled state | |
 | `defaultExpanded` | starting state when uncontrolled | `false` |
 
-The default slot is the visually hidden label ("Menu"). Keep it the same in both states: screen readers announce expanded or collapsed. Other attrs (`disabled`, `aria-controls`, `@click`…) go to `Button`.
+The default slot is the visually hidden label ("Menu"). Keep it the same in both states: screen readers announce expanded or collapsed. Other attrs (`disabled`, `aria-controls`, `@click`…) go to `Button`; a caller's `@click` runs inside the toggle's own handler, since two listeners would reach `Button` as an array it doesn't run (as happened under `UiTooltip`).
 
 | Variant | Opening |
 | --- | --- |

@@ -107,7 +107,7 @@ const rootProps = computed(() =>
           </component>
         </div>
       </header>
-      <div v-if="$slots.default" class="ui-dialog-body">
+      <div v-if="$slots.default" class="ui-dialog-body ui-scrollbar">
         <slot />
       </div>
       <footer v-if="$slots.footer" class="ui-dialog-footer">

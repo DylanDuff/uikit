@@ -1,6 +1,7 @@
 /*
  * Smoke test: the playground's toolbar controls respond to clicks (zoom,
- * theme, page list, primary colour). Every one sits inside a UiTooltip,
+ * theme, page list, primary colour), ⌘K / Ctrl+K searches, and on a
+ * phone the page menu's Search row opens search. Every one sits inside a UiTooltip,
  * whose trigger merging once broke UiButton clicks, so this guards that.
  *
  * Run `pnpm build` first, then `pnpm smoke` (serving and Playwright:
@@ -9,7 +10,8 @@
 import { openPlayground } from "./lib/playground.mjs"
 
 const playground = await openPlayground("smoke test")
-const page = await playground.browser.newPage({ viewport: { width: 1600, height: 1000 } })
+const browser = playground.browser
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } })
 await page.goto(playground.url("blocks"))
 await page.waitForSelector(".canvas-world", { state: "attached" })
 await page.waitForTimeout(500)
@@ -42,6 +44,31 @@ await expectChange(
 )
 const inkwell = page.locator(".inkwells .ui-inkwell").nth(3)
 await expectChange("primary colour", () => inkwell.getAttribute("aria-checked"), () => inkwell.click())
+
+const paletteOpen = () => page.locator(".ui-command-dialog").isVisible()
+async function closePalette() {
+  await page.keyboard.press("Escape")
+  await page.keyboard.press("Escape")
+  await page.waitForTimeout(200)
+}
+await expectChange("search shortcut", paletteOpen, () => page.keyboard.press("ControlOrMeta+k"))
+await expectChange(
+  "search jumps to a section",
+  () => page.evaluate(() => location.hash),
+  async () => {
+    await page.keyboard.type("button")
+    await page.waitForTimeout(200)
+    await page.keyboard.press("Enter")
+  }
+)
+
+await closePalette()
+
+// Phones have no ⌘K: the collapsed page menu ends in a Search row.
+await page.setViewportSize({ width: 390, height: 844 })
+await page.waitForTimeout(300)
+await page.getByRole("button", { name: "Pages" }).click()
+await expectChange("phone search row", paletteOpen, () => page.getByRole("button", { name: "Search", exact: true }).click())
 
 await playground.close()
 if (failures.length) {

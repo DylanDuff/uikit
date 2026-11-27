@@ -16,7 +16,7 @@
 | `lineNumbers` | a gutter of line numbers (not selectable, hidden from screen readers) | `true` |
 | `highlight` | 1-based line numbers to mark (accent tint and a left bar) | `[]` |
 | `wrap` | wrap long lines instead of scrolling sideways | `false` |
-| `copyable` | a copy button in the header, named by its `UiTooltip`: a check and "Copied" for 1.5s (the tooltip stays open on press and changes to "Copied") | `true` |
+| `copyable` | a copy button in the header, named by its `UiTooltip`: a check and "Copied" for 1.5s (the tooltip stays open on press and slides to "Copied", resizing to fit) | `true` |
 | `bare` | no header | `false` |
 
 **Copying:** uses the async clipboard, falling back to a selected hidden textarea with `execCommand("copy")` where that's refused (no permission, an insecure origin, embedded browsers).
@@ -39,3 +39,8 @@
 **Look:** a bordered card on the muted surface, with Geist Mono at body-2 size and 20px lines. The header carries the caption and the copy button. The `<pre>` scrolls both ways past `--ui-code-max-height` and is focusable, so it can scroll by keyboard. Highlighted rows run the full width of the widest line.
 
 **Hooks:** `.ui-code` (`[data-line-numbers]`, `[data-wrap]`, `[data-language]`), `.ui-code-header`, `.ui-code-caption`, `.ui-code-copy` (`[data-copied]`), `.ui-code-pre`, `.ui-code-line` (`[data-highlighted]`), `.ui-code-gutter`, `.ui-code-text` and `.ui-code-{keyword,string,literal,function,type,property,comment,punctuation,invalid}`. Knobs: `--ui-code-max-height`, `--ui-code-font-size`, `--ui-code-line-height` and `--ui-code-inset`.
+
+
+## In prose
+
+Plain elements inside [`.ui-prose`](prose.md) share this component's rules: the prose selectors are listed beside this component's own in its CSS file, so change them together.

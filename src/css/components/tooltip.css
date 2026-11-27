@@ -4,6 +4,7 @@
  * --ui-tooltip-* tokens (semantic.css), so they change together.
  *
  *   .ui-tooltip              the bubble: [data-side] [data-instant] [data-rich]
+ *     .ui-tooltip-label        plain `content` (TooltipLabel): animates text changes
  *     .ui-tooltip-arrow        optional pointer (UI SDK TooltipArrow)
  *     .ui-tooltip-shortcut     the platform's keys (TooltipShortcut)
  *     .ui-tooltip-title        rich content: the heading line (also the chart tooltips' title)
@@ -63,6 +64,63 @@
   max-inline-size: min(16rem, var(--available-width, 16rem));
   padding: var(--ui-tooltip-rich-padding);
   font: var(--ui-type-caption-1-regular);
+}
+
+/*
+ * Plain content swapping text ("Copy code" → "Copied"): the old text
+ * slides up and out while the new slides in from below, both clipped to
+ * the label, whose width TooltipLabel springs from the old text's to the
+ * new one's. The leaving text is taken out of the flow so the new width
+ * can be measured at once.
+ */
+.ui-tooltip-label {
+  position: relative;
+  display: inline-flex;
+  /* unsafe: a text wider than the label overflows both sides evenly, not just the end. */
+  justify-content: unsafe center;
+  overflow: clip;
+  transition: inline-size var(--ui-motion-swap);
+}
+
+/* While the width moves, each text keeps the width TooltipLabel pinned (no rewrapping). */
+.ui-tooltip-label[data-swapping] > .ui-tooltip-label-text {
+  flex-shrink: 0;
+}
+
+/*
+ * Whichever is wider leads, so text is never cut by the moving edge:
+ * growing, the box opens before the new text arrives; shrinking, the old
+ * text is on its way out before the box closes in.
+ */
+.ui-tooltip-label[data-swapping="grow"] > .ui-tooltip-swap-enter-active,
+.ui-tooltip-label[data-swapping="shrink"] {
+  transition-delay: calc(var(--ui-motion-swap-exit-duration) / 2);
+}
+
+.ui-tooltip-swap-enter-active,
+.ui-tooltip-swap-leave-active {
+  transition:
+    translate var(--ui-motion-swap),
+    opacity var(--ui-motion-swap);
+}
+
+/* Out of the flow, held at its width and centred like the incoming text. */
+.ui-tooltip-swap-leave-active {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  transition-duration: var(--ui-motion-swap-exit-duration);
+}
+
+.ui-tooltip-swap-enter-from {
+  translate: 0 100%;
+  opacity: 0;
+}
+
+.ui-tooltip-swap-leave-to {
+  translate: 0 -100%;
+  opacity: 0;
 }
 
 .ui-tooltip-title {
@@ -147,5 +205,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ui-tooltip:is([data-starting-style], [data-ending-style]) {
     scale: none;
+  }
+
+  .ui-tooltip-label {
+    transition: none;
   }
 }

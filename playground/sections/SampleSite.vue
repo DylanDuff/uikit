@@ -47,7 +47,7 @@ const features = [
   <UiBrowserFrame url="https://acme.com" title="Acme marketing site" class="sample-site canvas-scroll">
     <!-- The viewport holds the off-canvas menu; the page scrolls inside it. -->
     <div ref="viewport" class="sample-site-viewport">
-    <div class="sample-site-page">
+    <div class="sample-site-page ui-scrollbar">
       <UiSiteHeader
         :items="cta === 'menu' ? [] : links.slice(0, 4)"
         :current="current"

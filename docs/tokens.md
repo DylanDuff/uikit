@@ -218,6 +218,7 @@ The generator solves each spring (`bounce` = 1 − damping ratio, as in Motion) 
 | `count` | spring-smooth | 250 | | | Digits rolling to a new value (`UiNumber`, NumberFlow; read in script, see [number](components/number.md)) |
 | `reveal` | out | 350 | | 50 | Content entering the page |
 | `morph` | spring | 300 | 420 | 15 | Shapes that spring between sizes (the morph menu); a collapse rests later, so its exit is longer |
+| `swap` | spring-smooth | 250 | 150 | | A label sliding to new text while its box resizes to fit: tooltip content changes (see [tooltip](components/tooltip.md#content-changes)) |
 | `sway` | spring-bouncy | 700 | | | Hanging labels swinging back upright after a drag: the slider's value tooltip (see [slider](components/slider.md#value-tooltip)) |
 | `toast` | spring | 400 | 200 | | Toasts entering, restacking, fanning out and springing back from a swipe (see [toast](components/toast.md)) |
 | `spin` | linear | 700 loop | | | Spinners |
@@ -263,6 +264,10 @@ Built like motion: a primitive scale, then one role per job, all in `primitives.
 | `--ui-edge-shadow` | `xs` (glass: `--ui-glass-shadow`) | Pane outlines, paired with `--ui-edge` |
 
 Components that compose a shadow (a ring plus a role, like `.ui-control`'s `var(--ui-control-shadow), var(--ui-control-ring)`) keep each part a token. One-off rings in a component's own colour (avatar rings, chart swatches, the inkwell's colour ring, the calendar's two-ring offset focus) stay local. Add or retune a role here, never per component.
+
+## Scrollbars
+
+`--ui-scrollbar-size` (12px gutter), `--ui-scrollbar-thumb-size` (4px at rest), `--ui-scrollbar-thumb-size-hover` (8px under the pointer), `--ui-scrollbar-thumb` / `--ui-scrollbar-thumb-hover` (colours) and `--ui-scrollbar-transition` (the fade, on the `hover` preset), consumed by `.ui-scrollbar`. Table and mechanics in [components/scrollbar.md](components/scrollbar.md).
 
 ## Themes: light, dark and glass
 

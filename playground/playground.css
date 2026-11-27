@@ -503,7 +503,12 @@ body {
   inline-size: 22rem;
 }
 
-.variant-grid-cell > :is(.ui-slider-field, .ui-control-field, .ui-progress) {
+/* The editor's toolbar sets its minimum; the text wraps at the cell. */
+.variant-grid-cell:has(> .ui-editor-field) {
+  inline-size: 34rem;
+}
+
+.variant-grid-cell > :is(.ui-slider-field, .ui-control-field, .ui-progress, .ui-editor-field) {
   inline-size: 100%;
 }
 
@@ -990,7 +995,6 @@ body {
 .sample-site-page {
   block-size: 100%;
   overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 .sample-site-brand {
@@ -1470,11 +1474,6 @@ body {
   gap: var(--ui-gap-lg);
 }
 
-.dialog-note {
-  margin: 0 0 var(--ui-gap-lg);
-  color: var(--ui-text-muted);
-}
-
 .dialog-places {
   display: grid;
   margin: 0;
@@ -1572,6 +1571,149 @@ body {
   gap: var(--ui-gap-sm);
 }
 
+/*
+ * Search (search/): the kit's command palette, opened by ⌘K. Phones get a
+ * Search row at the end of the page menu instead (.canvas-pages-search).
+ */
+.canvas-pages-search {
+  display: none;
+  justify-content: flex-start;
+}
+
+@media (max-width: 40rem) {
+  .canvas-pages[data-expanded="true"] .canvas-pages-search {
+    display: flex;
+    margin-top: var(--ui-space-1);
+  }
+}
+
+/* Preview pane: a live, shrunk section on a muted stage, then its details. */
+.search-preview-stage {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  background: var(--ui-surface-pane);
+  border-block-end: 1px solid var(--ui-popup-border);
+}
+
+.section-preview {
+  position: absolute;
+  inset: var(--ui-space-4);
+  overflow: hidden;
+}
+
+/* Centred whatever its size; scale (set from script) shrinks it about its centre. */
+.section-preview-content {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: max-content;
+  translate: -50% -50%;
+}
+
+.search-preview-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-gap-sm);
+  padding: var(--ui-space-4);
+  color: var(--ui-text-muted);
+  text-align: center;
+  --ui-icon-size: 2.5rem;
+}
+
+.search-preview-page-title {
+  font: var(--ui-type-title-3-medium);
+  color: var(--ui-text);
+}
+
+.search-preview-page-sections {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ui-space-1) var(--ui-space-3);
+  max-inline-size: 28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--ui-type-caption-1-regular);
+}
+
+.search-preview-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-gap-sm);
+  padding: var(--ui-space-3) var(--ui-space-4) var(--ui-space-4);
+}
+
+.search-preview-title {
+  margin: 0;
+  font: var(--ui-type-headline-medium);
+}
+
+.search-preview-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  font: var(--ui-type-caption-1-regular);
+}
+
+.search-preview-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ui-gap-md);
+  padding-block: var(--ui-space-1);
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.search-preview-detail dt {
+  color: var(--ui-text-muted);
+}
+
+.search-preview-detail dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-preview-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ui-gap-md);
+  margin-block-start: var(--ui-space-1);
+}
+
+/*
+ * Spotlight: a section the search jumped to gets a focus-coloured ring
+ * that fades (the pulse preset). Sized in screen px whatever the zoom,
+ * so it reads at 40% too (it's a --canvas-scale reader, CanvasViewport).
+ */
+.canvas-section[data-spotlight] {
+  --canvas-spotlight-width: calc(3px / var(--canvas-scale, 1));
+
+  animation: canvas-spotlight var(--ui-motion-pulse);
+}
+
+@keyframes canvas-spotlight {
+  from,
+  40% {
+    outline: var(--canvas-spotlight-width) solid var(--ui-focus-ring);
+    outline-offset: calc(var(--canvas-spotlight-width) * 2);
+  }
+
+  to {
+    outline: var(--canvas-spotlight-width) solid transparent;
+    outline-offset: calc(var(--canvas-spotlight-width) * 2);
+  }
+}
+
 /* Shadows: every elevation level and role as a card, on a pinned theme. */
 .shadow-stage {
   display: grid;
@@ -1613,6 +1755,63 @@ body {
 }
 
 .shadow-use {
+  color: var(--ui-text-muted);
+}
+
+/* Scrollbars: three scrollers on a pinned theme. */
+.scrollbar-stage {
+  grid-template-columns: repeat(3, 14rem);
+  gap: var(--ui-space-8);
+  place-items: stretch;
+}
+
+.scrollbar-specimen {
+  display: grid;
+  gap: var(--ui-gap-xs);
+  color: var(--ui-text);
+}
+
+.scrollbar-box {
+  block-size: 12rem;
+  margin-block-end: var(--ui-gap-sm);
+  overflow: auto;
+  border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-surface-raised);
+  box-shadow: var(--ui-edge-shadow);
+  backdrop-filter: var(--ui-backdrop);
+  outline: none;
+}
+
+.scrollbar-box:focus-visible {
+  box-shadow: var(--ui-shadow-focus-halo);
+}
+
+.scrollbar-content {
+  display: grid;
+  gap: var(--ui-gap-xs);
+  padding: var(--ui-space-2);
+}
+
+.scrollbar-box[data-axis="horizontal"] .scrollbar-content {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(5, auto);
+  inline-size: max-content;
+}
+
+.scrollbar-box[data-axis="both"] .scrollbar-content {
+  grid-template-columns: repeat(6, 7rem);
+}
+
+.scrollbar-row {
+  padding: var(--ui-space-1) var(--ui-space-2);
+  border-radius: var(--ui-radius-chip);
+  background: var(--ui-surface-muted);
+  color: var(--ui-text-muted);
+  white-space: nowrap;
+}
+
+.scrollbar-note {
   color: var(--ui-text-muted);
 }
 
@@ -1680,45 +1879,11 @@ body {
   background: var(--ui-surface);
   color: var(--ui-text);
   overflow-y: auto;
-  scrollbar-width: thin;
 }
 
+/* Room under the last section, as a docs page footer would give. */
 .toc-demo-article {
-  /* Room under the last section, as a docs page footer would give. */
   padding-block-end: var(--ui-space-16);
-  max-inline-size: 36rem;
-}
-
-.toc-demo-title {
-  margin: 0;
-  font: var(--ui-type-title-1-bold);
-}
-
-.toc-demo-lede {
-  margin: var(--ui-space-2) 0 0;
-  color: var(--ui-text-muted);
-  font: var(--ui-type-headline-regular);
-}
-
-.toc-demo-h2,
-.toc-demo-h3 {
-  margin: var(--ui-space-10) 0 0;
-  scroll-margin-top: var(--ui-space-6);
-}
-
-.toc-demo-h2 {
-  font: var(--ui-type-title-3-semibold);
-}
-
-.toc-demo-h3 {
-  margin-block-start: var(--ui-space-6);
-  font: var(--ui-type-headline-semibold);
-}
-
-.toc-demo-paragraph {
-  margin: var(--ui-space-3) 0 0;
-  color: var(--ui-text-muted);
-  font: var(--ui-type-body-regular);
 }
 
 /* Stretched to the article's height so the nav has room to stick in. */
@@ -1729,4 +1894,12 @@ body {
 /* Sticky offsets start inside the scroller's padding: stick where it starts. */
 .toc-demo .ui-toc {
   --ui-toc-top: 0px;
+}
+
+/* Prose: the sample document on a page-like panel, at its measure. */
+.prose-sample {
+  inline-size: max-content;
+  padding: var(--ui-space-12) var(--ui-space-16);
+  border-radius: var(--ui-radius-panel);
+  background: var(--ui-surface);
 }

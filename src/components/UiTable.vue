@@ -99,7 +99,7 @@ const titleId = useId()
       <span v-if="title" :id="titleId" class="ui-table-title">{{ title }}</span>
       <div v-if="$slots.toolbar" class="ui-table-toolbar"><slot name="toolbar" /></div>
     </div>
-    <div class="ui-table-scroll">
+    <div class="ui-table-scroll ui-scrollbar">
       <table
         class="ui-table"
         :data-striped="striped || undefined"

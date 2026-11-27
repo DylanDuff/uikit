@@ -2,6 +2,7 @@
 import Panzoom, { type PanzoomEventDetail, type PanzoomObject } from "@panzoom/panzoom"
 import { onBeforeUnmount, onMounted, provide, readonly, ref } from "vue"
 import { canvasKey, narrowQuery, type CanvasCamera } from "./controller"
+import { readMotionTiming } from "@uikit/components/motion"
 import { bindGestures, type CanvasGestures } from "./gestures"
 
 /*
@@ -64,7 +65,7 @@ function gridSize(zoom: number) {
  */
 const zoomSheet = new CSSStyleSheet()
 zoomSheet.replaceSync(
-  ".canvas-section-header, .canvas .ui-popup:not([data-static]), .canvas-world .ui-tooltip:not([data-static]) { --canvas-scale: 1; }"
+  ".canvas-section-header, .canvas .ui-popup:not([data-static]), .canvas-world .ui-tooltip:not([data-static]), .canvas-section[data-spotlight] { --canvas-scale: 1; }"
 )
 const zoomRule = zoomSheet.cssRules[0] as CSSStyleRule
 
@@ -96,27 +97,31 @@ function zoomTo(target: number) {
   panzoom?.zoomToPoint(clampScale(target), viewportCentre(), { animate: true })
 }
 
-/** The transform that fits every section in view, or undefined if empty. */
-function fitTransform() {
-  const sections = [...world.value!.children] as HTMLElement[]
-  if (sections.length === 0) {
-    return undefined
-  }
-  const left = Math.min(...sections.map((section) => section.offsetLeft))
-  const top = Math.min(...sections.map((section) => section.offsetTop))
-  const right = Math.max(...sections.map((section) => section.offsetLeft + section.offsetWidth))
-  const bottom = Math.max(...sections.map((section) => section.offsetTop + section.offsetHeight))
-  const { clientWidth, clientHeight } = viewport.value!
+interface Bounds {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
 
+/** World-space box around `elements` (sections are positioned in world px). */
+function boundsOf(elements: HTMLElement[]): Bounds {
+  return {
+    left: Math.min(...elements.map((element) => element.offsetLeft)),
+    top: Math.min(...elements.map((element) => element.offsetTop)),
+    right: Math.max(...elements.map((element) => element.offsetLeft + element.offsetWidth)),
+    bottom: Math.max(...elements.map((element) => element.offsetTop + element.offsetHeight)),
+  }
+}
+
+/** The transform that centres `bounds` in view, as large as fits up to 100%. */
+function transformFor({ left, top, right, bottom }: Bounds) {
+  const { clientWidth, clientHeight } = viewport.value!
   const narrow = matchMedia(narrowQuery).matches
   const padding = narrow ? fitPadding.narrow : fitPadding.wide
   const fitted = Math.max(
     narrow ? minScale : fitFloor,
-    Math.min(
-      (clientWidth - padding * 2) / (right - left),
-      (clientHeight - padding * 2) / (bottom - top),
-      1
-    )
+    Math.min((clientWidth - padding * 2) / (right - left), (clientHeight - padding * 2) / (bottom - top), 1)
   )
   // Screen = scale * (world + translate), so centre the bounds:
   return {
@@ -126,23 +131,64 @@ function fitTransform() {
   }
 }
 
-function fit(animate = true) {
-  const target = fitTransform()
-  if (!panzoom || !target) {
+/** The transform that fits every section in view, or undefined if empty. */
+function fitTransform() {
+  const sections = [...world.value!.children] as HTMLElement[]
+  return sections.length ? transformFor(boundsOf(sections)) : undefined
+}
+
+/**
+ * Move the camera to `target`. Animated moves are timed by the `move`
+ * motion preset (read from the world, so a retuned preset applies);
+ * reduced motion always jumps.
+ */
+function moveTo(target: CanvasCamera, animate: boolean) {
+  if (!panzoom) {
     return
   }
-  panzoom.zoom(target.scale, { animate })
-  panzoom.pan(target.x, target.y, { animate, force: true })
+  const smooth = animate && !matchMedia("(prefers-reduced-motion: reduce)").matches
+  const { duration, easing } = readMotionTiming(world.value!, "move")
+  const options = { animate: smooth, duration: Number(duration), easing }
+  panzoom.zoom(target.scale, options)
+  panzoom.pan(target.x, target.y, { ...options, force: true })
+}
+
+function fit(animate = true) {
+  const target = fitTransform()
+  if (target) {
+    moveTo(target, animate)
+  }
+}
+
+/*
+ * Centre a section ([data-section] = its id) and frame it, then spotlight
+ * it: a ring that fades out (playground.css). The attribute is removed
+ * and re-added so a second jump to the same section replays it.
+ */
+function focusSection(id: string, animate = true) {
+  const section = world.value!.querySelector<HTMLElement>(`[data-section="${CSS.escape(id)}"]`)
+  if (!section) {
+    return
+  }
+  moveTo(transformFor(boundsOf([section])), animate)
+  delete section.dataset.spotlight
+  void section.offsetWidth
+  section.dataset.spotlight = ""
+  const clear = (event: AnimationEvent) => {
+    // Children animate too (loaders, toasts); only the ring's own end counts.
+    if (event.target === section) {
+      delete section.dataset.spotlight
+      section.removeEventListener("animationend", clear)
+    }
+  }
+  section.addEventListener("animationend", clear)
 }
 
 function camera(): CanvasCamera {
   return { scale: panzoom?.getScale() ?? 1, ...(panzoom?.getPan() ?? { x: 0, y: 0 }) }
 }
 
-function setCamera(target: CanvasCamera) {
-  panzoom?.zoom(target.scale, { animate: false })
-  panzoom?.pan(target.x, target.y, { animate: false, force: true })
-}
+const setCamera = (target: CanvasCamera) => moveTo(target, false)
 
 const controller = {
   scale: readonly(scale),
@@ -152,6 +198,7 @@ const controller = {
   fit,
   camera,
   setCamera,
+  focusSection,
 }
 provide(canvasKey, controller)
 

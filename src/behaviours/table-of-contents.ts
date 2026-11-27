@@ -1,5 +1,5 @@
 import { createChange, definePrimitive, elements, selects, type ChangeDetails } from "@ui-sdk/core"
-import { scrollParent } from "../components/scroll"
+import { scaleOf, scrollParent, scrollToTarget } from "../components/scroll"
 
 /*
  * Table of contents with scroll spy: links to headings (by id) in a
@@ -42,14 +42,6 @@ type TableOfContentsOptions = {
 const defaultLine = 0.2
 // A smooth scroll that never reports scrollend still unlocks the spy.
 const scrollLockTimeout = 1200
-
-/** Height of a box on screen over its layout height: the zoom it's drawn at. */
-function scaleOf(element: Element): number {
-  const height = (element as HTMLElement).offsetHeight || element.clientHeight
-  return height ? element.getBoundingClientRect().height / height : 1
-}
-
-const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
 export const tableOfContents = definePrimitive({
   name: "toc",
@@ -317,30 +309,19 @@ export const tableOfContents = definePrimitive({
           observe()
         }
         const view = scroller ?? document.scrollingElement!
-        const scale = isDocument() ? 1 : scaleOf(view)
-        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
-        const top = view.scrollTop + (target.getBoundingClientRect().top - viewport().top) / scale - margin
-        const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth"
 
         // Hold the spy on the chosen heading until the scroll settles, so the
         // indicator moves once instead of stepping through every heading.
         unlock()
         pinned = id
         setValue(id, "press", event)
-        if (Math.abs(top - view.scrollTop) > 1) {
+        if (scrollToTarget(view, target)) {
           locked = true
           const settle = eventTarget()!
           settle.addEventListener("scrollend", unlock, { once: true })
           releaseLock = () => settle.removeEventListener("scrollend", unlock)
           unlockTimer = setTimeout(unlock, scrollLockTimeout)
         }
-        view.scrollTo({ top, behavior })
-
-        // Move focus too, as following an in-page link would, without a jump.
-        if (!target.hasAttribute("tabindex")) {
-          target.setAttribute("tabindex", "-1")
-        }
-        target.focus({ preventScroll: true })
       },
     }
   },

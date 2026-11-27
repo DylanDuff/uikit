@@ -6,6 +6,10 @@ export type SectionControls = Readonly<Record<string, readonly string[]>>
 /** Current value of each of a section's controls. */
 export const sectionControlsKey: InjectionKey<Readonly<Record<string, string>>> = Symbol("section-controls")
 
+/** Each control at its first option: how a section starts out. */
+export const defaultControlValues = (controls: SectionControls = {}): Record<string, string> =>
+  Object.fromEntries(Object.entries(controls).map(([name, options]) => [name, options[0]]))
+
 /**
  * Current value of one of the enclosing section's controls (reactive).
  * Falls back to `fallback` outside a section or when the control is absent.

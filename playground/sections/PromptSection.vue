@@ -105,8 +105,8 @@ const ran = ref("")
       <code class="variant-grid-heading">command (inline)</code>
       <UiCommand :items="commands" data-static @action="(value: string) => (ran = `Ran ${value}`)" />
       <code class="variant-grid-heading">command palette</code>
-      <UiCommandPalette :items="commands" @action="(value: string) => (ran = `Ran ${value} from the palette`)" />
-      <span class="prompt-log">{{ ran || "Run a command, or press ⌘K / Ctrl+K" }}</span>
+      <UiCommandPalette :items="commands" shortcut="mod+j" @action="(value: string) => (ran = `Ran ${value} from the palette`)" />
+      <span class="prompt-log">{{ ran || "Run a command, or press ⌘J / Ctrl+J (⌘K searches the playground)" }}</span>
     </div>
   </div>
 </template>
