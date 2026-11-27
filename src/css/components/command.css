@@ -19,7 +19,7 @@
   --ui-command-width: 32rem;
   --ui-command-max-height: 24rem;
   --ui-command-item-padding: var(--ui-space-2) var(--ui-space-3);
-  --ui-popup-inset: var(--ui-space-2);
+  --ui-popup-inset: calc(var(--ui-space-1) * 1.5);
 
   display: grid;
   inline-size: min(var(--ui-command-width), 100%);
@@ -31,7 +31,8 @@
   display: flex;
   align-items: center;
   gap: var(--ui-gap-md);
-  padding-inline: var(--ui-space-5);
+  /* The search icon lines up with the row icons: list inset + row padding. */
+  padding-inline: calc(var(--ui-popup-inset) + var(--ui-space-3));
   padding-block: var(--ui-space-1);
   border-block-end: 1px solid var(--ui-popup-border);
   color: var(--ui-text-muted);
