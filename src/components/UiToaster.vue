@@ -7,6 +7,7 @@ import UiIcon from "./UiIcon.vue"
 import UiLoader from "./UiLoader.vue"
 import { buttonHooks } from "./button"
 import { toastIcons, type ToastData } from "./toast"
+import type { LoaderState } from "./loader.meta"
 
 /*
  * Where toasts show: a thin wrapper over UI SDK's ToastRegion, which owns
@@ -15,7 +16,7 @@ import { toastIcons, type ToastData } from "./toast"
  * straight to --toast-swipe-x/y, never through Vue), stacking measurements,
  * live-region announcements and the focus shortcut (F6 by default). This
  * adds styling hooks and the kit's content: the type's icon (UiLoader while
- * loading), title, description, cancel and action buttons and an optional
+ * loading, resolving into the result's mark), title, description, cancel and action buttons and an optional
  * close button. toast.css draws the stack. Render one near the app root and
  * call `toast()` (toast.ts) from anywhere.
  */
@@ -38,6 +39,25 @@ defineProps({
 })
 
 const dataOf = (data: unknown) => (data ?? {}) as ToastData
+
+/*
+ * A toast that was loading and becomes success, warning or error (as
+ * `toast.promise` and `toast.update` do) keeps its loader, which closes
+ * into the result's mark instead of swapping to the type's icon. Ids seen
+ * loading are remembered here (not reactive: it's only read while
+ * rendering the same toast again).
+ */
+const seenLoading = new Set<string>()
+const resultTypes = ["success", "warning", "error"] as const
+type ResultType = (typeof resultTypes)[number]
+
+function loaderStateOf(item: { id: string; type?: string }): LoaderState | undefined {
+  if (item.type === "loading") {
+    seenLoading.add(item.id)
+    return "loading"
+  }
+  return seenLoading.has(item.id) && resultTypes.includes(item.type as ResultType) ? (item.type as ResultType) : undefined
+}
 </script>
 
 <template>
@@ -60,8 +80,8 @@ const dataOf = (data: unknown) => (data ?? {}) as ToastData
           <component :is="dataOf(item.data).component" v-bind="dataOf(item.data).props" :toast="item" />
         </template>
         <template v-else>
-          <span v-if="item.type === 'loading'" class="ui-toast-icon">
-            <UiLoader variant="arc" label="" />
+          <span v-if="loaderStateOf(item)" class="ui-toast-icon">
+            <UiLoader variant="arc" :state="loaderStateOf(item)" label="" />
           </span>
           <span
             v-else-if="dataOf(item.data).icon !== false && (dataOf(item.data).icon || toastIcons[item.type])"
