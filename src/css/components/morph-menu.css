@@ -41,7 +41,7 @@
   --ui-morph-menu-nested-radius: calc(var(--ui-morph-menu-radius) - var(--ui-morph-menu-panel-inset));
   --ui-morph-menu-bg: var(--ui-popup-bg);
   --ui-morph-menu-ring: var(--ui-popup-border);
-  --ui-morph-menu-shadow: var(--ui-shadow-popup);
+  --ui-morph-menu-shadow: var(--ui-shadow-popover);
   --ui-morph-menu-press: calc(var(--ui-space-1) * 1.5);
   --ui-morph-menu-press-open: 50ms;
   --ui-morph-menu-press-close: 80ms;

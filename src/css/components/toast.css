@@ -179,7 +179,7 @@
 }
 
 .ui-toast:focus-visible {
-  --ui-toast-shadow: var(--ui-popup-shadow), 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+  --ui-toast-shadow: var(--ui-popup-shadow), var(--ui-shadow-focus-halo);
 
   border-color: var(--ui-focus-ring);
 }
@@ -309,7 +309,7 @@
   border: 1px solid var(--ui-toast-border);
   border-radius: var(--ui-radius-pill);
   background: var(--ui-toast-bg);
-  box-shadow: var(--ui-shadow-xs);
+  box-shadow: var(--ui-shadow-resting);
   color: var(--ui-toast-text-muted);
   translate: -35% -35%;
   cursor: pointer;

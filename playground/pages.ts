@@ -86,6 +86,7 @@ import DonutChartSection from "./sections/DonutChartSection.vue"
 import HeatmapSection from "./sections/HeatmapSection.vue"
 import SparklineSection from "./sections/SparklineSection.vue"
 import ThemesSection from "./sections/ThemesSection.vue"
+import ShadowsSection from "./sections/ShadowsSection.vue"
 import { chartHues } from "./charts/sampleData"
 
 /*
@@ -139,6 +140,15 @@ export const pages: CanvasPage[] = [
       { id: "motion-presets", title: "Motion presets", x: 1224, y: 1454, component: MotionPresetsSection },
       // Light, dark and glass side by side, each card pinned with [data-theme].
       { id: "themes", title: "Themes", x: 2160, y: 902, component: ThemesSection },
+      // Elevation, built like motion: a primitive scale, then one role per job.
+      {
+        id: "shadows",
+        title: "Shadows",
+        x: 2160,
+        y: 1485,
+        component: ShadowsSection,
+        controls: { theme: ["light", "dark", "glass"] },
+      },
     ],
   },
   {
