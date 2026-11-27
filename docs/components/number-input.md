@@ -21,6 +21,8 @@ The default slot is the label. Other attrs go to `NumberInput`: `value`, `defaul
 
 **Behaviour (from UI SDK):** a text input (not `type="number"`) that parses and formats with `Intl.NumberFormat`. Arrow keys step by `step`; Shift (or Page Up/Down) by `largeStep`; Alt/Option by `smallStep`; Home/End jump to `min`/`max`. Typed values clamp to the bounds on commit (blur or Enter). A stepper at its bound gets `[data-disabled]`. The steppers aren't tab stops; the input is the single one.
 
+**Animated digits:** values that change without typing (steppers, arrows, the wheel, a scrub, code) roll to their new digits; typing shows the plain input. See [Animated number fields](number.md#animated-number-fields-inputs).
+
 **Look:** the input and steppers share one `.ui-control` frame, so it matches input, select and combobox and takes focus, invalid and disabled states from its children through `:has()`. The value is tabular-nums. Steppers are `.ui-control-button`s (muted icon, surface-hover on hover); disabled ones use the disabled text colour.
 
-**Hooks:** `.ui-number-control[data-steppers="inline|stacked"]` (the frame), `.ui-number-steppers` (the − + / chevron pair; DOM order is decrease then increase, `stacked` reverses it visually), `.ui-control-input`, `.ui-control-button[data-disabled]`, `.ui-number-scrub` (the label's scrub area).
+**Hooks:** `.ui-number-control[data-steppers="inline|stacked"]` (the frame), `.ui-number-field` (input + animated copy), `.ui-number-steppers` (the − + / chevron pair; DOM order is decrease then increase, `stacked` reverses it visually), `.ui-control-input`, `.ui-control-button[data-disabled]`, `.ui-number-scrub` (the label's scrub area).

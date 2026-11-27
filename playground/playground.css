@@ -1157,3 +1157,21 @@ body {
     translate: var(--motion-loop-to);
   }
 }
+
+/* Number section: UiNumber formats in a column, a shuffle under them. */
+.number-showcase {
+  display: grid;
+  justify-items: start;
+  gap: var(--ui-space-6);
+}
+
+.number-showcase-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-3);
+}
+
+/* Room for the widest sample, so the section doesn't resize as they roll. */
+.number-showcase .variant-grid > .ui-number {
+  min-inline-size: 6.5em;
+}

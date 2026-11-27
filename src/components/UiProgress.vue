@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useId, type PropType } from "vue"
+import { computed, useAttrs, useId, type PropType } from "vue"
 import { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from "@ui-sdk/vue/meter"
 import {
   Progress,
@@ -8,6 +8,7 @@ import {
   ProgressTrack,
   ProgressValue,
 } from "@ui-sdk/vue/progress"
+import UiNumber from "./UiNumber.vue"
 import { progressMeta, type ProgressSize, type ProgressVariant } from "./progress.meta"
 
 /*
@@ -20,7 +21,8 @@ import { progressMeta, type ProgressSize, type ProgressVariant } from "./progres
  * the fill (warning: yellow, critical: danger). They rise by default (at
  * or above = worse); set critical below warning for readings where low is
  * bad, like a battery. The default slot is the label; `#value` replaces
- * the visible value text. Other attrs (min, max, format, locale,
+ * the visible value text. The default value text rolls to its new digits
+ * (UiNumber) unless `format` is a function, whose text shows as is. Other attrs (min, max, format, locale,
  * getValueLabel…) go to the root.
  */
 defineOptions({ inheritAttrs: false })
@@ -57,6 +59,22 @@ const level = computed(() => {
 })
 
 const descriptionId = useId()
+
+/*
+ * The value as UiNumber shows it, formatted like UI SDK's own text: a
+ * percent format (the default) shows where the value sits between min and
+ * max; any other Intl format shows the value itself. Null when there's no
+ * number to roll (indeterminate) or `format` is a function.
+ */
+const attrs = useAttrs()
+const locale = computed(() => attrs.locale as string | undefined)
+function shownNumber(state: { value: number | null; percent: number | null }) {
+  const format = (attrs.format ?? { style: "percent" }) as Intl.NumberFormatOptions | ((value: number) => string)
+  if (typeof format === "function" || state.value == null || state.percent == null) {
+    return null
+  }
+  return format.style === "percent" ? { value: state.percent / 100, format } : { value: state.value, format }
+}
 </script>
 
 <template>
@@ -74,7 +92,10 @@ const descriptionId = useId()
       <component :is="parts.label" v-if="$slots.default" class="ui-progress-label"><slot /></component>
       <template v-if="showValue">
         <component :is="parts.value" v-if="$slots.value" class="ui-progress-value"><slot name="value" /></component>
-        <component :is="parts.value" v-else class="ui-progress-value" />
+        <component :is="parts.value" v-else v-slot="{ state }" class="ui-progress-value">
+          <UiNumber v-if="shownNumber(state)" v-bind="shownNumber(state)!" :locale="locale" />
+          <template v-else>{{ state.text }}</template>
+        </component>
       </template>
     </div>
     <component :is="parts.track" class="ui-progress-track">

@@ -95,6 +95,11 @@
   --ui-motion-move-duration: var(--ui-duration-moderate);
   --ui-motion-move: var(--ui-motion-move-duration) var(--ui-motion-move-ease);
 
+  /* count preset: Digits rolling to a new value: UiNumber (NumberFlow) */
+  --ui-motion-count-ease: var(--ui-ease-spring-smooth);
+  --ui-motion-count-duration: var(--ui-duration-moderate);
+  --ui-motion-count: var(--ui-motion-count-duration) var(--ui-motion-count-ease);
+
   /* reveal preset: Content entering the page: lists, cards, scroll reveals */
   --ui-motion-reveal-ease: var(--ui-ease-out);
   --ui-motion-reveal-duration: var(--ui-duration-slow);

@@ -290,6 +290,7 @@ export const motion = {
     drawer: { easing: "drawer", duration: "slower", exit: "slow", stagger: 30, purpose: "Off-canvas menus and sheets; their links stagger in" },
     expand: { easing: "out", duration: "moderate", purpose: "Accordions, disclosures, sidebars collapsing" },
     move: { easing: "in-out", duration: "moderate", purpose: "Indicators and elements travelling on screen" },
+    count: { easing: "spring-smooth", duration: "moderate", purpose: "Digits rolling to a new value: UiNumber (NumberFlow)" },
     reveal: { easing: "out", duration: "slow", stagger: 50, purpose: "Content entering the page: lists, cards, scroll reveals" },
     // A collapsing spring rests later than an expanding one, so morph's exit is the longer phase.
     morph: { easing: "spring", duration: 300, exit: 420, stagger: 15, purpose: "Shapes that spring between sizes: the morph menu" },

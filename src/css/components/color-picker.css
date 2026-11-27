@@ -163,10 +163,9 @@
 }
 
 /* Each value gets an equal column, split by hairlines, text centred. */
-.ui-color-picker-values > .ui-control-input {
+.ui-color-picker-values > .ui-number-field {
   flex: 1;
   padding-inline: var(--ui-space-1);
-  text-align: center;
 }
 
 .ui-color-picker-values > [data-slot="color-picker-input"] {
@@ -186,10 +185,6 @@
   flex: none;
   inline-size: 3.25rem;
   block-size: 100%;
-}
-
-.ui-color-picker-alpha-field .ui-control-input {
-  text-align: end;
 }
 
 .ui-color-picker-values > .ui-color-picker-alpha-field {

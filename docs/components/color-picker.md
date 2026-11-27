@@ -74,6 +74,8 @@ Knobs on `.ui-color-picker` and `.ui-color-picker-panel` (a popover panel is in 
 
 UI SDK paints the gradients as `--color-area-background` and `--color-slider-background`, and exposes the colour as `--color-picker-color` on every part. State attributes on every part: `[data-disabled]`, `[data-readonly]`, `[data-out-of-gamut]`.
 
+**Animated digits:** the channel fields (RGB / HSL / HSB) and opacity % roll to their new digits as the colour changes elsewhere (area, sliders, presets, arrow keys); typing shows the plain input. `ColorChannelField.vue` wraps each channel input. See [Number](number.md).
+
 **Hooks:** `.ui-color-picker`, `.ui-color-picker-trigger`, `.ui-color-picker-trigger-button`, `.ui-color-picker-swatch`, `.ui-color-picker-panel`, `.ui-color-picker-area`, `.ui-color-picker-tools`, `.ui-color-picker-eye-dropper`, `.ui-color-picker-sliders`, `.ui-color-picker-slider`, `.ui-color-picker-thumb`, `.ui-color-picker-fields`, `.ui-color-picker-format`, `.ui-color-picker-values`, `.ui-color-picker-alpha-field`, `.ui-color-picker-unit`.
 
 ## Playground
