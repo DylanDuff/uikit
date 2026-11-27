@@ -281,7 +281,12 @@ export const pages: CanvasPage[] = [
         y: 2538,
         component: TableOfContentsSection,
         // The default size first: pickers start on their first option.
-        controls: { variant: [...tableOfContentsMeta.variants], size: ["md", "sm"] },
+        controls: {
+          variant: [...tableOfContentsMeta.variants],
+          size: ["md", "sm"],
+          "sub-items": ["always shown", "active section"],
+          depth: ["all levels", "top level"],
+        },
       },
     ],
   },

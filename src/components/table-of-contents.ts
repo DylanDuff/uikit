@@ -78,3 +78,8 @@ export function itemsFromHeadings(content: ParentNode, selector: string): TocIte
 function prune(items: TocItem[]): TocItem[] {
   return items.map(({ items: children, ...item }) => (children?.length ? { ...item, items: prune(children) } : item))
 }
+
+/** Whether `id` is this entry or one nested anywhere under it. */
+export function tocContains(item: TocItem, id: string | null): boolean {
+  return !!id && (item.id === id || !!item.items?.some((child) => tocContains(child, id)))
+}

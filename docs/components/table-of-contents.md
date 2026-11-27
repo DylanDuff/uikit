@@ -43,6 +43,8 @@ Or pass the entries yourself (ids must match elements on the page):
 | `headings` | selector for the headings inside `content` | `"h2, h3"` |
 | `container` | the element that scrolls the headings | the first heading's nearest scrolling ancestor, else the document |
 | `line` | where a heading becomes current, as a fraction of the container's height (0 top, 1 bottom) | `0.2` |
+| `depth` | how many levels show: `1` is top-level entries only | all |
+| `collapse` | show an entry's sub-entries only while the reader is in its section | `false` |
 | `title` | the nav's visible label; `""` hides it (the nav is then named "Table of contents") | `"On this page"` |
 | `variant` | `rail` `highlight` | `rail` |
 | `size` | `sm` (caption-1) `md` (body) | `md` |
@@ -53,6 +55,17 @@ Other attrs go to the `<nav>`: `v-model:value` / `defaultValue` (the current hea
 ### Reading headings
 
 `itemsFromHeadings(content, selector)` (`table-of-contents.ts`) nests each heading under the nearest earlier heading of a higher level (`aria-level` wins over the tag). Headings without an id get one from their text (`slugify`, made unique in the document). `data-toc-label="…"` on a heading replaces its text in the list; `data-toc-skip` leaves it out. A MutationObserver re-reads `content` when it changes.
+
+### Depth and collapsing
+
+`depth` drops deeper levels from the list altogether; the spy then marks the nearest shown entry above the heading being read (an h3's section marks its h2). `collapse` keeps every level rendered but opens an entry's sub-list only while the current heading is that entry or inside it, so the list follows the reader section by section:
+
+```vue
+<UiTableOfContents :content="article" collapse />
+<UiTableOfContents :content="article" :depth="1" />
+```
+
+Closed sub-lists (`.ui-toc-group[data-collapsed]`) animate their height and opacity on the `expand` motion preset (instant under reduced motion) and are `inert`, so they're out of the tab order and the accessibility tree. They stay rendered, so the spy still tracks their headings and opens the right section as the reader arrives.
 
 ## Behaviour
 
@@ -69,7 +82,7 @@ Other attrs go to the `<nav>`: `v-model:value` / `defaultValue` (the current hea
 - **rail:** a hairline (`--ui-border`) down the list; the current entry is marked by a 2px accent bar sliding along it and taking the entry's height.
 - **highlight:** no rail; a `--ui-surface-selected` pill (control radius) slides behind the current entry's whole box.
 - Entries are muted text, body text on hover and when current (colour only: weight changes would reflow the list). Nested levels indent by `--ui-toc-indent` per depth; the indicator stays on the rail.
-- The indicator moves with the `move` motion preset (translate, height and width). Its first placement lands without sliding (`[data-placing]`).
+- The indicator slides on the `move` motion preset. It's drawn between two boxes by `--toc-indicator-progress` (a registered `<number>` that CSS transitions 0 → 1): from where it was drawn when the entry changed, to the current link, which is re-measured every frame its list item resizes. So when one section collapses while another opens, it aims at where the link is now instead of overshooting; an interrupted slide carries on from mid-air. Its first placement lands without sliding.
 - The nav is `position: sticky` at `--ui-toc-top`. Sticky offsets are measured inside the scroller's padding, so a page with top padding usually wants `--ui-toc-top: 0`. Give its parent the column's full height (e.g. `align-self: stretch` in a grid) so it has room to stick.
 
 ## Styling hooks
@@ -82,9 +95,10 @@ Other attrs go to the `<nav>`: `v-model:value` / `defaultValue` (the current hea
 | `.ui-toc-body` | Positions the indicator (the links' offset parent) |
 | `.ui-toc-list` | One level (`<ol>`), `--ui-toc-depth` 1, 2, … |
 | `.ui-toc-link` (`[data-slot="toc-link"]`) | An entry; `[data-active]` / `[aria-current="location"]` when current |
-| `.ui-toc-indicator` (`[data-slot="toc-indicator"]`) | The sliding marker; `[data-hidden]` with no current entry, `[data-placing]` while it lands |
+| `.ui-toc-group` | Holds an entry's sub-list; `[data-collapsed]` (and `inert`) when closed |
+| `.ui-toc-indicator` (`[data-slot="toc-indicator"]`) | The sliding marker; `[data-hidden]` with no current entry, `[data-placing]` for the instant its progress resets |
 
-The primitive writes the current link's box onto the indicator as `--toc-indicator-top`, `--toc-indicator-left`, `--toc-indicator-width` and `--toc-indicator-height` (px, relative to `.ui-toc-body`).
+The primitive writes the current link's box onto the indicator as `--toc-indicator-top`, `--toc-indicator-left`, `--toc-indicator-width` and `--toc-indicator-height` (px, relative to `.ui-toc-body`), the box it slides from as `--toc-indicator-from-*`, and `--toc-indicator-progress`.
 
 ## Local custom properties
 
@@ -92,8 +106,8 @@ The primitive writes the current link's box onto the indicator as `--toc-indicat
 
 ## The primitive
 
-`tableOfContents` (`src/behaviours/table-of-contents.ts`, `definePrimitive`) has three slots, turned into parts by `createParts` in `src/components/table-of-contents.ts` (`TocRoot` nav, `TocLink` a, `TocIndicator` span); `TocList.vue` renders one level of links recursively. Options: `container`, `line`, `value` / `defaultValue` / `onValueChange` (controlled through `createChange`). Its api (`start`, `refresh`, `attachIndicator`, `scrollTo`) is internal to the parts. Links re-run the heading lookup as they bind and unbind, so changing `items` re-observes.
+`tableOfContents` (`src/behaviours/table-of-contents.ts`, `definePrimitive`) has three slots, turned into parts by `createParts` in `src/components/table-of-contents.ts` (`TocRoot` nav, `TocLink` a, `TocIndicator` span); `TocList.vue` renders one level of links recursively. Options: `container`, `line`, `value` / `defaultValue` / `onValueChange` (controlled through `createChange`). Its api (`start`, `track`, `refresh`, `attachIndicator`, `scrollTo`) is internal to the parts. Links re-run the heading lookup as they bind and unbind, so changing `items` re-observes.
 
 ## Playground
 
-Blocks page, "Table of contents": a docs article scrolling inside a `UiBrowserFrame` with the nav in a sticky side column (`TableOfContentsSection.vue`). Pickers set the variant and size.
+Blocks page, "Table of contents": a docs article scrolling inside a `UiBrowserFrame` with the nav in a sticky side column (`TableOfContentsSection.vue`). Pickers set the variant, size, sub-items (always shown, or only for the active section: `collapse`) and depth (all levels, or top level: `depth=1`).
