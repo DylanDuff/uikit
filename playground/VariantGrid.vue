@@ -33,7 +33,7 @@ watch(state, pressAll, { flush: "post" })
 </script>
 
 <template>
-  <div ref="grid" :key="state" class="variant-grid" :style="{ '--variant-columns': meta.variants.length }">
+  <div ref="grid" :key="state" class="variant-grid canvas-scroll" :style="{ '--variant-columns': meta.variants.length }">
     <span />
     <code v-for="variant in meta.variants" :key="variant" class="variant-grid-heading">{{ variant }}</code>
     <template v-for="size in meta.sizes" :key="size">
