@@ -9,9 +9,17 @@
   margin: 0;
 }
 
+/*
+ * Native-feeling touch: no grey WebKit tap flash (it's inherited; focus
+ * rings and pressed states are the feedback), and no double-tap zoom
+ * anywhere (pinch zoom still works). Small-screen input sizing that stops
+ * iOS focus zoom lives in components/text-entry.css.
+ */
 html {
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 /* Font comes from the body type role in typography.css. */

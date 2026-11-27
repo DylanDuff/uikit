@@ -26,7 +26,7 @@ Below `40rem` (`narrowQuery` in `canvas/controller.ts`, mirrored by the media qu
 
 - The page list collapses to a `UiMenuToggle` beside the current page's name; picking a page closes it.
 - The theme switch moves top-right; the bottom row is the primary colours (scrolling sideways) and a compact zoom toolbar (percentage and fit; pinch replaces the step buttons, `.canvas-zoom-step`).
-- Toolbars respect safe-area insets (`viewport-fit=cover` in `index.html`) and use `touch-action: manipulation`; the stage is `touch-action: none` and `html, body` have `overscroll-behavior: none`, so the page itself never scrolls, bounces or zooms. Safari's `gesture*` events are cancelled on the whole canvas.
+- Toolbars respect safe-area insets (`viewport-fit=cover` in `index.html`); the kit already turns off tap highlight and double-tap zoom page-wide (see [touch](touch.md)); the stage is `touch-action: none` and `html, body` have `overscroll-behavior: none`, so the page itself never scrolls, bounces or zooms. Safari's `gesture*` events are cancelled on the whole canvas.
 
 To try it on a phone, open the dev server from the device over the LAN (Vite `--host`).
 

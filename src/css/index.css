@@ -45,6 +45,7 @@
 @import "./components/offcanvas.css" layer(uikit.components);
 @import "./components/morph-menu.css" layer(uikit.components);
 @import "./components/popup.css" layer(uikit.components);
+@import "./components/text-entry.css" layer(uikit.components);
 
 /*
  * UI SDK only injects its CSS after hydration; this keeps closed content

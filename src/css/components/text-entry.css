@@ -1,0 +1,28 @@
+/*
+ * Text entry on small screens. iOS Safari zooms the page when a focused
+ * input's text is under 16px, so below 48rem every text-entry element
+ * (inputs, textareas, selects, contenteditable editors such as the token
+ * input) gets at least 1rem; larger sizes keep theirs. Desktop sizes are
+ * untouched.
+ *
+ * Kept last in the components layer: the selector's specificity (0,2,0)
+ * beats each component's single-class rule (`.ui-control-input`,
+ * `.ui-otp-input`, … all `font: inherit` or a size knob).
+ */
+@media (max-width: 48rem) {
+  :is(input, textarea, select, [contenteditable]):not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="color"],
+      [type="file"],
+      [type="button"],
+      [type="submit"],
+      [type="reset"],
+      [type="image"],
+      [type="hidden"],
+      [contenteditable="false"]
+    ) {
+    font-size: max(1rem, 1em);
+  }
+}
