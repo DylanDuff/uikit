@@ -1,4 +1,4 @@
-import { defineMeta, pendingForever } from "./meta"
+import { defineMeta, pendingForever, wait } from "./meta"
 
 export const buttonMeta = defineMeta({
   name: "button",
@@ -8,6 +8,12 @@ export const buttonMeta = defineMeta({
   states: {
     default: {},
     pending: { props: { onClick: pendingForever }, press: true },
+    // Pending, then the arc closes into a check (UiButton `feedback`).
+    "pending to success": { props: { feedback: true, onClick: () => wait(1200) }, press: true },
+    "pending to error": {
+      props: { feedback: true, onClick: () => wait(1200).then(() => Promise.reject(new Error("Preview"))) },
+      press: true,
+    },
     disabled: { props: { disabled: true } },
     "focusable disabled": { props: { disabled: true, focusableWhenDisabled: true } },
     invalid: { props: { "aria-invalid": "true" } },
