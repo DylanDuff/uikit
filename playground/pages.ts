@@ -55,6 +55,7 @@ import { menuToggleMeta } from "@uikit/components/menu-toggle.meta"
 import { calendarMeta } from "@uikit/components/calendar.meta"
 import { dateWheelMeta } from "@uikit/components/date-wheel.meta"
 import { carouselMeta } from "@uikit/components/carousel.meta"
+import { tableOfContentsMeta } from "@uikit/components/table-of-contents.meta"
 import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
@@ -89,6 +90,7 @@ import SparklineSection from "./sections/SparklineSection.vue"
 import ThemesSection from "./sections/ThemesSection.vue"
 import CarouselSection from "./sections/CarouselSection.vue"
 import ShadowsSection from "./sections/ShadowsSection.vue"
+import TableOfContentsSection from "./sections/TableOfContentsSection.vue"
 import { chartHues } from "./charts/sampleData"
 
 /*
@@ -270,6 +272,16 @@ export const pages: CanvasPage[] = [
         y: 2538,
         component: CarouselSection,
         controls: { state: Object.keys(carouselMeta.states), size: ["md", "sm", "lg"] },
+      },
+      // A docs page scrolling in a frame, with a sticky scroll-spy table of contents.
+      {
+        id: "toc",
+        title: "Table of contents",
+        x: 1154,
+        y: 2538,
+        component: TableOfContentsSection,
+        // The default size first: pickers start on their first option.
+        controls: { variant: [...tableOfContentsMeta.variants], size: ["md", "sm"] },
       },
     ],
   },

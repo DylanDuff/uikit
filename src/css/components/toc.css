@@ -1,0 +1,142 @@
+/*
+ * Table of contents (UiTableOfContents): "On this page" links with scroll
+ * spy. The primitive marks the current link [data-active] /
+ * aria-current="location" and measures it onto the indicator as
+ * --toc-indicator-{top,left,width,height} (relative to .ui-toc-body).
+ *
+ *   .ui-toc            the <nav>, sticky in its scroller
+ *   .ui-toc-title      "On this page"
+ *   .ui-toc-body       positions the indicator
+ *   .ui-toc-list       one level (<ol>); --ui-toc-depth 1, 2, …
+ *   .ui-toc-link       an entry
+ *   .ui-toc-indicator  the sliding marker ([data-hidden] with no current entry,
+ *                      [data-placing] while it lands without sliding)
+ *
+ *   [data-variant]  rail (hairline + accent bar), highlight (muted pill)
+ *   [data-size]     sm caption-1, md body
+ */
+.ui-toc {
+  /* Where it sticks, and how tall it may grow before scrolling itself. */
+  --ui-toc-top: var(--ui-inset-section);
+  --ui-toc-max-height: none;
+  --ui-toc-font-size: var(--ui-font-size-body);
+  --ui-toc-line-height: var(--ui-line-height-body);
+  --ui-toc-gap: var(--ui-gap-sm);
+  --ui-toc-link-padding-block: var(--ui-space-1);
+  --ui-toc-link-padding-inline: var(--ui-space-3);
+  --ui-toc-indent: var(--ui-space-3);
+  --ui-toc-rail: var(--ui-border);
+  --ui-toc-rail-width: 1px;
+  --ui-toc-indicator-bg: var(--ui-accent);
+  --ui-toc-indicator-width: 2px;
+  --ui-toc-indicator-radius: var(--ui-radius-pill);
+  --ui-toc-text: var(--ui-text-muted);
+  --ui-toc-text-hover: var(--ui-text);
+  --ui-toc-text-active: var(--ui-text);
+  --ui-toc-link-radius: 0px;
+
+  position: sticky;
+  inset-block-start: var(--ui-toc-top);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-toc-gap);
+  max-block-size: var(--ui-toc-max-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--ui-toc-font-size);
+}
+
+.ui-toc[data-size="sm"] {
+  --ui-toc-font-size: var(--ui-font-size-caption-1);
+  --ui-toc-line-height: var(--ui-line-height-caption-1);
+  --ui-toc-link-padding-block: 2px;
+  --ui-toc-link-padding-inline: var(--ui-space-2);
+}
+
+.ui-toc[data-variant="highlight"] {
+  --ui-toc-rail: transparent;
+  --ui-toc-indicator-bg: var(--ui-surface-selected);
+  --ui-toc-link-radius: var(--ui-radius-control);
+  --ui-toc-indicator-radius: var(--ui-toc-link-radius);
+}
+
+.ui-toc-title {
+  margin: 0;
+  padding-inline: var(--ui-toc-link-padding-inline);
+  color: var(--ui-text);
+  font-size: var(--ui-toc-font-size);
+  font-weight: var(--ui-weight-semibold);
+}
+
+.ui-toc-body {
+  position: relative;
+  isolation: isolate;
+  box-shadow: inset var(--ui-toc-rail-width) 0 0 var(--ui-toc-rail);
+}
+
+.ui-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-toc-link {
+  display: block;
+  padding-block: var(--ui-toc-link-padding-block);
+  padding-inline: calc(var(--ui-toc-link-padding-inline) + var(--ui-toc-indent) * (var(--ui-toc-depth, 1) - 1))
+    var(--ui-toc-link-padding-inline);
+  border-radius: var(--ui-toc-link-radius);
+  color: var(--ui-toc-text);
+  line-height: var(--ui-toc-line-height);
+  text-decoration: none;
+  outline: none;
+  transition: color var(--ui-motion-hover);
+}
+
+@media (hover: hover) {
+  .ui-toc-link:hover:not([data-active]) {
+    color: var(--ui-toc-text-hover);
+  }
+}
+
+.ui-toc-link[data-active] {
+  color: var(--ui-toc-text-active);
+}
+
+.ui-toc-link:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ui-focus-ring);
+}
+
+/* Rail: a bar on the hairline, as tall as the current link. */
+.ui-toc-indicator {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--ui-toc-indicator-width);
+  block-size: var(--toc-indicator-height, 0px);
+  border-radius: var(--ui-toc-indicator-radius);
+  background: var(--ui-toc-indicator-bg);
+  translate: 0 var(--toc-indicator-top, 0px);
+  pointer-events: none;
+  transition:
+    translate var(--ui-motion-move),
+    block-size var(--ui-motion-move),
+    inline-size var(--ui-motion-move),
+    opacity var(--ui-motion-hover);
+}
+
+/* Highlight: a pill behind the current link's whole box. */
+.ui-toc[data-variant="highlight"] .ui-toc-indicator {
+  inline-size: var(--toc-indicator-width, 0px);
+  translate: var(--toc-indicator-left, 0px) var(--toc-indicator-top, 0px);
+}
+
+.ui-toc-indicator[data-hidden] {
+  opacity: 0;
+}
+
+/* The first placement (and one after hiding) lands without sliding. */
+.ui-toc-indicator[data-placing] {
+  transition: none;
+}
