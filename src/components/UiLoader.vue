@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, type PropType } from "vue"
+import { computed, useId, type PropType } from "vue"
 import { loaderMeta, type LoaderSize, type LoaderTone, type LoaderVariant } from "./loader.meta"
 
 /*
@@ -25,26 +25,25 @@ const bars = [6, 10, 14, 18]
 const spokes = Array.from({ length: 8 }, (_, index) => index * 45)
 
 /*
- * Dot matrix: a 3 × 3 grid of dots that light in turn. Each variant gives
- * every dot its step in the sequence (dots on one step light together):
- *   matrix  a band of columns travelling left to right
- *   sweep   diagonals, top left to bottom right
- *   spiral  the outside ring clockwise from the top left, then the centre
+ * Dot matrix: a 3 × 3 grid of dots on the 24 grid.
+ *   matrix  a diagonal wave from the top left to the bottom right with a
+ *           fading trail, over and over (after BoardUI's agent thinking)
+ *   spiral  the outside ring clockwise from the top left, then the centre,
+ *           then a rest
+ * Both give each dot its step in the sequence (dots on one step light
+ * together). sweep has no steps: a hard-edged diagonal bar of light,
+ * masked over the dots, glides corner to corner and back.
  */
+const grid = [0, 1, 2].flatMap((row) => [0, 1, 2].map((column) => ({ column, row, x: 6 + column * 6, y: 6 + row * 6 })))
 const matrixSteps: Record<string, (column: number, row: number) => number> = {
-  matrix: (column) => column,
-  sweep: (column, row) => column + row,
+  matrix: (column, row) => column + row,
   spiral: (column, row) => [[0, 1, 2], [7, 8, 3], [6, 5, 4]][row][column],
 }
-const matrixDots = computed(() => {
+const steppedDots = computed(() => {
   const step = matrixSteps[props.variant]
-  if (!step) {
-    return []
-  }
-  return [0, 1, 2].flatMap((row) =>
-    [0, 1, 2].map((column) => ({ x: 6 + column * 6, y: 6 + row * 6, step: step(column, row) }))
-  )
+  return step ? grid.map((dot) => ({ ...dot, step: step(dot.column, dot.row) })) : []
 })
+const maskId = useId()
 </script>
 
 <template>
@@ -112,9 +111,9 @@ const matrixDots = computed(() => {
       />
       <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
     </template>
-    <template v-else-if="matrixDots.length">
+    <template v-else-if="steppedDots.length">
       <circle
-        v-for="dot in matrixDots"
+        v-for="dot in steppedDots"
         :key="`${dot.x} ${dot.y}`"
         class="ui-loader-cell"
         :cx="dot.x"
@@ -124,6 +123,17 @@ const matrixDots = computed(() => {
         stroke="none"
         :style="{ '--ui-loader-index': dot.step }"
       />
+    </template>
+    <template v-else-if="variant === 'sweep'">
+      <mask :id="maskId">
+        <!-- Turned to lie along the anti-diagonal; it moves across it, top left to bottom right. -->
+        <g transform="rotate(-45 12 12)">
+          <rect class="ui-loader-band" x="-6" y="9" width="36" height="6" fill="white" stroke="none" />
+        </g>
+      </mask>
+      <g v-for="layer in ['dim', 'lit']" :key="layer" :class="`ui-loader-grid-${layer}`" :mask="layer === 'lit' ? `url(#${maskId})` : undefined">
+        <circle v-for="dot in grid" :key="`${dot.x} ${dot.y}`" :cx="dot.x" :cy="dot.y" r="2.25" fill="currentColor" stroke="none" />
+      </g>
     </template>
   </svg>
 </template>
