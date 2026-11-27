@@ -46,7 +46,7 @@
   --ui-calendar-inset: 0px;
   --ui-calendar-bg: transparent;
   --ui-calendar-rim: transparent;
-  --ui-calendar-shadow: 0 0 transparent;
+  --ui-calendar-shadow: var(--ui-shadow-none);
 }
 
 .ui-calendar[data-size="sm"] {
@@ -126,7 +126,7 @@
     box-shadow var(--ui-motion-hover);
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px var(--ui-focus-ring);
+    box-shadow: var(--ui-shadow-focus);
   }
 
   &[data-disabled] {

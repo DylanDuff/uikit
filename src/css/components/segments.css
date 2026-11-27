@@ -25,7 +25,7 @@
   --ui-segments-padding: var(--ui-space-3);
   --ui-segments-radius: var(--ui-radius-control);
   --ui-segments-bg: var(--ui-surface-muted);
-  --ui-segments-shadow: inset 0 1px 2px color-mix(in oklab, var(--ui-shade) 8%, transparent);
+  --ui-segments-shadow: var(--ui-shadow-well);
   --ui-segments-rule: transparent;
   --ui-segments-text: var(--ui-text-muted);
   --ui-segments-text-hover: var(--ui-text);
@@ -33,7 +33,7 @@
   --ui-segments-indicator-bg: var(--ui-surface-selected);
   --ui-segments-indicator-rim: transparent;
   /* A gentle drop shadow, as on inputs; no button-style highlights. */
-  --ui-segments-indicator-shadow: var(--ui-shadow-xs);
+  --ui-segments-indicator-shadow: var(--ui-shadow-resting);
 
   position: relative;
   isolation: isolate;
@@ -81,7 +81,7 @@
 }
 
 .ui-segment:focus-visible {
-  box-shadow: 0 0 0 2px var(--ui-focus-ring);
+  box-shadow: var(--ui-shadow-focus);
 }
 
 .ui-segment[data-disabled] {
@@ -139,10 +139,10 @@
   --ui-segments-padding: var(--ui-space-2);
   --ui-segments-radius: 0px;
   --ui-segments-bg: transparent;
-  --ui-segments-shadow: none;
+  --ui-segments-shadow: var(--ui-shadow-none);
   --ui-segments-rule: var(--ui-border);
   --ui-segments-indicator-bg: var(--ui-text);
-  --ui-segments-indicator-shadow: none;
+  --ui-segments-indicator-shadow: var(--ui-shadow-none);
 }
 
 .ui-segments[data-variant="underline-primary"] {
@@ -216,7 +216,7 @@
 }
 
 .ui-tabs-panel:focus-visible {
-  box-shadow: 0 0 0 2px var(--ui-focus-ring);
+  box-shadow: var(--ui-shadow-focus);
 }
 
 @media (prefers-reduced-motion: reduce) {
