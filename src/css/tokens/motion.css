@@ -121,6 +121,11 @@
   --ui-motion-toast-exit-duration: var(--ui-duration-normal);
   --ui-motion-toast-exit: var(--ui-motion-toast-exit-duration) var(--ui-motion-toast-ease);
 
+  /* sway preset: Hanging labels swinging back upright after a drag: the slider value tooltip */
+  --ui-motion-sway-ease: var(--ui-ease-spring-bouncy);
+  --ui-motion-sway-duration: 700ms;
+  --ui-motion-sway: var(--ui-motion-sway-duration) var(--ui-motion-sway-ease);
+
   /* spin preset: Spinners */
   --ui-motion-spin-ease: var(--ui-ease-linear);
   --ui-motion-spin-duration: 700ms;
