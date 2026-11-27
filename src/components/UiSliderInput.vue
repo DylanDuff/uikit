@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch, type ComponentPublicInstance, type PropType } from "vue"
+import { computed, nextTick, onMounted, ref, useAttrs, watch, type ComponentPublicInstance, type PropType } from "vue"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/vue/field"
 import {
   createNumberInputController,
@@ -7,6 +7,7 @@ import {
   NumberInputControl,
   NumberInputGroup,
 } from "@ui-sdk/vue/number-input"
+import AnimatedNumberField from "./AnimatedNumberField.vue"
 import { sliderInputMeta, type SliderInputSize, type SliderInputVariant } from "./slider-input.meta"
 
 /*
@@ -15,9 +16,10 @@ import { sliderInputMeta, type SliderInputSize, type SliderInputVariant } from "
  * Pressing and dragging anywhere in the frame sets the value from the
  * pointer's position (snapped to `step`); a click without a drag focuses
  * the input to type. Keyboard steps, typing, clamping and formatting are
- * NumberInput's. The default slot is the label. Other attrs (largeStep,
- * smallStep, format, locale, wheel, name, required, @value-change…) go to
- * NumberInput.
+ * NumberInput's. Steps roll the digits (UiNumber via AnimatedNumberField);
+ * drags follow the pointer without animating, and typing shows the plain
+ * input. The default slot is the label. Other attrs (largeStep, smallStep,
+ * format, locale, wheel, name, required, @value-change…) go to NumberInput.
  */
 defineOptions({ inheritAttrs: false })
 
@@ -49,9 +51,14 @@ const ratio = computed(() => {
   return value.value == null || span <= 0 ? 0 : Math.min(1, Math.max(0, (value.value - props.min) / span))
 })
 
+const attrs = useAttrs()
 const controller = createNumberInputController()
 const group = ref<ComponentPublicInstance>()
 const dragging = ref(false)
+/** The user is typing: shared by the input and the fill's copy of it. */
+const editing = ref(false)
+const format = computed(() => attrs.format as Intl.NumberFormatOptions | undefined)
+const locale = computed(() => attrs.locale as string | undefined)
 
 /** Pixels the pointer must travel before a press counts as a drag, not a click. */
 const dragThreshold = 3
@@ -160,16 +167,32 @@ function onMouseDown(event: MouseEvent) {
         @mousedown="onMouseDown"
       >
         <FieldLabel v-if="$slots.default" class="ui-slider-input-label"><slot /></FieldLabel>
-        <NumberInputControl
-          class="ui-control-input ui-slider-input-value"
-          :placeholder="placeholder"
-          @input="syncDisplay"
-        />
+        <AnimatedNumberField
+          v-model:editing="editing"
+          class="ui-slider-input-value"
+          align="end"
+          :value="value"
+          :format="format"
+          :locale="locale"
+          :animated="!dragging"
+        >
+          <NumberInputControl class="ui-control-input" :placeholder="placeholder" @input="syncDisplay" />
+        </AnimatedNumberField>
         <!-- The fill spans the frame, clipped to the value, and repeats the
              label and value in the fill's own text colour on top. -->
         <span class="ui-slider-input-fill" aria-hidden="true">
           <span v-if="$slots.default" class="ui-field-label ui-slider-input-label"><slot /></span>
-          <span class="ui-control-input ui-slider-input-value">{{ display }}</span>
+          <AnimatedNumberField
+            :editing="editing"
+            class="ui-slider-input-value"
+            align="end"
+            :value="value"
+            :format="format"
+            :locale="locale"
+            :animated="!dragging"
+          >
+            <span class="ui-control-input">{{ display }}</span>
+          </AnimatedNumberField>
         </span>
       </NumberInputGroup>
     </NumberInput>

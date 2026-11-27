@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, type PropType } from "vue"
+import { computed, useAttrs, type PropType } from "vue"
 import { Field, FieldLabel } from "@ui-sdk/vue/field"
 import {
   Slider,
@@ -9,13 +9,15 @@ import {
   SliderTrack,
   SliderValue,
 } from "@ui-sdk/vue/slider"
+import UiNumber from "./UiNumber.vue"
 import { sliderMeta, type SliderSize, type SliderVariant } from "./slider.meta"
 
 /*
  * Wraps UI SDK's Slider parts into one component. Pass a number for one
  * thumb or an array for a range (one thumb per value). The default slot is
  * the visible label; it names a single thumb via Field/FieldLabel. Range
- * thumbs are named by `thumbLabels`. Other attrs (min, max, step, disabled,
+ * thumbs are named by `thumbLabels`. The shown value rolls to its new
+ * digits on keyboard steps (UiNumber) and follows a drag directly. Other attrs (min, max, step, disabled,
  * readOnly, format, name, @value-commit, v-model:value…) go to Slider.
  */
 defineOptions({ inheritAttrs: false })
@@ -42,6 +44,12 @@ const valueBinding = computed(() => {
   return props.defaultValue !== undefined ? { defaultValue: props.defaultValue } : {}
 })
 
+// The shown value formats like the slider's own: same Intl options and locale.
+const attrs = useAttrs()
+const format = computed(() => attrs.format as Intl.NumberFormatOptions | undefined)
+const locale = computed(() => attrs.locale as string | undefined)
+const values = (value: number | number[]) => (Array.isArray(value) ? value : [value])
+
 const thumbCount = computed(() => {
   const current = props.value ?? props.defaultValue
   return Array.isArray(current) ? current.length : 1
@@ -53,7 +61,12 @@ const thumbCount = computed(() => {
     <Slider v-bind="{ ...$attrs, ...valueBinding }" class="ui-slider" :data-variant="variant" :data-size="size">
       <div v-if="$slots.default || showValue" class="ui-slider-header">
         <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
-        <SliderValue v-if="showValue" />
+        <SliderValue v-if="showValue" v-slot="{ state }">
+          <template v-for="(number, index) in values(state.value)" :key="index">
+            <template v-if="index > 0"> – </template>
+            <UiNumber :value="number" :format="format" :locale="locale" :animated="!state.dragging" />
+          </template>
+        </SliderValue>
       </div>
       <SliderControl>
         <SliderTrack>

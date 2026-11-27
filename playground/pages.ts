@@ -57,6 +57,7 @@ import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
 import SegmentsSection from "./sections/SegmentsSection.vue"
 import AvatarStackSection from "./sections/AvatarStackSection.vue"
+import NumberSection from "./sections/NumberSection.vue"
 import TableSection from "./sections/TableSection.vue"
 import PromptSection from "./sections/PromptSection.vue"
 import CodeSection from "./sections/CodeSection.vue"
@@ -206,6 +207,8 @@ export const pages: CanvasPage[] = [
         component: SidebarSection,
         controls: { variant: ["sidebar", "inset"], theme: ["page", "dark"], width: ["expanded", "collapsed"] },
       },
+      // UiNumber (NumberFlow): formats rolling between values.
+      { id: "number", title: "Number", x: 3244, y: 1404, component: NumberSection },
       // A browser window drawn around content.
       { id: "browser", title: "Browser frame", x: 3481, y: 0, component: BrowserSection },
     ],

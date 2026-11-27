@@ -46,7 +46,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 
 | File | Role |
 | --- | --- |
-| `canvas/CanvasViewport.vue` | Panzoom setup (transform only, `noBind`), wheel / keyboard / Safari gesture input, provides the `CanvasController`. Renders `.canvas` (dot grid) > `.canvas-stage` (Panzoom's parent) > `.canvas-world`, and `.canvas-overlay` (toolbar grid) beside the stage |
+| `canvas/CanvasViewport.vue` | Panzoom setup (transform only, `noBind`), wheel / keyboard / Safari gesture input, provides the `CanvasController`. Renders `.canvas` > `.canvas-grid` (dot grid), `.canvas-stage` (Panzoom's parent) > `.canvas-world`, and `.canvas-overlay` (toolbar grid) beside the stage |
 | `canvas/gestures.ts` | Pointer input: one-pointer drag pan from empty canvas, two-touch pinch zoom + pan from anywhere; sets `data-panning` on the stage (grabbing cursor) |
 | `canvas/controller.ts` | `CanvasController` type, `useCanvas()` for overlays |
 | `canvas/CanvasSection.vue` | Framed section at fixed world coordinates; header (title + state picker) stays a constant screen size |
@@ -91,4 +91,7 @@ Not every hue suits white text on its 600/700 solids: lime, yellow and cyan fall
 - `.canvas-no-pan` on an element (or ancestor) stops one-pointer drags there from panning, so components stay interactive. A second touch still starts a pinch.
 - `.canvas-scroll` on an element lets the wheel scroll content inside it (the nearest scrollable ancestor of the pointer within it) instead of panning, until that content reaches its end; then the canvas pans again. The sample pages on the Layouts page use it, and every `VariantGrid` is one, so scrolling components (wheel pickers, scrolling lists) scroll under the wheel.
 - `sections/SampleApp.vue` (an app shell with a sidebar) and `sections/SampleSite.vue` (a marketing page in a browser frame) are shared sample content: the Sidebar, App shell, Site header and Off-canvas menu sections are thin wrappers that map their pickers onto them.
-- The dot grid is a CSS background driven by `--canvas-scale`, `--canvas-x`, `--canvas-y`.
+- **Camera changes must stay cheap.** The world holds thousands of live components, and an inherited custom property changed on any ancestor of it restyles every one of them: setting `--canvas-x/y` on `.canvas` each frame once cost ~75ms of style recalc per pan frame on the Inputs page (about 13fps). So `applyCamera` in `CanvasViewport.vue`:
+  - positions the dot grid by writing `background-size` / `background-position` straight onto `.canvas-grid`, a leaf element behind the stage;
+  - sets `--canvas-scale` through one adopted stylesheet rule that matches only its readers (`.canvas-section-header`, `.canvas .ui-popup`), and only when the zoom changes. A new reader of `--canvas-scale` must be added to that rule's selector.
+  - Never bind camera values into the template or onto an ancestor of the world.

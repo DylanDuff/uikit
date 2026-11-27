@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, type PropType } from "vue"
-import { ColorPicker, ColorPickerChannelInput, ColorPickerInput, type ColorFormat } from "@ui-sdk/vue/color-picker"
+import { ColorPicker, ColorPickerInput, type ColorFormat } from "@ui-sdk/vue/color-picker"
+import ColorChannelField from "./ColorChannelField.vue"
 import { colorFieldFormats, type ColorFieldFormatName, type ColorPickerSize } from "./color-picker.meta"
 import UiSelect from "./UiSelect.vue"
 
@@ -10,7 +11,9 @@ import UiSelect from "./UiSelect.vue"
  * picker's own space, and the panel's area is HSB, so the fields are a
  * second ColorPicker in the chosen format's space, bound to the same
  * value. It writes back in the outer picker's `format`, so the value keeps
- * one spelling whichever fields edit it. Used by UiColorPicker only.
+ * one spelling whichever fields edit it. Channel values roll to their new
+ * digits as the colour changes (ColorChannelField). Used by UiColorPicker
+ * only.
  */
 const props = defineProps({
   format: { type: String as PropType<ColorFormat>, required: true },
@@ -48,14 +51,9 @@ const formatItems = Object.entries(colorFieldFormats).map(([name, { label }]) =>
       :aria-label="`${fields.label} values`"
     >
       <ColorPickerInput v-if="!fields.channels.length" class="ui-control-input" :aria-label="fields.label" />
-      <ColorPickerChannelInput
-        v-for="channel in fields.channels"
-        :key="channel"
-        :channel="channel"
-        class="ui-control-input"
-      />
+      <ColorChannelField v-for="channel in fields.channels" :key="channel" :channel="channel" :color="value" />
       <span v-if="alpha" class="ui-color-picker-alpha-field">
-        <ColorPickerChannelInput channel="alpha" class="ui-control-input" aria-label="Opacity" />
+        <ColorChannelField channel="alpha" :color="value" align="end" aria-label="Opacity" />
         <span class="ui-color-picker-unit" aria-hidden="true">%</span>
       </span>
     </ColorPicker>

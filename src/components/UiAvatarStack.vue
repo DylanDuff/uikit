@@ -3,6 +3,7 @@ import { computed, type PropType } from "vue"
 import { type AvatarSize, type AvatarVariant } from "./avatar.meta"
 import type { StatusDotVariant } from "./status-dot.meta"
 import UiAvatar from "./UiAvatar.vue"
+import UiNumber from "./UiNumber.vue"
 
 export interface AvatarStackPerson {
   name: string
@@ -49,7 +50,7 @@ const hidden = computed(() => props.people.slice(shown.value.length))
       :aria-label="`${hidden.length} more: ${hidden.map((person) => person.name).join(', ')}`"
     >
       <span class="ui-avatar-media" aria-hidden="true">
-        <span class="ui-avatar-fallback">+{{ hidden.length }}</span>
+        <UiNumber class="ui-avatar-fallback" :value="hidden.length" prefix="+" />
       </span>
     </span>
   </div>

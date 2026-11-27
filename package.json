@@ -28,6 +28,7 @@
     "@codemirror/lang-javascript": "^6.2.5",
     "@codemirror/lang-json": "^6.0.2",
     "@lezer/highlight": "^1.2.5",
+    "@number-flow/vue": "^0.5.2",
     "@ui-sdk/core": "0.1.0-beta.17",
     "@ui-sdk/vue": "0.1.0-beta.17",
     "@unovis/ts": "^1.8.1",

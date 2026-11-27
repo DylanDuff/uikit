@@ -2,7 +2,6 @@
 import { computed, type PropType } from "vue"
 import {
   ColorPicker,
-  ColorPickerChannelInput,
   ColorPickerInput,
   ColorPickerSwatch,
   type ColorFormat,
@@ -15,6 +14,7 @@ import {
   type ColorPickerVariant,
   type ColorSwatch,
 } from "./color-picker.meta"
+import ColorChannelField from "./ColorChannelField.vue"
 import ColorPickerPanel from "./ColorPickerPanel.vue"
 import type { InkwellShape } from "./inkwell.meta"
 
@@ -82,7 +82,7 @@ if (value.value === undefined) {
         </PopoverTrigger>
         <ColorPickerInput class="ui-control-input" aria-label="Hex" />
         <span v-if="alpha" class="ui-color-picker-alpha-field">
-          <ColorPickerChannelInput channel="alpha" class="ui-control-input" aria-label="Opacity" />
+          <ColorChannelField channel="alpha" :color="value" align="end" aria-label="Opacity" />
           <span class="ui-color-picker-unit" aria-hidden="true">%</span>
         </span>
       </div>

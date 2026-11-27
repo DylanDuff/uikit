@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PropType } from "vue"
+import CountText from "./CountText.vue"
 import IconLabel from "./IconLabel.vue"
 import type { NormalizedOption } from "./options"
 import UiChip from "./UiChip.vue"
@@ -17,6 +18,6 @@ defineProps({ option: { type: Object as PropType<NormalizedOption>, required: tr
     <span>{{ option.label }}</span>
   </IconLabel>
   <UiChip v-if="option.badge !== undefined" class="ui-segment-badge" variant="gray" size="sm" pill>
-    {{ option.badge }}
+    <CountText :value="option.badge" />
   </UiChip>
 </template>

@@ -33,4 +33,6 @@
 
 **Look:** the header is the label (text colour, regular weight) at the start and a muted tabular value at the end. Below it is a pill track (`--ui-surface-tertiary`) whose fill width UI SDK sets inline; the width eases as the value changes. Indeterminate shows a 40% fill sweeping across; with reduced motion it's a still, faded full fill instead.
 
+**Animated digits:** the value text rolls as the value changes (formatted like UI SDK's own: percent of the range by default). A function `format` shows its text as is. See [Number](number.md).
+
 **Hooks:** `.ui-progress` (`[data-variant]`, `[data-size]`, `[data-level="warning|critical"]`; on progress, also `[data-indeterminate]`, `[data-progressing]` and `[data-complete]`), `.ui-progress-header`, `.ui-progress-label`, `.ui-progress-value`, `.ui-progress-track`, `.ui-progress-indicator` and `.ui-progress-description`. Knobs: `--ui-progress-fill`, `--ui-progress-track`, `--ui-progress-height` and `--ui-progress-font-size`.
