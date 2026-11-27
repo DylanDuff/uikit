@@ -1,0 +1,293 @@
+/*
+ * Rich-text editor (UiEditor): a .ui-control frame (rim, focus ring,
+ * invalid, disabled, variants and sizes from control.css) holding a
+ * formatting toolbar over the editable text. The text itself is drawn by
+ * the prose styles (.ui-prose on .ui-editor-content); this file adds only
+ * what editing needs: the frame's layout, the toolbar, the caret and
+ * selection colours, the placeholder and a selected node's outline.
+ *
+ *   .ui-editor                the frame (.ui-control): [data-size] [data-variant]
+ *     .ui-editor-toolbar        UI SDK Toolbar, scrolls sideways when narrow
+ *       .ui-editor-tool           an icon toggle, button or menu trigger:
+ *                                 [data-pressed] [data-disabled] [data-open]
+ *       .ui-editor-group          a ToggleGroup of tools (marks, lists)
+ *       .ui-editor-separator      ToolbarSeparator
+ *       .ui-editor-block-trigger  the text style menu trigger (label + chevron)
+ *       .ui-editor-history        undo / redo, pushed to the end
+ *     .ui-editor-body           Tiptap's EditorContent wrapper
+ *       .ui-editor-content        the editable element (.ui-prose)
+ *   .ui-editor-block-menu     the text style menu (popup list)
+ *   .ui-editor-link           the link popover (popup panel)
+ *
+ * Knobs (on .ui-editor): --ui-editor-min-height, --ui-editor-max-height
+ * (then it scrolls), --ui-editor-tool-size.
+ */
+.ui-editor {
+  --ui-editor-min-height: 9rem;
+  --ui-editor-max-height: 28rem;
+  --ui-editor-tool-size: var(--ui-control-height-sm);
+  --ui-editor-padding-block: var(--ui-space-3);
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  block-size: auto;
+  padding: 0;
+  overflow: hidden;
+  cursor: text;
+}
+
+.ui-editor[data-size="sm"] {
+  --ui-editor-min-height: 7rem;
+  --ui-editor-tool-size: 1.5rem;
+  --ui-editor-padding-block: var(--ui-space-2);
+}
+
+.ui-editor[data-size="lg"] {
+  --ui-editor-min-height: 11rem;
+  --ui-editor-tool-size: var(--ui-control-height-md);
+  --ui-editor-padding-block: var(--ui-space-4);
+}
+
+/* Fingers get the md control height whatever the size. */
+@media (pointer: coarse) {
+  .ui-editor {
+    --ui-editor-tool-size: var(--ui-control-height-md);
+  }
+}
+
+/* Toolbar ----------------------------------------------------------------- */
+/* Tools sit space-1 inside the frame, so their corners use the control's
+   nested radius (inner = outer − gap). */
+.ui-editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: var(--ui-space-1);
+  /* Neutral in every state: the rim carries focus and invalid colours. */
+  border-block-end: 1px solid var(--ui-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: default;
+}
+
+.ui-editor-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ui-editor-group,
+.ui-editor-history {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.ui-editor-history {
+  margin-inline-start: auto;
+  padding-inline-start: var(--ui-space-2);
+}
+
+.ui-editor-separator {
+  flex-shrink: 0;
+  align-self: stretch;
+  inline-size: 1px;
+  margin: var(--ui-space-1) var(--ui-space-1);
+  background: var(--ui-border);
+}
+
+.ui-editor-tool {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-gap-xs);
+  min-inline-size: var(--ui-editor-tool-size);
+  block-size: var(--ui-editor-tool-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-control-nested-radius);
+  background: none;
+  color: var(--ui-text-muted);
+  font: inherit;
+  font-size: var(--ui-control-font-size);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--ui-motion-hover),
+    color var(--ui-motion-hover),
+    box-shadow var(--ui-motion-hover);
+}
+
+@media (hover: hover) {
+  .ui-editor-tool:hover:not([data-disabled]) {
+    background: var(--ui-surface-hover);
+    color: var(--ui-text);
+  }
+}
+
+.ui-editor-tool:active:not([data-disabled]) {
+  background: var(--ui-surface-active);
+}
+
+.ui-editor-tool:is([data-pressed], [data-open]) {
+  background: var(--ui-surface-selected);
+  color: var(--ui-text);
+}
+
+.ui-editor-tool:focus-visible {
+  box-shadow: var(--ui-shadow-focus-inset);
+}
+
+.ui-editor-tool[data-disabled] {
+  color: var(--ui-text-disabled);
+  cursor: not-allowed;
+}
+
+/* The text style trigger: the block's name and a chevron. */
+.ui-editor-block-trigger {
+  justify-content: space-between;
+  min-inline-size: 7.5em;
+  padding-inline: var(--ui-space-2) var(--ui-space-1);
+  color: var(--ui-text);
+  font-weight: var(--ui-weight-medium);
+}
+
+.ui-editor-block-label {
+  white-space: nowrap;
+}
+
+.ui-editor-block-chevron {
+  --ui-icon-size: var(--ui-icon-size-compact);
+
+  color: var(--ui-text-muted);
+  transition: rotate var(--ui-motion-popover);
+}
+
+.ui-editor-block-trigger[data-open] .ui-editor-block-chevron {
+  rotate: 180deg;
+}
+
+/* Headings in the menu preview their weight. */
+.ui-editor-block-menu [data-block^="heading"] .ui-popup-item-text {
+  font-weight: var(--ui-weight-semibold);
+}
+
+/* A disabled frame dims as a whole (control.css); its toolbar can't act. */
+.ui-editor[data-disabled] .ui-editor-toolbar {
+  pointer-events: none;
+}
+
+/* Text ------------------------------------------------------------------- */
+.ui-editor-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-block-size: var(--ui-editor-max-height);
+}
+
+/* The prose fills the frame: no measure, no outer margins. */
+.ui-editor-content {
+  --ui-prose-measure: none;
+
+  flex: 1;
+  box-sizing: border-box;
+  min-block-size: var(--ui-editor-min-height);
+  margin: 0;
+  padding: var(--ui-editor-padding-block) var(--ui-inset-control);
+  outline: none;
+  caret-color: var(--ui-accent);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  /* ProseMirror: keeps trailing spaces, and caret positions stable in ligatures. */
+  font-variant-ligatures: none;
+}
+
+.ui-editor-content > :first-child {
+  margin-block-start: 0;
+}
+
+.ui-editor-content > :last-child {
+  margin-block-end: 0;
+}
+
+.ui-editor-content ::selection {
+  background: color-mix(in oklab, var(--ui-accent) 24%, transparent);
+}
+
+/* The empty editor's hint (editor.ts writes [data-placeholder] on the first block). */
+.ui-editor-content [data-placeholder]::before {
+  content: attr(data-placeholder);
+  float: inline-start;
+  block-size: 0;
+  color: var(--ui-text-placeholder);
+  pointer-events: none;
+}
+
+/* A selected node (a rule, after a click): ProseMirror's own class. */
+.ui-editor-content .ProseMirror-selectednode {
+  outline: none;
+  box-shadow: var(--ui-shadow-focus-halo);
+}
+
+.ui-editor-content .ProseMirror-gapcursor {
+  display: none;
+  position: relative;
+  pointer-events: none;
+}
+
+.ui-editor-content.ProseMirror-focused .ProseMirror-gapcursor {
+  display: block;
+}
+
+.ui-editor-content .ProseMirror-gapcursor::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -2px;
+  inline-size: 20px;
+  border-block-start: 1px solid var(--ui-text);
+}
+
+/* Links don't navigate while editing, so they keep a text caret. */
+.ui-editor-content[contenteditable="true"] a {
+  cursor: text;
+}
+
+.ui-editor[data-readonly] .ui-editor-content,
+.ui-editor[data-disabled] .ui-editor-content {
+  cursor: default;
+}
+
+/* Link popover: the field and its buttons on one row. */
+.ui-editor-link-form {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-gap-sm);
+}
+
+.ui-editor-link-form .ui-field {
+  flex: 1;
+  min-inline-size: 14rem;
+}
+
+@media (max-width: 48rem) {
+  .ui-editor-link-form .ui-field {
+    min-inline-size: 0;
+  }
+
+  /* iOS zooms into text under 16px while editing: small prose takes md's
+     body size here (text-entry.css floors only the editable root). */
+  .ui-prose.ui-editor-content[data-size="sm"] {
+    --ui-prose-base-size: var(--ui-font-size-headline);
+    --ui-prose-base-leading: 1.625rem;
+    --ui-prose-base-tracking: var(--ui-tracking-headline);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-editor-block-chevron {
+    transition: none;
+  }
+}

@@ -2,7 +2,9 @@
  * Text-like controls: the input and the select (dropdown) trigger share one
  * surface: a light rim and a clean, soft drop shadow (no inner shadow).
  * State: [data-disabled] [data-readonly] [aria-invalid="true"]
- * (set by the Field), [data-open] on an open select trigger,
+ * (set by the Field) or [data-invalid] (frames without a Field, like the
+ * editor), [data-open] on an open select trigger, focus inside a
+ * .ui-control-surface (the editor's editable text),
  * [data-filled] / [data-placeholder]. Variants: outline (default), filled.
  * Sizes use the shared --ui-control-height-* and type styles.
  */
@@ -48,19 +50,19 @@
 }
 
 @media (hover: hover) {
-  .ui-control:hover:not([data-disabled], [data-readonly], :focus-visible, [data-open], :has(> :focus-visible, > [data-open])) {
+  .ui-control:hover:not([data-disabled], [data-readonly], :focus-visible, [data-open], :has(> :focus-visible, > [data-open], .ui-control-surface:focus)) {
     --ui-control-rim: var(--ui-control-rim-hover);
   }
 }
 
 .ui-control:focus-visible,
 .ui-control[data-open],
-.ui-control:has(> :focus-visible, > [data-open]) {
+.ui-control:has(> :focus-visible, > [data-open], .ui-control-surface:focus) {
   --ui-control-rim: var(--ui-focus-ring);
   --ui-control-ring: var(--ui-shadow-focus-halo);
 }
 
-.ui-control[aria-invalid="true"],
+.ui-control:is([aria-invalid="true"], [data-invalid]),
 .ui-control:has(> [aria-invalid="true"]) {
   --ui-control-rim: var(--ui-danger);
   --ui-control-ring: 0 0 0 3px

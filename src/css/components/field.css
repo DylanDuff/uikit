@@ -33,20 +33,23 @@
   font-weight: var(--ui-weight-medium);
 }
 
-.ui-field [data-slot="field-description"] {
+.ui-field [data-slot="field-description"],
+.ui-field .ui-field-description {
   color: var(--ui-text-muted);
   font-size: var(--ui-font-size-caption-1);
   line-height: var(--ui-line-height-caption-1);
 }
 
-.ui-field [data-slot="field-error"] {
+.ui-field [data-slot="field-error"],
+.ui-field .ui-field-error {
   color: var(--ui-danger-text);
   font-size: var(--ui-font-size-caption-1);
   line-height: var(--ui-line-height-caption-1);
 }
 
 .ui-field[data-disabled] [data-slot="field-label"],
-.ui-field[data-disabled] [data-slot="field-description"] {
+.ui-field[data-disabled] [data-slot="field-description"],
+.ui-field[data-disabled] :is(.ui-field-label, .ui-field-description) {
   opacity: 0.5;
 }
 
