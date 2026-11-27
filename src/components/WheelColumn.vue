@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, useTemplateRef, type PropType } from "vue"
 import { bindScrollPicker } from "@ui-sdk/core"
 import { Listbox, ListboxItem } from "@ui-sdk/vue/listbox"
+import { useWheelProjection, type WheelProjection } from "./wheel"
 
 export interface WheelOption {
   value: string
@@ -28,10 +29,13 @@ const props = defineProps({
   value: { type: String, default: null },
   disabled: { type: Boolean, default: false },
   readOnly: { type: Boolean, default: false },
+  /** Real 3D or flat drum (wheel.ts); unset follows provideWheelProjection, else 3D. */
+  projection: { type: String as PropType<WheelProjection>, default: undefined },
 })
 
 const emit = defineEmits<{ "update:value": [value: string] }>()
 
+const projection = useWheelProjection(() => props.projection)
 const holder = useTemplateRef<HTMLElement>("holder")
 let unbind: (() => void) | undefined
 
@@ -63,7 +67,7 @@ onBeforeUnmount(() => unbind?.())
 </script>
 
 <template>
-  <div ref="holder" class="ui-wheel">
+  <div ref="holder" class="ui-wheel" :data-projection="projection">
     <Listbox
       v-bind="$attrs"
       class="ui-wheel-list"
