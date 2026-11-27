@@ -15,7 +15,7 @@
 | `format` | `Intl.NumberFormatOptions` (NumberFlow supports most; not `notation: "scientific"/"engineering"`) | |
 | `locale` | BCP 47 locale | the page's `lang`, like UI SDK's inputs |
 | `prefix`, `suffix` | text around the number, outside the formatter (e.g. `+`) | |
-| `animated` | `false` jumps straight to the value (used while a drag drives it) | `true` |
+| `animated` | `false` jumps straight to the value | `true` |
 | `trend` | `1` digits spin up, `-1` down, `0` each its shortest way, or a function | by the value's direction |
 | `motion` | the preset that times it: `--ui-motion-<motion>` | `count` |
 
@@ -29,6 +29,7 @@
 
 - **Not editing:** the input's text and caret are transparent; the `UiNumber` shows the value. Steppers, arrow keys, the wheel, scrubs, colour-area drags and code updates all roll the digits, including while the input is focused (Tab in, press ArrowUp).
 - **Editing:** typing (`beforeinput`), or a click into the input (to place the caret or select) switches to the plain input and hides the copy. Editing ends on blur, on Enter, or when the value changes to text the user didn't type (a step rewrote the input).
+- The copy keeps animating while hidden, so the first step after typing rolls too.
 - Props: `value` (`number | null`; null shows the plain input, e.g. a placeholder), `format`, `locale`, `align` (`start` / `center` / `end`: sets both the input's `text-align` and where the copy sits), `animated`, and `v-model:editing` to share the state with a decorative copy (the slider input's fill passes a text span instead of an input).
 - Hooks: `.ui-number-field[data-value][data-editing][data-align]`, `.ui-number-field-display`. The field takes the input's place in a `.ui-control` frame (flex 1), so frame selectors target the field, not the input.
 - Mobile: below 48rem the field's font size is at least 1rem along with the input (`text-entry.css`), so the copy keeps lining up with the iOS 16px rule.
@@ -38,9 +39,9 @@ Where it's used:
 | Component | What rolls |
 | --- | --- |
 | `UiNumberInput` | the value, via the group's slot `state.value`, with the input's `format` / `locale` |
-| `UiSliderInput` | the value (and its copy in the fill); drags don't animate |
+| `UiSliderInput` | the value (and its copy in the fill), on steps and drags |
 | `UiColorPicker` | channel fields (RGB / HSL / HSB) and opacity %, via `ColorChannelField.vue`, which reads each channel's number back from its input's text whenever the colour changes |
-| `UiSlider` | the shown value (`SliderValue` slot; a range shows two, joined with an en dash); drags don't animate |
+| `UiSlider` | the shown value (`SliderValue` slot; a range shows two, joined with an en dash), on keyboard steps and drags |
 | `UiProgress` | the value text, formatted like UI SDK's (percent of the range by default); a function `format` shows its text as is |
 | `UiSidebar`, segments / tabs | numeric badges (`CountText.vue`: numbers roll, text such as "New" doesn't) |
 | `UiAvatarStack` | the `+N` overflow |

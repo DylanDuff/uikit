@@ -12,7 +12,8 @@ import UiNumber from "./UiNumber.vue"
  * value. Editing (typing, or a click into the input to place the caret):
  * the UiNumber steps aside and the plain input shows. Editing ends when
  * focus leaves, on Enter, or when the value changes to something the user
- * didn't type (a step rewrote the text). `v-model:editing` shares the
+ * didn't type (a step rewrote the text). The copy keeps animating while
+ * hidden, so the first step after typing rolls too. `v-model:editing` shares the
  * state, e.g. with a second, decorative copy (the slider input's fill),
  * which passes a plain text span as its slot instead of an input.
  * Used by UiNumberInput, UiSliderInput and the colour picker's fields.
@@ -117,7 +118,7 @@ onBeforeUnmount(() => {
       :value="value"
       :format="format"
       :locale="locale"
-      :animated="animated && !editing"
+      :animated="animated"
       aria-hidden="true"
     />
   </span>

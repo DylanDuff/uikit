@@ -16,9 +16,8 @@ import { sliderInputMeta, type SliderInputSize, type SliderInputVariant } from "
  * Pressing and dragging anywhere in the frame sets the value from the
  * pointer's position (snapped to `step`); a click without a drag focuses
  * the input to type. Keyboard steps, typing, clamping and formatting are
- * NumberInput's. Steps roll the digits (UiNumber via AnimatedNumberField);
- * drags follow the pointer without animating, and typing shows the plain
- * input. The default slot is the label. Other attrs (largeStep, smallStep,
+ * NumberInput's. Steps and drags roll the digits (UiNumber via
+ * AnimatedNumberField); typing shows the plain input. The default slot is the label. Other attrs (largeStep, smallStep,
  * format, locale, wheel, name, required, @value-change…) go to NumberInput.
  */
 defineOptions({ inheritAttrs: false })
@@ -174,7 +173,6 @@ function onMouseDown(event: MouseEvent) {
           :value="value"
           :format="format"
           :locale="locale"
-          :animated="!dragging"
         >
           <NumberInputControl class="ui-control-input" :placeholder="placeholder" @input="syncDisplay" />
         </AnimatedNumberField>
@@ -189,7 +187,6 @@ function onMouseDown(event: MouseEvent) {
             :value="value"
             :format="format"
             :locale="locale"
-            :animated="!dragging"
           >
             <span class="ui-control-input">{{ display }}</span>
           </AnimatedNumberField>

@@ -17,7 +17,7 @@ import { sliderMeta, type SliderSize, type SliderVariant } from "./slider.meta"
  * thumb or an array for a range (one thumb per value). The default slot is
  * the visible label; it names a single thumb via Field/FieldLabel. Range
  * thumbs are named by `thumbLabels`. The shown value rolls to its new
- * digits on keyboard steps (UiNumber) and follows a drag directly. Other attrs (min, max, step, disabled,
+ * digits (UiNumber) on keyboard steps and drags alike. Other attrs (min, max, step, disabled,
  * readOnly, format, name, @value-commit, v-model:value…) go to Slider.
  */
 defineOptions({ inheritAttrs: false })
@@ -64,7 +64,7 @@ const thumbCount = computed(() => {
         <SliderValue v-if="showValue" v-slot="{ state }">
           <template v-for="(number, index) in values(state.value)" :key="index">
             <template v-if="index > 0"> – </template>
-            <UiNumber :value="number" :format="format" :locale="locale" :animated="!state.dragging" />
+            <UiNumber :value="number" :format="format" :locale="locale" />
           </template>
         </SliderValue>
       </div>

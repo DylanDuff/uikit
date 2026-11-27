@@ -30,7 +30,7 @@ Only the value prop you pass is forwarded, so leaving out `value` keeps the slid
 - Pressing the control moves the nearest thumb and starts a drag.
 - `readOnly` stays focusable and submitted but ignores changes; `disabled` does neither.
 
-**Animated digits:** the shown value rolls on keyboard steps and follows drags directly (`UiNumber` in the `SliderValue` slot, formatted with the slider's `format` / `locale`). See [Number](number.md).
+**Animated digits:** the shown value rolls on keyboard steps and drags (`UiNumber` in the `SliderValue` slot, formatted with the slider's `format` / `locale`). See [Number](number.md).
 
 ## Styling hooks
 
