@@ -3,6 +3,7 @@ import { computed, reactive, type PropType } from "vue"
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/vue/collapsible"
 import type { IconName } from "./icons"
 import { isSeparatorSegment, toSegments, type ListEntry } from "./options"
+import CountText from "./CountText.vue"
 import LinkOrButton from "./LinkOrButton.vue"
 import UiIcon from "./UiIcon.vue"
 
@@ -140,7 +141,7 @@ const railName = (item: SidebarItem) => (collapsed.value ? { "aria-label": item.
                         @click="select(child)"
                       >
                         <span class="ui-sidebar-label">{{ child.label }}</span>
-                        <span v-if="child.badge !== undefined" class="ui-sidebar-badge">{{ child.badge }}</span>
+                        <span v-if="child.badge !== undefined" class="ui-sidebar-badge"><CountText :value="child.badge" /></span>
                       </LinkOrButton>
                     </li>
                   </ul>
@@ -158,7 +159,7 @@ const railName = (item: SidebarItem) => (collapsed.value ? { "aria-label": item.
               >
                 <UiIcon v-if="item.icon" :name="item.icon" class="ui-sidebar-icon" />
                 <span class="ui-sidebar-label">{{ item.label }}</span>
-                <span v-if="item.badge !== undefined" class="ui-sidebar-badge">{{ item.badge }}</span>
+                <span v-if="item.badge !== undefined" class="ui-sidebar-badge"><CountText :value="item.badge" /></span>
                 <kbd v-else-if="item.shortcut" class="ui-sidebar-shortcut">{{ item.shortcut }}</kbd>
               </LinkOrButton>
             </li>

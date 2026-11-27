@@ -38,6 +38,8 @@ Two components on one core. Both are a row of items with an indicator that UI SD
 
 `UiSegmentedControl` also takes `description`. Other attrs go to its UI SDK root: `defaultValue`, `v-model:value`, `disabled`, `readOnly`, `required`, `name`, `loop`, `orientation`, and `@value-change` (plus `activation` on Tabs). `UiTabs` renders a panel for each item that has a slot named after its value; with no such slots it's a bare tab bar.
 
+**Animated digits:** numeric badges roll when the count changes. See [Number](number.md).
+
 **Behaviour (from UI SDK):**
 - **Segmented control:** works like a radio group. Arrow keys move and check, there's one tab stop, it submits with a form under `name`, and a disabled item is skipped.
 - **Tabs:** arrow keys select (automatic activation) or only move focus (`activation="manual"`). A disabled tab stays focusable but can't be selected.
