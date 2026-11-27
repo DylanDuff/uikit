@@ -215,6 +215,7 @@ The generator solves each spring (`bounce` = 1 − damping ratio, as in Motion) 
 | `drawer` | drawer | 500 | 350 | 30 | Off-canvas menus and sheets |
 | `expand` | out | 250 | | | Accordions, disclosures, sidebar collapse |
 | `move` | in-out | 250 | | | Indicators and elements travelling on screen |
+| `count` | spring-smooth | 250 | | | Digits rolling to a new value (`UiNumber`, NumberFlow; read in script, see [number](components/number.md)) |
 | `reveal` | out | 350 | | 50 | Content entering the page |
 | `morph` | spring | 300 | 420 | 15 | Shapes that spring between sizes (the morph menu); a collapse rests later, so its exit is longer |
 | `spin` | linear | 700 loop | | | Spinners |
