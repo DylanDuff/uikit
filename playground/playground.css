@@ -1193,31 +1193,34 @@ body {
 }
 
 /*
- * The sparkline bleeds to the tile's sides and bottom: it cancels the
- * inline inset, and its plot is clipped to the tile's inner bottom corners
- * (card radius minus the 1px border). Clipping the svg, not the tile,
- * leaves the tooltip free to overflow.
+ * The sparkline bleeds over the tile's sides and bottom, border included:
+ * it cancels the inset and the 1px border, and its plot is clipped to the
+ * tile's outer bottom corners. Below the line its opaque band (mixed into
+ * the tile's surface) and the line itself replace the border; above the
+ * line the plot is empty, so the border shows. Clipping the svg, not the
+ * tile, leaves the tooltip free to overflow.
  */
 .chart-stat {
   --chart-stat-inset: var(--ui-inset-card);
-  --chart-stat-nested-radius: calc(var(--ui-radius-card) - 1px);
+  --chart-stat-border: 1px;
+  --ui-sparkline-surface: var(--ui-surface-raised);
 
   display: grid;
   gap: var(--ui-gap-sm);
   padding: var(--chart-stat-inset) var(--chart-stat-inset) 0;
-  border: 1px solid var(--ui-border);
+  border: var(--chart-stat-border) solid var(--ui-border);
   border-radius: var(--ui-radius-card);
   background: var(--ui-surface-raised);
 }
 
 .chart-stat .ui-sparkline {
   inline-size: auto;
-  margin-block-start: var(--ui-gap-sm);
-  margin-inline: calc(var(--chart-stat-inset) * -1);
+  margin: var(--ui-gap-sm) calc((var(--chart-stat-inset) + var(--chart-stat-border)) * -1)
+    calc(var(--chart-stat-border) * -1);
 }
 
 .chart-stat .ui-sparkline svg {
-  clip-path: inset(0 round 0 0 var(--chart-stat-nested-radius) var(--chart-stat-nested-radius));
+  clip-path: inset(0 round 0 0 var(--ui-radius-card) var(--ui-radius-card));
 }
 
 .chart-stat-title {

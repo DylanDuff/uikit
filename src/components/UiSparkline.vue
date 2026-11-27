@@ -36,6 +36,14 @@ const props = defineProps({
 })
 
 const keys = computed(() => [{ key: props.y, label: props.seriesLabel, color: props.color }])
+/*
+ * The band is an opaque mix of the colour into the surface behind it
+ * (chart.css), not a translucent fill, so it can cover a card's border
+ * when the sparkline bleeds over it and still look the same.
+ */
+const fill = computed(
+  () => `color-mix(in oklab, ${props.color} calc(var(--ui-chart-area-opacity) * 100%), var(--ui-chart-surface))`
+)
 const element = ref<HTMLElement>()
 const duration = useChartDuration(element)
 useTouchScrub(element)
@@ -58,7 +66,7 @@ useTouchScrub(element)
         <VisArea
           :x="x"
           :y="ys[0]"
-          :color="color"
+          :color="fill"
           :curve-type="curveTypes[curve]"
           :line="true"
           :line-color="color"
