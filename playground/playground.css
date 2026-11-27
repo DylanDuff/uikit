@@ -459,6 +459,26 @@
   inline-size: 100%;
 }
 
+/* Morph menu previews (MorphMenuSection): popup-style columns, each a
+ * stage that fits the open panel, the pill docked to its bottom or top. */
+.morph-menu-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 17rem);
+  gap: var(--ui-space-8);
+}
+
+.morph-menu-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  inline-size: 100%;
+  block-size: 21rem;
+}
+
+.morph-menu-stage[data-side="top"] {
+  align-items: flex-start;
+}
+
 /* Popover previews sit a little further from their trigger (8px offset). */
 .popup-column > .ui-popup-panel {
   margin-block-start: var(--ui-space-1);
@@ -1006,29 +1026,4 @@
   to {
     translate: var(--motion-loop-to);
   }
-}
-
-/* SampleSite's morph menu strip (SampleDock): sticky, no height, the pill
- * centred and hanging off it (above at the bottom, below at the top). */
-.sample-dock {
-  position: sticky;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  block-size: 0;
-}
-
-.sample-dock[data-side="bottom"] {
-  inset-block-end: var(--ui-space-6);
-  align-items: flex-end;
-}
-
-/* Over the header's band: (its 4rem − the 52px pill) / 2 from the top. */
-.sample-dock[data-side="top"] {
-  inset-block-start: 0;
-  align-items: flex-start;
-}
-
-.sample-dock[data-side="top"] > .ui-morph-menu {
-  margin-block-start: calc((var(--ui-site-header-height, 4rem) - var(--ui-control-height-lg) - var(--ui-space-2)) / 2);
 }
