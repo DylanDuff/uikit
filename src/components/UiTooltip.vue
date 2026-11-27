@@ -9,6 +9,7 @@ import {
   TooltipTrigger,
 } from "@ui-sdk/vue/tooltip"
 import { AsChild } from "./AsChild"
+import TooltipLabel from "./TooltipLabel.vue"
 
 /*
  * A short hint for the control in the default slot: UI SDK's Tooltip,
@@ -16,6 +17,8 @@ import { AsChild } from "./AsChild"
  * listeners and ref are merged on, so pass one element or a component
  * with one root). `content` is plain text; the `#content` slot takes rich
  * content instead (`.ui-tooltip-title` / `.ui-tooltip-description`).
+ * A change to `content` animates (TooltipLabel: the old text slides up
+ * and out, the new slides in, and the bubble resizes to fit).
  * `shortcut` ("mod+s") is shown for the platform (⌘S / Ctrl+S) and set as
  * aria-keyshortcuts; it doesn't bind the keys.
  *
@@ -135,7 +138,7 @@ onBeforeUnmount(() => {
       :data-rich="$slots.content ? '' : undefined"
     >
       <TooltipArrow v-if="arrow" class="ui-tooltip-arrow" />
-      <slot name="content">{{ content }}</slot>
+      <slot name="content"><TooltipLabel v-if="content" :text="content" /></slot>
       <TooltipShortcut v-if="shortcut" class="ui-tooltip-shortcut" />
     </TooltipContent>
   </Tooltip>
