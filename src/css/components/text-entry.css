@@ -3,7 +3,8 @@
  * input's text is under 16px, so below 48rem every text-entry element
  * (inputs, textareas, selects, contenteditable editors such as the token
  * input) gets at least 1rem; larger sizes keep theirs. Desktop sizes are
- * untouched.
+ * untouched. An animated number field (.ui-number-field) grows with its
+ * input, so the rolling copy laid over the input keeps the input's size.
  *
  * Kept last in the components layer: the selector's specificity (0,2,0)
  * beats each component's single-class rule (`.ui-control-input`,
@@ -23,6 +24,10 @@
       [type="hidden"],
       [contenteditable="false"]
     ) {
+    font-size: max(1rem, 1em);
+  }
+
+  .ui-number-field {
     font-size: max(1rem, 1em);
   }
 }
