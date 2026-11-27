@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import Panzoom, { type PanzoomEventDetail, type PanzoomObject } from "@panzoom/panzoom"
-import { onBeforeUnmount, onMounted, provide, readonly, ref } from "vue"
-import { canvasKey, type CanvasCamera } from "./controller"
+import { computed, onBeforeUnmount, onMounted, provide, readonly, ref } from "vue"
+import { canvasKey, narrowQuery, type CanvasCamera } from "./controller"
+import { bindGestures, type CanvasGestures } from "./gestures"
 
 /*
  * Pseudo-infinite canvas. Panzoom transforms the world layer
@@ -10,22 +11,39 @@ import { canvasKey, type CanvasCamera } from "./controller"
  *   trackpad scroll / mouse wheel  pan
  *   pinch, ctrl/cmd + wheel        zoom toward the cursor
  *   drag on empty canvas           pan
+ *   two-finger touch               pinch zoom + pan (anywhere, see gestures.ts)
  *   Shift+1 fit, Shift+0 100%, = / - zoom in/out
- * Anything inside `.canvas-no-pan` (section bodies, overlays) never starts a pan.
+ * Anything inside `.canvas-no-pan` (section bodies, overlays) never starts a
+ * one-pointer pan.
  * Inside `.canvas-scroll`, the wheel scrolls content natively until it
  * reaches its end, then pans again (scroll chaining).
  */
-const minScale = 0.4
+const minScale = 0.1
 const maxScale = 4
+// Zoom to fit stops here on wide screens (text stays legible); phones fit
+// the whole page, down to minScale.
+const fitFloor = 0.4
 const zoomStep = 1.25
-const fitPadding = 64
+// Space around the fitted page: roomier on wide screens.
+const fitPadding = { wide: 64, narrow: 24 }
 
+const root = ref<HTMLElement>()
 const viewport = ref<HTMLElement>()
 const world = ref<HTMLElement>()
 const scale = ref(1)
 const offset = ref({ x: 0, y: 0 })
 
 let panzoom: PanzoomObject | undefined
+let gestures: CanvasGestures | undefined
+
+// Dot grid: 24 world px apart, doubling when zoomed far out so the dots
+// stay at least 12 screen px apart instead of blurring into a tone.
+const gridSpacing = 24
+const minDotSpacing = 12
+const gridSize = computed(() => {
+  const spacing = gridSpacing * scale.value
+  return spacing * 2 ** Math.max(0, Math.ceil(Math.log2(minDotSpacing / spacing)))
+})
 
 const clampScale = (value: number) => Math.min(maxScale, Math.max(minScale, value))
 
@@ -50,10 +68,13 @@ function fitTransform() {
   const bottom = Math.max(...sections.map((section) => section.offsetTop + section.offsetHeight))
   const { clientWidth, clientHeight } = viewport.value!
 
-  const fitted = clampScale(
+  const narrow = matchMedia(narrowQuery).matches
+  const padding = narrow ? fitPadding.narrow : fitPadding.wide
+  const fitted = Math.max(
+    narrow ? minScale : fitFloor,
     Math.min(
-      (clientWidth - fitPadding * 2) / (right - left),
-      (clientHeight - fitPadding * 2) / (bottom - top),
+      (clientWidth - padding * 2) / (right - left),
+      (clientHeight - padding * 2) / (bottom - top),
       1
     )
   )
@@ -126,6 +147,8 @@ function onWheel(event: WheelEvent) {
 }
 
 // Safari reports trackpad pinch as non-standard gesture events, not ctrl+wheel.
+// iOS fires them during a touch pinch too: gestures.ts handles that one, but
+// they're still cancelled so the page itself never zooms.
 interface GestureEvent extends UIEvent {
   scale: number
   clientX: number
@@ -140,6 +163,9 @@ function onGestureStart(event: Event) {
 
 function onGestureChange(event: Event) {
   event.preventDefault()
+  if (gestures?.pinching()) {
+    return
+  }
   const gesture = event as GestureEvent
   panzoom?.zoomToPoint(clampScale(gestureStartScale * gesture.scale), gesture)
 }
@@ -216,13 +242,15 @@ onMounted(() => {
     origin: "0 0",
     minScale,
     maxScale,
-    cursor: "grab",
-    excludeClass: "canvas-no-pan",
+    // Pointer input is ours (gestures.ts); the cursor is set in CSS.
+    noBind: true,
+    cursor: "",
   })
+  gestures = bindGestures(viewport.value!, panzoom, clampScale)
   world.value!.addEventListener("panzoomchange", onChange)
   viewport.value!.addEventListener("wheel", onWheel, { passive: false })
-  viewport.value!.addEventListener("gesturestart", onGestureStart)
-  viewport.value!.addEventListener("gesturechange", onGestureChange)
+  root.value!.addEventListener("gesturestart", onGestureStart)
+  root.value!.addEventListener("gesturechange", onGestureChange)
   viewport.value!.addEventListener("focusin", onFocusIn)
   viewport.value!.addEventListener("scroll", onStageScroll)
   onStageScroll()
@@ -230,11 +258,12 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  gestures?.destroy()
   panzoom?.destroy()
   world.value?.removeEventListener("panzoomchange", onChange)
   viewport.value?.removeEventListener("wheel", onWheel)
-  viewport.value?.removeEventListener("gesturestart", onGestureStart)
-  viewport.value?.removeEventListener("gesturechange", onGestureChange)
+  root.value?.removeEventListener("gesturestart", onGestureStart)
+  root.value?.removeEventListener("gesturechange", onGestureChange)
   viewport.value?.removeEventListener("focusin", onFocusIn)
   viewport.value?.removeEventListener("scroll", onStageScroll)
   window.removeEventListener("keydown", onKeydown)
@@ -243,9 +272,11 @@ onBeforeUnmount(() => {
 
 <template>
   <div
+    ref="root"
     class="canvas"
     :style="{
       '--canvas-scale': scale,
+      '--canvas-grid': `${gridSize}px`,
       '--canvas-x': `${offset.x * scale}px`,
       '--canvas-y': `${offset.y * scale}px`,
     }"
@@ -257,6 +288,9 @@ onBeforeUnmount(() => {
         <slot />
       </div>
     </div>
-    <slot name="overlay" />
+    <!-- Above the stage in its own layer (see playground.css). -->
+    <div class="canvas-overlay">
+      <slot name="overlay" />
+    </div>
   </div>
 </template>
