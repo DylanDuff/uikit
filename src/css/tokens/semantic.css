@@ -110,6 +110,9 @@
   --ui-success-surface: var(--ui-lime-100);
   --ui-warning: var(--ui-yellow-800);
   --ui-warning-surface: var(--ui-yellow-100);
+  /* Info: neutral news (toasts), blue like the code function colour. */
+  --ui-info: var(--ui-blue-800);
+  --ui-info-surface: var(--ui-blue-100);
   /* A warning fill (meters past their warning threshold); non-text. */
   --ui-warning-solid: var(--ui-yellow-500);
 

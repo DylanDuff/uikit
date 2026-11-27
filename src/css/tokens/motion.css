@@ -114,6 +114,13 @@
   --ui-motion-morph-exit: var(--ui-motion-morph-exit-duration) var(--ui-motion-morph-ease);
   --ui-motion-morph-stagger: 15ms;
 
+  /* toast preset: Toasts entering, restacking and leaving; released swipes */
+  --ui-motion-toast-ease: var(--ui-ease-spring);
+  --ui-motion-toast-duration: 400ms;
+  --ui-motion-toast: var(--ui-motion-toast-duration) var(--ui-motion-toast-ease);
+  --ui-motion-toast-exit-duration: var(--ui-duration-normal);
+  --ui-motion-toast-exit: var(--ui-motion-toast-exit-duration) var(--ui-motion-toast-ease);
+
   /* spin preset: Spinners */
   --ui-motion-spin-ease: var(--ui-ease-linear);
   --ui-motion-spin-duration: 700ms;
