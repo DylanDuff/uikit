@@ -1438,6 +1438,14 @@ body {
   font: var(--ui-type-body-2-regular);
 }
 
+/* Loader results section: the grid with its Replay button beneath. */
+.loader-results {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ui-space-6);
+}
+
 /* Themes section (Foundations): one stage per theme, each holding a ThemeSample card. */
 .theme-columns {
   display: grid;

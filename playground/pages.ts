@@ -73,6 +73,7 @@ import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
 import IconsSection from "./sections/IconsSection.vue"
+import LoaderResultsSection from "./sections/LoaderResultsSection.vue"
 import EasingSection from "./sections/EasingSection.vue"
 import MotionPresetsSection from "./sections/MotionPresetsSection.vue"
 import LineChartSection from "./sections/LineChartSection.vue"
@@ -314,6 +315,8 @@ export const pages: CanvasPage[] = [
       { id: "icons", title: "Icons", x: 0, y: 0, component: IconsSection },
       // Animated SVGs: loaders, and menu buttons whose lines become a close mark.
       componentSection("Loading indicators", UiLoader, loaderMeta, 1126, 0),
+      // Spinners resolving to success, warning or error, with a replay button.
+      { id: "loader-results", title: "Loader results", x: 1829, y: 0, component: LoaderResultsSection },
       componentSection("Menu toggle", UiMenuToggle, menuToggleMeta, 1126, 315),
     ],
   },

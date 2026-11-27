@@ -30,6 +30,7 @@ With `icon`, the button is a square (`inline-size` = its height, no padding, `[d
 ## Behaviour (from UI SDK)
 
 - `@click` returning a Promise puts the button in a pending state: it ignores presses, sets `aria-busy`, and announces `pending-announcement` after 1s.
+- `feedback` (kit prop): when that Promise settles, the pending arc closes into a check (resolved) or a cross (rejected) and holds it for `loaderResultHold` (1.5s, `loader.meta.ts`) before the label returns. `UiButton` wraps `@click` for this (it sets `inheritAttrs: false` and forwards every other attr), so the button stays pending through the result and the handler's value or rejection passes through to UI SDK (`state.error` still works). On solid variants (primary, danger) the mark keeps the text colour; on secondary and ghost it takes the status colour. Previews: the `pending to success` and `pending to error` states.
 - `#render="{ props }"` renders a different element, e.g. `<a v-bind="props" href="…">`.
 - `focusable-when-disabled` uses `aria-disabled` so the button stays in the tab order.
 

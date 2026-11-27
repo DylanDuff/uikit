@@ -1,23 +1,52 @@
 <script setup lang="ts">
 import { computed, useId, type PropType } from "vue"
-import { loaderMeta, type LoaderSize, type LoaderTone, type LoaderVariant } from "./loader.meta"
+import {
+  loaderLabels,
+  loaderMeta,
+  resolvingLoaders,
+  type LoaderSize,
+  type LoaderState,
+  type LoaderTone,
+  type LoaderVariant,
+} from "./loader.meta"
 
 /*
  * An animated loading indicator: one SVG whose own shapes animate with CSS
  * (loader.css), sized with --ui-loader-size and coloured by `tone`
  * (currentColor by default). Variants are declared in loader.meta.ts.
  *
- * It's an image named by `label` ("Loading"); pass an empty label when
- * the loader sits in something that already says it's busy (a pending
- * button, a region with aria-busy) to hide it from screen readers.
- * With reduced motion the shapes hold a still frame.
+ * It's an image named by `label` (by default its state's name: "Loading",
+ * "Done", "Warning", "Failed"); pass an empty label when the loader sits
+ * in something that already says it's busy (a pending button, a region
+ * with aria-busy) to hide it from screen readers.
+ *
+ * `state` ends a spinner (ring, arc, spokes): change it from loading to
+ * success, warning or error and the spinner closes into a ring and draws
+ * the state's mark (loader.css). Every mark is always in the SVG, hidden,
+ * so the change can transition. With reduced motion the shapes hold a
+ * still frame and a result shows at once.
  */
 const props = defineProps({
   variant: { type: String as PropType<LoaderVariant>, default: loaderMeta.defaults.variant },
   size: { type: String as PropType<LoaderSize>, default: loaderMeta.defaults.size },
   tone: { type: String as PropType<LoaderTone>, default: "current" },
-  label: { type: String, default: "Loading" },
+  state: { type: String as PropType<LoaderState>, default: "loading" },
+  /** Defaults to the state's name; empty hides the loader from screen readers. */
+  label: { type: String, default: undefined },
 })
+
+const name = computed(() => props.label ?? loaderLabels[props.state])
+const resolves = computed(() => resolvingLoaders.includes(props.variant))
+
+/*
+ * The marks a spinner can end on, on the 24 grid inside the r9 ring.
+ * Strokes draw in order (--ui-loader-index); `dot` paths pop in instead.
+ */
+const marks: { state: LoaderState; paths: { d: string; dot?: boolean }[] }[] = [
+  { state: "success", paths: [{ d: "M7.75 12.5L10.5 15.25L16.25 9.25" }] },
+  { state: "warning", paths: [{ d: "M12 7.5V12.75" }, { d: "M12 16.25V16.26", dot: true }] },
+  { state: "error", paths: [{ d: "M9.25 9.25L14.75 14.75" }, { d: "M14.75 9.25L9.25 14.75" }] },
+]
 
 /** Three dots and four bars, placed across the 24 grid; spokes go round it. */
 const dots = [5, 12, 19]
@@ -56,9 +85,10 @@ const maskId = useId()
     fill="none"
     stroke="currentColor"
     stroke-linecap="round"
-    :role="props.label ? 'img' : undefined"
-    :aria-label="props.label || undefined"
-    :aria-hidden="props.label ? undefined : 'true'"
+    :data-state="resolves ? state : undefined"
+    :role="name ? 'img' : undefined"
+    :aria-label="name || undefined"
+    :aria-hidden="name ? undefined : 'true'"
   >
     <template v-if="variant === 'ring'">
       <circle class="ui-loader-track" cx="12" cy="12" r="9" />
@@ -73,11 +103,24 @@ const maskId = useId()
         :key="angle"
         class="ui-loader-spoke"
         d="M12 3V6.5"
-        :transform="`rotate(${angle} 12 12)`"
-        :style="{ '--ui-loader-index': index }"
+        :style="{ '--ui-loader-index': index, rotate: `${angle}deg` }"
       />
     </template>
-    <template v-else-if="variant === 'dots'">
+    <template v-if="resolves">
+      <!-- Arc and spokes can't close their own ring: this one draws round as they fade or gather. -->
+      <circle v-if="variant !== 'ring'" class="ui-loader-result-ring" cx="12" cy="12" r="9" pathLength="1" />
+      <g v-for="mark in marks" :key="mark.state" class="ui-loader-mark" :data-mark="mark.state">
+        <path
+          v-for="(path, index) in mark.paths"
+          :key="path.d"
+          :class="path.dot ? 'ui-loader-mark-dot' : 'ui-loader-mark-stroke'"
+          :d="path.d"
+          pathLength="1"
+          :style="{ '--ui-loader-index': index }"
+        />
+      </g>
+    </template>
+    <template v-if="variant === 'dots'">
       <circle
         v-for="(x, index) in dots"
         :key="x"
