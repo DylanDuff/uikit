@@ -196,7 +196,7 @@ body {
   background: var(--ui-surface-raised);
   border: 1px solid var(--ui-edge);
   border-radius: var(--ui-radius-card);
-  box-shadow: var(--ui-shadow-md);
+  box-shadow: var(--ui-shadow-frame);
   backdrop-filter: var(--ui-backdrop);
   cursor: auto;
   pointer-events: auto;
@@ -1507,7 +1507,7 @@ body {
   border: 1px solid var(--ui-edge);
   border-radius: var(--ui-radius-panel);
   background: var(--ui-surface-raised);
-  box-shadow: var(--ui-shadow-md);
+  box-shadow: var(--ui-shadow-frame);
   backdrop-filter: var(--ui-backdrop);
   color: var(--ui-text);
   /* Nested radius: buttons in the card's corners. */
@@ -1536,6 +1536,48 @@ body {
   justify-content: flex-end;
   gap: var(--ui-gap-sm);
 }
+
+/* Shadows: every elevation level and role as a card, on a pinned theme. */
+.shadow-stage {
+  display: grid;
+  gap: var(--ui-space-8);
+  place-items: stretch;
+  inline-size: 1000px;
+  padding: var(--ui-space-10);
+}
+
+.shadow-group {
+  display: grid;
+  gap: var(--ui-gap-md);
+}
+
+.shadow-group-title {
+  margin: 0;
+  color: var(--ui-text);
+}
+
+.shadow-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--ui-space-8) var(--ui-space-6);
+}
+
+.shadow-specimen {
+  display: grid;
+  gap: var(--ui-gap-xs);
+  color: var(--ui-text);
+}
+
+.shadow-card {
+  block-size: 88px;
+  margin-block-end: var(--ui-gap-sm);
+  border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-surface-raised);
+  backdrop-filter: var(--ui-backdrop);
+}
+
+.shadow-use {
 
 /* Carousel section */
 .carousel-examples {

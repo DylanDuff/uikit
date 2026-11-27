@@ -60,7 +60,7 @@
   border: 0;
   border-inline-start: 1px solid transparent;
   background: var(--ui-surface-raised);
-  box-shadow: var(--ui-shadow-lg);
+  box-shadow: var(--ui-shadow-overlay);
   backdrop-filter: var(--ui-backdrop);
   color: var(--ui-text);
   transition:
@@ -233,7 +233,7 @@
 .ui-offcanvas-link:focus-visible,
 .ui-offcanvas-close:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--ui-focus-ring);
+  box-shadow: var(--ui-shadow-focus);
 }
 
 .ui-offcanvas[data-starting-style] .ui-offcanvas-link {

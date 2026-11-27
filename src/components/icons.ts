@@ -32,6 +32,11 @@ export const icons = {
   lock: "<g stroke-linecap=\"round\"><path d=\"M8 22H16C18.8284 22 20.2426 22 21.1213 21.1213C22 20.2426 22 18.8284 22 16C22 13.1716 22 11.7574 21.1213 10.8787C20.2426 10 18.8284 10 16 10H8C5.17157 10 3.75736 10 2.87868 10.8787C2 11.7574 2 13.1716 2 16C2 18.8284 2 20.2426 2.87868 21.1213C3.75736 22 5.17157 22 8 22Z\"/><path d=\"M6 10V8C6 4.68629 8.68629 2 12 2C15.3137 2 18 4.68629 18 8V10\"/></g>", // solar:lock-linear
   share: "<g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 15C3 17.8284 3 19.2426 3.87868 20.1213C4.75736 21 6.17157 21 9 21H15C17.8284 21 19.2426 21 20.1213 20.1213C21 19.2426 21 17.8284 21 15\"/><path d=\"M12 16V3M8 7.375L12 3L16 7.375\"/></g>", // solar:upload-minimalistic-linear
   list: "<g stroke-linecap=\"round\"><path d=\"M20 7L4 7\"/><path d=\"M15 12L4 12\"/><path d=\"M9 17H4\"/></g>", // solar:list-linear
+  // Breadcrumb separators (chevron-right and arrow-right are the other two) and its collapsed-items menu.
+  // Slash and dot have no Solar equivalent: the kit's own drawings on the 24 grid.
+  slash: "<path stroke-linecap=\"round\" d=\"M15 4L9 20\"/>",
+  dot: "<circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/>",
+  "menu-dots": "<g><circle cx=\"5\" cy=\"12\" r=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"19\" cy=\"12\" r=\"2\"/></g>", // solar:menu-dots-linear
   // Site header and off-canvas menu.
   menu: "<g stroke-linecap=\"round\"><path d=\"M20 7L4 7\"/><path d=\"M20 12L4 12\"/><path d=\"M20 17L4 17\"/></g>", // solar:hamburger-menu-linear
   "arrow-right": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 12H20M14 18L20 12L14 6\"/>", // solar:arrow-right-linear

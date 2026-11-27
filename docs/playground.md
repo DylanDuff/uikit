@@ -79,6 +79,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `backdrop/photos.ts`, `CanvasPhoto.vue`, `PhotoCredit.vue` | The glass backdrop: photo list and URLs, the canvas photo, credit and shuffle |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
 | `sections/SpacingSection.vue`, `RadiusSection.vue` | Scales from `tokens.json`, plus semantic roles measured live via `useMeasuredTokens.ts` |
+| `sections/ShadowsSection.vue` | Every `--ui-shadow-*` level and role on a card, on a stage pinned to the picked theme (light, dark, glass over the backdrop photo) |
 | `sections/EasingSection.vue`, `MotionPresetsSection.vue` | Motion from `tokens.json`: every easing and preset as a `motion/MotionSpecimen.vue` (curve graph with a dot riding it, ball on a rail; plays on mount, hover and replay). `motion/motion.ts` turns tokens into previews and drives replay; transitions use the real `--ui-ease-*` / `--ui-motion-*` tokens |
 | `sections/PaletteSection.vue` | Neutral plus every hue in `tokens.json` as shade ramps (new hues appear automatically). Accent has no ramp of its own; the hue it references is tagged `accent` |
 | `PaletteControls.vue` | Colour section editor, built from kit components (`UiSelect`, `UiSlider`, `UiButton`, `UiCodeBlock` for the copyable CSS): **Accent From** (which scale accent references) and the neutral tint knobs. Writes `:root` inline styles. Not persisted |

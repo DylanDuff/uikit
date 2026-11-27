@@ -53,6 +53,8 @@ The child must render its element from the start. A component child works (the r
 </InputClear>
 ```
 
+Listeners the child already has run alongside the trigger's. For a component child, AsChild joins them into one function rather than Vue's usual array, because UI SDK's Button reads `onClick` as a single action (an array silently broke every tooltipped `UiButton`). `pnpm smoke` clicks the playground toolbar to guard this.
+
 A tooltip in a list sits beside its trigger as a hidden sibling, so CSS that relies on adjacency between triggers (`a + a`) should use `~` (see `.ui-avatar-stack`).
 
 ## Look

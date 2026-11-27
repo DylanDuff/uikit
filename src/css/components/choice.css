@@ -33,7 +33,7 @@
   background-clip: padding-box;
   color: var(--ui-choice-mark);
   box-shadow:
-    inset 0 1px 2px color-mix(in oklab, var(--ui-shade) 8%, transparent),
+    var(--ui-shadow-well),
     var(--ui-choice-ring);
   cursor: pointer;
   transition:
@@ -66,7 +66,7 @@
 .ui-checkbox:focus-visible,
 .ui-radio:focus-visible {
   outline: none;
-  --ui-choice-ring: 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+  --ui-choice-ring: var(--ui-shadow-focus-halo);
 }
 
 .ui-field[data-invalid] :is(.ui-checkbox, .ui-radio),
