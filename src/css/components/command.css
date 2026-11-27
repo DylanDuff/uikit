@@ -75,16 +75,15 @@
   opacity: 0.6;
 }
 
-/* Palette ---------------------------------------------------------------- */
+/*
+ * Palette ----------------------------------------------------------------
+ * No open or close animation: a palette is opened from the keyboard many
+ * times a day, so it appears and disappears instantly.
+ */
 .ui-dialog-backdrop {
   position: fixed;
   inset: 0;
   background: color-mix(in oklab, var(--ui-black) 24%, transparent);
-  transition: opacity var(--ui-motion-dialog);
-}
-
-.ui-dialog-backdrop:is([data-starting-style], [data-ending-style]) {
-  opacity: 0;
 }
 
 .ui-command-dialog {
@@ -97,19 +96,6 @@
   padding: 0;
   border: 0;
   background: none;
-  transition:
-    opacity var(--ui-motion-dialog),
-    scale var(--ui-motion-dialog);
-}
-
-.ui-command-dialog:is([data-starting-style], [data-ending-style]) {
-  opacity: 0;
-  scale: 0.97;
-}
-
-.ui-dialog-backdrop[data-ending-style],
-.ui-command-dialog[data-ending-style] {
-  transition-duration: var(--ui-motion-dialog-exit-duration);
 }
 
 .ui-command-dialog .ui-command {
@@ -142,11 +128,4 @@
   color: var(--ui-text-subtle);
   font-size: var(--ui-font-size-caption-1);
   font-variant-numeric: tabular-nums;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ui-dialog-backdrop,
-  .ui-command-dialog {
-    transition: none;
-  }
 }
