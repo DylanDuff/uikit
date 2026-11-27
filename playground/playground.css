@@ -1440,11 +1440,6 @@ body {
   gap: var(--ui-gap-lg);
 }
 
-.dialog-note {
-  margin: 0 0 var(--ui-gap-lg);
-  color: var(--ui-text-muted);
-}
-
 .dialog-places {
   display: grid;
   margin: 0;
@@ -1812,42 +1807,9 @@ body {
   scrollbar-width: thin;
 }
 
+/* Room under the last section, as a docs page footer would give. */
 .toc-demo-article {
-  /* Room under the last section, as a docs page footer would give. */
   padding-block-end: var(--ui-space-16);
-  max-inline-size: 36rem;
-}
-
-.toc-demo-title {
-  margin: 0;
-  font: var(--ui-type-title-1-bold);
-}
-
-.toc-demo-lede {
-  margin: var(--ui-space-2) 0 0;
-  color: var(--ui-text-muted);
-  font: var(--ui-type-headline-regular);
-}
-
-.toc-demo-h2,
-.toc-demo-h3 {
-  margin: var(--ui-space-10) 0 0;
-  scroll-margin-top: var(--ui-space-6);
-}
-
-.toc-demo-h2 {
-  font: var(--ui-type-title-3-semibold);
-}
-
-.toc-demo-h3 {
-  margin-block-start: var(--ui-space-6);
-  font: var(--ui-type-headline-semibold);
-}
-
-.toc-demo-paragraph {
-  margin: var(--ui-space-3) 0 0;
-  color: var(--ui-text-muted);
-  font: var(--ui-type-body-regular);
 }
 
 /* Stretched to the article's height so the nav has room to stick in. */
@@ -1858,4 +1820,12 @@ body {
 /* Sticky offsets start inside the scroller's padding: stick where it starts. */
 .toc-demo .ui-toc {
   --ui-toc-top: 0px;
+}
+
+/* Prose: the sample document on a page-like panel, at its measure. */
+.prose-sample {
+  inline-size: max-content;
+  padding: var(--ui-space-12) var(--ui-space-16);
+  border-radius: var(--ui-radius-panel);
+  background: var(--ui-surface);
 }

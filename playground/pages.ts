@@ -77,6 +77,7 @@ import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TooltipSection from "./sections/TooltipSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
+import ProseSection from "./sections/ProseSection.vue"
 import IconsSection from "./sections/IconsSection.vue"
 import LoaderResultsSection from "./sections/LoaderResultsSection.vue"
 import EasingSection from "./sections/EasingSection.vue"
@@ -138,6 +139,15 @@ export const pages: CanvasPage[] = [
         y: 0,
         component: TypographySection,
         controls: { weight: Object.keys(tokens.typography.weights), font: Object.keys(tokens.typography.fonts) },
+      },
+      {
+        id: "prose",
+        title: "Prose",
+        x: 3554,
+        y: 0,
+        component: ProseSection,
+        controls: { size: ["md", "sm", "lg"], font: ["sans", "serif"] },
+        docs: "docs/components/prose.md",
       },
       { id: "palette", title: "Colour palette", x: 1224, y: 0, component: PaletteSection, docs: "docs/tokens.md" },
       { id: "radius", title: "Radius", x: 2160, y: 0, component: RadiusSection, docs: "docs/tokens.md" },

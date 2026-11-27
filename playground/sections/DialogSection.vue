@@ -6,6 +6,7 @@ import UiDialog from "@uikit/components/UiDialog.vue"
 import UiDialogClose from "@uikit/components/UiDialogClose.vue"
 import UiDialogOutlet from "@uikit/components/UiDialogOutlet.vue"
 import UiInput from "@uikit/components/UiInput.vue"
+import UiProse from "@uikit/components/UiProse.vue"
 import UiTextarea from "@uikit/components/UiTextarea.vue"
 import type { DialogPresentationSetting } from "@uikit/components/dialog.meta"
 import { useSectionControl } from "../canvas/sectionState"
@@ -115,7 +116,9 @@ const composing = ref(false)
         :presentation="presentation as DialogPresentationSetting"
       >
         <template #trigger>Release Notes</template>
-        <p v-for="(note, index) in [...notes, ...notes]" :key="index" class="dialog-note">{{ note }}</p>
+        <UiProse size="sm">
+          <p v-for="(note, index) in [...notes, ...notes]" :key="index">{{ note }}</p>
+        </UiProse>
         <template #footer>
           <UiDialogClose variant="primary">Got It</UiDialogClose>
         </template>
