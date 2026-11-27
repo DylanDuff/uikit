@@ -56,6 +56,7 @@
 @import "./components/tooltip.css" layer(uikit.components);
 @import "./components/toast.css" layer(uikit.components);
 @import "./components/text-entry.css" layer(uikit.components);
+@import "./components/prose.css" layer(uikit.components);
 
 /*
  * UI SDK only injects its CSS after hydration; this keeps closed content
