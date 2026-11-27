@@ -16,6 +16,7 @@
 @import "./base/reset.css" layer(uikit.base);
 @import "./base/typography.css" layer(uikit.base);
 @import "./components/icon.css" layer(uikit.components);
+@import "./components/scrollbar.css" layer(uikit.components);
 @import "./components/field.css" layer(uikit.components);
 @import "./components/button.css" layer(uikit.components);
 @import "./components/menu-toggle.css" layer(uikit.components);
