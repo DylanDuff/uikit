@@ -92,6 +92,7 @@ Instances remount on every state change, so leaving a pressed state (pending) re
 | `theme.ts`, `ThemeSwitcher.vue` | The canvas theme (`pageTheme`, applied to the root) and its switch; in glass the switch adds the photo credit |
 | `backdrop/photos.ts`, `CanvasPhoto.vue`, `PhotoCredit.vue` | The glass backdrop: photo list and URLs, the canvas photo, credit and shuffle |
 | `sections/TypographySection.vue` | Every type style from `tokens.json` in the weight and typeface picked in the section dropdowns, with that face's effective tracking |
+| `sections/ProseSection.vue`, `SampleArticle.vue` | Foundations page: the [prose](components/prose.md) layer on a full sample document (every styled element) on a page panel; pickers set the size and typeface. `SampleArticle` is shared: the Table of contents section spies on it at `sm` |
 | `sections/SpacingSection.vue`, `RadiusSection.vue` | Scales from `tokens.json`, plus semantic roles measured live via `useMeasuredTokens.ts` |
 | `sections/ShadowsSection.vue` | Every `--ui-shadow-*` level and role on a card, on a stage pinned to the picked theme (light, dark, glass over the backdrop photo) |
 | `sections/EasingSection.vue`, `MotionPresetsSection.vue` | Motion from `tokens.json`: every easing and preset as a `motion/MotionSpecimen.vue` (curve graph with a dot riding it, ball on a rail; plays on mount, hover and replay). `motion/motion.ts` turns tokens into previews and drives replay; transitions use the real `--ui-ease-*` / `--ui-motion-*` tokens |

@@ -39,3 +39,8 @@
 **Look:** a bordered card on the muted surface, with Geist Mono at body-2 size and 20px lines. The header carries the caption and the copy button. The `<pre>` scrolls both ways past `--ui-code-max-height` and is focusable, so it can scroll by keyboard. Highlighted rows run the full width of the widest line.
 
 **Hooks:** `.ui-code` (`[data-line-numbers]`, `[data-wrap]`, `[data-language]`), `.ui-code-header`, `.ui-code-caption`, `.ui-code-copy` (`[data-copied]`), `.ui-code-pre`, `.ui-code-line` (`[data-highlighted]`), `.ui-code-gutter`, `.ui-code-text` and `.ui-code-{keyword,string,literal,function,type,property,comment,punctuation,invalid}`. Knobs: `--ui-code-max-height`, `--ui-code-font-size`, `--ui-code-line-height` and `--ui-code-inset`.
+
+
+## In prose
+
+Plain elements inside [`.ui-prose`](prose.md) share this component's rules: the prose selectors are listed beside this component's own in its CSS file, so change them together.
