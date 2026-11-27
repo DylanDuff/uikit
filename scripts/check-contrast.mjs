@@ -105,6 +105,11 @@ const pairs = [
   ...["blue", "red", "lime", "yellow", "cyan", "rose"].map((hue) => [`${hue}-800`, `${hue}-200`, AA, true]),
   ["neutral-700", "neutral-200", AA, true],
   ["focus-ring", "surface", NON_TEXT, true],
+  // Chart series marks on the page and on cards. Slot 4 (yellow) is about
+  // 2.9:1 in light; charts relieve it with tooltips and the data table.
+  ...[1, 2, 3, 4, 5, 6].flatMap((slot) =>
+    ["surface", "surface-raised"].map((background) => [`chart-${slot}`, background, NON_TEXT, slot !== 4])
+  ),
   ["text-subtle", "surface", NON_TEXT, false],
   ["text-placeholder", "surface", NON_TEXT, false],
   ["border-strong", "surface", NON_TEXT, false],
