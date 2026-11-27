@@ -85,8 +85,6 @@
 
 /* Indicator: quiet when closed, darker on hover, full and turned when open. */
 .ui-accordion-indicator {
-  --ui-icon-size: 1.125rem;
-
   flex-shrink: 0;
   color: var(--ui-text-subtle);
   transition:

@@ -290,14 +290,6 @@
   white-space: nowrap;
 }
 
-.ui-control[data-size="sm"] .ui-input-icon {
-  --ui-icon-size: 0.875rem;
-}
-
-.ui-control[data-size="lg"] .ui-input-icon {
-  --ui-icon-size: 1.125rem;
-}
-
 /* Combobox: input + chevron. */
 
 .ui-combobox-trigger .ui-icon {
@@ -344,7 +336,7 @@
 }
 
 .ui-number-control[data-steppers="stacked"] .ui-icon {
-  --ui-icon-size: 0.75rem;
+  --ui-icon-size: var(--ui-icon-size-compact);
 }
 
 .ui-number-control .ui-control-input {

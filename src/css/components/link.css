@@ -10,8 +10,6 @@
   --ui-link-color-hover: var(--ui-link-hover);
   --ui-link-underline: color-mix(in oklch, currentColor 35%, transparent);
   --ui-link-font-size: var(--ui-font-size-body);
-  /* Icons follow the text size. */
-  --ui-icon-size: 1.25em;
 
   display: inline-flex;
   align-items: center;

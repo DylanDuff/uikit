@@ -125,7 +125,7 @@
 }
 
 .ui-table-sort .ui-icon {
-  --ui-icon-size: 0.75rem;
+  --ui-icon-size: var(--ui-icon-size-compact);
 
   color: var(--ui-text-subtle);
 }

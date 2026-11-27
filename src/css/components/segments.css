@@ -117,10 +117,6 @@
   min-inline-size: calc(var(--ui-segments-height) - var(--ui-segments-inset) * 2);
 }
 
-.ui-segment > .ui-icon {
-  --ui-icon-size: 1.25em;
-}
-
 /* Badge: a small pill chip after the label. */
 .ui-segment-badge {
   margin-inline-start: 0.125em;

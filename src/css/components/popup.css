@@ -74,7 +74,7 @@
 
 .ui-popup-item {
   --ui-popup-item-gap: var(--ui-gap-sm);
-  --ui-popup-icon-size: 1rem;
+  --ui-popup-icon-size: var(--ui-icon-size-text);
 
   display: flex;
   align-items: center;

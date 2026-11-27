@@ -95,18 +95,11 @@
   --ui-badge-ink: var(--ui-text-muted);
 }
 
-.ui-chip .ui-icon {
-  --ui-icon-size: 0.875rem;
-}
-
 .ui-chip[data-size="sm"] {
   --ui-chip-font-size: var(--ui-font-size-caption-1);
   --ui-chip-line-height: var(--ui-line-height-caption-1);
 }
 
-.ui-chip[data-size="sm"] .ui-icon {
-  --ui-icon-size: 0.75rem;
-}
 
 .ui-chip[data-size="lg"] {
   --ui-chip-height: 1.75rem;
