@@ -52,6 +52,7 @@ import { loaderMeta } from "@uikit/components/loader.meta"
 import { menuToggleMeta } from "@uikit/components/menu-toggle.meta"
 import { calendarMeta } from "@uikit/components/calendar.meta"
 import { dateWheelMeta } from "@uikit/components/date-wheel.meta"
+import { carouselMeta } from "@uikit/components/carousel.meta"
 import VariantGrid from "./VariantGrid.vue"
 import PaletteSection from "./sections/PaletteSection.vue"
 import PopupsSection from "./sections/PopupsSection.vue"
@@ -84,6 +85,7 @@ import DonutChartSection from "./sections/DonutChartSection.vue"
 import HeatmapSection from "./sections/HeatmapSection.vue"
 import SparklineSection from "./sections/SparklineSection.vue"
 import ThemesSection from "./sections/ThemesSection.vue"
+import CarouselSection from "./sections/CarouselSection.vue"
 import { chartHues } from "./charts/sampleData"
 
 /*
@@ -245,6 +247,15 @@ export const pages: CanvasPage[] = [
         y: 2210,
         component: DialogSection,
         controls: { presentation: ["auto", "sheet", "dialog"] },
+      },
+      // Pure CSS carousel: scroll snap plus generated buttons and markers where supported.
+      {
+        id: "carousel",
+        title: "Carousel",
+        x: 0,
+        y: 2538,
+        component: CarouselSection,
+        controls: { state: Object.keys(carouselMeta.states), size: ["md", "sm", "lg"] },
       },
     ],
   },
