@@ -960,7 +960,6 @@ body {
 .sample-site-page {
   block-size: 100%;
   overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 .sample-site-brand {
@@ -1745,6 +1744,63 @@ body {
   color: var(--ui-text-muted);
 }
 
+/* Scrollbars: three scrollers on a pinned theme. */
+.scrollbar-stage {
+  grid-template-columns: repeat(3, 14rem);
+  gap: var(--ui-space-8);
+  place-items: stretch;
+}
+
+.scrollbar-specimen {
+  display: grid;
+  gap: var(--ui-gap-xs);
+  color: var(--ui-text);
+}
+
+.scrollbar-box {
+  block-size: 12rem;
+  margin-block-end: var(--ui-gap-sm);
+  overflow: auto;
+  border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-surface-raised);
+  box-shadow: var(--ui-edge-shadow);
+  backdrop-filter: var(--ui-backdrop);
+  outline: none;
+}
+
+.scrollbar-box:focus-visible {
+  box-shadow: var(--ui-shadow-focus-halo);
+}
+
+.scrollbar-content {
+  display: grid;
+  gap: var(--ui-gap-xs);
+  padding: var(--ui-space-2);
+}
+
+.scrollbar-box[data-axis="horizontal"] .scrollbar-content {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(5, auto);
+  inline-size: max-content;
+}
+
+.scrollbar-box[data-axis="both"] .scrollbar-content {
+  grid-template-columns: repeat(6, 7rem);
+}
+
+.scrollbar-row {
+  padding: var(--ui-space-1) var(--ui-space-2);
+  border-radius: var(--ui-radius-chip);
+  background: var(--ui-surface-muted);
+  color: var(--ui-text-muted);
+  white-space: nowrap;
+}
+
+.scrollbar-note {
+  color: var(--ui-text-muted);
+}
+
 /* Carousel section */
 .carousel-examples {
   display: grid;
@@ -1809,7 +1865,6 @@ body {
   background: var(--ui-surface);
   color: var(--ui-text);
   overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 .toc-demo-article {
