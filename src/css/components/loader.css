@@ -99,13 +99,14 @@
  * Resolving: the spinner closes into a full ring (the ring's arc grows
  * round, turning on unseen; arc and spokes hand over to a ring that draws
  * round from the top), then the state's mark draws in and the loader pops
- * (success, warning) or shakes (error). Marks are strokes with pathLength
+ * (success), shakes (error) or, for a warning, the "!" tips like a struck
+ * bell. Marks are strokes with pathLength
  * 1 and a dash of 1 then a gap of 2: an offset of 1.1 hides one, round
- * caps and all, 0 shows it. The warning's dot pops in with a spring.
+ * caps and all, 0 shows it.
  */
 .ui-loader:is([data-state="success"], [data-state="warning"], [data-state="error"]) {
-  /* The mark waits for the ring to close. */
-  --ui-loader-mark-delay: var(--ui-loader-close-duration);
+  /* The mark starts as the ring settles (the spring's tail), not after it. */
+  --ui-loader-mark-delay: calc(var(--ui-loader-close-duration) * 0.75);
   /* Settles to the icon set's weight: resolved, it is the matching icon (check-circle…). */
   --ui-loader-stroke: var(--ui-icon-stroke, 1.5);
 }
@@ -122,7 +123,7 @@
   color: var(--ui-loader-error-color);
 }
 
-.ui-loader:is([data-state="success"], [data-state="warning"]) {
+.ui-loader[data-state="success"] {
   animation: ui-loader-pop var(--ui-motion-morph-duration) var(--ui-ease-out) var(--ui-loader-close-duration);
 }
 
@@ -219,10 +220,30 @@
     transition-delay: calc(var(--ui-loader-mark-delay) + var(--ui-loader-index) * var(--ui-loader-mark-stagger));
   }
 
+}
+
+/*
+ * Warning: the "!" reads as one gesture. Its stroke draws down quickly,
+ * the dot lands as the stroke nears it (overlapping, not after) on a
+ * smooth spring, then the whole mark tips once about the centre and
+ * settles, instead of the loader popping.
+ */
+.ui-loader[data-state="warning"] [data-mark="warning"] {
+  --ui-loader-mark-duration: var(--ui-motion-toggle-duration);
+
+  transform-box: view-box;
+  transform-origin: center;
+  animation: ui-loader-tip var(--ui-motion-morph-duration) var(--ui-ease-out)
+    calc(var(--ui-loader-mark-delay) + var(--ui-motion-toggle-duration));
+
+  & .ui-loader-mark-stroke {
+    transition-timing-function: var(--ui-motion-toggle-ease);
+  }
+
   & .ui-loader-mark-dot {
     scale: 1;
-    transition: scale var(--ui-motion-morph-duration) var(--ui-ease-spring-bouncy);
-    transition-delay: calc(var(--ui-loader-mark-delay) + var(--ui-loader-mark-duration));
+    transition: scale var(--ui-motion-morph-duration) var(--ui-ease-spring-smooth);
+    transition-delay: calc(var(--ui-loader-mark-delay) + var(--ui-motion-toggle-duration) * 0.4);
   }
 }
 
@@ -412,15 +433,25 @@
     --ui-loader-mark-stagger: 0s;
   }
 
-  .ui-loader-spoke {
+  .ui-loader-spoke,
+  .ui-loader[data-state="warning"] [data-mark="warning"] .ui-loader-mark-dot {
     transition-delay: 0s;
   }
 }
 
-/* A resolved loader's beat: success and warning pop, error shakes its head. */
+/* A resolved loader's beat: success pops, warning tips, error shakes its head. */
 @keyframes ui-loader-pop {
   50% {
     scale: 1.12;
+  }
+}
+
+@keyframes ui-loader-tip {
+  35% {
+    rotate: -9deg;
+  }
+  70% {
+    rotate: 4deg;
   }
 }
 
