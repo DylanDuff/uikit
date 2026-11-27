@@ -13,6 +13,7 @@ export interface ChartTable {
  * visually hidden table of the same numbers for screen readers. The
  * legend's items are buttons that switch a series off and on (`toggle`);
  * the chart keeps each series' colour, so the rest never repaint. The
+ * #legend slot replaces the list (a heatmap's scale). The
  * plot gets touch scrubbing and the Unovis transition length, passed to
  * the default slot as `duration`.
  */
@@ -49,20 +50,22 @@ useTouchScrub(plot)
     <div ref="plot" class="ui-chart-plot" aria-hidden="true">
       <slot :duration="duration" />
     </div>
-    <ul v-if="legend && keys.length" class="ui-chart-legend">
-      <li v-for="item in keys" :key="item.key">
-        <button
-          type="button"
-          class="ui-chart-legend-item"
-          :aria-pressed="!hidden.includes(item.key)"
-          @click="$emit('toggle', item.key)"
-        >
-          <span class="ui-chart-swatch" :style="{ '--ui-chart-swatch': item.color }" />
-          <span class="ui-chart-legend-label">{{ item.label }}</span>
-          <span v-if="item.value" class="ui-chart-legend-value">{{ item.value }}</span>
-        </button>
-      </li>
-    </ul>
+    <slot name="legend">
+      <ul v-if="legend && keys.length" class="ui-chart-legend">
+        <li v-for="item in keys" :key="item.key">
+          <button
+            type="button"
+            class="ui-chart-legend-item"
+            :aria-pressed="!hidden.includes(item.key)"
+            @click="$emit('toggle', item.key)"
+          >
+            <span class="ui-chart-swatch" :style="{ '--ui-chart-swatch': item.color }" />
+            <span class="ui-chart-legend-label">{{ item.label }}</span>
+            <span v-if="item.value" class="ui-chart-legend-value">{{ item.value }}</span>
+          </button>
+        </li>
+      </ul>
+    </slot>
     <table class="ui-visually-hidden">
       <caption v-if="title">{{ title }}</caption>
       <thead>

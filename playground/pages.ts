@@ -77,7 +77,9 @@ import LineChartSection from "./sections/LineChartSection.vue"
 import AreaChartSection from "./sections/AreaChartSection.vue"
 import BarChartSection from "./sections/BarChartSection.vue"
 import DonutChartSection from "./sections/DonutChartSection.vue"
+import HeatmapSection from "./sections/HeatmapSection.vue"
 import SparklineSection from "./sections/SparklineSection.vue"
+import { chartHues } from "./charts/sampleData"
 
 /*
  * Canvas pages, like Figma pages: each page is its own canvas of sections
@@ -238,6 +240,8 @@ export const pages: CanvasPage[] = [
       },
       { id: "donut-chart", title: "Donut chart", x: 720, y: 560, component: DonutChartSection },
       { id: "sparklines", title: "Sparklines", x: 1440, y: 0, component: SparklineSection },
+      // A year of days, contributions-graph style; pickers set the hue and the first weekday.
+      { id: "heatmap", title: "Heatmap", x: 0, y: 1120, component: HeatmapSection, controls: { colour: chartHues, week: ["sunday", "monday"] } },
     ],
   },
   {
