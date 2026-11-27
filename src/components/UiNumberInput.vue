@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PropType } from "vue"
+import { computed, useAttrs, type PropType } from "vue"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/vue/field"
 import {
   NumberInput,
@@ -10,16 +10,21 @@ import {
   NumberInputScrubArea,
 } from "@ui-sdk/vue/number-input"
 import { numberInputMeta, type NumberInputSize, type NumberInputVariant } from "./number-input.meta"
+import AnimatedNumberField from "./AnimatedNumberField.vue"
 import UiIcon from "./UiIcon.vue"
 
 /*
  * A number field with steppers: UI SDK's NumberInput in a Field. The input
  * and its step buttons share one .ui-control frame, the steppers grouped
- * after the value. `steppers` picks their layout: "inline" puts − and + side
- * by side, "stacked" stacks up/down chevrons against the right edge. With `scrub`, dragging the label sideways
- * changes the value. The default slot is the label. Other attrs (value,
- * defaultValue, v-model:value, min, max, step, largeStep, smallStep, format,
- * locale, wheel, name, required, disabled, readOnly, @value-commit…) go to
+ * after the value. `steppers` picks their layout: "inline" puts − and +
+ * side by side, "stacked" stacks up/down chevrons against the right edge.
+ * With `scrub`, dragging the label sideways changes the value. Values
+ * that change without typing (steppers, arrows, the wheel, a scrub, code)
+ * roll to their new digits with UiNumber; while the user types, the plain
+ * input shows (AnimatedNumberField). The default slot is the label. Other
+ * attrs (value, defaultValue, v-model:value, min, max, step, largeStep,
+ * smallStep, format, locale, wheel, name, required, disabled, readOnly,
+ * @value-commit…) go to
  * NumberInput; `placeholder` goes to the input.
  */
 defineOptions({ inheritAttrs: false })
@@ -35,6 +40,11 @@ defineProps({
   invalid: { type: Boolean, default: undefined },
   error: { type: String, default: undefined },
 })
+
+// The animated copy formats like the input: same Intl options and locale.
+const attrs = useAttrs()
+const format = computed(() => attrs.format as Intl.NumberFormatOptions | undefined)
+const locale = computed(() => attrs.locale as string | undefined)
 </script>
 
 <template>
@@ -47,12 +57,15 @@ defineProps({
         <FieldLabel v-else><slot /></FieldLabel>
       </template>
       <NumberInputGroup
+        v-slot="{ state }"
         class="ui-control ui-number-control"
         :data-variant="variant"
         :data-size="size"
         :data-steppers="steppers"
       >
-        <NumberInputControl class="ui-control-input" :placeholder="placeholder" />
+        <AnimatedNumberField :value="state.value" :format="format" :locale="locale">
+          <NumberInputControl class="ui-control-input" :placeholder="placeholder" />
+        </AnimatedNumberField>
         <span class="ui-number-steppers">
           <NumberInputDecrement class="ui-control-button" aria-label="Decrease">
             <UiIcon :name="steppers === 'stacked' ? 'chevron-down' : 'minus'" />

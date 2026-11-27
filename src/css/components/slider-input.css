@@ -89,8 +89,8 @@
   white-space: nowrap;
 }
 
-.ui-slider-input-value {
-  text-align: end;
+.ui-slider-input-value,
+.ui-slider-input-value > .ui-control-input {
   font-variant-numeric: tabular-nums;
   cursor: inherit;
 }
@@ -101,22 +101,27 @@
 }
 
 .ui-slider-input-fill .ui-slider-input-value {
-  block-size: auto;
-  overflow: hidden;
   color: var(--ui-slider-input-fill-text, var(--ui-text));
+}
+
+.ui-slider-input-fill .ui-control-input {
+  overflow: hidden;
   white-space: pre;
 }
 
 /* Typing: the real input comes above the fill so the caret and selection
    show, and the fill's copy of the value steps aside. */
-.ui-slider-input > .ui-slider-input-value:focus {
+.ui-slider-input > .ui-slider-input-value:focus-within {
   position: relative;
   z-index: 2;
+}
+
+.ui-slider-input > .ui-slider-input-value > .ui-control-input:focus {
   cursor: text;
   user-select: text;
 }
 
-.ui-slider-input:has(> .ui-slider-input-value:focus) .ui-slider-input-fill .ui-slider-input-value {
+.ui-slider-input:has(> .ui-slider-input-value:focus-within) .ui-slider-input-fill .ui-slider-input-value {
   visibility: hidden;
 }
 
