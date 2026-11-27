@@ -1,14 +1,18 @@
 /*
- * Asserts WCAG contrast for semantic colour pairs in both themes, at the
- * default (untinted) neutrals and at the warm ivory tint. Resolves
- * semantic.css through the same palette builder the generator uses.
+ * Asserts WCAG contrast for semantic colour pairs in every theme (light,
+ * dark, glass), at the default (untinted) neutrals and at the warm ivory
+ * tint. Resolves semantic.css through the same palette builder the
+ * generator uses. Glass is translucent, so each pair is measured over the
+ * worst backdrops, pure black and pure white put through the glass
+ * backdrop filter, and the lower ratio is reported: panels (glassPanels) are composited straight over the
+ * backdrop, other translucent fills over a surface panel over it.
  * Run with `pnpm check:contrast`; exits non-zero if a required pair fails.
  */
 import { readFileSync } from "node:fs"
 import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
-import { clampToGamut, contrast, parseOklch } from "./lib/color.mjs"
-import { buildHues, buildNeutral, resolveNeutral, themes } from "./lib/palette.mjs"
+import { clampToGamut, compositeSrgb, parseOklch, srgbContrast, toSrgb } from "./lib/color.mjs"
+import { buildHues, buildNeutral, resolveNeutral } from "./lib/palette.mjs"
 import { hues as hueSource } from "./tokens.config.mjs"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
@@ -21,37 +25,63 @@ function declarations(css) {
   )
 }
 
-const semantic = declarations(read("src/css/tokens/semantic.css"))
+/** Rule blocks as [selector, declarations], comments stripped. */
+function rules(css) {
+  return [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => [
+    selector.replace(/\s+/g, " ").trim(),
+    declarations(body),
+  ])
+}
+
+const glassSelector = '[data-theme="glass"]'
+const semanticRules = rules(read("src/css/tokens/semantic.css"))
+const semantic = Object.assign({}, ...semanticRules.filter(([selector]) => selector !== glassSelector).map(([, values]) => values))
+const glass = Object.assign({}, ...semanticRules.filter(([selector]) => selector === glassSelector).map(([, values]) => values))
 const primitives = declarations(read("src/css/tokens/primitives.css"))
 const hues = buildHues()
 const neutral = buildNeutral()
+
+const themes = ["light", "dark", "glass"]
+/** The palette (colour scheme) each theme runs on: glass is a material on light. */
+const schemeOf = (theme) => (theme === "glass" ? "light" : theme)
+/** Glass roles that stand on the backdrop itself; every other translucent role sits on a surface panel. */
+const glassPanels = new Set(["surface", "surface-raised", "surface-pane"])
+const black = [0, 0, 0]
+const white = [1, 1, 1]
+/* Glass panels filter their backdrop (--ui-backdrop): contrast(c) then brightness(b), per sRGB channel. */
+const glassFilter = (channel) =>
+  Math.min(1, Math.max(0, ((channel - 0.5) * Number(glass["glass-contrast"]) + 0.5) * Number(glass["glass-brightness"])))
+const backdrops = { light: [white], dark: [black], glass: [black, white].map((rgb) => rgb.map(glassFilter)) }
 
 const tints = {
   untinted: { hue: 0, chroma: 0, baseLightness: 1 },
   "warm ivory": { hue: parseOklch(hueSource.yellow["300"]).h, chroma: 0.0135, baseLightness: 0.982 },
 }
 
-/** Resolve a token name (without --ui-) to { l, c, h } for a theme and tint. */
+const opaque = (color) => ({ rgb: toSrgb(color), alpha: 1 })
+
+/** Resolve a token name (without --ui-) to { rgb, alpha } for a theme and tint. */
 function resolveToken(name, theme, tint) {
+  const scheme = schemeOf(theme)
   if (name === "white" || name === "neutral-0") {
-    return { l: 1, c: 0, h: 0 }
+    return { rgb: white, alpha: 1 }
   }
   if (name === "black" || name === "neutral-1000") {
-    return { l: 0, c: 0, h: 0 }
+    return { rgb: black, alpha: 1 }
   }
   if (name === "base") {
-    return theme === "light"
-      ? clampToGamut({ l: tint.baseLightness, c: tint.chroma * 0.4, h: tint.hue })
+    return scheme === "light"
+      ? opaque(clampToGamut({ l: tint.baseLightness, c: tint.chroma * 0.4, h: tint.hue }))
       : resolveToken("neutral-50", theme, tint)
   }
   const stop = name.match(/^([a-z]+)-(\d+)$/)
   if (stop && stop[1] === "neutral") {
-    return resolveNeutral(neutral[stop[2]][theme], tint)
+    return opaque(resolveNeutral(neutral[stop[2]][scheme], tint))
   }
   if (stop && hues[stop[1]]) {
-    return hues[stop[1]][stop[2]][theme]
+    return opaque(hues[stop[1]][stop[2]][scheme])
   }
-  const value = semantic[name] ?? primitives[name]
+  const value = (theme === "glass" ? glass[name] : undefined) ?? semantic[name] ?? primitives[name]
   if (!value) {
     throw new Error(`Unknown token --ui-${name}`)
   }
@@ -61,13 +91,41 @@ function resolveToken(name, theme, tint) {
 function resolveValue(value, theme, tint) {
   const pair = value.match(/^light-dark\(var\(--ui-([\w-]+)\), var\(--ui-([\w-]+)\)\)$/)
   if (pair) {
-    return resolveToken(theme === "light" ? pair[1] : pair[2], theme, tint)
+    return resolveToken(schemeOf(theme) === "light" ? pair[1] : pair[2], theme, tint)
   }
   const single = value.match(/^var\(--ui-([\w-]+)\)$/)
   if (single) {
     return resolveToken(single[1], theme, tint)
   }
-  throw new Error(`Can't resolve "${value}": use var() or light-dark(var(), var())`)
+  const translucent = value.match(/^color-mix\(in oklab, var\(--ui-([\w-]+)\) ([\d.]+)%, transparent\)$/)
+  if (translucent) {
+    const color = resolveToken(translucent[1], theme, tint)
+    return { ...color, alpha: color.alpha * (Number(translucent[2]) / 100) }
+  }
+  throw new Error(
+    `Can't resolve "${value}": use var(), light-dark(var(), var()) or color-mix(in oklab, var() N%, transparent)`
+  )
+}
+
+/** A background as painted over `backdrop` (opaque sRGB channels). */
+function paint(name, theme, tint, backdrop) {
+  const { rgb, alpha } = resolveToken(name, theme, tint)
+  if (alpha >= 1) {
+    return rgb
+  }
+  const under = glassPanels.has(name) ? backdrop : paint("surface", theme, tint, backdrop)
+  return compositeSrgb(rgb, alpha, under)
+}
+
+/** The lowest contrast of `foreground` on `background` over the theme's backdrops. */
+function ratio(foreground, background, theme, tint) {
+  return Math.min(
+    ...backdrops[theme].map((backdrop) => {
+      const under = paint(background, theme, tint, backdrop)
+      const { rgb, alpha } = resolveToken(foreground, theme, tint)
+      return srgbContrast(compositeSrgb(rgb, alpha, under), under)
+    })
+  )
 }
 
 const AA = 4.5
@@ -83,6 +141,9 @@ const pairs = [
   ["text-muted", "surface", AA, true],
   ["text-muted", "surface-raised", AA, true],
   ["text-muted", "surface-muted", AA, true],
+  // A muted pane standing on the page (sidebar): a panel of its own in glass.
+  ["text", "surface-pane", AA, true],
+  ["text-muted", "surface-pane", AA, true],
   ["text", "surface-selected", AA, true],
   ["text-on-accent", "accent", AA, true],
   ["text-on-accent", "accent-hover", AA, true],
@@ -121,13 +182,13 @@ for (const [tintName, tint] of Object.entries(tints)) {
   console.log(`${"pair".padEnd(40)} ${themes.map((theme) => theme.padStart(8)).join(" ")}`)
   for (const [foreground, background, minimum, required] of pairs) {
     const cells = themes.map((theme) => {
-      const ratio = contrast(resolveToken(foreground, theme, tint), resolveToken(background, theme, tint))
-      const passes = ratio >= minimum
+      const value = ratio(foreground, background, theme, tint)
+      const passes = value >= minimum
       if (!passes && required) {
         failures++
       }
       const mark = passes ? " " : required ? "✗" : "!"
-      return `${ratio.toFixed(2)}${mark}`.padStart(8)
+      return `${value.toFixed(2)}${mark}`.padStart(8)
     })
     console.log(`${`${foreground} / ${background} (≥${minimum})`.padEnd(40)} ${cells.join(" ")}`)
   }

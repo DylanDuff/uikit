@@ -1,28 +1,33 @@
 /*
  * Semantic tokens: what components consume. Theming happens here only.
  *
- * Palette stops have the same job in both themes and switch value with the
- * active `color-scheme` (see palette.css), so most roles map to ONE stop.
- * light-dark() remains only where the themes genuinely differ: elevation
- * (raised surfaces get lighter in dark), the handle, and danger text.
+ * Three themes ("appearances"): light (the default; the OS preference is
+ * deliberately ignored), dark and glass. Pin one with [data-theme] on the
+ * root or on any subtree (every component takes a `theme` prop that sets
+ * it, e.g. a dark sidebar on a light page or a glass popover anywhere).
  *
- * Light by default (the OS preference is deliberately ignored); opt into
- * dark with [data-theme="dark"] on any ancestor (a subtree can pin either
- * theme the same way, e.g. a dark sidebar on a light page). --ui-scheme
- * names the theme set by the nearest [data-theme] (or :root), so a part
- * whose ancestor switched color-scheme without [data-theme] can return to
- * it with `color-scheme: var(--ui-scheme)`. Light values follow
- * BoardUI's mapping; deviations are listed in docs/tokens.md.
+ * Palette stops have the same job in both colour schemes and switch value
+ * with the active `color-scheme` (see palette.css), so most roles map to
+ * ONE stop. light-dark() remains only where the schemes genuinely differ:
+ * elevation (raised surfaces get lighter in dark), the handle, and danger
+ * text. Glass is a material, not a colour scheme: it runs on the light
+ * scheme and overrides the surface, border, text-muted and elevation
+ * roles with translucent values plus --ui-backdrop (the blur floating
+ * surfaces apply). Its block is the one place roles are overridden.
+ *
+ * The roles are declared on :root and again on every [data-theme]
+ * boundary, so a subtree pinned back to light or dark resets anything a
+ * glass ancestor overrode. --ui-scheme names the colour scheme set by the
+ * nearest [data-theme] (or :root), so a part whose ancestor switched
+ * color-scheme without [data-theme] can return to it with
+ * `color-scheme: var(--ui-scheme)`. Light values follow BoardUI's
+ * mapping; deviations are listed in docs/tokens.md.
  *
  * After changing anything here, run `pnpm check:contrast`.
  */
-:root {
-  --ui-scheme: light;
-
-  color-scheme: light;
-}
-
-[data-theme="light"] {
+:root,
+[data-theme="light"],
+[data-theme="glass"] {
   --ui-scheme: light;
 
   color-scheme: light;
@@ -34,7 +39,8 @@
   color-scheme: dark;
 }
 
-:root {
+:root,
+[data-theme] {
   /* Surfaces */
   --ui-surface: var(--ui-base); /* page white / dark page background */
   --ui-surface-raised: light-dark(var(--ui-base), var(--ui-neutral-100));
@@ -45,6 +51,17 @@
   --ui-surface-disabled: var(--ui-neutral-100);
   /* A selected segment lifted off a muted track (raised and muted match in dark). */
   --ui-surface-selected: light-dark(var(--ui-base), var(--ui-neutral-200));
+  /* A muted pane that stands on the page as a region of its own (a
+     sidebar, an inset shell's backdrop). Muted in light and dark; in glass
+     it's a panel, since a fill would leave its text on the bare backdrop. */
+  --ui-surface-pane: var(--ui-surface-muted);
+  /* The page colour, always opaque (glass included): marks and knobs cut
+     out of a text-coloured fill, focus gaps. */
+  --ui-surface-solid: var(--ui-base);
+
+  /* Backdrop for floating surfaces (popups, sidebars, drawers, bars):
+     `backdrop-filter: var(--ui-backdrop)`. Nothing outside glass. */
+  --ui-backdrop: none;
 
   /* Draggable handles (slider thumbs, switch knobs): light in both themes. */
   --ui-handle: light-dark(var(--ui-neutral-0), var(--ui-neutral-950));
@@ -64,6 +81,11 @@
   --ui-border: var(--ui-neutral-200);
   --ui-border-strong: var(--ui-neutral-300);
   --ui-border-hover: var(--ui-neutral-400);
+  /* The outline of a panel or floating surface (popups, sidebars, drawers,
+     cards on the page): the border in light and dark, a white rim in glass. */
+  --ui-edge: var(--ui-border);
+  /* Its resting shadow (floating surfaces use the shadow tokens directly). */
+  --ui-edge-shadow: var(--ui-shadow-xs);
 
   /* Depth: mix into a fill for a darker rim. Mix in oklab, not oklch (black has hue 0, which skews oklch hues): color-mix(in oklab, <fill>, var(--ui-shade) 15%). */
   --ui-shade: var(--ui-black);
@@ -134,7 +156,7 @@
 
   /* Popups (popover, select menu, combobox list) share one surface; see popup.css. */
   --ui-popup-bg: var(--ui-surface-raised);
-  --ui-popup-border: var(--ui-border);
+  --ui-popup-border: var(--ui-edge);
   --ui-popup-radius: var(--ui-radius-card);
   --ui-popup-shadow: var(--ui-shadow-popup);
   --ui-popup-inset: var(--ui-space-1);
@@ -162,4 +184,93 @@
   --ui-radius-card: var(--ui-radius-lg);
   --ui-radius-panel: var(--ui-radius-xl);
   --ui-radius-pill: var(--ui-radius-full);
+}
+
+/*
+ * Glass: frosted panels over whatever is behind them (a photo, a canvas).
+ * Panels (surface, raised, pane) are the base white made translucent;
+ * fills that sit on a panel (muted, hover, tracks) are a translucent tint
+ * of the text colour, so they read on any panel. Floating surfaces blur
+ * and saturate what's behind them with --ui-backdrop; tune the material
+ * with --ui-glass-blur / --ui-glass-saturation on the [data-theme="glass"]
+ * element (they resolve there). Pane edges are a white rim (--ui-edge)
+ * inside the dark ring of --ui-glass-shadow (--ui-edge-shadow, and the
+ * md / lg / popup shadows).
+ *
+ * The backdrop filter also compresses what's behind towards a light
+ * mid-tone (--ui-glass-contrast / --ui-glass-brightness), so contrast holds
+ * over any photo. The contrast check measures every pair over a black and
+ * a white backdrop put through that filter (scripts/check-contrast.mjs):
+ * panels composited over each, fills over a surface panel over each.
+ * Text on glass must therefore sit on a surface that applies
+ * --ui-backdrop (a floating surface, or a page panel that sets it).
+ */
+[data-theme="glass"] {
+  --ui-glass-blur: 24px;
+  --ui-glass-saturation: 180%;
+  /* Compress the backdrop towards a light mid-tone (black lands at 25%), so
+     text keeps its contrast over any photo. Plain numbers: the contrast
+     check reads them. */
+  --ui-glass-contrast: 0.6;
+  --ui-glass-brightness: 1.25;
+  --ui-backdrop: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturation)) contrast(var(--ui-glass-contrast))
+    brightness(var(--ui-glass-brightness));
+
+  /* Panels */
+  --ui-surface: color-mix(in oklab, var(--ui-base) 75%, transparent);
+  --ui-surface-raised: color-mix(in oklab, var(--ui-base) 80%, transparent);
+  --ui-surface-pane: color-mix(in oklab, var(--ui-neutral-100) 74%, transparent);
+  --ui-surface-selected: color-mix(in oklab, var(--ui-base) 92%, transparent);
+
+  /* Fills on a panel */
+  --ui-surface-muted: color-mix(in oklab, var(--ui-neutral-950) 5%, transparent);
+  --ui-surface-tertiary: color-mix(in oklab, var(--ui-neutral-950) 9%, transparent);
+  --ui-surface-hover: color-mix(in oklab, var(--ui-neutral-950) 6%, transparent);
+  --ui-surface-active: color-mix(in oklab, var(--ui-neutral-950) 10%, transparent);
+  --ui-surface-disabled: color-mix(in oklab, var(--ui-neutral-950) 4%, transparent);
+
+  /* Text: muted darker than in light, to hold AA over a dark backdrop. */
+  --ui-text-muted: var(--ui-neutral-700);
+  --ui-text-subtle: var(--ui-neutral-500);
+  --ui-text-placeholder: var(--ui-neutral-500);
+  --ui-text-disabled: var(--ui-neutral-400);
+
+  /* Coloured text and marks, a step darker for the same reason. */
+  --ui-link: var(--ui-accent-900);
+  --ui-link-hover: var(--ui-accent-950);
+  --ui-danger-text: var(--ui-red-800);
+  --ui-focus-ring: var(--ui-accent-600);
+  --ui-code-keyword: var(--ui-rose-900);
+  --ui-code-string: var(--ui-lime-900);
+  --ui-code-literal: var(--ui-yellow-900);
+  --ui-code-function: var(--ui-blue-900);
+  --ui-code-type: var(--ui-cyan-900);
+  --ui-chart-1: var(--ui-accent-700);
+  --ui-chart-2: var(--ui-rose-700);
+  --ui-chart-3: var(--ui-cyan-700);
+  --ui-chart-4: var(--ui-yellow-700);
+  --ui-chart-5: var(--ui-purple-800);
+  --ui-chart-6: var(--ui-lime-800);
+
+  /* Borders: a tint of the text colour, so edges show on light and dark photos. */
+  --ui-border: color-mix(in oklab, var(--ui-neutral-950) 10%, transparent);
+  --ui-border-strong: color-mix(in oklab, var(--ui-neutral-950) 16%, transparent);
+  --ui-border-hover: color-mix(in oklab, var(--ui-neutral-950) 26%, transparent);
+
+  /* Edges: a white translucent rim inside a dark hairline ring and a soft
+     dark glow, so a pane separates from whatever is below it. Set once
+     here: --ui-edge takes the rim; --ui-edge-shadow and the floating
+     shadows (md, lg, popup) carry the ring. */
+  --ui-glass-border: color-mix(in oklab, var(--ui-white) 50%, transparent);
+  --ui-glass-shadow: 0 0 0 1px oklch(0% 0 0 / 0.3), 0 0 10px oklch(0% 0 0 / 0.3);
+  --ui-edge: var(--ui-glass-border);
+  --ui-edge-shadow: var(--ui-glass-shadow);
+
+  /* Elevation: controls (xs, sm) get a specular top edge; floating levels
+     the glass shadow plus a drop. */
+  --ui-shadow-xs: inset 0 1px 0 oklch(100% 0 0 / 0.5), 0 1px 2px oklch(0% 0 0 / 0.06);
+  --ui-shadow-sm: inset 0 1px 0 oklch(100% 0 0 / 0.55), 0 1px 3px oklch(0% 0 0 / 0.08);
+  --ui-shadow-md: var(--ui-glass-shadow), 0 8px 24px oklch(0% 0 0 / 0.12);
+  --ui-shadow-lg: var(--ui-glass-shadow), 0 16px 40px oklch(0% 0 0 / 0.16);
+  --ui-shadow-popup: var(--ui-glass-shadow), 0 12px 32px -8px oklch(0% 0 0 / 0.2);
 }

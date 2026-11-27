@@ -58,9 +58,10 @@
   padding: var(--ui-inset-card);
   overflow: hidden;
   border: 0;
-  border-inline-start: 1px solid var(--ui-border);
+  border-inline-start: 1px solid var(--ui-edge);
   background: var(--ui-surface-raised);
   box-shadow: var(--ui-shadow-lg);
+  backdrop-filter: var(--ui-backdrop);
   color: var(--ui-text);
   transition:
     translate var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease),

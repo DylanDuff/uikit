@@ -56,7 +56,21 @@
 
   /* Motion (durations, easings, springs) lives in motion.css (generated). */
 
-  /* Elevation */
+  /* Layering */
+  --ui-z-dropdown: 1000;
+  --ui-z-overlay: 1100;
+  --ui-z-modal: 1200;
+  --ui-z-toast: 1300;
+  --ui-z-tooltip: 1400;
+}
+
+/*
+ * Elevation, on the root and again on every [data-theme] boundary: glass
+ * redefines these (semantic.css), so a subtree pinned back to light or
+ * dark must reset them rather than inherit a glass ancestor's.
+ */
+:root,
+[data-theme] {
   /* Hairline lift for resting surfaces like inputs; stronger in dark so it shows on near-black. */
   --ui-shadow-xs: 0 1px 2px light-dark(oklch(0% 0 0 / 0.05), oklch(0% 0 0 / 0.4));
   --ui-shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.06);
@@ -113,11 +127,4 @@
     0 0 transparent,
     0 0 transparent,
     0 0 transparent;
-
-  /* Layering */
-  --ui-z-dropdown: 1000;
-  --ui-z-overlay: 1100;
-  --ui-z-modal: 1200;
-  --ui-z-toast: 1300;
-  --ui-z-tooltip: 1400;
 }
