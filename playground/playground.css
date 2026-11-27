@@ -132,7 +132,6 @@ body {
     max(var(--canvas-overlay-gap), env(safe-area-inset-bottom)) max(var(--canvas-overlay-gap), env(safe-area-inset-left));
   pointer-events: none;
   will-change: transform;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /*
@@ -152,7 +151,6 @@ body {
   box-shadow: var(--ui-shadow-md);
   cursor: auto;
   pointer-events: auto;
-  touch-action: manipulation;
   /* Nested radius: buttons sit space-1 inside the 1px rim. */
   --ui-button-radius: calc(var(--ui-radius-card) - var(--ui-space-1) - 1px);
 }
@@ -322,6 +320,8 @@ body {
   display: inline-flex;
   align-items: center;
   color: var(--ui-text-muted);
+  /* On the wrapper: the select inherits it, so the kit's small-screen text-entry floor still applies. */
+  font-size: var(--ui-font-size-body-2);
 }
 
 .playground-select select {
@@ -334,7 +334,6 @@ body {
   border-radius: var(--ui-radius-control);
   background: transparent;
   color: inherit;
-  font-size: var(--ui-font-size-body-2);
   cursor: pointer;
   transition:
     background-color var(--ui-motion-hover),
