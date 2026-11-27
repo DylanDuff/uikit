@@ -66,3 +66,26 @@ export const stats = [
 
 export const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 })
 export const monthName = new Intl.DateTimeFormat("en-US", { month: "short" })
+
+/**
+ * A year of daily contributions to 2026-11-27: busy weekdays, quiet
+ * weekends, a few days off, bursts around releases and a December break.
+ * A hashed sine stands in for noise, so it is the same on every load.
+ */
+const noise = (index: number) => {
+  const value = Math.sin(index * 12.9898) * 43758.5453
+  return value - Math.floor(value)
+}
+const lastDay = new Date(2026, 10, 27)
+export const contributions = Array.from({ length: 365 }, (_, index) => {
+  const date = new Date(lastDay.getFullYear(), lastDay.getMonth(), lastDay.getDate() - 364 + index)
+  const weekend = date.getDay() === 0 || date.getDay() === 6
+  const holiday = date.getMonth() === 11 && date.getDate() >= 22
+  const release = Math.max(0, Math.sin(index / 9.5)) ** 6 * 14
+  const roll = noise(index)
+  const off = holiday || roll < (weekend ? 0.55 : 0.12)
+  return { date, count: off ? 0 : Math.round((weekend ? 1 : 3) + roll * (weekend ? 3 : 7) + release) }
+})
+
+/** Names for the chart slots, in order (--ui-chart-1…6), for colour pickers. */
+export const chartHues = ["accent", "rose", "cyan", "yellow", "purple", "lime"]

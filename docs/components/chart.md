@@ -1,6 +1,6 @@
 # Charts
 
-Line, area, bar, donut and sparkline charts drawn by [Unovis](https://unovis.dev) (`@unovis/vue` + `@unovis/ts`), themed entirely from kit tokens. CSS: `src/css/components/chart.css`. Shared plumbing: `src/components/chart.ts`, `ChartFrame.vue`, `ChartXY.vue`. Playground: the **Charts** page.
+Line, area, bar, donut, sparkline and calendar heatmap charts drawn by [Unovis](https://unovis.dev) (`@unovis/vue` + `@unovis/ts`), themed entirely from kit tokens. CSS: `src/css/components/chart.css`. Shared plumbing: `src/components/chart.ts`, `ChartFrame.vue`, `ChartXY.vue`. Playground: the **Charts** page.
 
 | Component | Unovis | For |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ Line, area, bar, donut and sparkline charts drawn by [Unovis](https://unovis.dev
 | `UiBarChart` | XYContainer + GroupedBar / StackedBar | comparing categories; `stacked`, `horizontal` |
 | `UiDonutChart` | SingleContainer + Donut | parts of a whole (a handful of parts) |
 | `UiSparkline` | XYContainer + Area | a trend in a stat tile or table cell |
+| `UiHeatmap` | SingleContainer + Heatmap | a value per day over months (a contributions graph) |
 
 ```vue
 <UiLineChart
@@ -29,6 +30,8 @@ Line, area, bar, donut and sparkline charts drawn by [Unovis](https://unovis.dev
 <UiDonutChart :data="devices" category="device" value="sessions" center-label="Sessions" />
 
 <UiSparkline :data="daily" x="day" y="value" series-label="Revenue" aria-label="Revenue, last 30 days" />
+
+<UiHeatmap title="Contributions" :data="days" date="date" value="count" value-label="Contributions" />
 ```
 
 ## Data
@@ -66,6 +69,18 @@ Slot `#actions` sits at the end of the header (filters, a range picker).
 
 **Sparkline:** `data`, `x`, `y` (one field), `seriesLabel` (tooltip name), `color` (default `var(--ui-chart-1)`), `height` (48), `curve`, `xFormat`, `yFormat`. No axes, grid, legend or side/bottom padding (the plot runs to its box's edges); it still scrubs. Its band is not translucent: it's the colour mixed opaque into `--ui-chart-surface` (at `--ui-chart-area-opacity`), which follows `--ui-sparkline-surface` when an ancestor sets it, so it can cover a card's border and look the same. To bleed over a card's sides and bottom, border included: set `--ui-sparkline-surface` to the card's surface, pull the sparkline out by the inline inset plus the border (and the border at the bottom), drop the card's bottom padding, and clip the sparkline's `svg` to the card's outer bottom corners with `clip-path: inset(0 round 0 0 r r)`. Below the line the band and the line replace the border; above it the plot is empty and the border shows. Clip the svg, not the card, so the tooltip can overflow. The playground's stat tiles (`.chart-stat`) do this. Name it with `aria-label` and say what the trend means in nearby text.
 
+**Heatmap:** `data`, `date` (field holding a `Date` per day), `value` (number field), `valueLabel` (tooltip and table name, default "Value"), `title`, `description`, `label`, `variant`, `color` (top step, default `var(--ui-chart-1)`), `weekStart` (0 Sunday, 1 Monday), `cellSize` (12), `format`. See [Heatmap](#heatmap).
+
+## Heatmap
+
+A calendar grid on Unovis's `Heatmap`: one 12px rounded square (3px radius, 3px gaps) per day, days down each week column, months named over the column holding each 1st, Mon / Wed / Fri down the side whatever `weekStart` is. Every day from the first row's date to the last's is drawn; days without a row count as 0.
+
+- **Colour is sequential**, one hue: 0 is the empty cell (`--ui-heatmap-empty`, `--ui-surface-tertiary`), then four steps splitting (0, max] evenly, `--ui-heatmap-level-1…4`: `color` mixed into the empty cell at 30 / 55 / 80 / 100%. Mixing into a theme-aware colour makes lightness run one way in both themes (light towards the ink, dark towards the bright solid), and any `color` works. The legend is a Less … More scale of the five fills (`#legend` slot on `ChartFrame`).
+- **Width:** a year at 12px is about 54rem. A narrower box scrolls the grid sideways (`.ui-heatmap-scroll`, `touch-action: pan-x pan-y`), opening on the latest week. The tooltip is attached to `.ui-heatmap-frame`, outside the scroller, so it isn't clipped.
+- **Touch:** sideways drags scroll; a tap pins a cell's tooltip; a tap outside dismisses it.
+- **Screen readers:** the hidden table is a monthly summary (month, total, active days, busiest day), not 365 rows.
+- **Weekday labels:** Unovis sizes their column from a text measurement it caches, so the component remounts the container when a webfont finishes loading (`loadingdone`; Unovis clears its cache first). `--vis-heatmap-label-font-size` is `12px`, not the rem token: Unovis converts rem against the element's font size.
+
 ## Colour
 
 Series take the categorical slots in a fixed order, by their position in the **full** series list, so switching one off in the legend never repaints the others. Slots are never cycled: past six series, fold the rest into "Other" or split the chart.
@@ -94,6 +109,7 @@ Shared in `chartMarks` (chart.ts) and chart.css: 2px lines, 4px rounded bar ends
 
 - **Line, area, sparkline:** a crosshair snaps to the nearest x and the tooltip lists every visible series there.
 - **Bar, donut:** hovering a bar shows its whole group; a donut segment shows its value and share.
+- **Heatmap:** hovering a day shows its date and value, with a ring in the text colour on the cell.
 - **Legend:** each item is a toggle button (`aria-pressed`); a switched-off series gets a hollow swatch and subtle text.
 - **Touch:** Unovis only listens to mouse events, so `useTouchScrub` replays touches as mouse events on whatever is under the finger: drag sideways along a chart to scrub, tap to pin a tooltip, tap outside the chart to dismiss it. The browser's own mouse leave/out events right after a tap are held back (they'd hide the tooltip at once). The plot is `touch-action: pan-y`, so vertical drags still scroll the page.
 
@@ -113,6 +129,7 @@ The plot is `aria-hidden`; a visually hidden `<table>` inside the `<figure>` hol
 
 - Import components from subpaths (`@unovis/vue/components/line`) and core classes from `@unovis/ts/components/<name>`, never the root barrels.
 - `VisCrosshair` declares no props and forwards attrs as they are, so kebab-case attributes (`circle-radius`) are silently ignored. `ChartXY` binds its config as one camelCase object; do the same for any other Vis component without declared props.
+- Unovis converts `--vis-*` sizes it reads in script (heatmap labels) from rem against the element, not the root: give those px.
 - `VisTooltip`'s `triggers` must be an object (it calls `Object.keys` on mousemove), `{}` when there are none.
 - Unovis's own ticks on a timestamp axis are round numbers of milliseconds, not month starts, so date axes get row-based tick values.
 - Inside the playground canvas the chart sits under a CSS scale; Unovis measures with `getBoundingClientRect` / `getScreenCTM`, which follow the transform, so tooltips and crosshairs line up at any zoom.

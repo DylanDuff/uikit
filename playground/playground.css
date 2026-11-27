@@ -1185,6 +1185,11 @@ body {
   inline-size: 24rem;
 }
 
+/* Wide enough for a year of 12px days (a narrower box scrolls it). */
+.chart-specimen[data-size="lg"] {
+  inline-size: 56rem;
+}
+
 /* Stat tiles around sparklines (playground-only composition). */
 .chart-stats {
   display: grid;
