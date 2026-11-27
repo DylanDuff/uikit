@@ -9,6 +9,7 @@ import {
 import { normalizeOptions, type ListOption } from "./options"
 import { segmentsMeta, type SegmentSize, type SegmentVariant } from "./segments.meta"
 import SegmentContent from "./SegmentContent.vue"
+import { themeProps } from "./theme"
 
 /*
  * Pick one of a few options: UI SDK's SegmentedControl, styled by the
@@ -22,6 +23,7 @@ import SegmentContent from "./SegmentContent.vue"
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   items: { type: Array as PropType<ListOption[]>, required: true },
   variant: { type: String as PropType<SegmentVariant>, default: segmentsMeta.defaults.variant },
   size: { type: String as PropType<SegmentSize>, default: segmentsMeta.defaults.size },
@@ -32,7 +34,7 @@ const options = computed(() => normalizeOptions(props.items))
 </script>
 
 <template>
-  <Field class="ui-field" :data-size="size">
+  <Field class="ui-field" :data-size="size" :data-theme="theme">
     <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
     <SegmentedControl
       v-bind="$attrs"

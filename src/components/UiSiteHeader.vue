@@ -3,6 +3,7 @@ import { computed, ref, watchEffect, type ComponentPublicInstance, type PropType
 import LinkOrButton from "./LinkOrButton.vue"
 import type { NavLink } from "./navigation"
 import { useScrollPast } from "./scroll"
+import { themeProps } from "./theme"
 
 /*
  * A marketing site header: brand, a centred row of links and actions, in
@@ -20,6 +21,7 @@ import { useScrollPast } from "./scroll"
  * Emits `select` with a link's value (links with href also navigate).
  */
 const props = defineProps({
+  ...themeProps,
   items: { type: Array as PropType<NavLink[]>, default: () => [] },
   current: { type: String, default: undefined },
   /** The hero CTA the header takes over once it scrolls under the bar. */
@@ -46,6 +48,7 @@ watchEffect(() => (absorbed.value = absorbs.value && passed.value))
 
 <template>
   <header
+    :data-theme="theme"
     ref="root"
     class="ui-site-header"
     :data-scrolled="scrolled || undefined"

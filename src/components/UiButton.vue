@@ -5,6 +5,7 @@ import IconLabel from "./IconLabel.vue"
 import UiLoader from "./UiLoader.vue"
 import { iconLabelProps } from "./icons"
 import { buttonMeta, type ButtonSize, type ButtonVariant } from "./button.meta"
+import { themeProps } from "./theme"
 
 /*
  * Thin wrapper over UI SDK's Button. Behaviour (pending, disabled, link
@@ -14,6 +15,7 @@ import { buttonMeta, type ButtonSize, type ButtonVariant } from "./button.meta"
  * @click fall through to Button. Variants/sizes are declared in button.meta.ts.
  */
 defineProps({
+  ...themeProps,
   variant: { type: String as PropType<ButtonVariant>, default: buttonMeta.defaults.variant },
   size: { type: String as PropType<ButtonSize>, default: buttonMeta.defaults.size },
   ...iconLabelProps,
@@ -22,6 +24,7 @@ defineProps({
 
 <template>
   <Button
+    :data-theme="theme"
     class="ui-button"
     :data-variant="variant"
     :data-size="size"

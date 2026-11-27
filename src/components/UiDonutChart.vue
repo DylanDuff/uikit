@@ -14,6 +14,7 @@ import {
   type ChartNumberFormat,
   type ChartRow,
 } from "./chart"
+import { themeProps } from "./theme"
 
 /*
  * A donut (Unovis Donut): parts of a whole, one segment per row, split by
@@ -23,6 +24,7 @@ import {
  * "Other". See docs/components/chart.md.
  */
 const props = defineProps({
+  ...themeProps,
   data: { type: Array as PropType<ChartRow[]>, required: true },
   /** Row field naming each part. */
   category: { type: String, required: true },
@@ -81,6 +83,7 @@ const triggers = computed(() => ({
 
 <template>
   <ChartFrame
+    :data-theme="theme"
     :title="title"
     :description="description"
     :label="label"

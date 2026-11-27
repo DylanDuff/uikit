@@ -5,6 +5,7 @@ import LinkOrButton from "./LinkOrButton.vue"
 import type { MenuToggleVariant } from "./menu-toggle.meta"
 import type { NavLink } from "./navigation"
 import UiMenuToggle from "./UiMenuToggle.vue"
+import { themeProps } from "./theme"
 
 /*
  * A floating pill (a dock of round buttons ending in a menu toggle) that
@@ -21,18 +22,18 @@ import UiMenuToggle from "./UiMenuToggle.vue"
  * - `side`: the edge it's docked to (bottom: grows up; top: grows down).
  *   Position the component itself (e.g. sticky at the bottom of a page):
  *   it takes the pill's space and the panel overflows it.
- * - `theme`: pin light or dark tokens whatever the page's.
+ * - `theme`: pin light, dark or glass tokens whatever the page's (theme.ts).
  * - #start: more round buttons before the toggle (they fade when open).
  * `v-model:open` controls it. The sizes are measured (ResizeObserver) and
  * handed to CSS, which runs the motion (morph-menu.css).
  */
 const props = defineProps({
+  ...themeProps,
   items: { type: Array as PropType<NavLink[]>, default: () => [] },
   current: { type: String, default: undefined },
   /** The toggle's label, the panel's visible title and the navigation's name. */
   title: { type: String, default: "Menu" },
   side: { type: String as PropType<"bottom" | "top">, default: "bottom" },
-  theme: { type: String as PropType<"light" | "dark">, default: undefined },
   numbered: { type: Boolean, default: false },
   toggleVariant: { type: String as PropType<MenuToggleVariant>, default: "squeeze" },
 })

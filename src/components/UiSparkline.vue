@@ -14,6 +14,7 @@ import {
   type ChartNumberFormat,
   type ChartRow,
 } from "./chart"
+import { themeProps } from "./theme"
 
 /*
  * A sparkline: one series as a small line over a faint area, with no
@@ -22,6 +23,7 @@ import {
  * meaning should also be in nearby text. See docs/components/chart.md.
  */
 const props = defineProps({
+  ...themeProps,
   data: { type: Array as PropType<ChartRow[]>, required: true },
   x: { type: String, required: true },
   y: { type: String, required: true },
@@ -50,7 +52,7 @@ useTouchScrub(element)
 </script>
 
 <template>
-  <div ref="element" class="ui-chart ui-sparkline" data-chart="area" role="img">
+  <div ref="element" class="ui-chart ui-sparkline" data-chart="area" role="img" :data-theme="theme">
     <div class="ui-chart-plot">
       <ChartXY
         v-slot="{ x, y: ys }"

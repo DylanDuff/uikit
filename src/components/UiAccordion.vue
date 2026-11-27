@@ -4,6 +4,7 @@ import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTri
 import { accordionMeta, type AccordionSize, type AccordionVariant } from "./accordion.meta"
 import type { IconName } from "./icons"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 export interface AccordionEntry {
   value: string
@@ -31,6 +32,7 @@ export interface AccordionEntry {
 defineOptions({ inheritAttrs: false })
 
 defineProps({
+  ...themeProps,
   items: { type: Array as PropType<AccordionEntry[]>, required: true },
   variant: { type: String as PropType<AccordionVariant>, default: accordionMeta.defaults.variant },
   size: { type: String as PropType<AccordionSize>, default: accordionMeta.defaults.size },
@@ -40,6 +42,7 @@ defineProps({
 
 <template>
   <Accordion
+    :data-theme="theme"
     hidden-until-found
     v-bind="$attrs"
     class="ui-accordion"

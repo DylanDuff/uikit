@@ -12,6 +12,7 @@ import {
 import { numberInputMeta, type NumberInputSize, type NumberInputVariant } from "./number-input.meta"
 import AnimatedNumberField from "./AnimatedNumberField.vue"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /*
  * A number field with steppers: UI SDK's NumberInput in a Field. The input
@@ -30,6 +31,7 @@ import UiIcon from "./UiIcon.vue"
 defineOptions({ inheritAttrs: false })
 
 defineProps({
+  ...themeProps,
   variant: { type: String as PropType<NumberInputVariant>, default: numberInputMeta.defaults.variant },
   size: { type: String as PropType<NumberInputSize>, default: numberInputMeta.defaults.size },
   steppers: { type: String as PropType<"inline" | "stacked">, default: "inline" },
@@ -48,7 +50,7 @@ const locale = computed(() => attrs.locale as string | undefined)
 </script>
 
 <template>
-  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid">
+  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid" :data-theme="theme">
     <NumberInput v-bind="$attrs">
       <template v-if="$slots.default">
         <NumberInputScrubArea v-if="scrub" class="ui-number-scrub" :pixels-per-step="4">

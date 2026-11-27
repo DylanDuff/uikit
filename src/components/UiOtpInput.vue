@@ -4,6 +4,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/vue/fie
 import { OTPInput, OTPInputGroup, OTPInputSeparator, OTPInputSlot } from "@ui-sdk/vue/otp-input"
 import { otpInputMeta, type OtpInputSize, type OtpInputVariant } from "./otp-input.meta"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /*
  * A one-time code: UI SDK's OTPInput (one native input with
@@ -17,6 +18,7 @@ import UiIcon from "./UiIcon.vue"
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<OtpInputVariant>, default: otpInputMeta.defaults.variant },
   size: { type: String as PropType<OtpInputSize>, default: otpInputMeta.defaults.size },
   /** Number of characters (slots). */
@@ -38,7 +40,7 @@ const groups = computed(() => {
 </script>
 
 <template>
-  <Field class="ui-field ui-otp-field" :data-size="size" :invalid="invalid">
+  <Field class="ui-field ui-otp-field" :data-size="size" :invalid="invalid" :data-theme="theme">
     <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
     <OTPInput v-bind="$attrs" :max-length="length" class="ui-otp">
       <template v-for="(group, groupIndex) in groups" :key="groupIndex">
