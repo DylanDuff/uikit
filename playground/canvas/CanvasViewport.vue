@@ -33,6 +33,12 @@ const root = ref<HTMLElement>()
 const grid = ref<HTMLElement>()
 const viewport = ref<HTMLElement>()
 const world = ref<HTMLElement>()
+/*
+ * The zoom as the camera stands (per frame), and as shown: the toolbar's
+ * percentage only follows once the camera rests, so a pinch doesn't
+ * re-run its rolling digits every frame.
+ */
+let currentScale = 1
 const scale = ref(1)
 
 let panzoom: PanzoomObject | undefined
@@ -52,25 +58,32 @@ function gridSize(zoom: number) {
  * Every camera change must stay cheap: thousands of live components sit
  * in the world, and an inherited custom property changed on an ancestor
  * restyles every one of them (~75ms per frame on the Inputs page). So:
- *   - the dot grid is its own leaf element, positioned by direct style writes;
+ *   - the dot grid is its own leaf element, slid by a transform (a pan never
+ *     repaints it, which was a full-screen repaint and raster per frame);
  *   - --canvas-scale is set by one rule matching only the elements that read
  *     it (section headers, live popups and tooltips), so a zoom restyles just those.
  */
 const zoomSheet = new CSSStyleSheet()
 zoomSheet.replaceSync(
-  ".canvas-section-header, .canvas .ui-popup, .canvas-world .ui-tooltip, .canvas-section[data-spotlight] { --canvas-scale: 1; }"
+  ".canvas-section-header, .canvas .ui-popup:not([data-static]), .canvas-world .ui-tooltip:not([data-static]), .canvas-section[data-spotlight] { --canvas-scale: 1; }"
 )
 const zoomRule = zoomSheet.cssRules[0] as CSSStyleRule
 
+/** Remainder in [0, size), also for negative values. */
+const wrap = (value: number, size: number) => ((value % size) + size) % size
+
 function applyCamera(zoom: number, x: number, y: number) {
-  if (zoom !== scale.value) {
-    scale.value = zoom
-    zoomRule.style.setProperty("--canvas-scale", `${zoom}`)
-  }
   const style = grid.value!.style
-  const size = `${gridSize(zoom)}px`
-  style.backgroundSize = `${size} ${size}`
-  style.backgroundPosition = `${x * zoom}px ${y * zoom}px`
+  const cell = gridSize(zoom)
+  if (zoom !== currentScale || !style.backgroundSize) {
+    currentScale = zoom
+    zoomRule.style.setProperty("--canvas-scale", `${zoom}`)
+    style.backgroundSize = `${cell}px ${cell}px`
+    style.width = `calc(100% + ${cell}px)`
+    style.height = `calc(100% + ${cell}px)`
+  }
+  // Pans only move the grid's layer (see .canvas-grid in playground.css).
+  style.transform = `translate(${wrap(x * zoom, cell) - cell}px, ${wrap(y * zoom, cell) - cell}px)`
 }
 
 const clampScale = (value: number) => Math.min(maxScale, Math.max(minScale, value))
@@ -179,8 +192,8 @@ const setCamera = (target: CanvasCamera) => moveTo(target, false)
 
 const controller = {
   scale: readonly(scale),
-  zoomIn: () => zoomTo(scale.value * zoomStep),
-  zoomOut: () => zoomTo(scale.value / zoomStep),
+  zoomIn: () => zoomTo(currentScale * zoomStep),
+  zoomOut: () => zoomTo(currentScale / zoomStep),
   zoomTo,
   fit,
   camera,
@@ -310,10 +323,11 @@ function onFocusIn(event: FocusEvent) {
 
 /*
  * [data-moving] on the canvas while the camera moves, cleared once it has
- * rested for movingRest ms. Glass pauses its section blur on it
- * (playground.css): re-blurring every section's backdrop each frame is
- * what makes a glass pan drop frames. Only the attribute toggles, once per
- * gesture, and only the few elements its rules name restyle.
+ * rested for movingRest ms. Glass pauses its section blur on it and
+ * looping loaders pause (playground.css): re-blurring every section's
+ * backdrop, or repainting a hundred loaders, each frame is what made pans
+ * drop frames. Only the attribute toggles, once per gesture, and only the
+ * few elements its rules name restyle. Resting also publishes the zoom.
  */
 const movingRest = 160
 let movingTimer: ReturnType<typeof setTimeout> | undefined
@@ -324,7 +338,10 @@ function markMoving() {
     element.dataset.moving = ""
   }
   clearTimeout(movingTimer)
-  movingTimer = setTimeout(() => delete element.dataset.moving, movingRest)
+  movingTimer = setTimeout(() => {
+    delete element.dataset.moving
+    scale.value = currentScale
+  }, movingRest)
 }
 
 function onChange(event: Event) {
@@ -339,6 +356,7 @@ onMounted(() => {
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, zoomSheet]
   const initial = fitTransform()
   applyCamera(initial?.scale ?? 1, initial?.x ?? 0, initial?.y ?? 0)
+  scale.value = currentScale
   panzoom = Panzoom(world.value!, {
     startScale: initial?.scale ?? 1,
     startX: initial?.x ?? 0,

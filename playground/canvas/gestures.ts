@@ -87,6 +87,11 @@ export function bindGestures(
     if (pans || pinching()) {
       // Keep the browser from selecting text or starting its own gestures.
       event.preventDefault()
+      if (pans) {
+        // Capture the panning pointer: content sliding under it would
+        // otherwise change :hover (restyle + repaint) and hit-test every frame.
+        stage.setPointerCapture(event.pointerId)
+      }
       begin()
     }
   }

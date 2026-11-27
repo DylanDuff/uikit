@@ -125,7 +125,20 @@ Not every hue suits white text on its 600/700 solids: lime, yellow and cyan fall
 - `.canvas-no-pan` on an element (or ancestor) stops one-pointer drags there from panning, so components stay interactive. A second touch still starts a pinch.
 - `.canvas-scroll` on an element lets the wheel scroll content inside it (the nearest scrollable ancestor of the pointer within it) instead of panning, until that content reaches its end; then the canvas pans again. The sample pages on the Layouts page use it, and every `VariantGrid` is one, so scrolling components (wheel pickers, scrolling lists) scroll under the wheel. The wheel follows its main axis: a mostly horizontal swipe scrolls the nearest horizontal scroller (carousels), honouring RTL.
 - `sections/SampleApp.vue` (an app shell with a sidebar) and `sections/SampleSite.vue` (a marketing page in a browser frame) are shared sample content: the Sidebar, App shell, Site header and Off-canvas menu sections are thin wrappers that map their pickers onto them.
-- **Camera changes must stay cheap.** The world holds thousands of live components, and an inherited custom property changed on any ancestor of it restyles every one of them: setting `--canvas-x/y` on `.canvas` each frame once cost ~75ms of style recalc per pan frame on the Inputs page (about 13fps). So `applyCamera` in `CanvasViewport.vue`:
-  - positions the dot grid by writing `background-size` / `background-position` straight onto `.canvas-grid`, a leaf element behind the stage;
-  - sets `--canvas-scale` through one adopted stylesheet rule that matches only its readers (`.canvas-section-header`, `.canvas .ui-popup`, `.canvas-world .ui-tooltip`, `.canvas-section[data-spotlight]`), and only when the zoom changes. A new reader of `--canvas-scale` must be added to that rule's selector.
-  - Never bind camera values into the template or onto an ancestor of the world.
+- **Camera changes must stay cheap.** See [Performance](#performance).
+
+## Performance
+
+The world holds thousands of live components, and every frame of a pan or zoom has to stay cheap. Each rule below fixed a real regression that made dragging lag; `pnpm perf` (after `pnpm build`, `scripts/perf-canvas.mjs`) pans and zooms every page in every theme and fails if one comes back. It counts restyled elements, grid repaints and compositor layers from a Chromium trace, so its results don't depend on the machine.
+
+| Rule | What broke | Where |
+|---|---|---|
+| Never set an inherited custom property on an ancestor of the world per frame, and never bind camera values into the template. | `--canvas-x/y` on `.canvas` restyled all ~5,500 elements per pan frame (~75ms on Inputs, about 13fps). | `applyCamera` in `CanvasViewport.vue` |
+| The dot grid slides; it is never repositioned with `background-position`. `.canvas-grid` is one cell larger than the canvas, its own layer (`will-change: transform`), moved by a transform of less than a cell. Only a zoom (new cell size) repaints it. | Repainting and re-rastering a full-screen gradient every pan frame. | `applyCamera`, `.canvas-grid` |
+| `--canvas-scale` is set by one adopted stylesheet rule matching only its readers (section headers, live popups and tooltips, the search spotlight), and it and `--canvas-header-zoom` are registered with `inherits: false`. A new reader joins that rule's selector. | A zoom restyled every control inside each header and popup (~950 elements per frame on Inputs). | `zoomRule`, `@property` in `playground.css` |
+| The toolbar's zoom percentage updates once the camera rests (`controller.scale`), not per frame. | Its NumberFlow digits restarted their roll on every frame of a pinch. | `markMoving` |
+| `[data-moving]` rules name elements by class. Never put `*` or a descendant combinator inside `:is()` after it. | `:is(.ui-loader, .ui-loader *)` made the toggle restyle the whole canvas twice per gesture (~7,000 elements). | `playground.css` |
+| Looping loaders pause (`animation-play-state`) while the camera moves. | ~100 SVG loaders on Icons repainting every frame under the pan. | `playground.css` |
+| No 3D transforms on repeated content. | The date wheel's `rotateX` / `perspective` made ~1,000 GPU layers on Inputs; it now draws its 2D projection (`docs/components/date-wheel.md`). | `wheel.css` |
+| A drag-pan captures its pointer. | Content sliding under the cursor changed `:hover` (restyle and repaint) and hit-tested every frame. | `gestures.ts` |
+

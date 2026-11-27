@@ -8,9 +8,13 @@
  * turns θ = o × step about the drum's axis, which sits R behind the band
  * (R = row / step in radians, so neighbours touch), and slides from its
  * flat place (o × row) to where the drum puts it (R sin θ). The picker
- * measures the options' boxes, so the turn goes on their .ui-wheel-label
- * and each option holds a perspective whose origin is the list's centre
- * line, which foreshortens the far rows; opacity and a mask fade them out.
+ * measures the options' boxes, so the turn goes on their .ui-wheel-label.
+ * It is drawn as its 2D projection, seen from the list's centre line 4R in
+ * front of the band: the row sits back R (1 − cos θ), so it shrinks by
+ * s = 4R / (4R + R (1 − cos θ)) = 4 / (5 − cos θ), lands at R sin θ × s and
+ * squashes to cos θ × s tall. No 3D transform: those give every option its
+ * own GPU layer (a date wheel holds hundreds), which made every frame of
+ * the page around it slow. Opacity and a mask fade the far rows out.
  *   list  [data-disabled] [data-readonly] [data-column]
  *   item  [data-selected] [data-disabled] [data-highlighted]
  *
@@ -64,6 +68,8 @@
 .ui-wheel-item {
   --ui-wheel-offset: var(--picker-offset, 0);
   --ui-wheel-turn: calc(var(--ui-wheel-offset) * var(--ui-wheel-step) * 1deg);
+  /* Perspective shrink of the turned row, seen from 4R (see the top). */
+  --ui-wheel-shrink: calc(4 / (5 - cos(var(--ui-wheel-turn))));
 
   display: grid;
   place-items: center;
@@ -75,11 +81,6 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   outline: none;
-  /* Each option looks at the drum from the list's centre line. */
-  perspective: calc(var(--ui-wheel-depth) * 4);
-  perspective-origin: 50% calc(50% - var(--ui-wheel-offset) * var(--ui-wheel-row));
-  /* Fades out before the drum turns edge-on (90°). */
-  opacity: clamp(0, 1 - max(var(--ui-wheel-offset), var(--ui-wheel-offset) * -1) * var(--ui-wheel-step) / 100, 1);
   user-select: none;
 
   &[data-disabled] {
@@ -93,9 +94,13 @@
 
 .ui-wheel-label {
   display: block;
-  backface-visibility: hidden;
-  transform: translateY(calc(var(--ui-wheel-depth) * sin(var(--ui-wheel-turn)) - var(--ui-wheel-offset) * var(--ui-wheel-row)))
-    translateZ(calc(var(--ui-wheel-depth) * (cos(var(--ui-wheel-turn)) - 1))) rotateX(calc(var(--ui-wheel-turn) * -1));
+  /* Fades out before the drum turns edge-on (90°). On the label, with the
+     transform: split across the option and label it doubles the layers. */
+  opacity: clamp(0, 1 - max(var(--ui-wheel-offset), var(--ui-wheel-offset) * -1) * var(--ui-wheel-step) / 100, 1);
+  transform: translateY(
+      calc(var(--ui-wheel-depth) * sin(var(--ui-wheel-turn)) * var(--ui-wheel-shrink) - var(--ui-wheel-offset) * var(--ui-wheel-row))
+    )
+    scale(var(--ui-wheel-shrink), calc(max(cos(var(--ui-wheel-turn)), 0) * var(--ui-wheel-shrink)));
 }
 
 /* Date wheel --------------------------------------------------------------- */
