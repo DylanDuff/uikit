@@ -1580,3 +1580,50 @@ body {
 .shadow-use {
   color: var(--ui-text-muted);
 }
+
+/* Carousel section */
+.carousel-examples {
+  display: grid;
+  grid-template-columns: 26rem 34rem;
+  gap: var(--ui-space-8) var(--ui-space-12);
+  align-items: start;
+}
+
+.carousel-example {
+  display: grid;
+  gap: var(--ui-gap-sm);
+  min-inline-size: 0;
+}
+
+.carousel-example-wide {
+  grid-column: 1 / -1;
+}
+
+.carousel-photo {
+  aspect-ratio: 16 / 10;
+}
+
+.carousel-photo-wide {
+  aspect-ratio: 3 / 1;
+}
+
+.carousel-card {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--ui-gap-sm);
+  block-size: 100%;
+  padding: var(--ui-inset-card);
+  border: 1px solid var(--ui-border);
+  border-radius: inherit;
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
+}
+
+.carousel-card :is(h3, p) {
+  margin: 0;
+}
+
+.carousel-card p {
+  color: var(--ui-text-muted);
+}

@@ -89,6 +89,18 @@ export const icons = {
 export type IconName = keyof typeof icons
 
 /**
+ * An icon as a CSS image (`url("data:image/svg+xml,…")`), for boxes that
+ * can't hold an <svg>, such as generated pseudo-elements (the carousel's
+ * ::scroll-button). The strokes are white on transparent: an image can't
+ * follow currentColor, so the CSS colours it (e.g. by blending it over a
+ * fill with `background-blend-mode: difference`).
+ */
+export function iconImage(name: IconName, stroke = 1.5) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="${stroke}">${icons[name]}</svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+}
+
+/**
  * Icon props shared by buttons and links (rendered by IconLabel): an icon
  * before and/or after the label, or `icon` alone for an icon-only control
  * whose label is kept for screen readers but hidden. Spread into a

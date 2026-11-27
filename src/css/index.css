@@ -43,6 +43,7 @@
 @import "./components/chart.css" layer(uikit.components);
 @import "./components/sidebar.css" layer(uikit.components);
 @import "./components/browser.css" layer(uikit.components);
+@import "./components/carousel.css" layer(uikit.components);
 @import "./components/color-picker.css" layer(uikit.components);
 @import "./components/calendar.css" layer(uikit.components);
 @import "./components/wheel.css" layer(uikit.components);
