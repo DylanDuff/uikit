@@ -90,6 +90,9 @@ const pairs = [
   ["text-on-danger", "danger-hover", AA, true],
   ["success", "success-surface", AA, true],
   ["warning", "warning-surface", AA, true],
+  ["info", "info-surface", AA, true],
+  // Toast type icons and rich-colour text on the raised toast surface.
+  ...["success", "warning", "info"].map((role) => [role, "surface-raised", AA, true]),
   ["danger-text", "danger-surface", AA, true],
   // Chips: a hue's 800 text on its 100 tint; neutral chips on tertiary.
   ...["blue", "red", "lime", "yellow", "cyan", "rose"].map((hue) => [`${hue}-800`, `${hue}-100`, AA, true]),
