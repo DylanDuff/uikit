@@ -25,9 +25,10 @@
 | `inline` | render the panel and dim in the page instead of above it (previews, frames) | `false` |
 | `container` | with `inline`: the element they render into | |
 | `triggerVariant`, `size` | the trigger's kit button variant and size | `ghost`, `md` |
+| `toggleVariant` | the trigger's menu toggle animation (see [Menu toggle](menu-toggle.md)) | `squeeze` |
 | `v-model:open` | open state | `false` |
 
-Other attrs go to `Dialog`. The default slot replaces the trigger's content (a `menu` icon and "Menu"); `#footer` sits at the bottom of the panel. Choosing a link emits `select` and closes the menu; links with `href` also navigate.
+Other attrs go to `Dialog`. The default slot replaces the trigger's content (the menu toggle's lines, which turn into a close mark while the menu is open, and "Menu"; the trigger is a `.ui-menu-toggle` with `aria-expanded`); `#footer` sits at the bottom of the panel. Choosing a link emits `select` and closes the menu; links with `href` also navigate.
 
 **Inline:** the panel and dim are positioned absolutely in their nearest positioned ancestor, and the dialog uses `modal="trap-focus"`, so the page around stays usable. A trigger in a sticky or blurred bar would trap them in that bar (both make a containing block), so pass the frame as `container`: the component teleports both parts there. Not inline, the dialog is fully modal and fixed to the window.
 
