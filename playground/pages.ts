@@ -67,6 +67,7 @@ import AppShellSection from "./sections/AppShellSection.vue"
 import SiteHeaderSection from "./sections/SiteHeaderSection.vue"
 import OffCanvasSection from "./sections/OffCanvasSection.vue"
 import MorphMenuSection from "./sections/MorphMenuSection.vue"
+import DialogSection from "./sections/DialogSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TypographySection from "./sections/TypographySection.vue"
@@ -213,6 +214,15 @@ export const pages: CanvasPage[] = [
       { id: "number", title: "Number", x: 3244, y: 1404, component: NumberSection },
       // A browser window drawn around content.
       { id: "browser", title: "Browser frame", x: 3481, y: 0, component: BrowserSection },
+      // Adaptive dialogs: centred on desktop, a draggable bottom sheet below 48rem.
+      {
+        id: "dialog",
+        title: "Dialog",
+        x: 0,
+        y: 2210,
+        component: DialogSection,
+        controls: { presentation: ["auto", "sheet", "dialog"] },
+      },
     ],
   },
   {
