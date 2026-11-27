@@ -4,6 +4,7 @@ import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/vue/t
 import { normalizeOptions, type ListOption } from "./options"
 import { segmentsMeta, type SegmentSize, type SegmentVariant } from "./segments.meta"
 import SegmentContent from "./SegmentContent.vue"
+import UiTooltip from "./UiTooltip.vue"
 
 /*
  * A tab bar with optional panels: UI SDK's Tabs, styled by the shared
@@ -31,16 +32,22 @@ const options = computed(() => normalizeOptions(props.items))
 <template>
   <Tabs v-bind="$attrs" class="ui-tabs">
     <TabsList class="ui-segments ui-tabs-list" :aria-label="ariaLabel" :data-variant="variant" :data-size="size">
-      <TabsTab
+      <UiTooltip
         v-for="option in options"
         :key="option.value"
-        :value="option.value"
-        :disabled="option.disabled"
-        class="ui-segment"
-        :data-icon-only="option.iconOnly && option.icon ? '' : undefined"
+        :content="option.label"
+        :disabled="!(option.iconOnly && option.icon)"
+        type="label"
       >
-        <SegmentContent :option="option" />
-      </TabsTab>
+        <TabsTab
+          :value="option.value"
+          :disabled="option.disabled"
+          class="ui-segment"
+          :data-icon-only="option.iconOnly && option.icon ? '' : undefined"
+        >
+          <SegmentContent :option="option" />
+        </TabsTab>
+      </UiTooltip>
       <TabsIndicator class="ui-segment-indicator" />
     </TabsList>
     <template v-for="option in options" :key="option.value">

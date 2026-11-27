@@ -131,7 +131,8 @@
   box-shadow: 0 0 0 2px var(--ui-avatar-ring);
 }
 
-.ui-avatar-stack > .ui-avatar + .ui-avatar {
+/* `~`, not `+`: each avatar's (hidden) tooltip content sits between them. */
+.ui-avatar-stack > .ui-avatar ~ .ui-avatar {
   margin-inline-start: calc(var(--ui-avatar-size) * -0.25);
 }
 

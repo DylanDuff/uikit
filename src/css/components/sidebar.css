@@ -8,7 +8,7 @@
  *     .ui-sidebar-icon / -label / -badge / -shortcut / -chevron
  *   .ui-sidebar-parent     Collapsible ([data-open]); .ui-sidebar-subpanel + .ui-sidebar-sublist
  * Collapsed: the width eases to --ui-sidebar-rail-width and only icons
- * show; labels become the items' aria-label/title.
+ * show; labels become the items' tooltips (UiTooltip), which name them.
  * Knobs: --ui-sidebar-width, --ui-sidebar-rail-width, --ui-sidebar-bg,
  * --ui-sidebar-item-height, --ui-sidebar-radius and --ui-sidebar-margin
  * (inset); --ui-sidebar-nested-radius is for controls in its corners.

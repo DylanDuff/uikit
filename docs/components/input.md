@@ -22,7 +22,7 @@
 | `size` | `sm` `md` `lg`: `--ui-control-height-*` (28 / 36 / 44px) and caption-1 / body / headline text | `md` |
 | `icon` | prefix icon: any `IconName` from `icons.ts` (e.g. `search`), muted | |
 | `clearable` | a clear button (`x`) that shows while there's text | `false` |
-| `clearLabel` | the clear button's accessible name | `"Clear"` |
+| `clearLabel` | the clear button's tooltip, which names it | `"Clear"` |
 | `description`, `invalid`, `error` | as on every field | |
 
 Slots: default (the label), `#start` (after the icon, before the text) and `#end` (after the clear button). Put text affixes in `.ui-input-affix` (muted, no wrap) and extra icon buttons in `.ui-control-button`.

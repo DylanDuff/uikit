@@ -5,6 +5,7 @@ import UiAvatar from "@uikit/components/UiAvatar.vue"
 import UiButton from "@uikit/components/UiButton.vue"
 import UiIcon from "@uikit/components/UiIcon.vue"
 import UiSidebar, { type SidebarEntry } from "@uikit/components/UiSidebar.vue"
+import UiTooltip from "@uikit/components/UiTooltip.vue"
 import { samplePortraits } from "@uikit/components/avatar.meta"
 
 /*
@@ -71,13 +72,15 @@ const title = computed(() => flat(items).find((item) => item.value === current.v
           @select="(value: string) => (current = value)"
         >
           <template #header="{ collapsed: rail }">
-            <button type="button" class="sidebar-workspace" :aria-label="rail ? 'Acme Inc.' : undefined">
-              <span class="sample-mark" aria-hidden="true">A</span>
-              <template v-if="!rail">
-                <span class="sidebar-workspace-name">Acme Inc.</span>
-                <UiIcon name="chevron-down" />
-              </template>
-            </button>
+            <UiTooltip content="Acme Inc." side="right" :disabled="!rail" type="label">
+              <button type="button" class="sidebar-workspace">
+                <span class="sample-mark" aria-hidden="true">A</span>
+                <template v-if="!rail">
+                  <span class="sidebar-workspace-name">Acme Inc.</span>
+                  <UiIcon name="chevron-down" />
+                </template>
+              </button>
+            </UiTooltip>
           </template>
           <template #footer="{ collapsed: rail }">
             <div class="sidebar-account">

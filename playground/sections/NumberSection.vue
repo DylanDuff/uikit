@@ -2,6 +2,7 @@
 import { ref } from "vue"
 import UiButton from "@uikit/components/UiButton.vue"
 import UiNumber from "@uikit/components/UiNumber.vue"
+import UiTooltip from "@uikit/components/UiTooltip.vue"
 
 /*
  * UiNumber on its own: a few formats rolling between values. Shuffle sets
@@ -32,9 +33,13 @@ function shuffle() {
       </template>
       <code class="variant-grid-heading">stepped</code>
       <div class="number-showcase-stepper">
-        <UiButton variant="secondary" size="sm" icon="minus" @click="count--">Less</UiButton>
+        <UiTooltip content="Less" type="label">
+          <UiButton variant="secondary" size="sm" icon="minus" @click="count--">Less</UiButton>
+        </UiTooltip>
         <UiNumber class="ui-text-title-1-semibold" :value="count" />
-        <UiButton variant="secondary" size="sm" icon="plus" @click="count++">More</UiButton>
+        <UiTooltip content="More" type="label">
+          <UiButton variant="secondary" size="sm" icon="plus" @click="count++">More</UiButton>
+        </UiTooltip>
       </div>
     </div>
     <UiButton variant="secondary" size="sm" icon-start="refresh" @click="shuffle">Shuffle</UiButton>

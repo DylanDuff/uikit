@@ -26,9 +26,9 @@ UI SDK (from `0.1.0-beta.17`) ships every primitive this needs, so the kit adds 
 | Hue and opacity sliders | `ColorPickerSlider` + `ColorPickerSliderThumb`, any `channel` |
 | Hex / any CSS colour field | `ColorPickerInput` (commits on Enter or blur) |
 | Per-channel number fields | `ColorPickerChannelInput` |
-| Eyedropper | `ColorPickerEyeDropper` (`[data-unsupported]` where the browser has no `EyeDropper`) |
+| Eyedropper | `ColorPickerEyeDropper` (`[data-unsupported]` where the browser has no `EyeDropper`), named by a "Pick from screen" `UiTooltip` |
 | Current colour chip | `ColorPickerSwatch` |
-| Presets | `ColorPickerSwatches` + `ColorPickerSwatchItem` (a listbox: one tab stop, arrow keys) |
+| Presets | `ColorPickerSwatches` + `ColorPickerSwatchItem` (a listbox: one tab stop, arrow keys), each named by a `UiTooltip` with its label |
 | Popover | `Popover` nested inside `ColorPicker` |
 | Colour maths, gamut clamping, forms | built in (`format`, `gamut`, `name`, reset) |
 

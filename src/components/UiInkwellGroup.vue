@@ -2,13 +2,14 @@
 import { useId, type PropType } from "vue"
 import { FieldLegend, FieldSet } from "@ui-sdk/vue/field"
 import { Radio, RadioGroup } from "@ui-sdk/vue/radio"
+import UiTooltip from "./UiTooltip.vue"
 import { inkwellMeta, type InkwellShape, type InkwellSize, type InkwellVariant } from "./inkwell.meta"
 
 export interface InkwellOption {
   value: string
   /** Any CSS colour (a token var, hex, oklch…). Defaults to `value`. */
   color?: string
-  /** Accessible name and tooltip. Defaults to `value`. */
+  /** Accessible name, shown as its tooltip. Defaults to `value`. */
   label?: string
   disabled?: boolean
 }
@@ -42,19 +43,17 @@ const id = useId()
       class="ui-inkwell-group"
       :aria-labelledby="$slots.default ? `${id}-legend` : undefined"
     >
-      <Radio
-        v-for="item in items"
-        :key="item.value"
-        :value="item.value"
-        :disabled="item.disabled"
-        class="ui-inkwell"
-        :data-variant="variant"
-        :data-size="size"
-        :data-shape="shape"
-        :style="{ '--ui-inkwell-color': item.color ?? item.value }"
-        :aria-label="item.label ?? item.value"
-        :title="item.label ?? item.value"
-      />
+      <UiTooltip v-for="item in items" :key="item.value" :content="item.label ?? item.value" type="label">
+        <Radio
+          :value="item.value"
+          :disabled="item.disabled"
+          class="ui-inkwell"
+          :data-variant="variant"
+          :data-size="size"
+          :data-shape="shape"
+          :style="{ '--ui-inkwell-color': item.color ?? item.value }"
+        />
+      </UiTooltip>
     </RadioGroup>
   </FieldSet>
 </template>
