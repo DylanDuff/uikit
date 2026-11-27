@@ -22,7 +22,7 @@ Each panel is the slot named after its item's `value` (`{ item }` in scope), or 
 
 **Behaviour (from UI SDK):** each heading is a button in a heading element. Enter or Space toggles it, and one item is open at a time unless `multiple`. Closed panels use `hidden="until-found"` (`hiddenUntilFound` is on by default), so the browser's find-in-page can reach their text and open them.
 
-**Motion:** the panel's height eases between 0 and its measured height (`--accordion-panel-height`) over `--ui-accordion-duration` (300ms). Meanwhile its content fades in, settles 4px and sharpens from a 2px blur. The indicator turns with the same timing. Reduced motion turns it all off.
+**Motion:** the panel's height eases between 0 and its measured height (`--accordion-panel-height`) over `--ui-accordion-duration` (the `expand` motion preset, 250ms). Meanwhile its content fades in, settles 4px and sharpens from a 2px blur. The indicator turns with the same timing. Reduced motion turns it all off.
 
 **Look:**
 - **Rows:** the title in text colour, an optional muted description below, and an optional icon in a 32px muted tile; the body lines up with the title past the icon. Panel text is muted.

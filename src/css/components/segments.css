@@ -67,7 +67,7 @@
   white-space: nowrap;
   cursor: pointer;
   outline: none;
-  transition: color var(--ui-duration-fast) var(--ui-ease-out);
+  transition: color var(--ui-motion-hover);
 }
 
 @media (hover: hover) {
@@ -103,8 +103,8 @@
   background-clip: padding-box;
   box-shadow: var(--ui-segments-indicator-shadow);
   transition-property: inset-block-start, inset-inline-start, inline-size, block-size;
-  transition-duration: var(--ui-duration-normal);
-  transition-timing-function: var(--ui-ease-out);
+  transition-duration: var(--ui-motion-move-duration);
+  transition-timing-function: var(--ui-motion-move-ease);
 }
 
 .ui-segment-indicator[data-activation-direction="none"] {

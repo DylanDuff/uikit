@@ -61,7 +61,7 @@
   box-shadow:
     var(--ui-inkwell-rim),
     var(--ui-inkwell-lift);
-  transition: scale var(--ui-duration-fast) var(--ui-ease-out);
+  transition: scale var(--ui-motion-press);
 }
 
 /* Flat: the plain colour with a hairline rim one shade darker (the solid-control rim). */

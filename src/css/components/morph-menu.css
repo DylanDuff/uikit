@@ -19,8 +19,8 @@
  *   1. press: the pill squeezes --ui-morph-menu-press shorter over
  *      --ui-morph-menu-press-open / -close (closing also snaps to the pill's
  *      width here, so the panel collapses quickly);
- *   2. the spring (--ui-ease-spring) carries it to the new size over
- *      --ui-morph-menu-open / -close;
+ *   2. the spring carries it to the new size over --ui-morph-menu-open /
+ *      -close (the `morph` motion preset and its exit);
  *   3. the dock blurs, shrinks and fades out at once, and back in after a
  *      short delay; the panel's rows rise in from the anchored edge, the
  *      nearest first (--ui-morph-menu-stagger apart), and drop out together.
@@ -45,9 +45,9 @@
   --ui-morph-menu-press: calc(var(--ui-space-1) * 1.5);
   --ui-morph-menu-press-open: 50ms;
   --ui-morph-menu-press-close: 80ms;
-  --ui-morph-menu-open: 300ms;
-  --ui-morph-menu-close: 420ms;
-  --ui-morph-menu-stagger: 15ms;
+  --ui-morph-menu-open: var(--ui-motion-morph-duration);
+  --ui-morph-menu-close: var(--ui-motion-morph-exit-duration);
+  --ui-morph-menu-stagger: var(--ui-motion-morph-stagger);
   --ui-morph-menu-rise: var(--ui-space-6);
   /* 1 rises from below (docked at the bottom), -1 drops from above. */
   --ui-morph-menu-sign: 1;
@@ -87,7 +87,7 @@
   translate: -50% 0;
   transition-property: inline-size, block-size;
   transition-duration: var(--ui-morph-menu-spring);
-  transition-timing-function: var(--ui-ease-spring);
+  transition-timing-function: var(--ui-motion-morph-ease);
 }
 
 .ui-morph-menu[data-side="top"] .ui-morph-menu-surface {
@@ -106,7 +106,7 @@
   inline-size: var(--ui-morph-menu-dock-width);
   block-size: calc(var(--ui-morph-menu-dock-height) - var(--ui-morph-menu-press));
   transition-duration: var(--ui-morph-menu-press-close);
-  transition-timing-function: var(--ui-ease-in-out);
+  transition-timing-function: var(--ui-motion-move-ease);
 }
 
 .ui-morph-menu-surface[data-morph="press"][data-open] {
@@ -123,9 +123,9 @@
   padding: var(--ui-morph-menu-dock-inset);
   /* Back in after the panel has gone. */
   transition:
-    opacity var(--ui-duration-normal) var(--ui-ease-out) var(--ui-duration-fast),
-    scale var(--ui-duration-normal) var(--ui-ease-out) var(--ui-duration-fast),
-    filter var(--ui-duration-normal) var(--ui-ease-out) var(--ui-duration-fast);
+    opacity var(--ui-motion-popover) var(--ui-duration-fast),
+    scale var(--ui-motion-popover) var(--ui-duration-fast),
+    filter var(--ui-motion-popover) var(--ui-duration-fast);
 }
 
 .ui-morph-menu[data-side="top"] .ui-morph-menu-dock {
@@ -140,7 +140,7 @@
   opacity: 0;
   scale: 0.8;
   filter: blur(8px);
-  transition-duration: var(--ui-duration-fast);
+  transition-duration: var(--ui-motion-popover-exit-duration);
   transition-delay: 0s;
 }
 
@@ -210,8 +210,8 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color var(--ui-duration-fast) var(--ui-ease-out),
-    scale var(--ui-duration-fast) var(--ui-ease-out);
+    background-color var(--ui-motion-hover),
+    scale var(--ui-motion-press);
 }
 
 .ui-morph-menu-link:hover,
@@ -251,9 +251,9 @@
 /* Rows: rise in from the anchored edge, nearest first; out together. */
 .ui-morph-menu-item {
   transition:
-    opacity var(--ui-duration-normal) var(--ui-ease-out),
-    translate var(--ui-duration-normal) var(--ui-ease-out),
-    filter var(--ui-duration-normal) var(--ui-ease-out);
+    opacity var(--ui-motion-popover),
+    translate var(--ui-motion-popover),
+    filter var(--ui-motion-popover);
   transition-delay: calc(80ms + var(--ui-morph-menu-order) * var(--ui-morph-menu-stagger));
 }
 
@@ -264,7 +264,7 @@
 }
 
 .ui-morph-menu-panel[data-ending-style] .ui-morph-menu-item {
-  transition-duration: 100ms;
+  transition-duration: var(--ui-duration-instant);
   transition-delay: 0s;
 }
 

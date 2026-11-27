@@ -42,7 +42,7 @@ The motion follows the reference's feel (measured from it, not copied):
 | Step | Opening | Closing |
 | --- | --- | --- |
 | 1. Press (`[data-morph="press"]`, `--ui-ease-in-out`) | squeeze `--ui-morph-menu-press` (6px) shorter over `--ui-morph-menu-press-open` (50ms) | snap to a squeezed pill over `--ui-morph-menu-press-close` (80ms) |
-| 2. Spring (`--ui-ease-spring`) | to the panel's size over `--ui-morph-menu-open` (300ms) | to the pill's size over `--ui-morph-menu-close` (420ms) |
+| 2. Spring (the `morph` motion preset) | to the panel's size over `--ui-morph-menu-open` (300ms) | to the pill's size over `--ui-morph-menu-close` (its 420ms exit) |
 | Dock | fades, scales to 0.8 and blurs 8px over `--ui-duration-fast` | back over `--ui-duration-normal` after a `--ui-duration-fast` delay |
 | Rows | rise `--ui-morph-menu-rise` (24px) and unblur 4px over `--ui-duration-normal`, starting 80ms in, nearest the docked edge first, `--ui-morph-menu-stagger` (15ms) apart | drop out together over 100ms |
 
@@ -50,6 +50,6 @@ The component starts the press on every toggle and releases it after the surface
 
 **Reduced motion:** the reset makes every transition instant and this file removes the delays, so the menu simply appears and disappears.
 
-**Spring easing:** `--ui-ease-spring` (`primitives.css`) is a CSS `linear()` curve tracing a damped spring with bounce 0.14 (about 0.5% overshoot) that has settled by 100%, so a transition's duration is its time to rest. Regenerate it with `node scripts/spring.mjs <bounce> [points]`.
+**Spring easing:** the `morph` preset uses `--ui-ease-spring` (`motion.css`, generated), a CSS `linear()` curve tracing a damped spring with bounce 0.14 (about 0.5% overshoot) that has come to rest by 100%, so a transition's duration is its time to rest. Retune it in `motion` in `scripts/tokens.config.mjs` and run `pnpm tokens` (see [Motion](../tokens.md#motion)).
 
 **Hooks:** `.ui-morph-menu` (`[data-side]`, `[data-theme]`), `.ui-morph-menu-surface` (UI SDK's `[data-open]` / `[data-closed]`, plus `[data-morph="press"]`), `.ui-morph-menu-dock`, `.ui-morph-menu-toggle-space`, `.ui-morph-menu-toggle`, `.ui-morph-menu-panel` (`[data-starting-style]`, `[data-ending-style]`), `.ui-morph-menu-links`, `.ui-morph-menu-item`, `.ui-morph-menu-link` (`[aria-current]`), `.ui-morph-menu-number` and `.ui-morph-menu-title`. Knobs: `--ui-morph-menu-item-size`, `-dock-inset`, `-panel-inset`, `-panel-max-width`, `-radius`, `-bg`, `-ring`, `-shadow`, `-press`, `-press-open`, `-press-close`, `-open`, `-close`, `-stagger` and `-rise`.

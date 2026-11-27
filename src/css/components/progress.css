@@ -52,8 +52,8 @@
   border-radius: inherit;
   background: var(--ui-progress-fill);
   transition:
-    inline-size var(--ui-duration-normal) var(--ui-ease-out),
-    background-color var(--ui-duration-normal) var(--ui-ease-out);
+    inline-size var(--ui-motion-move),
+    background-color var(--ui-motion-move);
 }
 
 .ui-progress-description {
@@ -79,7 +79,7 @@
 /* Indeterminate: no width from UI SDK, so a short fill sweeps across. */
 .ui-progress-indicator[data-indeterminate] {
   inline-size: 40%;
-  animation: ui-progress-sweep 1.4s var(--ui-ease-in-out) infinite;
+  animation: ui-progress-sweep var(--ui-motion-shimmer) infinite;
 }
 
 @keyframes ui-progress-sweep {

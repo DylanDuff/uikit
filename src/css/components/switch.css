@@ -44,9 +44,9 @@
   box-shadow: var(--ui-switch-shadow), var(--ui-switch-ring);
   cursor: pointer;
   transition:
-    background-color var(--ui-duration-normal) var(--ui-ease-out),
-    border-color var(--ui-duration-normal) var(--ui-ease-out),
-    box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+    background-color var(--ui-motion-toggle),
+    border-color var(--ui-motion-toggle),
+    box-shadow var(--ui-motion-hover);
 }
 
 .ui-switch[data-checked] {
@@ -62,8 +62,8 @@
   background: var(--ui-switch-thumb);
   box-shadow: var(--ui-shadow-control-subtle);
   transition:
-    translate var(--ui-duration-normal) var(--ui-ease-out),
-    inline-size var(--ui-duration-fast) var(--ui-ease-out);
+    translate var(--ui-motion-toggle),
+    inline-size var(--ui-motion-press);
 }
 
 .ui-switch [data-slot="switch-thumb"][data-checked] {

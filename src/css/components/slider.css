@@ -70,8 +70,8 @@
   /* Same lifted handle as the switch thumb. */
   box-shadow: var(--ui-shadow-control-subtle);
   transition:
-    scale var(--ui-duration-fast) var(--ui-ease-out),
-    box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+    scale var(--ui-motion-press),
+    box-shadow var(--ui-motion-press);
 }
 
 /* The thumb's hidden range input takes focus; draw the ring on the thumb. */

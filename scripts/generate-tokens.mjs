@@ -2,6 +2,7 @@
  * Generates the token files from scripts/tokens.config.mjs. Run `pnpm tokens`.
  *   src/css/tokens/palette.css  colour stops as light-dark() pairs
  *   src/css/tokens/scales.css   typography, spacing and radius scales
+ *   src/css/tokens/motion.css   durations, easings (springs as linear()) and motion presets
  *   src/css/base/typography.css .ui-text-{style}-{weight} classes
  *   src/tokens/tokens.json      everything above as data (the raw-data API)
  */
@@ -10,6 +11,7 @@ import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { formatOklch, toHex } from "./lib/color.mjs"
 import { buildHues, buildNeutral, resolveNeutral, stops, themes } from "./lib/palette.mjs"
+import { buildMotion } from "./lib/motion.mjs"
 import { buildRadius, buildSpace, buildTypography } from "./lib/scales.mjs"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
@@ -149,6 +151,46 @@ const typographyCss = [
   ...Object.keys(typography.fonts).flatMap(fontClass),
 ].join("\n")
 
+/* ── Motion ──────────────────────────────────────────────────────────── */
+const motion = buildMotion()
+
+const presetPhase = (name, suffix, phase) => {
+  const token = `--ui-motion-${name}${suffix}`
+  const duration = phase.duration ? `var(--ui-duration-${phase.duration})` : `${phase.ms}ms`
+  return [
+    `  ${token}-duration: ${duration};`,
+    `  ${token}: var(${token}-duration) var(--ui-motion-${name}-ease);`,
+  ]
+}
+
+const motionCss = [
+  ...header([
+    "Motion, built like typography: duration and easing scales, then one",
+    "preset per job. Use a preset as a transition's timing:",
+    "  transition: opacity var(--ui-motion-popover), scale var(--ui-motion-popover);",
+    "Presets with an exit phase take --ui-motion-{name}-exit on [data-ending-style].",
+    "Reduced motion is handled once, in base/reset.css.",
+  ]),
+  ":root {",
+  "  /* Durations */",
+  ...Object.entries(motion.durations).map(([name, { ms, purpose }]) => `  --ui-duration-${name}: ${ms}ms; /* ${purpose} */`),
+  ...Object.entries(motion.easings).flatMap(([name, easing]) => [
+    "",
+    `  /* ${name} easing: ${easing.purpose} */`,
+    `  --ui-ease-${name}: ${easing.css};`,
+  ]),
+  ...Object.entries(motion.presets).flatMap(([name, preset]) => [
+    "",
+    `  /* ${name} preset: ${preset.purpose} */`,
+    `  --ui-motion-${name}-ease: var(--ui-ease-${preset.easing});`,
+    ...presetPhase(name, "", preset.enter),
+    ...(preset.exit ? presetPhase(name, "-exit", preset.exit) : []),
+    ...(preset.stagger ? [`  --ui-motion-${name}-stagger: ${preset.stagger.ms}ms;`] : []),
+  ]),
+  "}",
+  "",
+].join("\n")
+
 /* ── JSON ────────────────────────────────────────────────────────────── */
 const describe = (color) => ({ oklch: formatOklch(color), hex: toHex(color) })
 
@@ -180,11 +222,13 @@ const json = {
   typography,
   space,
   radius,
+  motion,
 }
 
 const files = {
   "src/css/tokens/palette.css": paletteCss,
   "src/css/tokens/scales.css": scalesCss,
+  "src/css/tokens/motion.css": motionCss,
   "src/css/base/typography.css": typographyCss,
   "src/tokens/tokens.json": `${JSON.stringify(json, null, 2)}\n`,
 }

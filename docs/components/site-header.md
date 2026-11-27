@@ -50,6 +50,6 @@ Links with `href` render `<a>`, others a button; `@select` gets the value of eit
 - **Scrolled** (`[data-scrolled]`): a translucent surface (`--ui-surface` at 85%) with a 16px backdrop blur and a hairline under it.
 - **Layout:** a `1fr auto 1fr` grid, so the links stay centred, capped at `--ui-site-header-max-width` (72rem) with `--ui-inset-card` side padding.
 - **Links:** muted text in pill-shaped hover areas; the current link is full text colour and medium weight.
-- **Motion:** the bar's background and the CTA ease (`--ui-duration-slow`); none under reduced motion.
+- **Motion:** the bar's background eases with the `toggle` preset, the CTA column opens with `expand` and the button rises with `reveal`; none under reduced motion.
 
 **Hooks:** `.ui-site-header` (`[data-scrolled]`, `[data-absorb]`, `[data-absorbed]`), `.ui-site-header-inner`, `.ui-site-header-brand`, `.ui-site-header-nav`, `.ui-site-header-links`, `.ui-site-header-link` (`[aria-current]`), `.ui-site-header-end`, `.ui-site-header-cta` and `.ui-site-header-cta-inner`. Knobs: `--ui-site-header-height`, `--ui-site-header-max-width`, `--ui-site-header-bg` and `--ui-site-header-blur`.

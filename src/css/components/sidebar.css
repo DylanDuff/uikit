@@ -25,7 +25,7 @@
   /* Controls in the header and footer corners (the toggle, a workspace
    * switcher): nested in the card's corners when inset. */
   --ui-sidebar-nested-radius: var(--ui-radius-control);
-  --ui-sidebar-duration: var(--ui-duration-normal);
+  --ui-sidebar-duration: var(--ui-motion-expand-duration);
 
   box-sizing: border-box;
   display: flex;
@@ -38,7 +38,7 @@
   color: var(--ui-text);
   font-size: var(--ui-font-size-body);
   line-height: var(--ui-line-height-body);
-  transition: inline-size var(--ui-sidebar-duration) var(--ui-ease-out);
+  transition: inline-size var(--ui-sidebar-duration) var(--ui-motion-expand-ease);
 }
 
 .ui-sidebar[data-variant="sidebar"] {
@@ -152,8 +152,8 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color var(--ui-duration-fast) var(--ui-ease-out),
-    color var(--ui-duration-fast) var(--ui-ease-out);
+    background-color var(--ui-motion-hover),
+    color var(--ui-motion-hover);
 }
 
 @media (hover: hover) {
@@ -229,7 +229,7 @@
 
   color: var(--ui-text-subtle);
   rotate: -90deg;
-  transition: rotate var(--ui-sidebar-duration) var(--ui-ease-out);
+  transition: rotate var(--ui-sidebar-duration) var(--ui-motion-expand-ease);
 }
 
 .ui-sidebar-chevron:dir(rtl) {
@@ -244,7 +244,7 @@
 .ui-sidebar-subpanel {
   block-size: var(--collapsible-panel-height);
   overflow: hidden;
-  transition: block-size var(--ui-sidebar-duration) var(--ui-ease-out);
+  transition: block-size var(--ui-sidebar-duration) var(--ui-motion-expand-ease);
 }
 
 .ui-sidebar-subpanel:is([data-starting-style], [data-ending-style]) {
