@@ -66,7 +66,7 @@ const examples: { label: string; run: () => void }[] = [
   {
     label: "Persistent",
     run: () =>
-      toast("Your session expires in 5 minutes", {
+      toast("Session expires in 5 minutes", {
         duration: Infinity,
         dismissible: false,
         cancel: { label: "Dismiss" },

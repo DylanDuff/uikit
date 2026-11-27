@@ -45,7 +45,7 @@ toast("File deleted", {
 
 Every call returns the toast's id. Options are UI SDK's (`ToastOptions`); its doc covers each one.
 
-**Custom content:** `customToast(Component, props, options?, toaster?)` renders your component in place of the icon, title, description and buttons, and still stacks, times out, swipes and announces like any other. It receives the toast as a `toast` prop. Give `options` a `title` (and `description`): they're announced and name the toast, visually hidden. Inside, use UI SDK's `ToastAction` / `ToastClose` parts (with `class="ui-button"`) so buttons dismiss, go pending and are reachable with the shortcut; empty, they show the toast's `action` / `cancel` labels. See `playground/toast/MessageToast.vue`.
+**Custom content:** `customToast(Component, props, options?, toaster?)` renders your component in place of the icon, title, description and buttons, and still stacks, times out, swipes and announces like any other. It receives the toast as a `toast` prop. Give `options` a `title` (and `description`): they're announced and name the toast, visually hidden. Inside, use UI SDK's `ToastAction` / `ToastClose` parts styled as buttons (`class="ui-button"`, `buttonHooks()` and `ButtonContent`, like UiDialogClose) so buttons dismiss, go pending and are reachable with the shortcut; label them from the `toast` prop's `action` / `cancel`. See `playground/toast/MessageToast.vue`.
 
 **Icons:** each type has one from the kit's set (`toastIcons`: success `check-circle`, info `info-circle`, warning `danger-triangle`, error `danger-circle`), loading shows `UiLoader` (arc); default toasts have none. `data: { icon: "star" }` picks another, `data: { icon: false }` hides it.
 
@@ -102,4 +102,4 @@ The region sets `--toast-front-height`, `--toast-stack-height`, `--toast-count` 
 
 Rich colours map each status type onto `--ui-toast-rich-surface` / `--ui-toast-rich-text` (the status surface and its text colour, pairs in the contrast check), with a rim mixed from the two. `--ui-info` / `--ui-info-surface` (blue 800 / 100) were added for info toasts.
 
-Action and cancel buttons are `.ui-button` (`primary` / `secondary`, `sm`) on UI SDK's `ToastAction` / `ToastClose`; a pending action shows the button's arc loader. The close button is a 20px circle straddling the top start corner.
+Action and cancel buttons are UI SDK's `ToastAction` / `ToastClose` styled as `.ui-button`s (`buttonHooks` + `ButtonContent`, `primary` / `secondary`, `sm`); a pending action shows the button's arc loader. The close button is a 20px circle straddling the top start corner.

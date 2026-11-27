@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ToastAction, ToastClose, type ToastData } from "@ui-sdk/vue/toast"
+import ButtonContent from "@uikit/components/ButtonContent.vue"
 import UiAvatar from "@uikit/components/UiAvatar.vue"
+import { buttonHooks } from "@uikit/components/button"
 import { samplePortraits } from "@uikit/components/avatar.meta"
 
 /*
@@ -19,8 +21,12 @@ defineProps<{ name: string; message: string; toast: ToastData }>()
       <strong class="ui-text-body-medium">{{ name }}</strong>
       <span class="ui-text-caption-1-regular">{{ message }}</span>
       <div class="message-toast-buttons">
-        <ToastAction class="ui-button" data-variant="primary" data-size="sm" />
-        <ToastClose class="ui-button" data-variant="ghost" data-size="sm">{{ toast.cancel?.label }}</ToastClose>
+        <ToastAction class="ui-button" v-bind="buttonHooks({ variant: 'primary', size: 'sm' })">
+          <ButtonContent>{{ toast.action?.label }}</ButtonContent>
+        </ToastAction>
+        <ToastClose class="ui-button" v-bind="buttonHooks({ variant: 'ghost', size: 'sm' })">
+          <ButtonContent>{{ toast.cancel?.label }}</ButtonContent>
+        </ToastClose>
       </div>
     </div>
   </div>

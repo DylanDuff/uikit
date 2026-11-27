@@ -2,8 +2,10 @@
 import type { PropType } from "vue"
 import { Toast, ToastAction, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/vue/toast"
 import type { Toaster } from "@ui-sdk/vue/toast"
+import ButtonContent from "./ButtonContent.vue"
 import UiIcon from "./UiIcon.vue"
 import UiLoader from "./UiLoader.vue"
+import { buttonHooks } from "./button"
 import { toastIcons, type ToastData } from "./toast"
 
 /*
@@ -75,15 +77,13 @@ const dataOf = (data: unknown) => (data ?? {}) as ToastData
             <ToastClose
               v-if="item.cancel"
               class="ui-button"
-              data-variant="secondary"
-              data-size="sm"
+              v-bind="buttonHooks({ variant: 'secondary', size: 'sm' })"
               :action="item.cancel.onCancel"
             >
-              {{ item.cancel.label }}
+              <ButtonContent>{{ item.cancel.label }}</ButtonContent>
             </ToastClose>
-            <ToastAction v-if="item.action" class="ui-button" data-variant="primary" data-size="sm">
-              <UiLoader class="ui-button-loader" variant="arc" label="" data-show="pending" />
-              {{ item.action.label }}
+            <ToastAction v-if="item.action" class="ui-button" v-bind="buttonHooks({ variant: 'primary', size: 'sm' })">
+              <ButtonContent>{{ item.action.label }}</ButtonContent>
             </ToastAction>
           </div>
         </template>
