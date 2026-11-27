@@ -27,7 +27,7 @@ pnpm typecheck
 pnpm build      # smoke-test build of the playground
 pnpm tokens     # regenerate palette, type, space, radius and motion from scripts/tokens.config.mjs
 pnpm fonts      # copy Geist Sans/Serif/Mono from the geist package into src/fonts
-pnpm check:contrast  # WCAG check of colour pairs in both themes
+pnpm check:contrast  # WCAG check of colour pairs in all three themes (light, dark, glass)
 ```
 
 ## Use in a project
