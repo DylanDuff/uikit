@@ -63,7 +63,6 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: inline mandatory;
-  scrollbar-width: thin;
   border-radius: var(--ui-carousel-radius);
   outline: none;
 }

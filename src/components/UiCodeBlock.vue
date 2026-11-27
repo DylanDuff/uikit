@@ -79,7 +79,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
         </button>
       </UiTooltip>
     </figcaption>
-    <pre class="ui-code-pre" tabindex="0"><code class="ui-code-body"><span
+    <pre class="ui-code-pre ui-scrollbar" tabindex="0"><code class="ui-code-body"><span
       v-for="(line, index) in lines"
       :key="index"
       class="ui-code-line"

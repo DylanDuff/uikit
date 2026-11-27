@@ -88,7 +88,7 @@ const copied = ref(false)
         <span class="ui-select-value">{{ roleLabel }}</span>
         <UiIcon name="chevron-down" class="ui-select-chevron" />
       </div>
-      <Listbox v-model:value="role" aria-label="Role" class="ui-popup ui-popup-list popup-preview" data-static>
+      <Listbox v-model:value="role" aria-label="Role" class="ui-popup ui-popup-list ui-scrollbar popup-preview" data-static>
         <template v-for="(segment, index) in roleSegments" :key="index">
           <ListboxSeparator v-if="isSeparatorSegment(segment)" class="ui-popup-separator" />
           <ListboxGroup v-else class="ui-popup-group">
@@ -113,7 +113,7 @@ const copied = ref(false)
         <input v-model="query" class="ui-control-input" placeholder="Search frameworks…" aria-label="Framework" />
         <span class="ui-control-button ui-combobox-trigger" data-open aria-hidden="true"><UiIcon name="chevron-down" /></span>
       </div>
-      <div class="ui-popup ui-popup-list popup-preview" data-static>
+      <div class="ui-popup ui-popup-list ui-scrollbar popup-preview" data-static>
         <Listbox v-if="frameworkSegments.length" v-model:value="framework" aria-label="Frameworks">
           <template v-for="(segment, index) in frameworkSegments" :key="index">
             <ListboxSeparator v-if="isSeparatorSegment(segment)" class="ui-popup-separator" />

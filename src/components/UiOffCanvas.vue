@@ -92,7 +92,7 @@ function choose(item: NavLink) {
             </DialogClose>
           </UiTooltip>
         </div>
-        <nav v-if="items.length" class="ui-offcanvas-nav" :aria-label="title">
+        <nav v-if="items.length" class="ui-offcanvas-nav ui-scrollbar" :aria-label="title">
           <ul class="ui-offcanvas-links">
             <li v-for="(item, index) in items" :key="item.value" :style="{ '--ui-offcanvas-index': index }">
               <LinkOrButton

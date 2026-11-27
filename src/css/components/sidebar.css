@@ -107,7 +107,6 @@
   overflow-x: hidden;
   overflow-y: auto;
   padding: var(--ui-space-1) var(--ui-sidebar-inset) var(--ui-sidebar-inset);
-  scrollbar-width: thin;
 }
 
 .ui-sidebar-group-label {

@@ -36,7 +36,8 @@
   transform-origin: var(--transform-origin);
   transition:
     opacity var(--ui-motion-popover),
-    scale var(--ui-motion-popover);
+    scale var(--ui-motion-popover),
+    var(--ui-scrollbar-transition); /* lists scroll */
 }
 
 .ui-popup:is([data-starting-style], [data-ending-style]) {

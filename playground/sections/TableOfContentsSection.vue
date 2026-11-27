@@ -117,7 +117,7 @@ const blocks: Block[] = [
 
 <template>
   <UiBrowserFrame url="https://docs.acme.com/guides/tokens" title="Acme docs: design tokens" class="toc-demo canvas-scroll">
-    <div ref="page" class="toc-demo-page">
+    <div ref="page" class="toc-demo-page ui-scrollbar">
       <article ref="article" class="toc-demo-article">
         <h1 class="toc-demo-title">Design tokens</h1>
         <p class="toc-demo-lede">How the kit names its decisions, and how components read them.</p>
