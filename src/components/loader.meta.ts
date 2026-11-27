@@ -9,7 +9,7 @@ export const loaderMeta = defineMeta({
   name: "loader",
   label: "Loading",
   labelled: false,
-  variants: ["ring", "arc", "spokes", "dots", "bars", "pulse"],
+  variants: ["ring", "arc", "spokes", "dots", "bars", "pulse", "matrix", "sweep", "spiral"],
   sizes: ["sm", "md", "lg"],
   defaults: { variant: "ring", size: "md" },
   states: {
