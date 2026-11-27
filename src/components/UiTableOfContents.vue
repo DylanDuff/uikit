@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, shallowRef, useId, watch, type PropType } from "vue"
+import { computed, onBeforeUnmount, ref, shallowRef, useAttrs, useId, watch, type PropType } from "vue"
 import { TocIndicator, TocRoot, itemsFromHeadings, type TocItem } from "./table-of-contents"
 import { tableOfContentsMeta, type TableOfContentsSize, type TableOfContentsVariant } from "./table-of-contents.meta"
 import TocList from "./TocList.vue"
@@ -13,6 +13,10 @@ import { themeProps } from "./theme"
  * the reader through the scrolling `container` (default: the headings'
  * nearest scrolling ancestor) and is marked by a sliding indicator; a link
  * scrolls there, smoothly unless reduced motion is preferred.
+ *
+ * `depth` limits how many levels show (1: top level only). `collapse`
+ * shows an entry's sub-entries only while the reader is in its section,
+ * opening and closing them on the `expand` motion preset.
  *
  * `title` labels the nav (pass "" to hide it; it's then named "Table of
  * contents"). `line` sets where a heading becomes current, as a fraction
@@ -31,9 +35,17 @@ const props = defineProps({
   container: { type: Object as PropType<HTMLElement | null>, default: undefined },
   line: { type: Number, default: undefined },
   title: { type: String, default: tableOfContentsMeta.label },
+  /** How many levels to show: 1 is top-level entries only. */
+  depth: { type: Number, default: Infinity },
+  /** Show an entry's sub-entries only while the reader is in its section. */
+  collapse: { type: Boolean, default: false },
 })
 
+const attrs = useAttrs()
 const titleId = useId()
+// The current heading, for collapsing: the controlled value, else the last change.
+const changed = ref<string | null>(null)
+const active = computed(() => (attrs.value as string | null | undefined) ?? changed.value)
 const generated = shallowRef<TocItem[]>([])
 let observer: MutationObserver | null = null
 
@@ -74,10 +86,11 @@ onBeforeUnmount(() => observer?.disconnect())
     :line="line"
     :aria-labelledby="title ? titleId : undefined"
     :aria-label="title ? undefined : 'Table of contents'"
+    @value-change="(value: string | null) => (changed = value)"
   >
     <p v-if="title" :id="titleId" class="ui-toc-title">{{ title }}</p>
     <div class="ui-toc-body">
-      <TocList :items="entries" />
+      <TocList :items="entries" :max-depth="depth" :collapse="collapse" :active="active" />
       <TocIndicator class="ui-toc-indicator" />
     </div>
   </TocRoot>
