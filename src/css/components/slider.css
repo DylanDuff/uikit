@@ -81,7 +81,10 @@
 }
 
 .ui-slider [data-slot="slider-thumb"][data-dragging] {
-  scale: 1.1;
+  /* Read by the value tooltip too, which cancels it. */
+  --ui-slider-thumb-scale: 1.1;
+
+  scale: var(--ui-slider-thumb-scale);
 }
 
 .ui-slider[data-disabled] {
@@ -108,4 +111,41 @@
   --ui-slider-track-size: 0.5rem;
   --ui-slider-thumb-size: 1.375rem;
   --ui-slider-font-size: var(--ui-font-size-headline);
+}
+
+/*
+ * Value tooltip (`tooltip`): a static UiTooltip bubble (tooltip.css) hung
+ * under each thumb by its arrow, so it travels with the thumb. sway.ts
+ * tilts it against the thumb's motion with inline `rotate`; when it lets
+ * go, this transition (the sway preset's bouncy spring) swings it upright.
+ * The slider reserves room below for it.
+ */
+.ui-slider[data-tooltip] {
+  --ui-slider-tooltip-gap: var(--ui-space-2);
+
+  padding-block-end: calc(
+    var(--ui-line-height-caption-1) + var(--ui-space-2) + 2px + var(--ui-slider-tooltip-gap) -
+      var(--ui-space-1)
+  );
+}
+
+.ui-slider .ui-tooltip.ui-slider-tooltip {
+  position: absolute;
+  inset-block-start: calc(100% + var(--ui-slider-tooltip-gap));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  /* (Beats .ui-tooltip[data-static]'s position: relative.) Hang from the arrow's tip, like a sign from a nail. */
+  transform-origin: 50% calc(var(--ui-tooltip-arrow-size) * -0.7);
+  transition: rotate var(--ui-motion-sway);
+  pointer-events: none;
+  /* Don't grow with the pressed thumb. */
+  scale: calc(1 / var(--ui-slider-thumb-scale, 1));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-slider .ui-tooltip.ui-slider-tooltip {
+    transition: none;
+  }
 }
