@@ -51,6 +51,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - `pnpm fonts`: copy Geist woff2 files + licence from the `geist` dev dependency into `src/fonts/geist/` (it blocks deep imports). Restart the dev server after adding font files; Vite caches the filesystem.
 - `pnpm tokens`: regenerate palette.css, scales.css and tokens.json from `scripts/tokens.config.mjs`.
 - `pnpm check:contrast`: WCAG check of semantic pairs, both themes (the project's automated test).
+- `pnpm smoke`: after `pnpm build`, clicks the playground toolbar controls with Playwright (not a dependency; a global install works with `NODE_PATH=$(npm root -g)`).
 - `pnpm typecheck`, `pnpm lint` (oxlint), `pnpm format` (oxfmt).
 - `@uikit/*` aliases `src/*` in the playground.
 
