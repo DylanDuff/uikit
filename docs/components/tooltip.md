@@ -76,6 +76,8 @@ A tooltip in a list sits beside its trigger as a hidden sibling, so CSS that rel
 | `.ui-tooltip-shortcut` | The keys (muted, tabular, hidden from screen readers by UI SDK) |
 | `.ui-tooltip-title` / `.ui-tooltip-description` | Rich content: a medium heading and muted body. The chart tooltips use `.ui-tooltip-title` too |
 
+Glass: the bubble applies `--ui-backdrop` like the popups, and the tokens are redeclared on every `[data-theme]` boundary, so a glass subtree gets a frosted tooltip (the chart tooltips too).
+
 Motion: fade + `scale: 0.96` from `--transform-origin` on the `tooltip` preset (`--ui-motion-tooltip`), exits on `--ui-motion-tooltip-exit-duration`; `[data-instant]` skips it, and reduced motion drops the scale.
 
 `[data-long-press]` (set on long-press triggers) turns off the iOS callout.

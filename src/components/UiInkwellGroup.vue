@@ -4,6 +4,7 @@ import { FieldLegend, FieldSet } from "@ui-sdk/vue/field"
 import { Radio, RadioGroup } from "@ui-sdk/vue/radio"
 import UiTooltip from "./UiTooltip.vue"
 import { inkwellMeta, type InkwellShape, type InkwellSize, type InkwellVariant } from "./inkwell.meta"
+import { themeProps } from "./theme"
 
 export interface InkwellOption {
   value: string
@@ -26,6 +27,7 @@ export interface InkwellOption {
 defineOptions({ inheritAttrs: false })
 
 defineProps({
+  ...themeProps,
   items: { type: Array as PropType<InkwellOption[]>, required: true },
   variant: { type: String as PropType<InkwellVariant>, default: inkwellMeta.defaults.variant },
   size: { type: String as PropType<InkwellSize>, default: inkwellMeta.defaults.size },
@@ -36,7 +38,7 @@ const id = useId()
 </script>
 
 <template>
-  <FieldSet class="ui-field" :data-size="size">
+  <FieldSet class="ui-field" :data-size="size" :data-theme="theme">
     <FieldLegend v-if="$slots.default" :id="`${id}-legend`"><slot /></FieldLegend>
     <RadioGroup
       v-bind="$attrs"

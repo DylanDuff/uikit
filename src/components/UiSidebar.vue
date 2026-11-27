@@ -7,6 +7,7 @@ import CountText from "./CountText.vue"
 import LinkOrButton from "./LinkOrButton.vue"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
+import { themeProps } from "./theme"
 
 /** A navigation item: a link (`href`) or a button; `items` nest a collapsible sub-list. */
 export interface SidebarItem {
@@ -33,11 +34,12 @@ export type SidebarEntry = SidebarItem | { type: "separator" } | { type: "group"
  * `v-model:collapsed` turns it into an icon rail: labels move to
  * tooltips (UiTooltip, on the right) that name the items, nested lists hide, and pressing a parent expands the
  * sidebar onto that section. `toggle` shows a collapse button in the
- * header. `theme` pins it to light or dark tokens via [data-theme],
+ * header. `theme` (light, dark or glass; theme.ts) pins it to that token set,
  * whatever the page's theme. Slots: #header and #footer ({ collapsed, toggle }). Emits
  * `select` with an item's value (links also navigate).
  */
 const props = defineProps({
+  ...themeProps,
   items: { type: Array as PropType<SidebarEntry[]>, required: true },
   current: { type: String, default: undefined },
   /** sidebar: a full-height panel with an edge rule; inset: a floating card. */
@@ -46,8 +48,6 @@ const props = defineProps({
   toggle: { type: Boolean, default: false },
   /** Names the navigation landmark. */
   label: { type: String, default: "Main" },
-  /** Pin the sidebar to a theme whatever the page's (e.g. a dark sidebar on a light page). */
-  theme: { type: String as PropType<"light" | "dark">, default: undefined },
 })
 
 const emit = defineEmits<{ select: [value: string] }>()

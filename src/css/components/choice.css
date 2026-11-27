@@ -117,7 +117,7 @@
 /* Variants */
 :is(.ui-checkbox, .ui-radio)[data-variant="neutral"] {
   --ui-choice-on: var(--ui-text);
-  --ui-choice-mark: var(--ui-surface);
+  --ui-choice-mark: var(--ui-surface-solid);
 }
 
 /* Sizes (box + the label line it aligns to) */

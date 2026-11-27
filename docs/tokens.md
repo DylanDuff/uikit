@@ -177,7 +177,7 @@ CSS has no functions yet, so each container writes the formula once, as a knob i
 
 Built like typography: two primitive scales and a family of presets, one per job, generated into `src/css/tokens/motion.css` (and `tokens.json` under `motion`) from `motion` in `scripts/tokens.config.mjs`. Presets share one ease-out family and one duration scale, so they feel related, and each is tuned to how often it's seen and what it's for. The values follow Emil Kowalski's guidance (the aiforui.dev `animate` and `choreograph` skills):
 
-- UI motion stays under 300ms; only drawers, page reveals and spring morphs run longer.
+- UI motion stays under 300ms; only drawers, page reveals and spring morphs (the morph menu, toasts) run longer.
 - Enters and exits both ease out. Never `ease-in` on UI: it delays the moment the user is watching.
 - Exits are quicker than entrances (roughly half): the user has already moved on.
 - Hover and colour use plain `ease`; constant motion (spinners, sweeps) is `linear`.
@@ -218,6 +218,7 @@ The generator solves each spring (`bounce` = 1 − damping ratio, as in Motion) 
 | `count` | spring-smooth | 250 | | | Digits rolling to a new value (`UiNumber`, NumberFlow; read in script, see [number](components/number.md)) |
 | `reveal` | out | 350 | | 50 | Content entering the page |
 | `morph` | spring | 300 | 420 | 15 | Shapes that spring between sizes (the morph menu); a collapse rests later, so its exit is longer |
+| `toast` | spring | 400 | 200 | | Toasts entering, restacking, fanning out and springing back from a swipe (see [toast](components/toast.md)) |
 | `spin` | linear | 700 loop | | | Spinners |
 | `pulse` | out | 2000 loop | | | Live status dots |
 | `shimmer` | in-out | 1400 loop | | | Indeterminate progress, skeletons |
@@ -238,9 +239,46 @@ The generator solves each spring (`bounce` = 1 − damping ratio, as in Motion) 
 
 A component that wants a knob of its own maps it onto a preset (`--ui-accordion-duration: var(--ui-motion-expand-duration)`), like its other knobs. Reduced motion is handled once, in `base/reset.css`. Add or retune a preset in `tokens.config.mjs` and run `pnpm tokens`. The playground's Foundations page shows every easing (a curve graph with a dot riding it, and a ball on a rail) and every preset at its real timing.
 
+## Themes: light, dark and glass
+
+`[data-theme="light|dark|glass"]` on any element (or a component's `theme` prop, `src/components/theme.ts`) pins its subtree to a theme; light is the default. Light and dark are colour schemes: every stop is `light-dark()`, so they switch with `color-scheme`. **Glass** is a material on the light scheme: frosted panels over whatever is behind them (a photo, a canvas). Its block at the end of `semantic.css` is the one place roles are overridden; the roles and the elevation shadows are declared on `:root` and again on every `[data-theme]`, so a light or dark subtree inside glass resets them.
+
+| Role | Glass | Why |
+| --- | --- | --- |
+| `--ui-surface` / `-raised` | base at 75% / 80% | panels: the page white made translucent |
+| `--ui-surface-pane` | neutral-100 at 74% | a muted region standing on the page (sidebar, inset shell backdrop). Muted in light and dark |
+| `--ui-surface-selected` | base at 92% | a lifted segment or current item |
+| `--ui-surface-muted` / `-tertiary` / `-hover` / `-active` / `-disabled` | neutral-950 at 5 / 9 / 6 / 10 / 4% | fills that sit on a panel: a tint of the text colour, so they read on any panel |
+| `--ui-text-muted` | neutral-700 | darker than light's 500 to hold AA over a dark backdrop |
+| `--ui-text-subtle`, `-placeholder`, `-disabled` | neutral-500, 500, 400 | |
+| `--ui-link` / `-hover`, `--ui-danger-text`, `--ui-focus-ring` | accent-900 / 950, red-800, accent-600 | coloured text one step darker for the same reason |
+| `--ui-code-*` syntax | each hue's 900 | |
+| `--ui-chart-{1…6}` | accent-700, rose-700, cyan-700, yellow-700, purple-800, lime-800 | one step darker than light, same order |
+| `--ui-border` / `-strong` / `-hover` | neutral-950 at 10 / 16 / 26% | dividers and control outlines, visible on light and dark photos |
+| `--ui-edge` | `--ui-glass-border` (white at 50%) | the outline of a pane or floating surface |
+| `--ui-edge-shadow` | `--ui-glass-shadow` | `0 0 0 1px` black 30% + `0 0 10px` black 30%: a dark ring outside the white rim, so the pane separates from the layer below |
+| `--ui-shadow-xs` / `-sm` | a specular `inset 0 1px 0` white edge + a soft drop | controls |
+| `--ui-shadow-md` / `-lg` / `-popup` | `--ui-glass-shadow` + a drop | floating layers |
+| `--ui-backdrop` | `blur(--ui-glass-blur) saturate(--ui-glass-saturation) contrast(--ui-glass-contrast) brightness(--ui-glass-brightness)`: 24px, 180%, 0.6, 1.25 | `none` outside glass |
+
+New roles used by every theme:
+
+| Role | Light / dark | Use |
+| --- | --- | --- |
+| `--ui-surface-pane` | `--ui-surface-muted` | sidebars, the inset app shell's backdrop |
+| `--ui-surface-solid` | base | the page colour, always opaque: marks and knobs cut out of a text-coloured fill (neutral switch, checkbox, radio), never translucent even in glass |
+| `--ui-edge` / `--ui-edge-shadow` | `--ui-border` / `--ui-shadow-xs` | pane outlines: popups (`--ui-popup-border`), sidebar, app shell card and frame, off-canvas drawer, browser frame, calendar |
+| `--ui-backdrop` | `none` | `backdrop-filter` on floating surfaces: popups (and the command palette, morph menu), dialogs and sheets, toasts, sidebar, off-canvas drawer |
+
+**Which surfaces blur.** Floating and navigation surfaces apply `backdrop-filter: var(--ui-backdrop)`; content cards and controls don't (a blur inside a blurred pane only re-blurs the pane, and costs GPU time per element). Text on glass must sit on a surface that applies `--ui-backdrop`: a floating surface, or a page panel that sets it (the playground's canvas sections do).
+
+**Legibility.** The backdrop filter compresses what's behind towards a light mid-tone: `contrast(0.6) brightness(1.25)` maps black to 25% and white to 100%, so a dark photo can't sink the panel. Tune the material with the four `--ui-glass-*` knobs on the `[data-theme="glass"]` element (they resolve there); keep contrast and brightness plain numbers, since the contrast check reads them.
+
+**Scoping glass.** `theme="glass"` on a component frosts just that component; on the root, the whole interface. A glass subtree needs something behind it to refract: the playground loads an Unsplash photo behind the canvas in glass ([playground](playground.md#glass-backdrop)).
+
 ## Semantic (`semantic.css`)
 
-Components consume these colour tokens, never palette stops.
+Components consume these colour tokens, never palette stops. Glass overrides are in [Themes](#themes-light-dark-and-glass).
 
 | Token | Stop | Notes |
 | --- | --- | --- |
@@ -270,6 +308,7 @@ Components consume these colour tokens, never palette stops.
 | `--ui-success` / `-surface` | lime-800 / 100 | |
 | `--ui-warning` / `-surface` | yellow-800 / 100 | |
 | `--ui-warning-solid` | yellow-500 | a warning fill (meters past their warning threshold); non-text |
+| `--ui-info` / `-surface` | blue-800 / 100 | info toasts (icon, rich colours) |
 | `--ui-chart-{1…6}` | accent-600, rose-600, cyan-600, yellow-600, purple-700, lime-700 | categorical chart series in a fixed order, checked for colour-blind separation; marks only (see [charts](components/chart.md)) |
 | `--ui-chart-grid` / `-baseline` / `-tick` | border / border-strong / text-muted | chart structure |
 | `--ui-code-bg`, `--ui-code-{keyword,string,literal,function,type}` | muted surface; rose / lime / yellow / blue / cyan-800 | code block surface and syntax colours (see [code block](components/code-block.md)) |
@@ -288,10 +327,13 @@ Dark values no longer follow BoardUI; they are generated (see above).
 
 ## Contrast
 
-`pnpm check:contrast` resolves `semantic.css` through the palette and asserts WCAG pairs in both themes, untinted and with the warm ivory tint. Run it after any token change; it exits non-zero on failure.
+`pnpm check:contrast` resolves `semantic.css` through the palette and asserts WCAG pairs in all three themes, untinted and with the warm ivory tint. Run it after any token change; it exits non-zero on failure.
+
+Glass is translucent, so each pair is measured over the worst backdrops, pure black and pure white, each put through the glass backdrop filter, and the lower ratio is reported. Panels (`surface`, `surface-raised`, `surface-pane`) are composited straight over the backdrop; other translucent fills over a `surface` panel over it. The parser understands `var()`, `light-dark(var(), var())` and `color-mix(in oklab, var() N%, transparent)`; keep glass roles to those forms.
 
 - **Required (4.5:1):** text, muted text and danger text on surface / raised / muted; on-accent and on-danger on their fills and hovers; status text on status surfaces; danger text on danger surface.
 - **Required (3:1):** focus ring on surface.
-- **Advisory (reported, not failing):** subtle/placeholder text (light 2.59, dark 3.40) and `border-strong` (≈1.5) on surface. Both are BoardUI choices for de-emphasised text and decorative borders. Don't use them for anything that must be read or perceived.
+- **Required (4.5:1):** text and muted text on `surface-pane`.
+- **Advisory (reported, not failing):** subtle/placeholder text (light 2.59, dark 3.40, glass 3.25) and `border-strong` (≈1.5) on surface. Both are BoardUI choices for de-emphasised text and decorative borders. Don't use them for anything that must be read or perceived.
 
 Shadow and z-index primitives may be used directly by components; for motion use the presets (see Motion). For type, spacing and radius prefer the roles above; raw steps are fine for component-specific sizing (e.g. a button's height).

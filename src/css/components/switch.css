@@ -119,7 +119,7 @@
 
 /* On a text-coloured track the light handle would vanish in dark mode. */
 .ui-switch[data-variant="neutral"][data-checked] {
-  --ui-switch-thumb: var(--ui-surface);
+  --ui-switch-thumb: var(--ui-surface-solid);
 }
 
 /* Sizes */

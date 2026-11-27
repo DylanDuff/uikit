@@ -63,10 +63,12 @@ import PromptSection from "./sections/PromptSection.vue"
 import CodeSection from "./sections/CodeSection.vue"
 import SidebarSection from "./sections/SidebarSection.vue"
 import BrowserSection from "./sections/BrowserSection.vue"
+import ToastSection from "./sections/ToastSection.vue"
 import AppShellSection from "./sections/AppShellSection.vue"
 import SiteHeaderSection from "./sections/SiteHeaderSection.vue"
 import OffCanvasSection from "./sections/OffCanvasSection.vue"
 import MorphMenuSection from "./sections/MorphMenuSection.vue"
+import DialogSection from "./sections/DialogSection.vue"
 import RadiusSection from "./sections/RadiusSection.vue"
 import SpacingSection from "./sections/SpacingSection.vue"
 import TooltipSection from "./sections/TooltipSection.vue"
@@ -80,6 +82,7 @@ import BarChartSection from "./sections/BarChartSection.vue"
 import DonutChartSection from "./sections/DonutChartSection.vue"
 import HeatmapSection from "./sections/HeatmapSection.vue"
 import SparklineSection from "./sections/SparklineSection.vue"
+import ThemesSection from "./sections/ThemesSection.vue"
 import { chartHues } from "./charts/sampleData"
 
 /*
@@ -131,6 +134,8 @@ export const pages: CanvasPage[] = [
       // Motion is built like typography: easing primitives, then presets per job.
       { id: "easing", title: "Easing curves", x: 0, y: 1454, component: EasingSection },
       { id: "motion-presets", title: "Motion presets", x: 1224, y: 1454, component: MotionPresetsSection },
+      // Light, dark and glass side by side, each card pinned with [data-theme].
+      { id: "themes", title: "Themes", x: 2160, y: 902, component: ThemesSection },
     ],
   },
   {
@@ -184,7 +189,7 @@ export const pages: CanvasPage[] = [
         x: 3244,
         y: 892,
         component: MorphMenuSection,
-        controls: { theme: ["page", "dark"], toggle: [...menuToggleMeta.variants] },
+        controls: { theme: ["page", "dark", "glass"], toggle: [...menuToggleMeta.variants] },
       },
       componentSection("Avatar", UiAvatar, avatarMeta, 0, 484),
       { id: "avatar-stack", title: "Avatar stack", x: 660, y: 484, component: AvatarStackSection },
@@ -208,7 +213,7 @@ export const pages: CanvasPage[] = [
         x: 2503,
         y: 0,
         component: SidebarSection,
-        controls: { variant: ["sidebar", "inset"], theme: ["page", "dark"], width: ["expanded", "collapsed"] },
+        controls: { variant: ["sidebar", "inset"], theme: ["page", "dark", "glass"], width: ["expanded", "collapsed"] },
       },
       // UiNumber (NumberFlow): formats rolling between values.
       { id: "number", title: "Number", x: 3244, y: 1404, component: NumberSection },
@@ -216,6 +221,30 @@ export const pages: CanvasPage[] = [
       { id: "browser", title: "Browser frame", x: 3481, y: 0, component: BrowserSection },
       // UiTooltip: static specimens plus live triggers (grouping, shortcuts, touch).
       { id: "tooltip", title: "Tooltip", x: 2170, y: 1782, component: TooltipSection },
+      // Working toasts at the viewport's edge (UiToaster); pickers move and restyle the stack.
+      {
+        id: "toasts",
+        title: "Toasts",
+        x: 3963,
+        y: 892,
+        component: ToastSection,
+        controls: {
+          side: ["bottom", "top"],
+          align: ["end", "center", "start"],
+          "close button": ["off", "on"],
+          colours: ["plain", "rich"],
+          stack: ["collapsed", "expanded"],
+        },
+      },
+      // Adaptive dialogs: centred on desktop, a draggable bottom sheet below 48rem.
+      {
+        id: "dialog",
+        title: "Dialog",
+        x: 0,
+        y: 2210,
+        component: DialogSection,
+        controls: { presentation: ["auto", "sheet", "dialog"] },
+      },
     ],
   },
   {
@@ -259,7 +288,7 @@ export const pages: CanvasPage[] = [
         x: 0,
         y: 0,
         component: AppShellSection,
-        controls: { layout: ["sidebar", "inset content"], theme: ["page", "dark"], width: ["expanded", "collapsed"] },
+        controls: { layout: ["sidebar", "inset content"], theme: ["page", "dark", "glass"], width: ["expanded", "collapsed"] },
       },
       // Marketing pages in a browser frame; the pages scroll inside it.
       {

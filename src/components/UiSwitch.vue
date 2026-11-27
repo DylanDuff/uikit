@@ -3,6 +3,7 @@ import type { PropType } from "vue"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/vue/field"
 import { Switch, SwitchThumb } from "@ui-sdk/vue/switch"
 import { switchMeta, type SwitchSize, type SwitchVariant } from "./switch.meta"
+import { themeProps } from "./theme"
 
 /*
  * Wraps UI SDK's Switch in a Field. The default slot is the label (it names
@@ -13,6 +14,7 @@ import { switchMeta, type SwitchSize, type SwitchVariant } from "./switch.meta"
 defineOptions({ inheritAttrs: false })
 
 defineProps({
+  ...themeProps,
   variant: { type: String as PropType<SwitchVariant>, default: switchMeta.defaults.variant },
   size: { type: String as PropType<SwitchSize>, default: switchMeta.defaults.size },
   /** Supporting text under the label. */
@@ -25,7 +27,7 @@ defineProps({
 </script>
 
 <template>
-  <Field class="ui-field ui-switch-field" :data-size="size" :invalid="invalid">
+  <Field class="ui-field ui-switch-field" :data-size="size" :invalid="invalid" :data-theme="theme">
     <div class="ui-field-row ui-switch-row">
       <div v-if="$slots.default || description" class="ui-field-text">
         <FieldLabel v-if="$slots.default"><slot /></FieldLabel>

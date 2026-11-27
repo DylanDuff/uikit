@@ -234,6 +234,7 @@
 .ui-chart-tooltip {
   font: var(--ui-type-caption-1-regular);
   letter-spacing: var(--ui-tracking-caption-1);
+  backdrop-filter: var(--ui-backdrop);
 }
 
 /* Unovis owns the tooltip box (unlayered); the layout is on its content. */

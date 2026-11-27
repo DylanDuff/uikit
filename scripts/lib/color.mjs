@@ -77,3 +77,25 @@ export function contrast(first, second) {
   const [lighter, darker] = [luminance(first), luminance(second)].sort((x, y) => y - x)
   return (lighter + 0.05) / (darker + 0.05)
 }
+
+/** OKLCH -> gamma-encoded sRGB channels in 0..1 (the space browsers composite alpha in). */
+export function toSrgb(color) {
+  return toLinearSrgb(color).map(encode)
+}
+
+const decode = (channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+
+/** Paint `top` (sRGB channels) at `alpha` over the opaque `bottom`. */
+export function compositeSrgb(top, alpha, bottom) {
+  return top.map((channel, index) => channel * alpha + bottom[index] * (1 - alpha))
+}
+
+/** WCAG 2 contrast ratio between two opaque gamma-encoded sRGB colours. */
+export function srgbContrast(first, second) {
+  const lum = (rgb) => {
+    const [red, green, blue] = rgb.map(decode)
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+  }
+  const [lighter, darker] = [lum(first), lum(second)].sort((x, y) => y - x)
+  return (lighter + 0.05) / (darker + 0.05)
+}

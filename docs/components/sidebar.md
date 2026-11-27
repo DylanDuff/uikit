@@ -31,7 +31,7 @@ const nav: SidebarEntry[] = [
 | `variant` | `sidebar` (full-height panel with an edge rule) or `inset` (a floating card) | `sidebar` |
 | `toggle` | a collapse button in the header ("Collapse Sidebar" / "Expand Sidebar", with `aria-expanded`) | `false` |
 | `label` | the navigation landmark's name | `"Main"` |
-| `theme` | `light` or `dark`: pins the sidebar to that theme's tokens (`data-theme`) whatever the page's, e.g. a dark sidebar on a light page. Left out, it follows the page | |
+| `theme` | `light`, `dark` or `glass`: pins the sidebar to that theme's tokens (`data-theme`, the kit-wide `theme` prop) whatever the page's, e.g. a dark sidebar on a light page. Left out, it follows the page | |
 | `v-model:collapsed` | the icon-rail state | `false` |
 
 **Items** (`SidebarItem`): `value`, `label`, `icon?`, `href?` (renders an `<a>`, otherwise a button, through the shared `LinkOrButton.vue`), `badge?` (a count or short tag), `shortcut?` (display text), `disabled?` and `items?` (a nested list). `@select` gets the value of any item pressed; links also navigate. Groups and separators go through `toSegments` from `options.ts`, the same segmentation as the popup lists.
@@ -41,7 +41,7 @@ const nav: SidebarEntry[] = [
 **Collapsed (rail):** the width eases from `--ui-sidebar-width` (15rem) to `--ui-sidebar-rail-width` (3.25rem). Only icons show; each item's label moves into a `UiTooltip` on its right, which names it (`type="label"`). The collapse toggle has one too ("Collapse sidebar" / "Expand sidebar"). Group labels, badges, shortcuts and nested lists hide, while separators stay. Pressing a parent in the rail expands the sidebar onto that section, opened. The header and footer slots get `collapsed` (and `toggle`) to adapt, such as an avatar without the name.
 
 **Look:**
-- **Surface:** the muted surface, with `--ui-surface-hover` on hover.
+- **Surface:** `--ui-surface-pane` (the muted surface in light and dark, a frosted panel in glass), outlined with `--ui-edge` / `--ui-edge-shadow` and blurring what's behind it with `--ui-backdrop` (glass only); `--ui-surface-hover` on hover.
 - **Current item:** lifts onto `--ui-surface-selected` with `--ui-shadow-xs` and medium weight, as a selected segment does. Its badge turns accent.
 - **Parents of the current item:** full text colour.
 - **Disabled items:** the disabled text colour.

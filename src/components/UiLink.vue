@@ -3,6 +3,7 @@ import type { PropType } from "vue"
 import IconLabel from "./IconLabel.vue"
 import { iconLabelProps } from "./icons"
 import { linkMeta, type LinkSize, type LinkVariant } from "./link.meta"
+import { themeProps } from "./theme"
 
 /*
  * Inline text link: a plain <a> (UI SDK has no link component and an
@@ -12,6 +13,7 @@ import { linkMeta, type LinkSize, type LinkVariant } from "./link.meta"
  * fall through. Variants/sizes are declared in link.meta.ts.
  */
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<LinkVariant>, default: linkMeta.defaults.variant },
   size: { type: String as PropType<LinkSize>, default: linkMeta.defaults.size },
   href: String,
@@ -22,6 +24,7 @@ const props = defineProps({
 
 <template>
   <a
+    :data-theme="theme"
     class="ui-link"
     :href="props.disabled ? undefined : href"
     :role="disabled ? 'link' : undefined"

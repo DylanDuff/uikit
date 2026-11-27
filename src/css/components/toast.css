@@ -1,0 +1,365 @@
+/*
+ * Toasts (UiToaster over UI SDK's ToastRegion): a stack pinned to one
+ * corner or edge of the viewport. Collapsed, the newest toast sits in
+ * front and up to two more peek out behind it, smaller; hovering or
+ * focusing the stack fans every toast out. UI SDK measures and sets:
+ *
+ *   region  --toast-front-height --toast-stack-height --toast-count
+ *           --keyboard-inset, [data-side] [data-align] [data-expanded]
+ *   toast   --toast-index (0 = newest) --toast-offset (heights in front)
+ *           --toast-height --toast-swipe-x/y, [data-type] [data-front]
+ *           [data-expanded] [data-swiping] [data-swipe-direction]
+ *           [data-starting-style] [data-ending-style]
+ *
+ * Everything moves through one translate built from knobs (--ui-toast-y
+ * for the stack, --toast-swipe-* for the finger, --ui-toast-out-* for a
+ * swipe's exit), timed by the toast motion preset (a slight spring).
+ * While a finger or mouse drags a toast, UI SDK writes the swipe offset
+ * straight to its style and transitions are off, so it tracks 1:1;
+ * on release it either flies out the way it was flung or springs back.
+ *
+ * The surface is the popup layer's (--ui-popup-*): toasts float like
+ * popups and change with them.
+ */
+.ui-toaster {
+  --ui-toast-width: 22rem;
+  /* Distance from the viewport's edges, plus the device's safe areas. */
+  --ui-toast-offset: var(--ui-space-6);
+  --ui-toast-gap: var(--ui-gap-md);
+  /* How far each toast behind the front one peeks out, and how much smaller it is. */
+  --ui-toast-peek: var(--ui-space-3);
+  --ui-toast-scale-step: 0.05;
+  --ui-toast-safe-inline: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  /* Which way the stack grows from its edge: up from the bottom, down from the top. */
+  --ui-toast-direction: -1;
+
+  /* UI SDK puts the region in the top layer as a popover; undo the UA popover box. */
+  position: fixed;
+  inset: auto;
+  z-index: var(--ui-z-toast);
+  box-sizing: border-box;
+  inline-size: var(--ui-toast-width);
+  max-inline-size: calc(100vw - 2 * var(--ui-toast-offset) - 2 * var(--ui-toast-safe-inline));
+  /* Collapsed: the front toast plus the peeks, so hovering a peek counts as hovering the stack. */
+  block-size: calc(var(--toast-front-height, 0px) + (min(var(--toast-count, 1), 3) - 1) * var(--ui-toast-peek));
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--ui-text);
+  font-size: var(--ui-font-size-body);
+  line-height: var(--ui-line-height-body);
+}
+
+/* Expanded: every toast plus the gaps between them, so the pointer stays inside while crossing a gap. */
+.ui-toaster[data-expanded] {
+  block-size: calc(var(--toast-stack-height, 0px) + (var(--toast-count, 1) - 1) * var(--ui-toast-gap));
+}
+
+.ui-toaster[data-side="bottom"] {
+  bottom: calc(var(--ui-toast-offset) + env(safe-area-inset-bottom, 0px) + var(--keyboard-inset, 0px));
+}
+
+.ui-toaster[data-side="top"] {
+  --ui-toast-direction: 1;
+
+  top: calc(var(--ui-toast-offset) + env(safe-area-inset-top, 0px));
+}
+
+.ui-toaster[data-align="start"] {
+  inset-inline-start: calc(var(--ui-toast-offset) + var(--ui-toast-safe-inline));
+}
+
+.ui-toaster[data-align="end"] {
+  inset-inline-end: calc(var(--ui-toast-offset) + var(--ui-toast-safe-inline));
+}
+
+.ui-toaster[data-align="center"] {
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* Phones: the full width between the gutters, whatever the alignment. */
+@media (width < 37.5rem) {
+  .ui-toaster {
+    --ui-toast-offset: var(--ui-space-4);
+
+    inset-inline: calc(var(--ui-toast-offset) + var(--ui-toast-safe-inline));
+    inline-size: auto;
+    max-inline-size: none;
+    translate: none;
+  }
+}
+
+.ui-toaster > [data-slot="toast-list"] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Toast ----------------------------------------------------------------- */
+.ui-toast {
+  --ui-toast-bg: var(--ui-popup-bg);
+  --ui-toast-border: var(--ui-popup-border);
+  --ui-toast-text: var(--ui-text);
+  --ui-toast-text-muted: var(--ui-text-muted);
+  --ui-toast-icon-color: var(--ui-toast-text-muted);
+  --ui-toast-shadow: var(--ui-popup-shadow);
+  --ui-toast-radius: var(--ui-radius-card);
+  --ui-toast-inset: var(--ui-space-4);
+  /* Collapsed: each one behind peeks out by --ui-toast-peek. */
+  --ui-toast-y: calc(var(--ui-toast-direction) * var(--toast-index) * var(--ui-toast-peek));
+  --ui-toast-out-x: 0px;
+  --ui-toast-out-y: 0px;
+
+  position: absolute;
+  inset-inline: 0;
+  z-index: calc(100 - var(--toast-index));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ui-gap-md);
+  block-size: var(--toast-height);
+  padding: var(--ui-toast-inset);
+  border: 1px solid var(--ui-toast-border);
+  border-radius: var(--ui-toast-radius);
+  background: var(--ui-toast-bg);
+  box-shadow: var(--ui-toast-shadow);
+  backdrop-filter: var(--ui-backdrop);
+  color: var(--ui-toast-text);
+  outline: none;
+  translate:
+    calc(var(--toast-swipe-x, 0px) + var(--ui-toast-out-x))
+    calc(var(--ui-toast-y) + var(--toast-swipe-y, 0px) + var(--ui-toast-out-y));
+  scale: calc(1 - var(--toast-index) * var(--ui-toast-scale-step));
+  /* Shrink toward the far edge, so a smaller toast still peeks out by exactly --ui-toast-peek. */
+  transform-origin: 50% 0;
+  /* Swipe from anywhere: a mouse drag over the text would select it instead. */
+  user-select: none;
+  touch-action: none;
+  transition:
+    translate var(--ui-motion-toast),
+    scale var(--ui-motion-toast),
+    opacity var(--ui-motion-toast),
+    block-size var(--ui-motion-toast),
+    box-shadow var(--ui-motion-hover);
+}
+
+[data-side="bottom"] .ui-toast {
+  bottom: 0;
+}
+
+[data-side="top"] .ui-toast {
+  top: 0;
+  transform-origin: 50% 100%;
+}
+
+/* Behind the front of a collapsed stack: the front toast's height, its own content faded out. */
+.ui-toast:not([data-front], [data-expanded]) {
+  block-size: var(--toast-front-height);
+  overflow: clip;
+}
+
+.ui-toast > * {
+  transition: opacity var(--ui-motion-toast-exit);
+}
+
+.ui-toast:not([data-front], [data-expanded]) > * {
+  opacity: 0;
+}
+
+/* Expanded: each toast clears the ones in front of it, a gap apart, at full size. */
+.ui-toast[data-expanded] {
+  --ui-toast-y: calc(var(--ui-toast-direction) * (var(--toast-offset) + var(--toast-index) * var(--ui-toast-gap)));
+
+  scale: 1;
+}
+
+.ui-toast:focus-visible {
+  --ui-toast-shadow: var(--ui-popup-shadow), 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+
+  border-color: var(--ui-focus-ring);
+}
+
+/* Entering: the newest slides in from its edge; one coming in behind (from the queue) fades in. */
+.ui-toast[data-starting-style] {
+  opacity: 0;
+}
+
+.ui-toast[data-starting-style][data-front] {
+  --ui-toast-y: calc(var(--ui-toast-direction) * -100%);
+}
+
+/* Leaving: quicker than entering, and out of the pointer's way. */
+.ui-toast[data-ending-style] {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: var(--ui-motion-toast-exit-duration);
+}
+
+/* A timed-out or dismissed front toast drops back toward its edge. */
+.ui-toast[data-ending-style][data-front]:not([data-swipe-direction], [data-expanded]) {
+  --ui-toast-y: calc(var(--ui-toast-direction) * -50%);
+}
+
+/* Swiped away: carry on the way it was flung, from where the finger let go. */
+.ui-toast[data-swipe-direction="right"] {
+  --ui-toast-out-x: 100%;
+}
+
+.ui-toast[data-swipe-direction="left"] {
+  --ui-toast-out-x: -100%;
+}
+
+.ui-toast[data-swipe-direction="down"] {
+  --ui-toast-out-y: 100%;
+}
+
+.ui-toast[data-swipe-direction="up"] {
+  --ui-toast-out-y: -100%;
+}
+
+/* Dragging: follow the pointer exactly. */
+.ui-toast[data-swiping] {
+  transition: none;
+}
+
+/* Content --------------------------------------------------------------- */
+/* One line of the title tall, so the icon centres on the first line. */
+.ui-toast-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: start;
+  block-size: var(--ui-line-height-body);
+  color: var(--ui-toast-icon-color);
+}
+
+.ui-toast-icon .ui-loader {
+  --ui-loader-size: var(--ui-icon-size-text);
+}
+
+.ui-toast[data-type="success"] {
+  --ui-toast-icon-color: var(--ui-success);
+}
+
+.ui-toast[data-type="info"] {
+  --ui-toast-icon-color: var(--ui-info);
+}
+
+.ui-toast[data-type="warning"] {
+  --ui-toast-icon-color: var(--ui-warning);
+}
+
+.ui-toast[data-type="error"] {
+  --ui-toast-icon-color: var(--ui-danger-text);
+}
+
+.ui-toast-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.ui-toast-title {
+  font-weight: var(--ui-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.ui-toast-description {
+  color: var(--ui-toast-text-muted);
+  font-size: var(--ui-font-size-caption-1);
+  line-height: var(--ui-line-height-caption-1);
+  overflow-wrap: anywhere;
+}
+
+.ui-toast-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--ui-gap-xs);
+}
+
+/* Custom content fills the toast; it brings its own layout. */
+.ui-toast[data-custom] {
+  display: block;
+}
+
+/* Close: a small round button straddling the toast's top start corner. */
+.ui-toast-close {
+  --ui-icon-size: 0.75rem;
+  --ui-icon-stroke: 2;
+
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding: 0;
+  border: 1px solid var(--ui-toast-border);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-toast-bg);
+  box-shadow: var(--ui-shadow-xs);
+  color: var(--ui-toast-text-muted);
+  translate: -35% -35%;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-motion-hover),
+    color var(--ui-motion-hover),
+    opacity var(--ui-motion-toast-exit);
+}
+
+.ui-toast-close:dir(rtl) {
+  translate: 35% -35%;
+}
+
+@media (hover: hover) {
+  .ui-toast-close:hover {
+    background: var(--ui-surface-hover);
+    color: var(--ui-toast-text);
+  }
+}
+
+.ui-toast-close:focus-visible {
+  outline: 2px solid var(--ui-focus-ring);
+  outline-offset: 1px;
+}
+
+/*
+ * Rich colours (richColors): status toasts take their status surface,
+ * with the status colour for text, icon and a rim. Default and loading
+ * toasts stay plain.
+ */
+.ui-toaster[data-rich-colors] .ui-toast:is([data-type="success"], [data-type="info"], [data-type="warning"], [data-type="error"]) {
+  --ui-toast-bg: var(--ui-toast-rich-surface);
+  --ui-toast-text: var(--ui-toast-rich-text);
+  --ui-toast-text-muted: var(--ui-toast-rich-text);
+  --ui-toast-icon-color: var(--ui-toast-rich-text);
+  --ui-toast-border: color-mix(in oklab, var(--ui-toast-rich-text) 25%, var(--ui-toast-rich-surface));
+}
+
+.ui-toaster[data-rich-colors] .ui-toast[data-type="success"] {
+  --ui-toast-rich-surface: var(--ui-success-surface);
+  --ui-toast-rich-text: var(--ui-success);
+}
+
+.ui-toaster[data-rich-colors] .ui-toast[data-type="info"] {
+  --ui-toast-rich-surface: var(--ui-info-surface);
+  --ui-toast-rich-text: var(--ui-info);
+}
+
+.ui-toaster[data-rich-colors] .ui-toast[data-type="warning"] {
+  --ui-toast-rich-surface: var(--ui-warning-surface);
+  --ui-toast-rich-text: var(--ui-warning);
+}
+
+.ui-toaster[data-rich-colors] .ui-toast[data-type="error"] {
+  --ui-toast-rich-surface: var(--ui-danger-surface);
+  --ui-toast-rich-text: var(--ui-danger-text);
+}

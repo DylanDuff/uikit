@@ -15,6 +15,7 @@ import {
 } from "@ui-sdk/vue/calendar"
 import { calendarMeta, type CalendarSize, type CalendarVariant } from "./calendar.meta"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /*
  * A month grid: UI SDK's Calendar (keyboard grid, today, min/max,
@@ -30,6 +31,7 @@ import UiIcon from "./UiIcon.vue"
 defineOptions({ inheritAttrs: false })
 
 defineProps({
+  ...themeProps,
   variant: { type: String as PropType<CalendarVariant>, default: calendarMeta.defaults.variant },
   size: { type: String as PropType<CalendarSize>, default: calendarMeta.defaults.size },
   /** How many months show side by side. */
@@ -43,6 +45,7 @@ defineProps({
 
 <template>
   <Calendar
+    :data-theme="theme"
     v-bind="$attrs"
     :months="months"
     :fixed-weeks="fixedWeeks"

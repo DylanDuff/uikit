@@ -18,6 +18,7 @@ import { isSeparatorSegment, toSegments, type ListEntry } from "./options"
 import PopupItemContent from "./PopupItemContent.vue"
 import { selectMeta, type SelectSize, type SelectVariant } from "./select.meta"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 const parts = { icon: SelectItemIcon, text: SelectItemText, indicator: SelectItemIndicator }
 
@@ -34,6 +35,7 @@ const parts = { icon: SelectItemIcon, text: SelectItemText, indicator: SelectIte
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<SelectVariant>, default: selectMeta.defaults.variant },
   size: { type: String as PropType<SelectSize>, default: selectMeta.defaults.size },
   /** Options, `{ type: "separator" }` dividers and `{ type: "group", label?, items }` segments. */
@@ -49,7 +51,7 @@ const segments = computed(() => toSegments(props.items))
 </script>
 
 <template>
-  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid">
+  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid" :data-theme="theme">
     <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
     <Select v-bind="$attrs" :items="segments">
       <SelectTrigger

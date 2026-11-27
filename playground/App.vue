@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
 import AccentInkwells from "./AccentInkwells.vue"
+import CanvasPhoto from "./backdrop/CanvasPhoto.vue"
 import CanvasPages from "./canvas/CanvasPages.vue"
 import CanvasSection from "./canvas/CanvasSection.vue"
 import CanvasToolbar from "./canvas/CanvasToolbar.vue"
 import CanvasViewport from "./canvas/CanvasViewport.vue"
 import CanvasZoomControls from "./canvas/CanvasZoomControls.vue"
 import { pages } from "./pages"
+import { pageTheme } from "./theme"
 import ThemeSwitcher from "./ThemeSwitcher.vue"
 
 // The current page lives in the URL hash so a reload stays on it.
@@ -19,6 +21,9 @@ watch(pageId, (id) => history.replaceState(null, "", `#${id}`), { immediate: tru
 
 <template>
   <CanvasViewport>
+    <template #backdrop>
+      <CanvasPhoto v-if="pageTheme === 'glass'" />
+    </template>
     <CanvasSection
       v-for="section in page.sections"
       :key="`${page.id}/${section.id}`"

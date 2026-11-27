@@ -1,5 +1,5 @@
 /*
- * Sidebar: app navigation on the muted surface. Items lift onto the
+ * Sidebar: app navigation on the muted pane (a frosted panel in glass). Items lift onto the
  * selected surface when current (as a selected segment does); hover tints.
  *   .ui-sidebar            [data-variant="sidebar|inset"] [data-collapsed]
  *   .ui-sidebar-header / -footer   slot rows; .ui-sidebar-toggle (collapse button)
@@ -16,7 +16,7 @@
 .ui-sidebar {
   --ui-sidebar-width: 15rem;
   --ui-sidebar-rail-width: 3.25rem;
-  --ui-sidebar-bg: var(--ui-surface-muted);
+  --ui-sidebar-bg: var(--ui-surface-pane);
   --ui-sidebar-item-height: 2rem;
   --ui-sidebar-inset: var(--ui-space-2);
   /* Inset variant: the card's radius and its margin from the edges. */
@@ -35,6 +35,7 @@
   min-block-size: 0;
   overflow: hidden;
   background: var(--ui-sidebar-bg);
+  backdrop-filter: var(--ui-backdrop);
   color: var(--ui-text);
   font-size: var(--ui-font-size-body);
   line-height: var(--ui-line-height-body);
@@ -42,7 +43,7 @@
 }
 
 .ui-sidebar[data-variant="sidebar"] {
-  border-inline-end: 1px solid var(--ui-border);
+  border-inline-end: 1px solid var(--ui-edge);
 }
 
 .ui-sidebar[data-variant="inset"] {
@@ -50,9 +51,9 @@
 
   margin: var(--ui-sidebar-margin);
   block-size: calc(100% - var(--ui-sidebar-margin) * 2);
-  border: 1px solid var(--ui-border);
+  border: 1px solid var(--ui-edge);
   border-radius: var(--ui-sidebar-radius);
-  box-shadow: var(--ui-shadow-xs);
+  box-shadow: var(--ui-edge-shadow);
 }
 
 .ui-sidebar[data-collapsed] {

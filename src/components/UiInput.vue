@@ -6,6 +6,7 @@ import type { IconName } from "./icons"
 import { inputMeta, type InputSize, type InputVariant } from "./input.meta"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
+import { themeProps } from "./theme"
 
 /*
  * Wraps UI SDK's Input (a native <input>) in a Field with label,
@@ -25,6 +26,7 @@ import UiTooltip from "./UiTooltip.vue"
 defineOptions({ inheritAttrs: false })
 
 defineProps({
+  ...themeProps,
   variant: { type: String as PropType<InputVariant>, default: inputMeta.defaults.variant },
   size: { type: String as PropType<InputSize>, default: inputMeta.defaults.size },
   icon: { type: String as PropType<IconName>, default: undefined },
@@ -38,7 +40,7 @@ defineProps({
 </script>
 
 <template>
-  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid">
+  <Field class="ui-field ui-control-field" :data-size="size" :invalid="invalid" :data-theme="theme">
     <FieldLabel v-if="$slots.default"><slot /></FieldLabel>
     <InputGroup class="ui-control ui-input" :data-variant="variant" :data-size="size">
       <UiIcon v-if="icon" :name="icon" class="ui-input-icon" />

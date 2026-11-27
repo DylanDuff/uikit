@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /*
  * A browser window drawn around content, for showing pages in docs and
@@ -12,6 +13,7 @@ import UiIcon from "./UiIcon.vue"
  * to the address). It follows the theme through the kit's surfaces.
  */
 const props = defineProps({
+  ...themeProps,
   /** The address; the bar shows its host, e.g. "https://app.acme.com/projects" → app.acme.com. */
   url: { type: String, default: "https://example.com" },
   /** Accessible name for the framed content; defaults to the address. */
@@ -30,7 +32,7 @@ const host = computed(() => {
 </script>
 
 <template>
-  <figure class="ui-browser" :aria-label="title ?? url" :data-minimal="minimal || undefined">
+  <figure class="ui-browser" :aria-label="title ?? url" :data-minimal="minimal || undefined" :data-theme="theme">
     <div class="ui-browser-toolbar" aria-hidden="true">
       <span class="ui-browser-start">
         <span class="ui-browser-lights">

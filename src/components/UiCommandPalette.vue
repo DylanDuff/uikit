@@ -11,6 +11,7 @@ import {
 import type { ListEntry } from "./options"
 import UiCommand from "./UiCommand.vue"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /*
  * A command palette: UiCommand in UI SDK's Dialog. The trigger is a
@@ -21,6 +22,7 @@ import UiIcon from "./UiIcon.vue"
  * the dialog for screen readers (visually hidden).
  */
 const props = defineProps({
+  ...themeProps,
   items: { type: Array as PropType<ListEntry[]>, required: true },
   shortcut: { type: String, default: "mod+k" },
   triggerText: { type: String, default: "Search…" },
@@ -46,13 +48,19 @@ const commandProps = () => ({
 
 <template>
   <Dialog v-model:open="open">
-    <DialogTrigger :shortcut="shortcut" class="ui-button ui-command-trigger" data-variant="secondary" data-size="md">
+    <DialogTrigger
+      :shortcut="shortcut"
+      class="ui-button ui-command-trigger"
+      data-variant="secondary"
+      data-size="md"
+      :data-theme="theme"
+    >
       <UiIcon name="search" />
       <span class="ui-command-trigger-text">{{ triggerText }}</span>
       <DialogShortcut class="ui-command-trigger-shortcut" />
     </DialogTrigger>
     <DialogBackdrop class="ui-dialog-backdrop" />
-    <DialogContent class="ui-command-dialog">
+    <DialogContent class="ui-command-dialog" :data-theme="theme">
       <DialogTitle class="ui-command-dialog-title">{{ title }}</DialogTitle>
       <UiCommand v-bind="commandProps()" class="ui-command-in-dialog" @action="run" />
     </DialogContent>

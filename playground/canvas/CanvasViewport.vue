@@ -248,9 +248,29 @@ function onFocusIn(event: FocusEvent) {
   panzoom.pan(deltaX / current, deltaY / current, { relative: true, animate: true })
 }
 
+/*
+ * [data-moving] on the canvas while the camera moves, cleared once it has
+ * rested for movingRest ms. Glass pauses its section blur on it
+ * (playground.css): re-blurring every section's backdrop each frame is
+ * what makes a glass pan drop frames. Only the attribute toggles, once per
+ * gesture, and only the few elements its rules name restyle.
+ */
+const movingRest = 160
+let movingTimer: ReturnType<typeof setTimeout> | undefined
+
+function markMoving() {
+  const element = root.value!
+  if (!("moving" in element.dataset)) {
+    element.dataset.moving = ""
+  }
+  clearTimeout(movingTimer)
+  movingTimer = setTimeout(() => delete element.dataset.moving, movingRest)
+}
+
 function onChange(event: Event) {
   const { scale: zoom, x, y } = (event as CustomEvent<PanzoomEventDetail>).detail
   applyCamera(zoom, x, y)
+  markMoving()
 }
 
 onMounted(() => {
@@ -283,6 +303,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  clearTimeout(movingTimer)
   gestures?.destroy()
   panzoom?.destroy()
   world.value?.removeEventListener("panzoomchange", onChange)
@@ -298,6 +319,8 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="canvas">
+    <!-- Behind everything: a backdrop (the glass theme's photo), then the dot grid. -->
+    <slot name="backdrop" />
     <div ref="grid" class="canvas-grid" aria-hidden="true" />
     <!-- The stage is Panzoom's parent; overlays sit outside it so nothing
          that happens to the stage (e.g. a stray scroll) can move them. -->

@@ -7,6 +7,7 @@ import { StackedBar } from "@unovis/ts/components/stacked-bar"
 import ChartFrame from "./ChartFrame.vue"
 import ChartXY from "./ChartXY.vue"
 import { chartMarks, barChartProps, useSeriesChart } from "./chart"
+import { themeProps } from "./theme"
 
 /*
  * A bar chart (Unovis GroupedBar / StackedBar): one bar per series in each
@@ -15,7 +16,7 @@ import { chartMarks, barChartProps, useSeriesChart } from "./chart"
  * better). Bars have 4px rounded ends; hovering (or touching) a bar shows
  * its whole group. See docs/components/chart.md.
  */
-const props = defineProps(barChartProps)
+const props = defineProps({ ...barChartProps, ...themeProps })
 
 const { keys, hidden, toggle, visible, showLegend, table } = useSeriesChart(props)
 const orientation = computed(() => (props.horizontal ? "horizontal" : "vertical"))
@@ -24,6 +25,7 @@ const trigger = computed(() => (props.stacked ? StackedBar.selectors.bar : Group
 
 <template>
   <ChartFrame
+    :data-theme="theme"
     :title="title"
     :description="description"
     :label="label"

@@ -5,6 +5,7 @@ import { normalizeOptions, type ListOption } from "./options"
 import { segmentsMeta, type SegmentSize, type SegmentVariant } from "./segments.meta"
 import SegmentContent from "./SegmentContent.vue"
 import UiTooltip from "./UiTooltip.vue"
+import { themeProps } from "./theme"
 
 /*
  * A tab bar with optional panels: UI SDK's Tabs, styled by the shared
@@ -19,6 +20,7 @@ import UiTooltip from "./UiTooltip.vue"
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
+  ...themeProps,
   items: { type: Array as PropType<ListOption[]>, required: true },
   variant: { type: String as PropType<SegmentVariant>, default: "underline" },
   size: { type: String as PropType<SegmentSize>, default: segmentsMeta.defaults.size },
@@ -30,7 +32,7 @@ const options = computed(() => normalizeOptions(props.items))
 </script>
 
 <template>
-  <Tabs v-bind="$attrs" class="ui-tabs">
+  <Tabs v-bind="$attrs" class="ui-tabs" :data-theme="theme">
     <TabsList class="ui-segments ui-tabs-list" :aria-label="ariaLabel" :data-variant="variant" :data-size="size">
       <UiTooltip
         v-for="option in options"

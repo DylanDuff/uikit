@@ -4,6 +4,7 @@ import { Button } from "@ui-sdk/vue/button"
 import type { ButtonVariant } from "./button.meta"
 import MenuToggleIcon from "./MenuToggleIcon.vue"
 import { menuToggleMeta, type MenuToggleSize, type MenuToggleVariant } from "./menu-toggle.meta"
+import { themeProps } from "./theme"
 
 /*
  * A square menu button whose three lines animate into a close mark (or a
@@ -20,6 +21,7 @@ import { menuToggleMeta, type MenuToggleSize, type MenuToggleVariant } from "./m
  * uncontrolled. Other attrs (disabled, aria-controls, @click…) go to Button.
  */
 const props = defineProps({
+  ...themeProps,
   variant: { type: String as PropType<MenuToggleVariant>, default: menuToggleMeta.defaults.variant },
   size: { type: String as PropType<MenuToggleSize>, default: menuToggleMeta.defaults.size },
   buttonVariant: { type: String as PropType<ButtonVariant>, default: "ghost" },
@@ -50,6 +52,7 @@ function toggle() {
 
 <template>
   <Button
+    :data-theme="theme"
     class="ui-button ui-menu-toggle"
     :data-variant="buttonVariant"
     :data-size="size"

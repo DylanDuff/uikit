@@ -4,6 +4,7 @@ import { Checkbox, CheckboxIndicator } from "@ui-sdk/vue/checkbox"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/vue/field"
 import { checkboxMeta, type CheckboxSize, type CheckboxVariant } from "./checkbox.meta"
 import UiIcon from "./UiIcon.vue"
+import { themeProps } from "./theme"
 
 /*
  * Wraps UI SDK's Checkbox in a Field. The default slot is the label (it
@@ -15,6 +16,7 @@ import UiIcon from "./UiIcon.vue"
 defineOptions({ inheritAttrs: false })
 
 defineProps({
+  ...themeProps,
   variant: { type: String as PropType<CheckboxVariant>, default: checkboxMeta.defaults.variant },
   size: { type: String as PropType<CheckboxSize>, default: checkboxMeta.defaults.size },
   description: { type: String, default: undefined },
@@ -24,7 +26,7 @@ defineProps({
 </script>
 
 <template>
-  <Field class="ui-field ui-choice-field" :data-size="size" :invalid="invalid">
+  <Field class="ui-field ui-choice-field" :data-size="size" :invalid="invalid" :data-theme="theme">
     <div class="ui-field-row">
       <Checkbox v-bind="$attrs" class="ui-checkbox" :data-variant="variant" :data-size="size">
         <CheckboxIndicator v-slot="{ state }" class="ui-choice-indicator">

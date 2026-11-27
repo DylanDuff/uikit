@@ -8,6 +8,7 @@ import LinkOrButton from "./LinkOrButton.vue"
 import type { NavLink } from "./navigation"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
+import { themeProps } from "./theme"
 
 /*
  * A desktop off-canvas menu: a trigger button that slides a full-height
@@ -33,6 +34,7 @@ import UiTooltip from "./UiTooltip.vue"
 defineOptions({ inheritAttrs: false })
 
 defineProps({
+  ...themeProps,
   items: { type: Array as PropType<NavLink[]>, default: () => [] },
   current: { type: String, default: undefined },
   /** Names the panel (its visible heading) and its navigation. */
@@ -60,6 +62,7 @@ function choose(item: NavLink) {
 <template>
   <Dialog v-bind="$attrs" v-model:open="open" :modal="inline ? 'trap-focus' : true">
     <DialogTrigger
+      :data-theme="theme"
       class="ui-button ui-menu-toggle ui-offcanvas-trigger"
       :data-variant="triggerVariant"
       :data-size="size"
@@ -74,6 +77,7 @@ function choose(item: NavLink) {
     <Teleport :to="container ?? 'body'" :disabled="!inline || !container" defer>
       <DialogBackdrop class="ui-offcanvas-backdrop" :data-inline="inline || undefined" />
       <DialogContent
+        :data-theme="theme"
         class="ui-offcanvas"
         :inline="inline"
         :data-side="side"

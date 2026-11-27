@@ -32,6 +32,7 @@
   font-size: var(--ui-font-size-body);
   line-height: var(--ui-line-height-body);
   box-shadow: var(--ui-popup-shadow);
+  backdrop-filter: var(--ui-backdrop);
   transform-origin: var(--transform-origin);
   transition:
     opacity var(--ui-motion-popover),

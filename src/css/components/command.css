@@ -3,11 +3,11 @@
  * popup layer (popup.css): .ui-popup surface, .ui-popup-item rows with
  * icon, label (matched letters marked), description and shortcut, groups
  * and separators. This file adds the search header, the list's scroll
- * area, the palette's dialog, backdrop and trigger.
+ * area, the palette's dialog and trigger (its backdrop is dialog.css's).
  *   .ui-command            the surface (.ui-popup)
  *   .ui-command-search     search icon + .ui-command-input, ruled off below
  *   .ui-command-list       the results; scrolls past --ui-command-max-height
- *   .ui-command-dialog     the palette: centred near the top, over .ui-dialog-backdrop
+ *   .ui-command-dialog     the palette: centred near the top, over .ui-dialog-backdrop (dialog.css)
  *   .ui-command-trigger    the button that opens it, with its shortcut
  * Knobs: --ui-command-width, --ui-command-max-height, --ui-command-item-padding.
  *
@@ -112,12 +112,6 @@
  * No open or close animation: a palette is opened from the keyboard many
  * times a day, so it appears and disappears instantly.
  */
-.ui-dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  background: color-mix(in oklab, var(--ui-black) 24%, transparent);
-}
-
 .ui-command-dialog {
   position: fixed;
   inset-block-start: 15vh;
