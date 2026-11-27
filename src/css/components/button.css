@@ -173,17 +173,7 @@
   display: none;
 }
 
-.ui-button-spinner {
-  width: 1em;
-  height: 1em;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: var(--ui-radius-pill);
-  animation: ui-button-spin var(--ui-motion-spin) infinite;
-}
-
-@keyframes ui-button-spin {
-  to {
-    rotate: 1turn;
-  }
+/* Pending: the kit's arc loader, at the button's icon size, in its text colour. */
+.ui-button .ui-button-loader {
+  --ui-loader-size: var(--ui-icon-size, 1rem);
 }

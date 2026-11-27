@@ -2,6 +2,7 @@
 import type { PropType } from "vue"
 import { Button } from "@ui-sdk/vue/button"
 import IconLabel from "./IconLabel.vue"
+import UiLoader from "./UiLoader.vue"
 import { iconLabelProps } from "./icons"
 import { buttonMeta, type ButtonSize, type ButtonVariant } from "./button.meta"
 
@@ -32,7 +33,7 @@ defineProps({
       <slot name="render" v-bind="slotProps" />
     </template>
     <template #default="slotProps">
-      <span class="ui-button-spinner" data-show="pending" aria-hidden="true" />
+      <UiLoader class="ui-button-loader" variant="arc" label="" data-show="pending" />
       <IconLabel :icon="icon" :icon-start="iconStart" :icon-end="iconEnd">
         <slot v-bind="slotProps" />
       </IconLabel>

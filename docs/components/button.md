@@ -55,7 +55,7 @@ Every layer has separate light and dark strengths (`light-dark()`). Dark solids 
 | `[data-variant]`, `[data-size]` | Wrapper props |
 | `[data-icon-only]` | Square icon-only button (`icon` prop) |
 | `[data-icon-start]`, `[data-icon-end]` | Icon before / after the label (trimmed padding on that side) |
-| `[data-pending]` | Async handler running (shows `.ui-button-spinner`) |
+| `[data-pending]` | Async handler running (shows `.ui-button-loader`: a `UiLoader`, arc variant, at the icon size in the text colour, hidden from screen readers since the button is busy) |
 | `[data-disabled]` | Disabled (shadow removed) |
 | `[aria-invalid="true"]` | Invalid ring |
 | `[data-show="idle" \| "pending"]` | Content shown only in that state |
