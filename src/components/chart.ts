@@ -133,8 +133,9 @@ const escapes: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;"
 const escape = (text: string) => text.replace(/[&<>"']/g, (character) => escapes[character])
 
 /**
- * Tooltip markup (Unovis tooltips take HTML strings). Text stays in text
- * colours; only the swatch carries the series colour.
+ * Tooltip markup (Unovis tooltips take HTML strings), titled with UiTooltip's
+ * .ui-tooltip-title. Text stays in text colours; only the swatch carries the
+ * series colour.
  */
 export function tooltipHtml(title: string, rows: (ChartKey & { value: string })[]) {
   const items = rows
@@ -145,7 +146,7 @@ export function tooltipHtml(title: string, rows: (ChartKey & { value: string })[
         `<span class="ui-chart-tooltip-value">${escape(row.value)}</span></div>`
     )
     .join("")
-  return `<div class="ui-chart-tooltip-body"><div class="ui-chart-tooltip-title">${escape(title)}</div>${items}</div>`
+  return `<div class="ui-chart-tooltip-body"><div class="ui-tooltip-title">${escape(title)}</div>${items}</div>`
 }
 
 /**
