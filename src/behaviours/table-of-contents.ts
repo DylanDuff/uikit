@@ -13,7 +13,9 @@ import { scrollParent } from "../components/scroll"
  *   the reader prefers reduced motion, and moves focus there.
  * - indicator: a marker measured onto the current link: the variables
  *   --toc-indicator-{top,left,width,height} hold its box, relative to the
- *   link's offset parent (the root list).
+ *   link's offset parent, --toc-indicator-from-* where the marker was when
+ *   the value last changed, and --toc-indicator-progress steps 0 → 1 so CSS
+ *   can slide from one to the other (see measure()).
  *
  * Which heading is current: the last one whose top has crossed the
  * activation `line` (a fraction of the container's height from its top),
@@ -62,6 +64,7 @@ export const tableOfContents = definePrimitive({
     let scroller: Element | null = null
     let observer: IntersectionObserver | null = null
     let resizer: ResizeObserver | null = null
+    const tracked = new Set<HTMLElement>()
     let targets: HTMLElement[] = []
     let frame = 0
     let locked = false
@@ -178,26 +181,63 @@ export const tableOfContents = definePrimitive({
       }
     }
 
+    type Box = { top: number; left: number; width: number; height: number }
+    const edges = ["top", "left", "width", "height"] as const
+    // The value the indicator last set out for (undefined while hidden).
+    let drawn: string | null | undefined
+
+    function write(element: HTMLElement, prefix: string, box: Box) {
+      for (const edge of edges) {
+        element.style.setProperty(`--toc-indicator-${prefix}${edge}`, `${box[edge]}px`)
+      }
+    }
+
+    /** Where the indicator is drawn right now, mid-slide included. */
+    function drawnBox(element: HTMLElement): Box {
+      const parent = (element.offsetParent ?? element.parentElement)!
+      const scale = scaleOf(parent)
+      const rect = element.getBoundingClientRect()
+      const origin = parent.getBoundingClientRect()
+      return {
+        top: (rect.top - origin.top) / scale,
+        left: (rect.left - origin.left) / scale,
+        width: rect.width / scale,
+        height: rect.height / scale,
+      }
+    }
+
+    /*
+     * The indicator is drawn between two boxes, from → to, by
+     * --toc-indicator-progress, which CSS transitions 0 → 1 on the move
+     * preset. `to` is the current link, re-measured whenever the layout
+     * moves (lists opening and closing), so the slide aims at where the
+     * link is now rather than overshooting where it was; `from` is where
+     * the indicator was drawn when the value changed, so an interrupted
+     * slide carries on from mid-air.
+     */
     function measure() {
       if (!indicator) {
         return
       }
-      const link = linkElement(context.store.get().value)
-      const placing = indicator.hasAttribute("data-hidden") || !indicator.style.getPropertyValue("--toc-indicator-height")
+      const value = context.store.get().value
+      const link = linkElement(value)
       indicator.toggleAttribute("data-hidden", !link)
       if (!link) {
+        drawn = undefined
         return
       }
-      if (placing) {
-        // Lands where it belongs, then slides from there on.
+      const box = { top: link.offsetTop, left: link.offsetLeft, width: link.offsetWidth, height: link.offsetHeight }
+      if (value !== drawn) {
+        // First placement (or after hiding) lands; later changes slide.
+        write(indicator, "from-", drawn === undefined ? box : drawnBox(indicator))
         indicator.setAttribute("data-placing", "")
-        const placed = indicator
-        requestAnimationFrame(() => requestAnimationFrame(() => placed.removeAttribute("data-placing")))
+        indicator.style.setProperty("--toc-indicator-progress", "0")
+        getComputedStyle(indicator).getPropertyValue("--toc-indicator-progress")
+        indicator.removeAttribute("data-placing")
+        indicator.style.setProperty("--toc-indicator-progress", "1")
+        drawn = value
       }
-      indicator.style.setProperty("--toc-indicator-top", `${link.offsetTop}px`)
-      indicator.style.setProperty("--toc-indicator-left", `${link.offsetLeft}px`)
-      indicator.style.setProperty("--toc-indicator-width", `${link.offsetWidth}px`)
-      indicator.style.setProperty("--toc-indicator-height", `${link.offsetHeight}px`)
+      write(indicator, "", box)
       reveal(link)
     }
 
@@ -223,8 +263,12 @@ export const tableOfContents = definePrimitive({
       /** Starts the spy on the bound root; returns the cleanup. */
       start(element: HTMLElement) {
         root = element
+        // Each link's box too (see track): one list closing as another opens
+        // moves the links without resizing the nav.
         resizer = new ResizeObserver(measure)
-        resizer.observe(element)
+        for (const box of [element, ...tracked]) {
+          resizer.observe(box)
+        }
         const unsubscribe = context.store.subscribe(measure)
         observe()
         return () => {
@@ -233,6 +277,19 @@ export const tableOfContents = definePrimitive({
           observer?.disconnect()
           eventTarget()?.removeEventListener("scroll", onScroll)
           root = null
+        }
+      },
+      /*
+       * Watches a link's item (its parent), which grows and shrinks as the
+       * list nested in it opens and closes, so the indicator re-aims at the
+       * link every frame of that. Returns the cleanup.
+       */
+      track(element: HTMLElement) {
+        tracked.add(element)
+        resizer?.observe(element)
+        return () => {
+          tracked.delete(element)
+          resizer?.unobserve(element)
         }
       },
       /** Re-reads the links and their headings (links came or went). */
@@ -306,9 +363,13 @@ export const tableOfContents = definePrimitive({
           api.scrollTo(String(key), event)
         },
       },
-      bind: (_el, part) => {
+      bind: (el, part) => {
         part.api.refresh()
-        return () => part.api.refresh()
+        const untrack = part.api.track(el.parentElement ?? el)
+        return () => {
+          untrack()
+          part.api.refresh()
+        }
       },
     }),
     indicator: slot({
