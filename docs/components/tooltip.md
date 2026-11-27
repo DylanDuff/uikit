@@ -49,10 +49,12 @@ When `content` changes while the tooltip is open, the old text slides up and out
 </UiTooltip>
 ```
 
-- The width is measured rather than transitioned from `auto` (Safari can't): the leaving text drops out of the flow (absolute, `aria-hidden`), the new natural width is read, then the label is pinned at the old width for a frame and transitions to the new one. Each text is held at its own width meanwhile, so neither rewraps mid-swap. The pins are removed when the width transition ends.
+- The width is measured rather than transitioned from `auto` (Safari can't): the leaving text drops out of the flow (absolute, `aria-hidden`), the new natural width is read with its fraction (`getComputedStyle`; `offsetWidth` rounds, and a text pinned a fraction too narrow wraps), then the label is pinned at the old width for a frame and transitions to the new one. Each text is held at its exact width and centred meanwhile (`flex-shrink: 0`, `justify-content: unsafe center`), so neither rewraps and any clipping is even on both sides. The pins clear when the width transition ends.
+- Whichever side is wider leads (`[data-swapping="grow|shrink"]`): growing, the box opens first and the new text is delayed by half the exit duration; shrinking, the old text leaves first (on the quicker `swap` exit duration) and the box closes after that same delay. So text is never cut by a moving edge.
+- UI SDK keeps the bubble placed through the resize (it re-measures every frame while the popup's size changes); the drift from the trigger's centre stays within 2px.
 - A change while the tooltip is closed, or with reduced motion, swaps the text at once.
 - Rich `#content` doesn't animate; it's free-form markup.
-- Classes: `.ui-tooltip-label` (the clipped box whose width animates), `.ui-tooltip-label-text` (each text), and Vue's `.ui-tooltip-swap-*` transition classes.
+- Classes: `.ui-tooltip-label` (the clipped box whose width animates, `[data-swapping]` while it does), `.ui-tooltip-label-text` (each text), and Vue's `.ui-tooltip-swap-*` transition classes.
 
 ## Trigger child
 

@@ -104,6 +104,8 @@
   --ui-motion-swap-ease: var(--ui-ease-spring-smooth);
   --ui-motion-swap-duration: var(--ui-duration-moderate);
   --ui-motion-swap: var(--ui-motion-swap-duration) var(--ui-motion-swap-ease);
+  --ui-motion-swap-exit-duration: var(--ui-duration-fast);
+  --ui-motion-swap-exit: var(--ui-motion-swap-exit-duration) var(--ui-motion-swap-ease);
 
   /* reveal preset: Content entering the page: lists, cards, scroll reveals */
   --ui-motion-reveal-ease: var(--ui-ease-out);
