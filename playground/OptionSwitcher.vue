@@ -29,7 +29,7 @@ const selected = defineModel<Option>({ required: true })
     <UiButton
       v-for="option in options"
       :key="option"
-      size="sm"
+      size="md"
       :variant="selected === option ? 'secondary' : 'ghost'"
       :aria-pressed="selected === option"
       :icon="labelled ? undefined : icons?.[option]"
