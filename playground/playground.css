@@ -126,6 +126,11 @@
   padding-inline: var(--ui-space-1);
 }
 
+/* Toolbar buttons (page list, theme, zoom): sm height, one type step up (body-2); icons follow. */
+.canvas-toolbar .ui-button {
+  --ui-button-font-size: var(--ui-font-size-body-2);
+}
+
 .canvas-toolbar-percent {
   min-width: 3.5ch;
   font-variant-numeric: tabular-nums;
