@@ -296,6 +296,8 @@ export const motion = {
     morph: { easing: "spring", duration: 300, exit: 420, stagger: 15, purpose: "Shapes that spring between sizes: the morph menu" },
     // Toasts entering, restacking, fanning out and snapping back from a swipe; a slight spring like morph.
     toast: { easing: "spring", duration: 400, exit: "normal", purpose: "Toasts entering, restacking and leaving; released swipes" },
+    // A hanging label swinging back upright once a drag stops: the slider's value tooltip. Settles visibly, so off the UI scale.
+    sway: { easing: "spring-bouncy", duration: 700, purpose: "Hanging labels swinging back upright after a drag: the slider value tooltip" },
     spin: { easing: "linear", duration: 700, loop: true, purpose: "Spinners" },
     pulse: { easing: "out", duration: 2000, loop: true, purpose: "Live status dots, attention pulses" },
     shimmer: { easing: "in-out", duration: 1400, loop: true, purpose: "Indeterminate progress, skeleton sweeps" },
