@@ -39,13 +39,15 @@ const name = computed(() => props.label ?? loaderLabels[props.state])
 const resolves = computed(() => resolvingLoaders.includes(props.variant))
 
 /*
- * The marks a spinner can end on, on the 24 grid inside the r9 ring.
- * Strokes draw in order (--ui-loader-index); `dot` paths pop in instead.
+ * The marks a spinner can end on, drawn as the kit's icons are (Solar
+ * Linear, icons.ts): resolved, the loader is check-circle, danger-circle
+ * or close-circle. Strokes draw in order (--ui-loader-index); the
+ * warning's dot is a filled circle that pops in.
  */
-const marks: { state: LoaderState; paths: { d: string; dot?: boolean }[] }[] = [
-  { state: "success", paths: [{ d: "M7.75 12.5L10.5 15.25L16.25 9.25" }] },
-  { state: "warning", paths: [{ d: "M12 7.5V12.75" }, { d: "M12 16.25V16.26", dot: true }] },
-  { state: "error", paths: [{ d: "M9.25 9.25L14.75 14.75" }, { d: "M14.75 9.25L9.25 14.75" }] },
+const marks: { state: LoaderState; strokes: string[]; dot?: { cx: number; cy: number } }[] = [
+  { state: "success", strokes: ["M8.5 12.5L10.5 14.5L15.5 9.5"] }, // solar:check-circle-linear
+  { state: "warning", strokes: ["M12 7V13"], dot: { cx: 12, cy: 16 } }, // solar:danger-circle-linear
+  { state: "error", strokes: ["M14.5 9.5L9.5 14.5", "M9.5 9.5L14.5 14.5"] }, // solar:close-circle-linear
 ]
 
 /** Three dots and four bars, placed across the 24 grid; spokes go round it. */
@@ -91,11 +93,11 @@ const maskId = useId()
     :aria-hidden="name ? undefined : 'true'"
   >
     <template v-if="variant === 'ring'">
-      <circle class="ui-loader-track" cx="12" cy="12" r="9" />
-      <circle class="ui-loader-spin" cx="12" cy="12" r="9" pathLength="100" stroke-dasharray="25 100" />
+      <circle class="ui-loader-track" cx="12" cy="12" r="10" />
+      <circle class="ui-loader-spin" cx="12" cy="12" r="10" pathLength="100" stroke-dasharray="25 100" />
     </template>
     <g v-else-if="variant === 'arc'" class="ui-loader-spin">
-      <circle class="ui-loader-arc" cx="12" cy="12" r="9" pathLength="100" />
+      <circle class="ui-loader-arc" cx="12" cy="12" r="10" pathLength="100" />
     </g>
     <template v-else-if="variant === 'spokes'">
       <path
@@ -108,16 +110,17 @@ const maskId = useId()
     </template>
     <template v-if="resolves">
       <!-- Arc and spokes can't close their own ring: this one draws round as they fade or gather. -->
-      <circle v-if="variant !== 'ring'" class="ui-loader-result-ring" cx="12" cy="12" r="9" pathLength="1" />
-      <g v-for="mark in marks" :key="mark.state" class="ui-loader-mark" :data-mark="mark.state">
+      <circle v-if="variant !== 'ring'" class="ui-loader-result-ring" cx="12" cy="12" r="10" pathLength="1" />
+      <g v-for="mark in marks" :key="mark.state" class="ui-loader-mark" :data-mark="mark.state" stroke-linejoin="round">
         <path
-          v-for="(path, index) in mark.paths"
-          :key="path.d"
-          :class="path.dot ? 'ui-loader-mark-dot' : 'ui-loader-mark-stroke'"
-          :d="path.d"
+          v-for="(d, index) in mark.strokes"
+          :key="d"
+          class="ui-loader-mark-stroke"
+          :d="d"
           pathLength="1"
           :style="{ '--ui-loader-index': index }"
         />
+        <circle v-if="mark.dot" class="ui-loader-mark-dot" :cx="mark.dot.cx" :cy="mark.dot.cy" r="1" fill="currentColor" stroke="none" />
       </g>
     </template>
     <template v-if="variant === 'dots'">

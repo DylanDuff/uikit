@@ -43,7 +43,9 @@
   --ui-loader-mark-ease: var(--ui-motion-reveal-ease);
   --ui-loader-mark-stagger: var(--ui-motion-reveal-stagger);
 
-  transition: color var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
+  transition:
+    color var(--ui-loader-close-duration) var(--ui-motion-toggle-ease),
+    stroke-width var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
 }
 
 .ui-loader[data-size="sm"] {
@@ -104,6 +106,8 @@
 .ui-loader:is([data-state="success"], [data-state="warning"], [data-state="error"]) {
   /* The mark waits for the ring to close. */
   --ui-loader-mark-delay: var(--ui-loader-close-duration);
+  /* Settles to the icon set's weight: resolved, it is the matching icon (check-circle…). */
+  --ui-loader-stroke: var(--ui-icon-stroke, 1.5);
 }
 
 .ui-loader[data-state="success"] {
