@@ -1153,3 +1153,46 @@ body {
     translate: var(--motion-loop-to);
   }
 }
+
+/* Charts page ------------------------------------------------------------- */
+.chart-specimen {
+  inline-size: 40rem;
+}
+
+.chart-specimen[data-size="sm"] {
+  inline-size: 24rem;
+}
+
+/* Stat tiles around sparklines (playground-only composition). */
+.chart-stats {
+  display: grid;
+  gap: var(--ui-gap-lg);
+  inline-size: 18rem;
+}
+
+.chart-stat {
+  display: grid;
+  gap: var(--ui-gap-sm);
+  padding: var(--ui-inset-card);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-surface-raised);
+}
+
+.chart-stat-title {
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-caption-1);
+  line-height: var(--ui-line-height-caption-1);
+}
+
+.chart-stat-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-gap-sm);
+}
+
+.chart-stat-value {
+  font: var(--ui-type-title-2-semibold);
+  letter-spacing: var(--ui-tracking-title-2);
+  font-variant-numeric: tabular-nums;
+}
