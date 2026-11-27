@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Panzoom, { type PanzoomEventDetail, type PanzoomObject } from "@panzoom/panzoom"
-import { computed, onBeforeUnmount, onMounted, provide, readonly, ref } from "vue"
+import { onBeforeUnmount, onMounted, provide, readonly, ref } from "vue"
 import { canvasKey, narrowQuery, type CanvasCamera } from "./controller"
 import { bindGestures, type CanvasGestures } from "./gestures"
 
@@ -28,10 +28,10 @@ const zoomStep = 1.25
 const fitPadding = { wide: 64, narrow: 24 }
 
 const root = ref<HTMLElement>()
+const grid = ref<HTMLElement>()
 const viewport = ref<HTMLElement>()
 const world = ref<HTMLElement>()
 const scale = ref(1)
-const offset = ref({ x: 0, y: 0 })
 
 let panzoom: PanzoomObject | undefined
 let gestures: CanvasGestures | undefined
@@ -40,10 +40,34 @@ let gestures: CanvasGestures | undefined
 // stay at least 12 screen px apart instead of blurring into a tone.
 const gridSpacing = 24
 const minDotSpacing = 12
-const gridSize = computed(() => {
-  const spacing = gridSpacing * scale.value
+
+function gridSize(zoom: number) {
+  const spacing = gridSpacing * zoom
   return spacing * 2 ** Math.max(0, Math.ceil(Math.log2(minDotSpacing / spacing)))
-})
+}
+
+/*
+ * Every camera change must stay cheap: thousands of live components sit
+ * in the world, and an inherited custom property changed on an ancestor
+ * restyles every one of them (~75ms per frame on the Inputs page). So:
+ *   - the dot grid is its own leaf element, positioned by direct style writes;
+ *   - --canvas-scale is set by one rule matching only the elements that read
+ *     it (section headers, live popups), so a zoom restyles just those.
+ */
+const zoomSheet = new CSSStyleSheet()
+zoomSheet.replaceSync(".canvas-section-header, .canvas .ui-popup { --canvas-scale: 1; }")
+const zoomRule = zoomSheet.cssRules[0] as CSSStyleRule
+
+function applyCamera(zoom: number, x: number, y: number) {
+  if (zoom !== scale.value) {
+    scale.value = zoom
+    zoomRule.style.setProperty("--canvas-scale", `${zoom}`)
+  }
+  const style = grid.value!.style
+  const size = `${gridSize(zoom)}px`
+  style.backgroundSize = `${size} ${size}`
+  style.backgroundPosition = `${x * zoom}px ${y * zoom}px`
+}
 
 const clampScale = (value: number) => Math.min(maxScale, Math.max(minScale, value))
 
@@ -225,15 +249,16 @@ function onFocusIn(event: FocusEvent) {
 }
 
 function onChange(event: Event) {
-  const { scale: nextScale, x, y } = (event as CustomEvent<PanzoomEventDetail>).detail
-  scale.value = nextScale
-  offset.value = { x, y }
+  const { scale: zoom, x, y } = (event as CustomEvent<PanzoomEventDetail>).detail
+  applyCamera(zoom, x, y)
 }
 
 onMounted(() => {
   // Start already fitted: Panzoom applies its start pan in a setTimeout
   // after construction, so a fit() called here would be overwritten.
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, zoomSheet]
   const initial = fitTransform()
+  applyCamera(initial?.scale ?? 1, initial?.x ?? 0, initial?.y ?? 0)
   panzoom = Panzoom(world.value!, {
     startScale: initial?.scale ?? 1,
     startX: initial?.x ?? 0,
@@ -267,20 +292,13 @@ onBeforeUnmount(() => {
   viewport.value?.removeEventListener("focusin", onFocusIn)
   viewport.value?.removeEventListener("scroll", onStageScroll)
   window.removeEventListener("keydown", onKeydown)
+  document.adoptedStyleSheets = document.adoptedStyleSheets.filter((sheet) => sheet !== zoomSheet)
 })
 </script>
 
 <template>
-  <div
-    ref="root"
-    class="canvas"
-    :style="{
-      '--canvas-scale': scale,
-      '--canvas-grid': `${gridSize}px`,
-      '--canvas-x': `${offset.x * scale}px`,
-      '--canvas-y': `${offset.y * scale}px`,
-    }"
-  >
+  <div ref="root" class="canvas">
+    <div ref="grid" class="canvas-grid" aria-hidden="true" />
     <!-- The stage is Panzoom's parent; overlays sit outside it so nothing
          that happens to the stage (e.g. a stray scroll) can move them. -->
     <div ref="viewport" class="canvas-stage">
