@@ -177,7 +177,7 @@ CSS has no functions yet, so each container writes the formula once, as a knob i
 
 Built like typography: two primitive scales and a family of presets, one per job, generated into `src/css/tokens/motion.css` (and `tokens.json` under `motion`) from `motion` in `scripts/tokens.config.mjs`. Presets share one ease-out family and one duration scale, so they feel related, and each is tuned to how often it's seen and what it's for. The values follow Emil Kowalski's guidance (the aiforui.dev `animate` and `choreograph` skills):
 
-- UI motion stays under 300ms; only drawers, page reveals and spring morphs run longer.
+- UI motion stays under 300ms; only drawers, page reveals and spring morphs (the morph menu, toasts) run longer.
 - Enters and exits both ease out. Never `ease-in` on UI: it delays the moment the user is watching.
 - Exits are quicker than entrances (roughly half): the user has already moved on.
 - Hover and colour use plain `ease`; constant motion (spinners, sweeps) is `linear`.
@@ -218,6 +218,7 @@ The generator solves each spring (`bounce` = 1 − damping ratio, as in Motion) 
 | `count` | spring-smooth | 250 | | | Digits rolling to a new value (`UiNumber`, NumberFlow; read in script, see [number](components/number.md)) |
 | `reveal` | out | 350 | | 50 | Content entering the page |
 | `morph` | spring | 300 | 420 | 15 | Shapes that spring between sizes (the morph menu); a collapse rests later, so its exit is longer |
+| `toast` | spring | 400 | 200 | | Toasts entering, restacking, fanning out and springing back from a swipe (see [toast](components/toast.md)) |
 | `spin` | linear | 700 loop | | | Spinners |
 | `pulse` | out | 2000 loop | | | Live status dots |
 | `shimmer` | in-out | 1400 loop | | | Indeterminate progress, skeletons |
@@ -270,6 +271,7 @@ Components consume these colour tokens, never palette stops.
 | `--ui-success` / `-surface` | lime-800 / 100 | |
 | `--ui-warning` / `-surface` | yellow-800 / 100 | |
 | `--ui-warning-solid` | yellow-500 | a warning fill (meters past their warning threshold); non-text |
+| `--ui-info` / `-surface` | blue-800 / 100 | info toasts (icon, rich colours) |
 | `--ui-chart-{1…6}` | accent-600, rose-600, cyan-600, yellow-600, purple-700, lime-700 | categorical chart series in a fixed order, checked for colour-blind separation; marks only (see [charts](components/chart.md)) |
 | `--ui-chart-grid` / `-baseline` / `-tick` | border / border-strong / text-muted | chart structure |
 | `--ui-code-bg`, `--ui-code-{keyword,string,literal,function,type}` | muted surface; rose / lime / yellow / blue / cyan-800 | code block surface and syntax colours (see [code block](components/code-block.md)) |

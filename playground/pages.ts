@@ -63,6 +63,7 @@ import PromptSection from "./sections/PromptSection.vue"
 import CodeSection from "./sections/CodeSection.vue"
 import SidebarSection from "./sections/SidebarSection.vue"
 import BrowserSection from "./sections/BrowserSection.vue"
+import ToastSection from "./sections/ToastSection.vue"
 import AppShellSection from "./sections/AppShellSection.vue"
 import SiteHeaderSection from "./sections/SiteHeaderSection.vue"
 import OffCanvasSection from "./sections/OffCanvasSection.vue"
@@ -213,6 +214,21 @@ export const pages: CanvasPage[] = [
       { id: "number", title: "Number", x: 3244, y: 1404, component: NumberSection },
       // A browser window drawn around content.
       { id: "browser", title: "Browser frame", x: 3481, y: 0, component: BrowserSection },
+      // Working toasts at the viewport's edge (UiToaster); pickers move and restyle the stack.
+      {
+        id: "toasts",
+        title: "Toasts",
+        x: 3963,
+        y: 892,
+        component: ToastSection,
+        controls: {
+          side: ["bottom", "top"],
+          align: ["end", "center", "start"],
+          "close button": ["off", "on"],
+          colours: ["plain", "rich"],
+          stack: ["collapsed", "expanded"],
+        },
+      },
     ],
   },
   {
