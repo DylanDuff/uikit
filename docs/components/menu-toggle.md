@@ -33,4 +33,4 @@ The default slot is the visually hidden label ("Menu"). Keep it the same in both
 
 **Hooks:** `.ui-menu-toggle` (plus `.ui-button` with `[data-variant]`, `[data-size]`, `[data-icon-only]`; `[data-animation]`, `[aria-expanded]`), `.ui-menu-toggle-icon`, `.ui-menu-toggle-lines` (the group that turns), `.ui-menu-toggle-line[data-line="top|middle|bottom"]`, `.ui-menu-toggle-cross` (`draw` only). Knobs: `--ui-menu-toggle-duration` and `--ui-menu-toggle-ease` (one step), from the `toggle` motion preset; `spin` and `arrow` use `morph` (a spring), `--ui-menu-toggle-cross-scale`, `--ui-menu-toggle-stagger` (`draw`).
 
-**Not yet wired in:** `UiOffCanvas` and `UiSiteHeader` still use the static `menu` icon; their trigger could become a `UiMenuToggle` bound to the dialog's open state later.
+**Shared drawing:** the SVG is `MenuToggleIcon.vue`. Any button that opens a menu uses it rather than the static `menu` icon: `UiMorphMenu` holds a `UiMenuToggle`, and `UiOffCanvas`'s dialog trigger renders `MenuToggleIcon` itself and carries `.ui-menu-toggle`, `data-animation` and `aria-expanded`, so it animates the same way.

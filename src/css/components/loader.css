@@ -140,7 +140,7 @@
 
 .ui-loader-cell {
   opacity: max(var(--ui-loader-dim), 1 - var(--ui-loader-index) * 0.25);
-  animation: ui-loader-flash var(--ui-loader-duration) var(--ui-ease-linear) infinite;
+  animation: ui-loader-flash var(--ui-loader-duration) var(--ui-motion-spin-ease) infinite;
   animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-step) - var(--ui-loader-duration));
 }
 

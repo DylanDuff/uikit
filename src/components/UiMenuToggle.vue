@@ -2,6 +2,7 @@
 import { ref, watch, type PropType } from "vue"
 import { Button } from "@ui-sdk/vue/button"
 import type { ButtonVariant } from "./button.meta"
+import MenuToggleIcon from "./MenuToggleIcon.vue"
 import { menuToggleMeta, type MenuToggleSize, type MenuToggleVariant } from "./menu-toggle.meta"
 
 /*
@@ -10,7 +11,7 @@ import { menuToggleMeta, type MenuToggleSize, type MenuToggleVariant } from "./m
  * icon-only button (`buttonVariant`, `size`), reporting its state with
  * aria-expanded; point `aria-controls` at the menu it opens.
  *
- * The drawing is one SVG (menu-toggle.css animates its lines); `variant`
+ * The drawing is MenuToggleIcon (menu-toggle.css animates its lines); `variant`
  * picks the animation. The default slot is the visually hidden label
  * ("Menu"): keep it the same in both states, screen readers announce
  * expanded or collapsed.
@@ -57,18 +58,7 @@ function toggle() {
     :aria-expanded="open ? 'true' : 'false'"
     @click="toggle"
   >
-    <svg class="ui-icon ui-menu-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-      <g class="ui-menu-toggle-lines" stroke-linecap="round">
-        <path class="ui-menu-toggle-line" data-line="top" d="M4 7H20" pathLength="1" />
-        <path class="ui-menu-toggle-line" data-line="middle" d="M4 12H20" pathLength="1" />
-        <path class="ui-menu-toggle-line" data-line="bottom" d="M4 17H20" pathLength="1" />
-        <!-- Only the draw animation shows these: the close mark it draws in. -->
-        <template v-if="variant === 'draw'">
-          <path class="ui-menu-toggle-cross" d="M5 5L19 19" pathLength="1" />
-          <path class="ui-menu-toggle-cross" d="M19 5L5 19" pathLength="1" />
-        </template>
-      </g>
-    </svg>
+    <MenuToggleIcon :variant="variant" />
     <span class="ui-visually-hidden"><slot>Menu</slot></span>
   </Button>
 </template>

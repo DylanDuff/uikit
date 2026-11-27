@@ -2,6 +2,8 @@
 import type { PropType } from "vue"
 import { Dialog, DialogClose, DialogBackdrop, DialogContent, DialogTitle, DialogTrigger } from "@ui-sdk/vue/dialog"
 import type { ButtonSize, ButtonVariant } from "./button.meta"
+import type { MenuToggleVariant } from "./menu-toggle.meta"
+import MenuToggleIcon from "./MenuToggleIcon.vue"
 import LinkOrButton from "./LinkOrButton.vue"
 import type { NavLink } from "./navigation"
 import UiIcon from "./UiIcon.vue"
@@ -20,8 +22,10 @@ import UiIcon from "./UiIcon.vue"
  *   the page around stays usable. `container` moves them into another
  *   element first, such as the frame, when the trigger sits inside a
  *   bar that would otherwise hold them (a sticky or blurred header).
- * - Default slot: the trigger's content (a menu icon and "Menu" by
- *   default), styled as a kit button (`triggerVariant`, `size`). #footer
+ * - Default slot: the trigger's content (by default the kit's menu
+ *   toggle lines, which turn into a close mark while it's open
+ *   (`toggleVariant`), and "Menu"), styled as a kit button
+ *   (`triggerVariant`, `size`). #footer
  *   sits at the bottom of the panel (actions, contact details).
  * `v-model:open` controls it; other attrs go to Dialog.
  */
@@ -38,6 +42,8 @@ defineProps({
   /** With `inline`: the element the panel and dim render into. */
   container: { type: Object as PropType<HTMLElement | null>, default: undefined },
   triggerVariant: { type: String as PropType<ButtonVariant>, default: "ghost" },
+  /** The menu toggle animation on the default trigger (see UiMenuToggle). */
+  toggleVariant: { type: String as PropType<MenuToggleVariant>, default: "squeeze" },
   size: { type: String as PropType<ButtonSize>, default: "md" },
 })
 
@@ -52,9 +58,15 @@ function choose(item: NavLink) {
 
 <template>
   <Dialog v-bind="$attrs" v-model:open="open" :modal="inline ? 'trap-focus' : true">
-    <DialogTrigger class="ui-button ui-offcanvas-trigger" :data-variant="triggerVariant" :data-size="size">
+    <DialogTrigger
+      class="ui-button ui-menu-toggle ui-offcanvas-trigger"
+      :data-variant="triggerVariant"
+      :data-size="size"
+      :data-animation="toggleVariant"
+      :aria-expanded="open ? 'true' : 'false'"
+    >
       <slot>
-        <UiIcon name="menu" />
+        <MenuToggleIcon :variant="toggleVariant" />
         Menu
       </slot>
     </DialogTrigger>
