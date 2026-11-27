@@ -12,5 +12,5 @@ import { accentHue } from "./accent"
 </script>
 
 <template>
-  <UiInkwellGroup v-model:value="accentHue" :items="paletteInkwells" class="inkwells" aria-label="Primary colour" />
+  <UiInkwellGroup v-model:value="accentHue" :items="paletteInkwells" class="inkwells" size="lg" aria-label="Primary colour" />
 </template>
