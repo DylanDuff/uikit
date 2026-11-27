@@ -29,7 +29,7 @@ Other attrs go to `Command`: `@action` (receives the value; return a Promise to 
 
 **UiCommandPalette props:**
 - `items`, `emptyItems`, `placeholder`, `emptyText`: as above.
-- `variant`, `size`: the trigger's button variant and size (default `secondary`, `md`).
+- `trigger`: default `true`. `false` renders no button: the shortcut (registered with UI SDK's `useShortcut`) and `v-model:open` open it, for an app-wide search with no place on screen.
 - `shortcut`: default `"mod+k"`.
 - `triggerText`: default "Search…".
 - `title`: the dialog's accessible name, visually hidden; default "Command palette".

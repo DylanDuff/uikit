@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
+import UiButton from "@uikit/components/UiButton.vue"
 import UiIcon from "@uikit/components/UiIcon.vue"
 import UiMenuToggle from "@uikit/components/UiMenuToggle.vue"
 import UiTooltip from "@uikit/components/UiTooltip.vue"
 import type { IconName } from "@uikit/components/icons"
 import OptionSwitcher from "../OptionSwitcher.vue"
+import { searchOpen } from "../search/searchOpen"
 import { usePageNavigation } from "./navigation"
 
 /*
@@ -12,7 +14,8 @@ import { usePageNavigation } from "./navigation"
  * (usePageNavigation, navigation.ts).
  *
  * On narrow screens (playground.css) the list collapses behind a menu
- * toggle beside the current page's name; picking a page closes it.
+ * toggle beside the current page's name; picking a page closes it. There
+ * the list ends in a Search row, since a phone has no ⌘K.
  */
 const props = defineProps<{ pages: readonly { id: string; title: string; icon: IconName }[] }>()
 const page = defineModel<string>({ required: true })
@@ -31,6 +34,11 @@ const current = computed({
 function switchTo(id: string) {
   expanded.value = false
   showPage(id)
+}
+
+function search() {
+  expanded.value = false
+  searchOpen.value = true
 }
 </script>
 
@@ -51,5 +59,6 @@ function switchTo(id: string) {
       labelled
       vertical
     />
+    <UiButton class="canvas-pages-search" variant="ghost" size="md" icon-start="search" @click="search">Search</UiButton>
   </div>
 </template>

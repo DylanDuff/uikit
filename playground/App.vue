@@ -40,9 +40,7 @@ watch(pageId, (id) => history.replaceState(null, "", `#${id}`), { immediate: tru
       <CanvasToolbar position="top-start" label="Pages">
         <CanvasPages v-model="pageId" :pages="pages" />
       </CanvasToolbar>
-      <CanvasToolbar position="top-center" label="Search">
-        <CanvasSearch v-model="pageId" />
-      </CanvasToolbar>
+      <CanvasSearch v-model="pageId" />
       <CanvasToolbar position="bottom-start" label="Theme">
         <ThemeSwitcher />
       </CanvasToolbar>
