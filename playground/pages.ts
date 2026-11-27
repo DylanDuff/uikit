@@ -1,4 +1,5 @@
 import type { Component } from "vue"
+import type { IconName } from "@uikit/components/icons"
 import type { SectionControls } from "./canvas/sectionState"
 import tokens from "@uikit/tokens/tokens.json"
 import UiButton from "@uikit/components/UiButton.vue"
@@ -91,6 +92,8 @@ export interface CanvasSectionEntry {
 export interface CanvasPage {
   id: string
   title: string
+  /** Shown before the title in the page list. */
+  icon: IconName
   sections: CanvasSectionEntry[]
 }
 
@@ -98,6 +101,7 @@ export const pages: CanvasPage[] = [
   {
     id: "foundations",
     title: "Foundations",
+    icon: "palette",
     sections: [
       {
         id: "typography",
@@ -118,6 +122,7 @@ export const pages: CanvasPage[] = [
   {
     id: "inputs",
     title: "Inputs",
+    icon: "text-field",
     sections: [
       componentSection("Button", UiButton, buttonMeta, 0, 0),
       componentSection("Switch", UiSwitch, switchMeta, 720, 0),
@@ -149,6 +154,7 @@ export const pages: CanvasPage[] = [
   {
     id: "blocks",
     title: "Blocks",
+    icon: "widget",
     sections: [
       componentSection("Chip", UiChip, chipMeta, 0, 0),
       componentSection("Status dot", UiStatusDot, statusDotMeta, 1018, 0),
@@ -194,6 +200,7 @@ export const pages: CanvasPage[] = [
   {
     id: "layouts",
     title: "Layouts",
+    icon: "window",
     sections: [
       // App shells: a sidebar beside the page, or the page as an inset card.
       {
@@ -226,6 +233,7 @@ export const pages: CanvasPage[] = [
   {
     id: "icons",
     title: "Icons",
+    icon: "star",
     sections: [
       { id: "icons", title: "Icons", x: 0, y: 0, component: IconsSection },
       // Animated SVGs: loaders, and menu buttons whose lines become a close mark.

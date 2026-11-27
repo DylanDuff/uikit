@@ -5,10 +5,17 @@ import type { IconName } from "@uikit/components/icons"
 /*
  * Segmented row of small buttons; the selected one is raised. With
  * `icons`, each option is an icon-only button (the option name becomes its
- * hidden label and tooltip). `vertical` stacks the options
- * as a full-width list (page list).
+ * hidden label and tooltip); add `labelled` to keep the name visible with
+ * the icon before it. `vertical` stacks the options as a full-width list
+ * (page list).
  */
-defineProps<{ options: readonly Option[]; label: string; icons?: Record<Option, IconName>; vertical?: boolean }>()
+defineProps<{
+  options: readonly Option[]
+  label: string
+  icons?: Record<Option, IconName>
+  labelled?: boolean
+  vertical?: boolean
+}>()
 const selected = defineModel<Option>({ required: true })
 </script>
 
@@ -25,8 +32,9 @@ const selected = defineModel<Option>({ required: true })
       size="sm"
       :variant="selected === option ? 'secondary' : 'ghost'"
       :aria-pressed="selected === option"
-      :icon="icons?.[option]"
-      :title="icons ? option : undefined"
+      :icon="labelled ? undefined : icons?.[option]"
+      :icon-start="labelled ? icons?.[option] : undefined"
+      :title="icons && !labelled ? option : undefined"
       @click="selected = option"
     >
       {{ option }}
