@@ -53,6 +53,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - `pnpm tokens`: regenerate palette.css, scales.css and tokens.json from `scripts/tokens.config.mjs`.
 - `pnpm check:contrast`: WCAG check of semantic pairs, both themes (the project's automated test).
 - `pnpm smoke`: after `pnpm build`, clicks the playground toolbar controls with Playwright (not a dependency; a global install works with `NODE_PATH=$(npm root -g)`).
+- `pnpm perf`: after `pnpm build`, pans and zooms every playground page in every theme and fails if a frame restyles too much, the dot grid repaints, or a page holds too many GPU layers (`scripts/perf-canvas.mjs`; shares serving and Playwright with smoke in `scripts/lib/playground.mjs`).
 - `pnpm typecheck`, `pnpm lint` (oxlint), `pnpm format` (oxfmt).
 - `@uikit/*` aliases `src/*` in the playground.
 
@@ -66,7 +67,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Preview states (default, pending, disabled, …) are `StatePreset`s in the meta's `states`; the section header picker applies one to every component in the section. Don't hand-build per-state demo rows.
 - Anything inside `.canvas-no-pan` never starts a drag-pan (section bodies, toolbar). Inside `.canvas-scroll` the wheel scrolls content until it hits its end, then pans.
 - Overlays (toolbar) must live outside `.canvas-stage`; the stage's scroll is forced to 0 (focus would otherwise scroll it and shift everything inside).
-- Camera changes (pan, zoom) must never set an inherited custom property on an ancestor of the world: it restyles every component each frame. The dot grid and `--canvas-scale` are written by `applyCamera` (`CanvasViewport.vue`); new readers of `--canvas-scale` join its rule's selector. See `docs/playground.md`.
+- Camera changes (pan, zoom) must stay cheap: never set an inherited custom property on an ancestor of the world (it restyles every component each frame), never reposition the dot grid with `background-position` (it slides), no 3D transforms on repeated content (one GPU layer each), `[data-moving]` rules name elements by class (no `*` inside `:is()`). The dot grid and `--canvas-scale` (non-inheriting `@property`) are written by `applyCamera` (`CanvasViewport.vue`); new readers of `--canvas-scale` join its rule's selector. Run `pnpm perf` after canvas or heavy component changes. See `docs/playground.md` (Performance).
 - Panzoom applies its start transform in a `setTimeout` after construction: pass initial position via `startScale/startX/startY`, never call `pan()` straight after creating it.
 - Token sections (palette, typography, spacing, radius) read `src/tokens/tokens.json`; semantic spacing/radius role values are measured from the rendered CSS (`useMeasuredTokens`), never re-typed.
 - Glass in the playground: the theme switch (`theme.ts`) adds an Unsplash photo behind the canvas (`backdrop/`: curated list with credits, hotlinked from images.unsplash.com, mounted only in glass) and a credit + shuffle in the theme toolbar. `CanvasViewport` sets `[data-moving]` on `.canvas` while the camera moves; glass sections drop their blur then. Never re-blur per frame or toggle theme tokens on an ancestor of the world for it. See `docs/playground.md` (Glass backdrop).
