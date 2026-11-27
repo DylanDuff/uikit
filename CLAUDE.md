@@ -62,6 +62,7 @@ A personal **reference** UI kit: future projects copy from or link to it, rather
 - Preview states (default, pending, disabled, …) are `StatePreset`s in the meta's `states`; the section header picker applies one to every component in the section. Don't hand-build per-state demo rows.
 - Anything inside `.canvas-no-pan` never starts a drag-pan (section bodies, toolbar). Inside `.canvas-scroll` the wheel scrolls content until it hits its end, then pans.
 - Overlays (toolbar) must live outside `.canvas-stage`; the stage's scroll is forced to 0 (focus would otherwise scroll it and shift everything inside).
+- Camera changes (pan, zoom) must never set an inherited custom property on an ancestor of the world: it restyles every component each frame. The dot grid and `--canvas-scale` are written by `applyCamera` (`CanvasViewport.vue`); new readers of `--canvas-scale` join its rule's selector. See `docs/playground.md`.
 - Panzoom applies its start transform in a `setTimeout` after construction: pass initial position via `startScale/startX/startY`, never call `pan()` straight after creating it.
 - Token sections (palette, typography, spacing, radius) read `src/tokens/tokens.json`; semantic spacing/radius role values are measured from the rendered CSS (`useMeasuredTokens`), never re-typed.
 - Playground CSS (`playground.css`) is not part of the kit. Playground controls that a kit component covers use that component (e.g. the tint editor uses UiSelect, UiSlider, UiCodeBlock); `OptionSelect` is only the section-header picker.

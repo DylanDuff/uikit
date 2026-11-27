@@ -14,10 +14,14 @@ body {
   inset: 0;
   overflow: hidden;
   background-color: var(--ui-surface-muted);
-  /* Dot grid tracks pan and zoom (vars set by CanvasViewport). */
+}
+
+/* Dot grid: tracks pan and zoom (size and position written by CanvasViewport). */
+.canvas-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background-image: radial-gradient(circle, var(--canvas-dot) 1px, transparent 1px);
-  background-size: var(--canvas-grid) var(--canvas-grid);
-  background-position: var(--canvas-x) var(--canvas-y);
 }
 
 
