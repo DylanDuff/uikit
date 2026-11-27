@@ -210,11 +210,6 @@ body {
   align-self: start;
 }
 
-.canvas-toolbar[data-position="top-center"] {
-  grid-area: top-center;
-  align-self: start;
-}
-
 .canvas-toolbar[data-position="bottom-start"] {
   grid-area: bottom-start;
   justify-self: start;
@@ -257,10 +252,10 @@ body {
     --canvas-overlay-gap: var(--ui-space-3);
 
     grid-template:
-      "top-start top-center top-end" auto
-      ". . ." 1fr
-      "bottom-center bottom-center bottom-end" auto
-      / minmax(0, 1fr) auto auto;
+      "top-start top-end" auto
+      ". ." 1fr
+      "bottom-center bottom-end" auto
+      / minmax(0, 1fr) auto;
   }
 
   .canvas-toolbar[data-position="top-start"] {
@@ -1543,34 +1538,18 @@ body {
 }
 
 /*
- * Search (top-centre toolbar): the kit's command palette over every page
- * and section (search/). The trigger is a ghost button with its shortcut.
+ * Search (search/): the kit's command palette, opened by ⌘K. Phones get a
+ * Search row at the end of the page menu instead (.canvas-pages-search).
  */
-.canvas-toolbar .ui-command-trigger {
-  min-inline-size: 15rem;
+.canvas-pages-search {
+  display: none;
+  justify-content: flex-start;
 }
 
-/* Phones: just the magnifier (no keyboard to show a shortcut for). */
 @media (max-width: 40rem) {
-  .canvas-toolbar .ui-command-trigger {
-    min-inline-size: 0;
-    inline-size: var(--ui-control-height-md);
-    padding: 0;
-    justify-content: center;
-  }
-
-  .canvas-toolbar .ui-command-trigger-shortcut {
-    display: none;
-  }
-
-  /* Hidden, but still the button's name. */
-  .canvas-toolbar .ui-command-trigger-text {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .canvas-pages[data-expanded="true"] .canvas-pages-search {
+    display: flex;
+    margin-top: var(--ui-space-1);
   }
 }
 
