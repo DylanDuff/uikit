@@ -1,15 +1,18 @@
 # Morph menu
 
-`src/components/UiMorphMenu.vue` is a floating pill (a dock of round buttons ending in a menu toggle) that morphs into the menu's panel. Press the toggle and the pill gives a quick press, then springs out to the panel's size with a slight overshoot; the dock blurs away and the links rise in one after another from the docked edge. Closing collapses it back to a squeezed pill that springs to rest. CSS: `src/css/components/morph-menu.css`. Playground: Layouts → Morph menu (docked over the sample site).
+`src/components/UiMorphMenu.vue` is a floating pill that morphs into the menu's panel. On its own the pill is a single round menu toggle; `#start` can add more round buttons before it (a dock). Press the toggle and the pill gives a quick press, then springs out to the panel's size with a slight overshoot; the dock blurs away and the links rise in one after another from the docked edge. Closing collapses it back to a squeezed pill that springs to rest. CSS: `src/css/components/morph-menu.css`. Playground: Blocks → Morph menu, laid out like the popup previews: one stage per docked edge, each a single-toggle pill (pickers: theme, toggle animation).
 
 ```vue
 <div class="page-dock">
-  <UiMorphMenu :items="links" :current="route.name" theme="dark" numbered @select="go">
-    <template #start>
-      <UiButton variant="ghost" size="lg" icon="home">Home</UiButton>
-    </template>
-  </UiMorphMenu>
+  <UiMorphMenu :items="links" :current="route.name" theme="dark" numbered @select="go" />
 </div>
+
+<!-- A dock: a Home button before the toggle. -->
+<UiMorphMenu :items="links" @select="go">
+  <template #start>
+    <UiButton variant="ghost" size="lg" icon="home">Home</UiButton>
+  </template>
+</UiMorphMenu>
 ```
 
 | Prop | Values | Default |

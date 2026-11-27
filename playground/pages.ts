@@ -154,6 +154,15 @@ export const pages: CanvasPage[] = [
       componentSection("Status dot", UiStatusDot, statusDotMeta, 1018, 0),
       // Popover, select menu and combobox list share one popup layer (popup.css).
       { id: "popups", title: "Popups", x: 1573, y: 0, component: PopupsSection },
+      // A pill that springs open into its menu; one stage per docked edge.
+      {
+        id: "morph-menu",
+        title: "Morph menu",
+        x: 3244,
+        y: 892,
+        component: MorphMenuSection,
+        controls: { theme: ["page", "dark"], toggle: [...menuToggleMeta.variants] },
+      },
       componentSection("Avatar", UiAvatar, avatarMeta, 0, 484),
       { id: "avatar-stack", title: "Avatar stack", x: 660, y: 484, component: AvatarStackSection },
       componentSection("Progress", UiProgress, progressMeta, 1216, 484),
@@ -211,14 +220,6 @@ export const pages: CanvasPage[] = [
         y: 0,
         component: OffCanvasSection,
         controls: { side: ["end", "start"], variant: ["panel", "floating"] },
-      },
-      {
-        id: "morph-menu",
-        title: "Morph menu",
-        x: 3190,
-        y: 0,
-        component: MorphMenuSection,
-        controls: { side: ["bottom", "top"], theme: ["dark", "page"], toggle: [...menuToggleMeta.variants] },
       },
     ],
   },
