@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Reference UI kit: vanilla CSS tokens + UI SDK behaviours rendered as Vue components",
+  "license": "MIT",
   "type": "module",
   "sideEffects": [
     "*.css",
