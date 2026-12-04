@@ -4,6 +4,9 @@ import { TocIndicator, TocRoot, itemsFromHeadings, type TocItem } from "./table-
 import { tableOfContentsMeta, type TableOfContentsSize, type TableOfContentsVariant } from "./table-of-contents.meta"
 import TocList from "./TocList.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/toc.css"
+import "../css/components/scrollbar.css"
 
 /*
  * "On this page" navigation with scroll spy (the table-of-contents

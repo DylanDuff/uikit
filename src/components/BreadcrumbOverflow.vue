@@ -7,6 +7,10 @@ import type { BreadcrumbItem } from "./breadcrumb"
 import type { BreadcrumbSize } from "./breadcrumb.meta"
 import type { NormalizedOption } from "./options"
 import type { Theme } from "./theme"
+import "../css/layers.css"
+import "../css/components/breadcrumb.css"
+import "../css/components/popup.css"
+import "../css/components/scrollbar.css"
 
 /*
  * The ellipsis standing in for UiBreadcrumb's collapsed crumbs: UI SDK's

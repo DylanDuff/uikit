@@ -5,6 +5,8 @@ import { Toggle, ToggleGroup } from "@ui-sdk/vue/toggle"
 import { activeValues, runTool, type EditorTool } from "./editor"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
+import "../css/layers.css"
+import "../css/components/editor.css"
 
 /*
  * A set of editor tools as UI SDK's ToggleGroup, inside the editor's

@@ -9,6 +9,8 @@ import {
   type LoaderTone,
   type LoaderVariant,
 } from "./loader.meta"
+import "../css/layers.css"
+import "../css/components/loader.css"
 
 /*
  * An animated loading indicator: one SVG whose own shapes animate with CSS

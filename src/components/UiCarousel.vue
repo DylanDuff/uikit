@@ -3,6 +3,9 @@ import type { PropType } from "vue"
 import { carouselMeta, type CarouselSize, type CarouselVariant } from "./carousel.meta"
 import { iconImage } from "./icons"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/carousel.css"
+import "../css/components/scrollbar.css"
 
 /*
  * A carousel with no script: a horizontal scroll-snap track. Where the

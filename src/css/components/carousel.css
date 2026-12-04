@@ -24,290 +24,292 @@
  * --ui-carousel-button-offset, --ui-carousel-marker-size and
  * --ui-carousel-marker-active-size.
  */
-.ui-carousel {
-  --ui-carousel-slide-size: 100%;
-  --ui-carousel-gap: var(--ui-gap-md);
-  --ui-carousel-radius: var(--ui-radius-card);
-  --ui-carousel-inset: 0px;
-  --ui-carousel-align: center;
-  --ui-carousel-button-size: var(--ui-control-height-md);
-  --ui-carousel-button-bg: var(--ui-surface-raised);
-  --ui-carousel-button-offset: var(--ui-space-3);
-  --ui-carousel-marker-size: 0.5rem;
-  --ui-carousel-marker-active-size: 1.5rem;
-  /* Caption chip inset from the slide's corner; its radius nests inside. */
-  --ui-carousel-caption-inset: var(--ui-space-3);
-  --ui-carousel-nested-radius: max(0px, calc(var(--ui-carousel-radius) - var(--ui-carousel-caption-inset)));
-  --ui-carousel-icon-start: var(--ui-carousel-icon-left);
-  --ui-carousel-icon-end: var(--ui-carousel-icon-right);
+@layer uikit.components {
+  .ui-carousel {
+    --ui-carousel-slide-size: 100%;
+    --ui-carousel-gap: var(--ui-gap-md);
+    --ui-carousel-radius: var(--ui-radius-card);
+    --ui-carousel-inset: 0px;
+    --ui-carousel-align: center;
+    --ui-carousel-button-size: var(--ui-control-height-md);
+    --ui-carousel-button-bg: var(--ui-surface-raised);
+    --ui-carousel-button-offset: var(--ui-space-3);
+    --ui-carousel-marker-size: 0.5rem;
+    --ui-carousel-marker-active-size: 1.5rem;
+    /* Caption chip inset from the slide's corner; its radius nests inside. */
+    --ui-carousel-caption-inset: var(--ui-space-3);
+    --ui-carousel-nested-radius: max(0px, calc(var(--ui-carousel-radius) - var(--ui-carousel-caption-inset)));
+    --ui-carousel-icon-start: var(--ui-carousel-icon-left);
+    --ui-carousel-icon-end: var(--ui-carousel-icon-right);
 
-  position: relative;
-  /* The buttons and bleed markers anchor to this carousel's own track. */
-  anchor-scope: --ui-carousel-track;
-  font-size: var(--ui-font-size-body);
-}
+    position: relative;
+    /* The buttons and bleed markers anchor to this carousel's own track. */
+    anchor-scope: --ui-carousel-track;
+    font-size: var(--ui-font-size-body);
+  }
 
-.ui-carousel:dir(rtl) {
-  --ui-carousel-icon-start: var(--ui-carousel-icon-right);
-  --ui-carousel-icon-end: var(--ui-carousel-icon-left);
-}
+  .ui-carousel:dir(rtl) {
+    --ui-carousel-icon-start: var(--ui-carousel-icon-right);
+    --ui-carousel-icon-end: var(--ui-carousel-icon-left);
+  }
 
-.ui-carousel-track {
-  anchor-name: --ui-carousel-track;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: var(--ui-carousel-slide-size);
-  gap: var(--ui-carousel-gap);
-  padding-inline: var(--ui-carousel-inset);
-  scroll-padding-inline: var(--ui-carousel-inset);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: inline mandatory;
-  border-radius: var(--ui-carousel-radius);
-  outline: none;
-}
-
-.ui-carousel-track:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Buttons and markers scroll with this; swipes are native anyway. */
   .ui-carousel-track {
-    scroll-behavior: smooth;
+    anchor-name: --ui-carousel-track;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--ui-carousel-slide-size);
+    gap: var(--ui-carousel-gap);
+    padding-inline: var(--ui-carousel-inset);
+    scroll-padding-inline: var(--ui-carousel-inset);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: inline mandatory;
+    border-radius: var(--ui-carousel-radius);
+    outline: none;
   }
-}
 
-/* With markers available, they show the position; the scrollbar is noise. */
-@supports selector(::scroll-marker) {
-  .ui-carousel[data-markers] .ui-carousel-track {
-    scrollbar-width: none;
+  .ui-carousel-track:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
   }
-}
 
-.ui-carousel-slide {
-  position: relative;
-  container-type: scroll-state;
-  overflow: hidden;
-  border-radius: var(--ui-carousel-radius);
-  scroll-snap-align: var(--ui-carousel-align);
-}
-
-/* Media fills its slide. */
-.ui-carousel-slide > :is(img, picture, video) {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
-
-/* Variants */
-
-/* One slide per view: a flick moves one slide, never past it. */
-.ui-carousel:is([data-variant="single"], [data-variant="bleed"]) .ui-carousel-slide {
-  scroll-snap-stop: always;
-}
-
-/* Several per view, the next one peeking in; slides snap to the start. */
-.ui-carousel[data-variant="peek"] {
-  --ui-carousel-slide-size: min(16rem, 80%);
-  --ui-carousel-align: start;
-}
-
-/* Edge to edge: square, touching slides, markers over them. */
-.ui-carousel[data-variant="bleed"] {
-  --ui-carousel-gap: 0px;
-  --ui-carousel-radius: 0px;
-  --ui-carousel-caption-inset: var(--ui-space-4);
-}
-
-/* Sizes: buttons follow the control heights, type sm → caption-1, lg → headline. */
-.ui-carousel[data-size="sm"] {
-  --ui-carousel-button-size: var(--ui-control-height-sm);
-  --ui-carousel-button-offset: var(--ui-space-2);
-  --ui-carousel-marker-size: 0.375rem;
-  --ui-carousel-marker-active-size: 1.125rem;
-  font-size: var(--ui-font-size-caption-1);
-}
-
-.ui-carousel[data-size="lg"] {
-  --ui-carousel-button-size: var(--ui-control-height-lg);
-  --ui-carousel-button-offset: var(--ui-space-4);
-  --ui-carousel-marker-size: 0.625rem;
-  --ui-carousel-marker-active-size: 1.875rem;
-  font-size: var(--ui-font-size-headline);
-}
-
-/*
- * Buttons: floating round buttons on the track's edges, vertically
- * centred on it (not on the markers below). The chevron is an image
- * (white strokes, from icons.ts via the wrapper) blended with `difference`
- * over the fill, so it inverts it: dark on light fills, light on dark,
- * whatever the theme. The difference needs an opaque fill underneath
- * (over a translucent one the chevron washes out), so the fill is a layer
- * over --ui-surface-solid: in glass the buttons are frosted-white solids.
- * They fade out at the ends rather than sit disabled.
- */
-.ui-carousel[data-buttons] .ui-carousel-track::scroll-button(*) {
-  position: absolute;
-  position-anchor: --ui-carousel-track;
-  top: anchor(center);
-  translate: 0 -50%;
-  inline-size: var(--ui-carousel-button-size);
-  block-size: var(--ui-carousel-button-size);
-  border: 1px solid var(--ui-edge);
-  border-radius: var(--ui-radius-pill);
-  background:
-    var(--ui-carousel-icon) center / var(--ui-icon-size-text) no-repeat,
-    linear-gradient(var(--ui-carousel-button-bg)) var(--ui-surface-solid);
-  background-blend-mode: difference, normal;
-  background-clip: padding-box;
-  box-shadow: var(--ui-edge-shadow), var(--ui-shadow-md);
-  cursor: pointer;
-  transition:
-    border-color var(--ui-motion-hover),
-    opacity var(--ui-motion-hover),
-    scale var(--ui-motion-press),
-    translate var(--ui-motion-press);
-}
-
-.ui-carousel[data-buttons] .ui-carousel-track::scroll-button(inline-start) {
-  --ui-carousel-icon: var(--ui-carousel-icon-start);
-  content: "" / "Previous slide";
-  inset-inline-start: calc(anchor(start) + var(--ui-carousel-button-offset));
-}
-
-.ui-carousel[data-buttons] .ui-carousel-track::scroll-button(inline-end) {
-  --ui-carousel-icon: var(--ui-carousel-icon-end);
-  content: "" / "Next slide";
-  inset-inline-end: calc(anchor(end) + var(--ui-carousel-button-offset));
-}
-
-@media (hover: hover) {
-  .ui-carousel[data-buttons] .ui-carousel-track::scroll-button(*):hover:enabled {
-    --ui-carousel-button-bg: var(--ui-surface-hover);
+  @media (prefers-reduced-motion: no-preference) {
+    /* Buttons and markers scroll with this; swipes are native anyway. */
+    .ui-carousel-track {
+      scroll-behavior: smooth;
+    }
   }
-}
 
-.ui-carousel[data-buttons] .ui-carousel-track::scroll-button(*):active:enabled {
-  translate: 0 calc(-50% + 1px);
-}
-
-.ui-carousel[data-buttons] .ui-carousel-track::scroll-button(*):focus-visible {
-  outline: none;
-  border-color: var(--ui-focus-ring);
-  box-shadow:
-    var(--ui-edge-shadow),
-    0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
-}
-
-.ui-carousel[data-buttons] .ui-carousel-track::scroll-button(*):disabled {
-  opacity: 0;
-  scale: 0.9;
-  cursor: default;
-}
-
-/*
- * Markers: a row of dots under the track; the current slide's dot
- * stretches into a pill. Each dot sits in a transparent border, so the
- * target is bigger than the dot. Arrow keys move between them (the group
- * is one tab stop).
- */
-.ui-carousel[data-markers] .ui-carousel-track {
-  scroll-marker-group: after;
-}
-
-.ui-carousel-track::scroll-marker-group {
-  display: flex;
-  justify-content: center;
-  padding-block-start: var(--ui-gap-sm);
-}
-
-.ui-carousel-slide::scroll-marker {
-  content: "" / var(--ui-carousel-slide-label);
-  box-sizing: content-box;
-  inline-size: var(--ui-carousel-marker-size);
-  block-size: var(--ui-carousel-marker-size);
-  border: calc(var(--ui-carousel-marker-size) * 0.75) solid transparent;
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-border-strong);
-  background-clip: padding-box;
-  cursor: pointer;
-  transition:
-    inline-size var(--ui-motion-move),
-    background-color var(--ui-motion-hover);
-}
-
-@media (hover: hover) {
-  .ui-carousel-slide::scroll-marker:hover {
-    background-color: var(--ui-text-subtle);
+  /* With markers available, they show the position; the scrollbar is noise. */
+  @supports selector(::scroll-marker) {
+    .ui-carousel[data-markers] .ui-carousel-track {
+      scrollbar-width: none;
+    }
   }
-}
 
-.ui-carousel-slide::scroll-marker:target-current {
-  inline-size: var(--ui-carousel-marker-active-size);
-  background-color: var(--ui-text);
-}
+  .ui-carousel-slide {
+    position: relative;
+    container-type: scroll-state;
+    overflow: hidden;
+    border-radius: var(--ui-carousel-radius);
+    scroll-snap-align: var(--ui-carousel-align);
+  }
 
-.ui-carousel-slide::scroll-marker:focus-visible {
-  outline: 2px solid var(--ui-focus-ring);
-  outline-offset: -2px;
-}
+  /* Media fills its slide. */
+  .ui-carousel-slide > :is(img, picture, video) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
 
-/* Bleed: the markers float over the slides' bottom edge on a pill. */
-.ui-carousel[data-variant="bleed"] .ui-carousel-track::scroll-marker-group {
-  position: absolute;
-  position-anchor: --ui-carousel-track;
-  bottom: calc(anchor(bottom) + var(--ui-space-3));
-  left: anchor(center);
-  translate: -50% 0;
-  padding: 0 var(--ui-space-1);
-  border: 1px solid var(--ui-edge);
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-surface-raised);
-  background-clip: padding-box;
-  box-shadow: var(--ui-edge-shadow), var(--ui-shadow-md);
-  backdrop-filter: var(--ui-backdrop);
-}
+  /* Variants */
 
-/*
- * Caption: a raised chip in the slide's bottom-start corner, its radius
- * nested inside the slide's. It rises in when its slide snaps.
- */
-.ui-carousel-caption {
-  position: absolute;
-  inset-inline-start: var(--ui-carousel-caption-inset);
-  inset-block-end: var(--ui-carousel-caption-inset);
-  max-inline-size: calc(100% - 2 * var(--ui-carousel-caption-inset));
-  padding: var(--ui-space-2) var(--ui-space-3);
-  border: 1px solid var(--ui-edge);
-  border-radius: max(var(--ui-radius-control), var(--ui-carousel-nested-radius));
-  background: var(--ui-surface-raised);
-  background-clip: padding-box;
-  box-shadow: var(--ui-edge-shadow), var(--ui-shadow-md);
-  backdrop-filter: var(--ui-backdrop);
-  color: var(--ui-text);
-  font: var(--ui-type-body-medium);
-  transition:
-    opacity var(--ui-motion-reveal),
-    translate var(--ui-motion-reveal);
-}
+  /* One slide per view: a flick moves one slide, never past it. */
+  .ui-carousel:is([data-variant="single"], [data-variant="bleed"]) .ui-carousel-slide {
+    scroll-snap-stop: always;
+  }
 
-/* Bleed markers sit bottom-centre; lift the caption above them. */
-.ui-carousel[data-variant="bleed"][data-markers] .ui-carousel-caption {
-  inset-block-end: calc(var(--ui-carousel-caption-inset) + var(--ui-carousel-marker-size) * 2.5 + var(--ui-space-3));
-}
+  /* Several per view, the next one peeking in; slides snap to the start. */
+  .ui-carousel[data-variant="peek"] {
+    --ui-carousel-slide-size: min(16rem, 80%);
+    --ui-carousel-align: start;
+  }
 
-@supports (container-type: scroll-state) {
-  .ui-carousel:not([data-variant="peek"]) .ui-carousel-caption {
+  /* Edge to edge: square, touching slides, markers over them. */
+  .ui-carousel[data-variant="bleed"] {
+    --ui-carousel-gap: 0px;
+    --ui-carousel-radius: 0px;
+    --ui-carousel-caption-inset: var(--ui-space-4);
+  }
+
+  /* Sizes: buttons follow the control heights, type sm → caption-1, lg → headline. */
+  .ui-carousel[data-size="sm"] {
+    --ui-carousel-button-size: var(--ui-control-height-sm);
+    --ui-carousel-button-offset: var(--ui-space-2);
+    --ui-carousel-marker-size: 0.375rem;
+    --ui-carousel-marker-active-size: 1.125rem;
+    font-size: var(--ui-font-size-caption-1);
+  }
+
+  .ui-carousel[data-size="lg"] {
+    --ui-carousel-button-size: var(--ui-control-height-lg);
+    --ui-carousel-button-offset: var(--ui-space-4);
+    --ui-carousel-marker-size: 0.625rem;
+    --ui-carousel-marker-active-size: 1.875rem;
+    font-size: var(--ui-font-size-headline);
+  }
+
+  /*
+   * Buttons: floating round buttons on the track's edges, vertically
+   * centred on it (not on the markers below). The chevron is an image
+   * (white strokes, from icons.ts via the wrapper) blended with `difference`
+   * over the fill, so it inverts it: dark on light fills, light on dark,
+   * whatever the theme. The difference needs an opaque fill underneath
+   * (over a translucent one the chevron washes out), so the fill is a layer
+   * over --ui-surface-solid: in glass the buttons are frosted-white solids.
+   * They fade out at the ends rather than sit disabled.
+   */
+  .ui-carousel[data-buttons] .ui-carousel-track::scroll-button(*) {
+    position: absolute;
+    position-anchor: --ui-carousel-track;
+    top: anchor(center);
+    translate: 0 -50%;
+    inline-size: var(--ui-carousel-button-size);
+    block-size: var(--ui-carousel-button-size);
+    border: 1px solid var(--ui-edge);
+    border-radius: var(--ui-radius-pill);
+    background:
+      var(--ui-carousel-icon) center / var(--ui-icon-size-text) no-repeat,
+      linear-gradient(var(--ui-carousel-button-bg)) var(--ui-surface-solid);
+    background-blend-mode: difference, normal;
+    background-clip: padding-box;
+    box-shadow: var(--ui-edge-shadow), var(--ui-shadow-md);
+    cursor: pointer;
+    transition:
+      border-color var(--ui-motion-hover),
+      opacity var(--ui-motion-hover),
+      scale var(--ui-motion-press),
+      translate var(--ui-motion-press);
+  }
+
+  .ui-carousel[data-buttons] .ui-carousel-track::scroll-button(inline-start) {
+    --ui-carousel-icon: var(--ui-carousel-icon-start);
+    content: "" / "Previous slide";
+    inset-inline-start: calc(anchor(start) + var(--ui-carousel-button-offset));
+  }
+
+  .ui-carousel[data-buttons] .ui-carousel-track::scroll-button(inline-end) {
+    --ui-carousel-icon: var(--ui-carousel-icon-end);
+    content: "" / "Next slide";
+    inset-inline-end: calc(anchor(end) + var(--ui-carousel-button-offset));
+  }
+
+  @media (hover: hover) {
+    .ui-carousel[data-buttons] .ui-carousel-track::scroll-button(*):hover:enabled {
+      --ui-carousel-button-bg: var(--ui-surface-hover);
+    }
+  }
+
+  .ui-carousel[data-buttons] .ui-carousel-track::scroll-button(*):active:enabled {
+    translate: 0 calc(-50% + 1px);
+  }
+
+  .ui-carousel[data-buttons] .ui-carousel-track::scroll-button(*):focus-visible {
+    outline: none;
+    border-color: var(--ui-focus-ring);
+    box-shadow:
+      var(--ui-edge-shadow),
+      0 0 0 3px color-mix(in oklch, var(--ui-focus-ring) 50%, transparent);
+  }
+
+  .ui-carousel[data-buttons] .ui-carousel-track::scroll-button(*):disabled {
     opacity: 0;
-    translate: 0 var(--ui-space-2);
+    scale: 0.9;
+    cursor: default;
   }
 
-  @container scroll-state(snapped: inline) {
+  /*
+   * Markers: a row of dots under the track; the current slide's dot
+   * stretches into a pill. Each dot sits in a transparent border, so the
+   * target is bigger than the dot. Arrow keys move between them (the group
+   * is one tab stop).
+   */
+  .ui-carousel[data-markers] .ui-carousel-track {
+    scroll-marker-group: after;
+  }
+
+  .ui-carousel-track::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    padding-block-start: var(--ui-gap-sm);
+  }
+
+  .ui-carousel-slide::scroll-marker {
+    content: "" / var(--ui-carousel-slide-label);
+    box-sizing: content-box;
+    inline-size: var(--ui-carousel-marker-size);
+    block-size: var(--ui-carousel-marker-size);
+    border: calc(var(--ui-carousel-marker-size) * 0.75) solid transparent;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-border-strong);
+    background-clip: padding-box;
+    cursor: pointer;
+    transition:
+      inline-size var(--ui-motion-move),
+      background-color var(--ui-motion-hover);
+  }
+
+  @media (hover: hover) {
+    .ui-carousel-slide::scroll-marker:hover {
+      background-color: var(--ui-text-subtle);
+    }
+  }
+
+  .ui-carousel-slide::scroll-marker:target-current {
+    inline-size: var(--ui-carousel-marker-active-size);
+    background-color: var(--ui-text);
+  }
+
+  .ui-carousel-slide::scroll-marker:focus-visible {
+    outline: 2px solid var(--ui-focus-ring);
+    outline-offset: -2px;
+  }
+
+  /* Bleed: the markers float over the slides' bottom edge on a pill. */
+  .ui-carousel[data-variant="bleed"] .ui-carousel-track::scroll-marker-group {
+    position: absolute;
+    position-anchor: --ui-carousel-track;
+    bottom: calc(anchor(bottom) + var(--ui-space-3));
+    left: anchor(center);
+    translate: -50% 0;
+    padding: 0 var(--ui-space-1);
+    border: 1px solid var(--ui-edge);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-surface-raised);
+    background-clip: padding-box;
+    box-shadow: var(--ui-edge-shadow), var(--ui-shadow-md);
+    backdrop-filter: var(--ui-backdrop);
+  }
+
+  /*
+   * Caption: a raised chip in the slide's bottom-start corner, its radius
+   * nested inside the slide's. It rises in when its slide snaps.
+   */
+  .ui-carousel-caption {
+    position: absolute;
+    inset-inline-start: var(--ui-carousel-caption-inset);
+    inset-block-end: var(--ui-carousel-caption-inset);
+    max-inline-size: calc(100% - 2 * var(--ui-carousel-caption-inset));
+    padding: var(--ui-space-2) var(--ui-space-3);
+    border: 1px solid var(--ui-edge);
+    border-radius: max(var(--ui-radius-control), var(--ui-carousel-nested-radius));
+    background: var(--ui-surface-raised);
+    background-clip: padding-box;
+    box-shadow: var(--ui-edge-shadow), var(--ui-shadow-md);
+    backdrop-filter: var(--ui-backdrop);
+    color: var(--ui-text);
+    font: var(--ui-type-body-medium);
+    transition:
+      opacity var(--ui-motion-reveal),
+      translate var(--ui-motion-reveal);
+  }
+
+  /* Bleed markers sit bottom-centre; lift the caption above them. */
+  .ui-carousel[data-variant="bleed"][data-markers] .ui-carousel-caption {
+    inset-block-end: calc(var(--ui-carousel-caption-inset) + var(--ui-carousel-marker-size) * 2.5 + var(--ui-space-3));
+  }
+
+  @supports (container-type: scroll-state) {
     .ui-carousel:not([data-variant="peek"]) .ui-carousel-caption {
-      opacity: 1;
-      translate: 0;
+      opacity: 0;
+      translate: 0 var(--ui-space-2);
+    }
+
+    @container scroll-state(snapped: inline) {
+      .ui-carousel:not([data-variant="peek"]) .ui-carousel-caption {
+        opacity: 1;
+        translate: 0;
+      }
     }
   }
 }

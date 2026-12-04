@@ -18,101 +18,103 @@
  * Knobs: --ui-app-shell-card-radius, --ui-app-shell-bg, --ui-app-shell-page-bg, --ui-app-shell-gutter
  * (the inset card's margin), --ui-app-shell-header-height.
  */
-.ui-app-shell {
-  --ui-app-shell-bg: var(--ui-surface);
-  --ui-app-shell-page-bg: var(--ui-surface);
-  --ui-app-shell-gutter: var(--ui-space-2);
-  --ui-app-shell-card-radius: var(--ui-radius-panel);
-  --ui-app-shell-frame-radius: var(--ui-radius-panel);
-  --ui-app-shell-header-height: 3.5rem;
+@layer uikit.components {
+  .ui-app-shell {
+    --ui-app-shell-bg: var(--ui-surface);
+    --ui-app-shell-page-bg: var(--ui-surface);
+    --ui-app-shell-gutter: var(--ui-space-2);
+    --ui-app-shell-card-radius: var(--ui-radius-panel);
+    --ui-app-shell-frame-radius: var(--ui-radius-panel);
+    --ui-app-shell-header-height: 3.5rem;
 
-  box-sizing: border-box;
-  display: flex;
-  block-size: 100%;
-  min-block-size: 0;
-  overflow: hidden;
-  background: var(--ui-app-shell-bg);
-  color: var(--ui-text);
-}
+    box-sizing: border-box;
+    display: flex;
+    block-size: 100%;
+    min-block-size: 0;
+    overflow: hidden;
+    background: var(--ui-app-shell-bg);
+    color: var(--ui-text);
+  }
 
-.ui-app-shell > .ui-sidebar {
-  flex-shrink: 0;
-}
+  .ui-app-shell > .ui-sidebar {
+    flex-shrink: 0;
+  }
 
-.ui-app-shell-main {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-inline-size: 0;
-  min-block-size: 0;
-  background: var(--ui-app-shell-page-bg);
-  /* The page's own theme, even when the inset backdrop follows the sidebar's. */
-  color-scheme: var(--ui-scheme);
-  color: var(--ui-text);
-}
+  .ui-app-shell-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 0;
+    background: var(--ui-app-shell-page-bg);
+    /* The page's own theme, even when the inset backdrop follows the sidebar's. */
+    color-scheme: var(--ui-scheme);
+    color: var(--ui-text);
+  }
 
-.ui-app-shell-header {
-  box-sizing: border-box;
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: var(--ui-gap-md);
-  min-block-size: var(--ui-app-shell-header-height);
-  padding-inline: var(--ui-inset-card);
-  border-block-end: 1px solid var(--ui-border);
-}
+  .ui-app-shell-header {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--ui-gap-md);
+    min-block-size: var(--ui-app-shell-header-height);
+    padding-inline: var(--ui-inset-card);
+    border-block-end: 1px solid var(--ui-border);
+  }
 
-.ui-app-shell-content {
-  flex: 1;
-  min-block-size: 0;
-  overflow: auto;
-}
+  .ui-app-shell-content {
+    flex: 1;
+    min-block-size: 0;
+    overflow: auto;
+  }
 
-/* Inset: the page is a rounded card on the sidebar's backdrop. */
-.ui-app-shell[data-variant="inset"] {
-  --ui-app-shell-bg: var(--ui-surface-pane);
-}
+  /* Inset: the page is a rounded card on the sidebar's backdrop. */
+  .ui-app-shell[data-variant="inset"] {
+    --ui-app-shell-bg: var(--ui-surface-pane);
+  }
 
-.ui-app-shell[data-variant="inset"] .ui-app-shell-main {
-  margin: var(--ui-app-shell-gutter);
-  overflow: hidden;
-  border: 1px solid var(--ui-edge);
-  border-radius: var(--ui-app-shell-card-radius);
-  box-shadow: var(--ui-edge-shadow);
-}
+  .ui-app-shell[data-variant="inset"] .ui-app-shell-main {
+    margin: var(--ui-app-shell-gutter);
+    overflow: hidden;
+    border: 1px solid var(--ui-edge);
+    border-radius: var(--ui-app-shell-card-radius);
+    box-shadow: var(--ui-edge-shadow);
+  }
 
-/* A floating sidebar matches the card: same radius, same gutter. */
-.ui-app-shell[data-variant="inset"] > .ui-sidebar[data-variant="inset"] {
-  --ui-sidebar-radius: var(--ui-app-shell-card-radius);
-  --ui-sidebar-margin: var(--ui-app-shell-gutter);
-}
+  /* A floating sidebar matches the card: same radius, same gutter. */
+  .ui-app-shell[data-variant="inset"] > .ui-sidebar[data-variant="inset"] {
+    --ui-sidebar-radius: var(--ui-app-shell-card-radius);
+    --ui-sidebar-margin: var(--ui-app-shell-gutter);
+  }
 
-/* Framed: a border and corners of its own, concentric with the inset card
- * (outer radius = card radius + gutter + the frame's 1px border). */
-.ui-app-shell[data-framed] {
-  border: 1px solid var(--ui-edge);
-  border-radius: var(--ui-app-shell-frame-radius);
-}
+  /* Framed: a border and corners of its own, concentric with the inset card
+   * (outer radius = card radius + gutter + the frame's 1px border). */
+  .ui-app-shell[data-framed] {
+    border: 1px solid var(--ui-edge);
+    border-radius: var(--ui-app-shell-frame-radius);
+  }
 
-.ui-app-shell[data-framed][data-variant="inset"] {
-  --ui-app-shell-frame-radius: calc(var(--ui-app-shell-card-radius) + var(--ui-app-shell-gutter) + 1px);
-}
+  .ui-app-shell[data-framed][data-variant="inset"] {
+    --ui-app-shell-frame-radius: calc(var(--ui-app-shell-card-radius) + var(--ui-app-shell-gutter) + 1px);
+  }
 
-/* Beside a sidebar the card only needs the gutter on its other sides. */
-.ui-app-shell[data-variant="inset"] > .ui-sidebar + .ui-app-shell-main {
-  margin-inline-start: 0;
-}
+  /* Beside a sidebar the card only needs the gutter on its other sides. */
+  .ui-app-shell[data-variant="inset"] > .ui-sidebar + .ui-app-shell-main {
+    margin-inline-start: 0;
+  }
 
-.ui-app-shell[data-variant="inset"]:has(> .ui-sidebar[data-theme="dark"]) {
-  color-scheme: dark;
-}
+  .ui-app-shell[data-variant="inset"]:has(> .ui-sidebar[data-theme="dark"]) {
+    color-scheme: dark;
+  }
 
-.ui-app-shell[data-variant="inset"]:has(> .ui-sidebar[data-theme="light"]) {
-  color-scheme: light;
-}
+  .ui-app-shell[data-variant="inset"]:has(> .ui-sidebar[data-theme="light"]) {
+    color-scheme: light;
+  }
 
-.ui-app-shell[data-variant="inset"] > .ui-sidebar[data-variant="sidebar"] {
-  --ui-sidebar-bg: transparent;
+  .ui-app-shell[data-variant="inset"] > .ui-sidebar[data-variant="sidebar"] {
+    --ui-sidebar-bg: transparent;
 
-  border-inline-end: 0;
+    border-inline-end: 0;
+  }
 }

@@ -10,6 +10,8 @@ import EditorToolGroup from "./EditorToolGroup.vue"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
 import type { Theme } from "./theme"
+import "../css/layers.css"
+import "../css/components/editor.css"
 
 /*
  * UiEditor's formatting bar: UI SDK's Toolbar (one tab stop, arrow keys

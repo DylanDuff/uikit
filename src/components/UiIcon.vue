@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { icons, type IconName } from "./icons"
+import "../css/layers.css"
+import "../css/components/icon.css"
 
 /*
  * Decorative icon (aria-hidden) from the kit's set; label its control

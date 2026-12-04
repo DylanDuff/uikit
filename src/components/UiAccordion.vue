@@ -5,6 +5,8 @@ import { accordionMeta, type AccordionSize, type AccordionVariant } from "./acco
 import type { IconName } from "./icons"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/accordion.css"
 
 export interface AccordionEntry {
   value: string

@@ -2,6 +2,8 @@
 import { nextTick, onMounted, ref, watch, type ComponentPublicInstance, type PropType } from "vue"
 import { ColorPickerChannelInput, type ColorChannel } from "@ui-sdk/vue/color-picker"
 import AnimatedNumberField from "./AnimatedNumberField.vue"
+import "../css/layers.css"
+import "../css/components/control.css"
 
 /*
  * One colour channel as a number field whose digits roll when the colour

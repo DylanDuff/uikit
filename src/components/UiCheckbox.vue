@@ -5,6 +5,10 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/vue/fie
 import { checkboxMeta, type CheckboxSize, type CheckboxVariant } from "./checkbox.meta"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/choice.css"
 
 /*
  * Wraps UI SDK's Checkbox in a Field. The default slot is the label (it

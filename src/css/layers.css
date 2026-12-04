@@ -1,0 +1,10 @@
+/*
+ * Layer order, and nothing else. core.css imports it first, and every
+ * component imports it before its own stylesheet, so the order is declared
+ * before any layered rule whichever file a bundle happens to load first.
+ *
+ * `ui-sdk` must come first: UI SDK injects a little behavioural CSS
+ * (hiding closed popups etc.) into that layer at runtime. Consumers can
+ * always override kit styles with unlayered CSS or a later layer.
+ */
+@layer ui-sdk, uikit.tokens, uikit.base, uikit.components;

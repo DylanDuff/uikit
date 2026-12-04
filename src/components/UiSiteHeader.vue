@@ -4,6 +4,8 @@ import LinkOrButton from "./LinkOrButton.vue"
 import type { NavLink } from "./navigation"
 import { useScrollPast } from "./scroll"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/site-header.css"
 
 /*
  * A marketing site header: brand, a centred row of links and actions, in

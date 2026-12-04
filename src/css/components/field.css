@@ -5,66 +5,68 @@
  *   .ui-field-row   a choice control beside its text (checkbox, radio, switch)
  *   .ui-field-text  label + description stacked
  */
-.ui-field {
-  --ui-field-label-size: var(--ui-font-size-body);
+@layer uikit.components {
+  .ui-field {
+    --ui-field-label-size: var(--ui-font-size-body);
 
-  display: grid;
-  gap: var(--ui-gap-xs);
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
+    display: grid;
+    gap: var(--ui-gap-xs);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
 
-.ui-field[data-size="sm"] {
-  --ui-field-label-size: var(--ui-font-size-caption-1);
-}
+  .ui-field[data-size="sm"] {
+    --ui-field-label-size: var(--ui-font-size-caption-1);
+  }
 
-.ui-field[data-size="lg"] {
-  --ui-field-label-size: var(--ui-font-size-headline);
-}
+  .ui-field[data-size="lg"] {
+    --ui-field-label-size: var(--ui-font-size-headline);
+  }
 
-.ui-field [data-slot="field-label"],
-.ui-field [data-slot="field-legend"],
-.ui-field .ui-field-label {
-  padding: 0;
-  color: var(--ui-text);
-  font-size: var(--ui-field-label-size);
-  font-weight: var(--ui-weight-medium);
-}
+  .ui-field [data-slot="field-label"],
+  .ui-field [data-slot="field-legend"],
+  .ui-field .ui-field-label {
+    padding: 0;
+    color: var(--ui-text);
+    font-size: var(--ui-field-label-size);
+    font-weight: var(--ui-weight-medium);
+  }
 
-.ui-field [data-slot="field-description"],
-.ui-field .ui-field-description {
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-size-caption-1);
-  line-height: var(--ui-line-height-caption-1);
-}
+  .ui-field [data-slot="field-description"],
+  .ui-field .ui-field-description {
+    color: var(--ui-text-muted);
+    font-size: var(--ui-font-size-caption-1);
+    line-height: var(--ui-line-height-caption-1);
+  }
 
-.ui-field [data-slot="field-error"],
-.ui-field .ui-field-error {
-  color: var(--ui-danger-text);
-  font-size: var(--ui-font-size-caption-1);
-  line-height: var(--ui-line-height-caption-1);
-}
+  .ui-field [data-slot="field-error"],
+  .ui-field .ui-field-error {
+    color: var(--ui-danger-text);
+    font-size: var(--ui-font-size-caption-1);
+    line-height: var(--ui-line-height-caption-1);
+  }
 
-.ui-field[data-disabled] [data-slot="field-label"],
-.ui-field[data-disabled] [data-slot="field-description"],
-.ui-field[data-disabled] :is(.ui-field-label, .ui-field-description) {
-  opacity: 0.5;
-}
+  .ui-field[data-disabled] [data-slot="field-label"],
+  .ui-field[data-disabled] [data-slot="field-description"],
+  .ui-field[data-disabled] :is(.ui-field-label, .ui-field-description) {
+    opacity: 0.5;
+  }
 
-.ui-field-row {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ui-gap-sm);
-}
+  .ui-field-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-gap-sm);
+  }
 
-/* Labels in a choice row toggle their control, so show it. */
-.ui-field-row [data-slot="field-label"] {
-  cursor: pointer;
-}
+  /* Labels in a choice row toggle their control, so show it. */
+  .ui-field-row [data-slot="field-label"] {
+    cursor: pointer;
+  }
 
-.ui-field-text {
-  display: grid;
-  gap: 0.125rem;
+  .ui-field-text {
+    display: grid;
+    gap: 0.125rem;
+  }
 }

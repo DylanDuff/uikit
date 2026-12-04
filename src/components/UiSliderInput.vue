@@ -10,6 +10,11 @@ import {
 import AnimatedNumberField from "./AnimatedNumberField.vue"
 import { sliderInputMeta, type SliderInputSize, type SliderInputVariant } from "./slider-input.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/control.css"
+import "../css/components/slider-input.css"
 
 /*
  * A number field that is also a slider: UI SDK's NumberInput with the label

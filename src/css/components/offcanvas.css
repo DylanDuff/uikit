@@ -18,247 +18,249 @@
  * floating card),
  * --ui-offcanvas-scrim, --ui-offcanvas-stagger.
  */
-.ui-offcanvas,
-.ui-offcanvas-backdrop {
-  --ui-offcanvas-duration: var(--ui-motion-drawer-duration);
-}
-
-.ui-offcanvas-backdrop {
-  --ui-offcanvas-scrim: color-mix(in oklab, var(--ui-shade) 32%, transparent);
-
-  position: fixed;
-  inset: 0;
-  z-index: var(--ui-z-overlay);
-  background: var(--ui-offcanvas-scrim);
-  transition: opacity var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease);
-}
-
-.ui-offcanvas {
-  --ui-offcanvas-width: 26rem;
-  --ui-offcanvas-gutter: 0px;
-  --ui-offcanvas-stagger: var(--ui-motion-drawer-stagger);
-  /* Links start once the panel is under way. */
-  --ui-offcanvas-delay: 60ms;
-  /* 1 slides in from the inline end, -1 from the start (flipped in RTL). */
-  --ui-offcanvas-sign: 1;
-
-  box-sizing: border-box;
-  position: fixed;
-  inset-block: var(--ui-offcanvas-gutter);
-  inset-inline-end: var(--ui-offcanvas-gutter);
-  z-index: var(--ui-z-modal);
-  display: flex;
-  flex-direction: column;
-  gap: var(--ui-gap-xl);
-  inline-size: min(var(--ui-offcanvas-width), calc(100% - var(--ui-offcanvas-gutter) * 2));
-  max-inline-size: none;
-  block-size: auto;
-  max-block-size: none;
-  margin: 0;
-  padding: var(--ui-inset-card);
-  overflow: hidden;
-  border: 0;
-  border-inline-start: 1px solid transparent;
-  background: var(--ui-surface-raised);
-  box-shadow: var(--ui-shadow-overlay);
-  backdrop-filter: var(--ui-backdrop);
-  color: var(--ui-text);
-  transition:
-    translate var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease),
-    opacity var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease);
-}
-
-.ui-offcanvas[data-side="start"] {
-  --ui-offcanvas-sign: -1;
-
-  inset-inline: var(--ui-offcanvas-gutter) auto;
-  border-inline-start: 0;
-  border-inline-end: 1px solid transparent;
-}
-
-.ui-offcanvas:dir(rtl) {
-  --ui-offcanvas-sign: -1;
-}
-
-.ui-offcanvas[data-side="start"]:dir(rtl) {
-  --ui-offcanvas-sign: 1;
-}
-
-.ui-offcanvas[data-variant="floating"] {
-  --ui-offcanvas-gutter: var(--ui-space-2);
-  /*
-   * Nested radius: inset from a rounded container (a framed preview, a
-   * rounded window), the card is concentric with it: the container's
-   * radius minus the gutter. Set --ui-offcanvas-outer-radius to that
-   * radius; left unset (a square window) this is invalid and the card
-   * keeps --ui-radius-panel.
-   */
-  --ui-offcanvas-nested-radius: max(0px, calc(var(--ui-offcanvas-outer-radius) - var(--ui-offcanvas-gutter)));
-
-  border: 1px solid transparent;
-  border-radius: var(--ui-offcanvas-nested-radius, var(--ui-radius-panel));
-}
-
-.ui-offcanvas[data-inline],
-.ui-offcanvas-backdrop[data-inline] {
-  position: absolute;
-}
-
-/*
- * Enter and exit: slide from the edge (past the gutter), fade the dim.
- * [data-closed] holds the hidden pose too: the parts stay mounted for a
- * few frames after the exit ends, and without it they'd transition back
- * into view before unmounting.
- */
-.ui-offcanvas:is([data-starting-style], [data-ending-style], [data-closed]) {
-  translate: calc((100% + var(--ui-offcanvas-gutter) + 1px) * var(--ui-offcanvas-sign)) 0;
-}
-
-.ui-offcanvas[data-variant="floating"]:is([data-starting-style], [data-ending-style], [data-closed]) {
-  opacity: 0;
-}
-
-.ui-offcanvas-backdrop:is([data-starting-style], [data-ending-style], [data-closed]) {
-  opacity: 0;
-}
-
-.ui-offcanvas:is([data-ending-style], [data-closed]) {
-  --ui-offcanvas-duration: var(--ui-motion-drawer-exit-duration);
-}
-
-/* Header ---------------------------------------------------------------- */
-.ui-offcanvas-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ui-gap-md);
-}
-
-.ui-offcanvas-title {
-  margin: 0;
-  color: var(--ui-text-muted);
-  font: var(--ui-type-body-medium);
-}
-
-.ui-offcanvas-close {
-  display: grid;
-  place-items: center;
-  inline-size: var(--ui-control-height-md);
-  block-size: var(--ui-control-height-md);
-  margin-inline-end: calc(var(--ui-space-2) * -1);
-  padding: 0;
-  border: 0;
-  border-radius: var(--ui-radius-pill);
-  background: none;
-  color: var(--ui-text-muted);
-  cursor: pointer;
-}
-
-/* Links: large, one per row, arriving one after another. The list
- * scrolls between the header and footer when it's taller than the window;
- * it pads out so the links' bleed isn't clipped. */
-.ui-offcanvas-nav {
-  flex: 1;
-  min-block-size: 0;
-  margin: calc(var(--ui-space-3) * -1);
-  padding: var(--ui-space-3);
-  /* Links slide in sideways past the nav's edge; hidden (not auto) on x
-   * so that never shows a scrollbar. Long menus still scroll on y. */
-  overflow: hidden auto;
-}
-
-.ui-offcanvas-links {
-  display: grid;
-  gap: var(--ui-space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ui-offcanvas-link {
-  box-sizing: border-box;
-  display: grid;
-  gap: var(--ui-space-1);
-  /* Bleeds past the panel's inset so the label lines up with the title. */
-  inline-size: calc(100% + var(--ui-space-3) * 2);
-  margin: 0 calc(var(--ui-space-3) * -1);
-  padding: var(--ui-space-2) var(--ui-space-3);
-  border: 0;
-  border-radius: var(--ui-radius-card);
-  background: none;
-  color: var(--ui-text);
-  font: var(--ui-type-title-2-semibold);
-  text-align: start;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color var(--ui-motion-hover),
-    opacity var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease),
-    translate var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease);
-  transition-delay: 0s, calc(var(--ui-offcanvas-index) * var(--ui-offcanvas-stagger) + var(--ui-offcanvas-delay)), calc(var(--ui-offcanvas-index) * var(--ui-offcanvas-stagger) + var(--ui-offcanvas-delay));
-}
-
-.ui-offcanvas-description {
-  color: var(--ui-text-muted);
-  font: var(--ui-type-body-regular);
-}
-
-@media (hover: hover) {
-  .ui-offcanvas-link:hover,
-  .ui-offcanvas-close:hover {
-    background: var(--ui-surface-hover);
-  }
-
-  .ui-offcanvas-close:hover {
-    color: var(--ui-text);
-  }
-}
-
-.ui-offcanvas-label {
-  display: flex;
-  align-items: center;
-  gap: var(--ui-gap-sm);
-}
-
-/* The current page: an accent dot after its label. */
-.ui-offcanvas-link[aria-current="page"] .ui-offcanvas-label::after {
-  content: "";
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-accent);
-}
-
-.ui-offcanvas-link:focus-visible,
-.ui-offcanvas-close:focus-visible {
-  outline: none;
-  box-shadow: var(--ui-shadow-focus);
-}
-
-.ui-offcanvas[data-starting-style] .ui-offcanvas-link {
-  opacity: 0;
-  translate: calc(var(--ui-space-6) * var(--ui-offcanvas-sign)) 0;
-}
-
-/* Closing: links leave with the panel, no stagger. */
-.ui-offcanvas:is([data-ending-style], [data-closed]) .ui-offcanvas-link {
-  transition-delay: 0s;
-}
-
-.ui-offcanvas-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ui-gap-sm);
-  margin-block-start: auto;
-  padding-block-start: var(--ui-inset-control);
-  border-block-start: 1px solid var(--ui-border);
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer uikit.components {
   .ui-offcanvas,
-  .ui-offcanvas-backdrop,
+  .ui-offcanvas-backdrop {
+    --ui-offcanvas-duration: var(--ui-motion-drawer-duration);
+  }
+
+  .ui-offcanvas-backdrop {
+    --ui-offcanvas-scrim: color-mix(in oklab, var(--ui-shade) 32%, transparent);
+
+    position: fixed;
+    inset: 0;
+    z-index: var(--ui-z-overlay);
+    background: var(--ui-offcanvas-scrim);
+    transition: opacity var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease);
+  }
+
+  .ui-offcanvas {
+    --ui-offcanvas-width: 26rem;
+    --ui-offcanvas-gutter: 0px;
+    --ui-offcanvas-stagger: var(--ui-motion-drawer-stagger);
+    /* Links start once the panel is under way. */
+    --ui-offcanvas-delay: 60ms;
+    /* 1 slides in from the inline end, -1 from the start (flipped in RTL). */
+    --ui-offcanvas-sign: 1;
+
+    box-sizing: border-box;
+    position: fixed;
+    inset-block: var(--ui-offcanvas-gutter);
+    inset-inline-end: var(--ui-offcanvas-gutter);
+    z-index: var(--ui-z-modal);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-gap-xl);
+    inline-size: min(var(--ui-offcanvas-width), calc(100% - var(--ui-offcanvas-gutter) * 2));
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    margin: 0;
+    padding: var(--ui-inset-card);
+    overflow: hidden;
+    border: 0;
+    border-inline-start: 1px solid transparent;
+    background: var(--ui-surface-raised);
+    box-shadow: var(--ui-shadow-overlay);
+    backdrop-filter: var(--ui-backdrop);
+    color: var(--ui-text);
+    transition:
+      translate var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease),
+      opacity var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease);
+  }
+
+  .ui-offcanvas[data-side="start"] {
+    --ui-offcanvas-sign: -1;
+
+    inset-inline: var(--ui-offcanvas-gutter) auto;
+    border-inline-start: 0;
+    border-inline-end: 1px solid transparent;
+  }
+
+  .ui-offcanvas:dir(rtl) {
+    --ui-offcanvas-sign: -1;
+  }
+
+  .ui-offcanvas[data-side="start"]:dir(rtl) {
+    --ui-offcanvas-sign: 1;
+  }
+
+  .ui-offcanvas[data-variant="floating"] {
+    --ui-offcanvas-gutter: var(--ui-space-2);
+    /*
+     * Nested radius: inset from a rounded container (a framed preview, a
+     * rounded window), the card is concentric with it: the container's
+     * radius minus the gutter. Set --ui-offcanvas-outer-radius to that
+     * radius; left unset (a square window) this is invalid and the card
+     * keeps --ui-radius-panel.
+     */
+    --ui-offcanvas-nested-radius: max(0px, calc(var(--ui-offcanvas-outer-radius) - var(--ui-offcanvas-gutter)));
+
+    border: 1px solid transparent;
+    border-radius: var(--ui-offcanvas-nested-radius, var(--ui-radius-panel));
+  }
+
+  .ui-offcanvas[data-inline],
+  .ui-offcanvas-backdrop[data-inline] {
+    position: absolute;
+  }
+
+  /*
+   * Enter and exit: slide from the edge (past the gutter), fade the dim.
+   * [data-closed] holds the hidden pose too: the parts stay mounted for a
+   * few frames after the exit ends, and without it they'd transition back
+   * into view before unmounting.
+   */
+  .ui-offcanvas:is([data-starting-style], [data-ending-style], [data-closed]) {
+    translate: calc((100% + var(--ui-offcanvas-gutter) + 1px) * var(--ui-offcanvas-sign)) 0;
+  }
+
+  .ui-offcanvas[data-variant="floating"]:is([data-starting-style], [data-ending-style], [data-closed]) {
+    opacity: 0;
+  }
+
+  .ui-offcanvas-backdrop:is([data-starting-style], [data-ending-style], [data-closed]) {
+    opacity: 0;
+  }
+
+  .ui-offcanvas:is([data-ending-style], [data-closed]) {
+    --ui-offcanvas-duration: var(--ui-motion-drawer-exit-duration);
+  }
+
+  /* Header ---------------------------------------------------------------- */
+  .ui-offcanvas-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-gap-md);
+  }
+
+  .ui-offcanvas-title {
+    margin: 0;
+    color: var(--ui-text-muted);
+    font: var(--ui-type-body-medium);
+  }
+
+  .ui-offcanvas-close {
+    display: grid;
+    place-items: center;
+    inline-size: var(--ui-control-height-md);
+    block-size: var(--ui-control-height-md);
+    margin-inline-end: calc(var(--ui-space-2) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius-pill);
+    background: none;
+    color: var(--ui-text-muted);
+    cursor: pointer;
+  }
+
+  /* Links: large, one per row, arriving one after another. The list
+   * scrolls between the header and footer when it's taller than the window;
+   * it pads out so the links' bleed isn't clipped. */
+  .ui-offcanvas-nav {
+    flex: 1;
+    min-block-size: 0;
+    margin: calc(var(--ui-space-3) * -1);
+    padding: var(--ui-space-3);
+    /* Links slide in sideways past the nav's edge; hidden (not auto) on x
+     * so that never shows a scrollbar. Long menus still scroll on y. */
+    overflow: hidden auto;
+  }
+
+  .ui-offcanvas-links {
+    display: grid;
+    gap: var(--ui-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .ui-offcanvas-link {
-    transition: none;
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--ui-space-1);
+    /* Bleeds past the panel's inset so the label lines up with the title. */
+    inline-size: calc(100% + var(--ui-space-3) * 2);
+    margin: 0 calc(var(--ui-space-3) * -1);
+    padding: var(--ui-space-2) var(--ui-space-3);
+    border: 0;
+    border-radius: var(--ui-radius-card);
+    background: none;
+    color: var(--ui-text);
+    font: var(--ui-type-title-2-semibold);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--ui-motion-hover),
+      opacity var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease),
+      translate var(--ui-offcanvas-duration) var(--ui-motion-drawer-ease);
+    transition-delay: 0s, calc(var(--ui-offcanvas-index) * var(--ui-offcanvas-stagger) + var(--ui-offcanvas-delay)), calc(var(--ui-offcanvas-index) * var(--ui-offcanvas-stagger) + var(--ui-offcanvas-delay));
+  }
+
+  .ui-offcanvas-description {
+    color: var(--ui-text-muted);
+    font: var(--ui-type-body-regular);
+  }
+
+  @media (hover: hover) {
+    .ui-offcanvas-link:hover,
+    .ui-offcanvas-close:hover {
+      background: var(--ui-surface-hover);
+    }
+
+    .ui-offcanvas-close:hover {
+      color: var(--ui-text);
+    }
+  }
+
+  .ui-offcanvas-label {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-gap-sm);
+  }
+
+  /* The current page: an accent dot after its label. */
+  .ui-offcanvas-link[aria-current="page"] .ui-offcanvas-label::after {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-accent);
+  }
+
+  .ui-offcanvas-link:focus-visible,
+  .ui-offcanvas-close:focus-visible {
+    outline: none;
+    box-shadow: var(--ui-shadow-focus);
+  }
+
+  .ui-offcanvas[data-starting-style] .ui-offcanvas-link {
+    opacity: 0;
+    translate: calc(var(--ui-space-6) * var(--ui-offcanvas-sign)) 0;
+  }
+
+  /* Closing: links leave with the panel, no stagger. */
+  .ui-offcanvas:is([data-ending-style], [data-closed]) .ui-offcanvas-link {
+    transition-delay: 0s;
+  }
+
+  .ui-offcanvas-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-gap-sm);
+    margin-block-start: auto;
+    padding-block-start: var(--ui-inset-control);
+    border-block-start: 1px solid var(--ui-border);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-offcanvas,
+    .ui-offcanvas-backdrop,
+    .ui-offcanvas-link {
+      transition: none;
+    }
   }
 }

@@ -7,6 +7,8 @@ import { separatorIcons, toSegments, type BreadcrumbItem } from "./breadcrumb"
 import { breadcrumbMeta, type BreadcrumbSize, type BreadcrumbVariant } from "./breadcrumb.meta"
 import { compactQuery, useMediaQuery } from "./media"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/breadcrumb.css"
 
 /*
  * Breadcrumb trail: where the page sits in the site, as a list of links

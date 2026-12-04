@@ -4,6 +4,12 @@ import { iconImage } from "./icons"
 import { scrollParent, scrollToTarget } from "./scroll"
 import { proseMeta, type ProseSize } from "./prose.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/scrollbar.css"
+import "../css/components/prose.css"
+import "../css/components/link.css"
+import "../css/components/code.css"
+import "../css/components/table.css"
 
 /*
  * Long-form rich text: articles, docs pages, release notes, rendered

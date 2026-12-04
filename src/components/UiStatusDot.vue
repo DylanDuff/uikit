@@ -2,6 +2,8 @@
 import type { PropType } from "vue"
 import { statusDotMeta, type StatusDotSize, type StatusDotVariant } from "./status-dot.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/chip.css"
 
 /*
  * A status dot: a solid dot (the hue's 500) in a soft halo (its 100), as

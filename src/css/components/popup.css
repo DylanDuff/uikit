@@ -21,240 +21,242 @@
  * --anchor-width, --available-height and --transform-origin.
  * [data-static] shows a popup inline and always open (canvas specimens).
  */
-.ui-popup {
-  box-sizing: border-box;
-  margin: 0;
-  padding: var(--ui-popup-inset);
-  border: 1px solid var(--ui-popup-border);
-  border-radius: var(--ui-popup-radius);
-  background: var(--ui-popup-bg);
-  color: var(--ui-text);
-  font-size: var(--ui-font-size-body);
-  line-height: var(--ui-line-height-body);
-  box-shadow: var(--ui-popup-shadow);
-  backdrop-filter: var(--ui-backdrop);
-  transform-origin: var(--transform-origin);
-  transition:
-    opacity var(--ui-motion-popover),
-    scale var(--ui-motion-popover),
-    var(--ui-scrollbar-transition); /* lists scroll */
-}
-
-.ui-popup:is([data-starting-style], [data-ending-style]) {
-  opacity: 0;
-  scale: 0.97;
-}
-
-/* Exits are quicker than entrances: the user has already moved on. */
-.ui-popup[data-ending-style] {
-  transition-duration: var(--ui-motion-popover-exit-duration);
-}
-
-.ui-popup[data-size="sm"] {
-  font-size: var(--ui-font-size-caption-1);
-  line-height: var(--ui-line-height-caption-1);
-}
-
-.ui-popup[data-size="lg"] {
-  font-size: var(--ui-font-size-headline);
-  line-height: var(--ui-line-height-headline);
-}
-
-.ui-popup[data-static] {
-  position: static;
-  inset: auto;
-}
-
-/* Lists ---------------------------------------------------------------- */
-/* At least the anchor's width (a trigger), or --ui-popup-min-width when the
-   anchor is narrow, like a text caret. */
-.ui-popup-list {
-  min-inline-size: max(var(--anchor-width, 12rem), var(--ui-popup-min-width, 0px));
-  max-block-size: min(20rem, var(--available-height, 20rem));
-  overflow-y: auto;
-}
-
-.ui-popup-item {
-  --ui-popup-item-gap: var(--ui-gap-sm);
-  --ui-popup-icon-size: var(--ui-icon-size-text);
-
-  display: flex;
-  align-items: center;
-  gap: var(--ui-popup-item-gap);
-  padding: var(--ui-space-1) var(--ui-space-2);
-  border-radius: var(--ui-popup-item-radius);
-  outline: none;
-  cursor: default;
-  user-select: none;
-}
-
-/*
- * Nested corners: the first and last items' outer corners follow the
- * popup's curve, so their radius is the popup radius minus what sits
- * between them (inset padding + 1px border). Middle items keep
- * --ui-popup-item-radius. Only items that really touch an edge count: the
- * first item of the first segment with no heading above it, and the last
- * item of the last segment. Selected by class, so separators, group labels
- * and the empty row don't count; flat lists (no groups) work the same.
- */
-.ui-popup {
-  --ui-popup-nested-radius: max(
-    var(--ui-popup-item-radius),
-    calc(var(--ui-popup-radius) - var(--ui-popup-inset) - 1px)
-  );
-}
-
-.ui-popup-item:nth-child(1 of .ui-popup-item):not(
-    .ui-popup-group-label ~ .ui-popup-item,
-    .ui-popup-group:not(:nth-child(1 of .ui-popup-group, .ui-popup-separator)) > .ui-popup-item
-  ) {
-  border-start-start-radius: var(--ui-popup-nested-radius);
-  border-start-end-radius: var(--ui-popup-nested-radius);
-}
-
-.ui-popup-item:nth-last-child(1 of .ui-popup-item):not(
-    .ui-popup-group:not(:nth-last-child(1 of .ui-popup-group, .ui-popup-separator)) > .ui-popup-item
-  ) {
-  border-end-start-radius: var(--ui-popup-nested-radius);
-  border-end-end-radius: var(--ui-popup-nested-radius);
-}
-
-.ui-popup-item[data-highlighted] {
-  background: var(--ui-popup-item-highlight);
-}
-
-.ui-popup-item[data-disabled] {
-  color: var(--ui-text-disabled);
-}
-
-/* Typed text matched inside an option (combobox). */
-.ui-popup-item mark {
-  background: none;
-  color: inherit;
-  font-weight: var(--ui-weight-semibold);
-}
-
-.ui-popup-item-text {
-  flex: 1;
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ui-popup-item-icon {
-  display: grid;
-  color: var(--ui-text-muted);
-  --ui-icon-size: var(--ui-popup-icon-size);
-}
-
-.ui-popup-item[data-highlighted] .ui-popup-item-icon {
-  color: var(--ui-text);
-}
-
-/* When any item in the list has an icon, indent the ones without so labels line up. */
-.ui-popup[data-has-icons] .ui-popup-item:not([data-has-icon]),
-.ui-popup:has(.ui-popup-item-icon) .ui-popup-item:not(:has(.ui-popup-item-icon)) {
-  padding-inline-start: calc(var(--ui-space-2) + var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
-}
-
-.ui-popup-item-description {
-  flex-shrink: 0;
-  max-inline-size: 50%;
-  overflow: hidden;
-  color: var(--ui-text-subtle);
-  font-size: var(--ui-font-size-caption-1);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ui-popup-item-shortcut {
-  margin-inline-start: var(--ui-gap-md);
-  color: var(--ui-text-subtle);
-  font: inherit;
-  font-size: var(--ui-font-size-caption-1);
-  letter-spacing: var(--ui-tracking-caption-1);
-  font-variant-numeric: tabular-nums;
-}
-
-/*
- * Keep shortcuts in one column: once a list has a selected item (whose
- * check sits after its shortcut), other items' shortcuts reserve the
- * check's width. The indicator only mounts when selected, so an unselected
- * item's shortcut is its last child.
- */
-.ui-popup:has(.ui-popup-item[data-selected]) .ui-popup-item:not([data-selected]) > .ui-popup-item-shortcut:last-child {
-  margin-inline-end: calc(var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
-}
-
-.ui-popup-item[data-disabled] :is(.ui-popup-item-icon, .ui-popup-item-description, .ui-popup-item-shortcut) {
-  color: var(--ui-text-disabled);
-}
-
-.ui-popup-item-indicator {
-  display: grid;
-  color: var(--ui-accent);
-}
-
-.ui-popup-item-indicator .ui-icon {
-  stroke-width: 2;
-}
-
-.ui-popup-empty {
-  padding: var(--ui-space-1) var(--ui-space-2);
-  color: var(--ui-text-muted);
-}
-
-/* Hidden by UI SDK while items match; keep it out of the layout then. */
-.ui-popup-empty:not([data-empty], [data-loading]) {
-  display: none;
-}
-
-.ui-popup-separator {
-  block-size: 1px;
-  margin: var(--ui-space-1) calc(var(--ui-popup-inset) * -1);
-  background: var(--ui-border);
-}
-
-.ui-popup-group {
-  display: grid;
-}
-
-.ui-popup-group-label {
-  padding: var(--ui-space-1) var(--ui-space-2) var(--ui-space-1);
-  color: var(--ui-text-subtle);
-  font-size: var(--ui-font-size-caption-1);
-}
-
-/* Panels (popover) ------------------------------------------------------ */
-.ui-popup-panel {
-  display: grid;
-  gap: var(--ui-gap-sm);
-  inline-size: max-content;
-  max-inline-size: min(20rem, var(--available-width, 20rem));
-  padding: var(--ui-space-4);
-}
-
-.ui-popup-title {
-  margin: 0;
-  font-size: inherit;
-  font-weight: var(--ui-weight-semibold);
-}
-
-.ui-popup-description {
-  margin: 0;
-  color: var(--ui-text-muted);
-}
-
-.ui-popup-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--ui-gap-sm);
-  margin-block-start: var(--ui-space-1);
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer uikit.components {
   .ui-popup {
-    transition: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--ui-popup-inset);
+    border: 1px solid var(--ui-popup-border);
+    border-radius: var(--ui-popup-radius);
+    background: var(--ui-popup-bg);
+    color: var(--ui-text);
+    font-size: var(--ui-font-size-body);
+    line-height: var(--ui-line-height-body);
+    box-shadow: var(--ui-popup-shadow);
+    backdrop-filter: var(--ui-backdrop);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--ui-motion-popover),
+      scale var(--ui-motion-popover),
+      var(--ui-scrollbar-transition); /* lists scroll */
+  }
+
+  .ui-popup:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.97;
+  }
+
+  /* Exits are quicker than entrances: the user has already moved on. */
+  .ui-popup[data-ending-style] {
+    transition-duration: var(--ui-motion-popover-exit-duration);
+  }
+
+  .ui-popup[data-size="sm"] {
+    font-size: var(--ui-font-size-caption-1);
+    line-height: var(--ui-line-height-caption-1);
+  }
+
+  .ui-popup[data-size="lg"] {
+    font-size: var(--ui-font-size-headline);
+    line-height: var(--ui-line-height-headline);
+  }
+
+  .ui-popup[data-static] {
+    position: static;
+    inset: auto;
+  }
+
+  /* Lists ---------------------------------------------------------------- */
+  /* At least the anchor's width (a trigger), or --ui-popup-min-width when the
+     anchor is narrow, like a text caret. */
+  .ui-popup-list {
+    min-inline-size: max(var(--anchor-width, 12rem), var(--ui-popup-min-width, 0px));
+    max-block-size: min(20rem, var(--available-height, 20rem));
+    overflow-y: auto;
+  }
+
+  .ui-popup-item {
+    --ui-popup-item-gap: var(--ui-gap-sm);
+    --ui-popup-icon-size: var(--ui-icon-size-text);
+
+    display: flex;
+    align-items: center;
+    gap: var(--ui-popup-item-gap);
+    padding: var(--ui-space-1) var(--ui-space-2);
+    border-radius: var(--ui-popup-item-radius);
+    outline: none;
+    cursor: default;
+    user-select: none;
+  }
+
+  /*
+   * Nested corners: the first and last items' outer corners follow the
+   * popup's curve, so their radius is the popup radius minus what sits
+   * between them (inset padding + 1px border). Middle items keep
+   * --ui-popup-item-radius. Only items that really touch an edge count: the
+   * first item of the first segment with no heading above it, and the last
+   * item of the last segment. Selected by class, so separators, group labels
+   * and the empty row don't count; flat lists (no groups) work the same.
+   */
+  .ui-popup {
+    --ui-popup-nested-radius: max(
+      var(--ui-popup-item-radius),
+      calc(var(--ui-popup-radius) - var(--ui-popup-inset) - 1px)
+    );
+  }
+
+  .ui-popup-item:nth-child(1 of .ui-popup-item):not(
+      .ui-popup-group-label ~ .ui-popup-item,
+      .ui-popup-group:not(:nth-child(1 of .ui-popup-group, .ui-popup-separator)) > .ui-popup-item
+    ) {
+    border-start-start-radius: var(--ui-popup-nested-radius);
+    border-start-end-radius: var(--ui-popup-nested-radius);
+  }
+
+  .ui-popup-item:nth-last-child(1 of .ui-popup-item):not(
+      .ui-popup-group:not(:nth-last-child(1 of .ui-popup-group, .ui-popup-separator)) > .ui-popup-item
+    ) {
+    border-end-start-radius: var(--ui-popup-nested-radius);
+    border-end-end-radius: var(--ui-popup-nested-radius);
+  }
+
+  .ui-popup-item[data-highlighted] {
+    background: var(--ui-popup-item-highlight);
+  }
+
+  .ui-popup-item[data-disabled] {
+    color: var(--ui-text-disabled);
+  }
+
+  /* Typed text matched inside an option (combobox). */
+  .ui-popup-item mark {
+    background: none;
+    color: inherit;
+    font-weight: var(--ui-weight-semibold);
+  }
+
+  .ui-popup-item-text {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-popup-item-icon {
+    display: grid;
+    color: var(--ui-text-muted);
+    --ui-icon-size: var(--ui-popup-icon-size);
+  }
+
+  .ui-popup-item[data-highlighted] .ui-popup-item-icon {
+    color: var(--ui-text);
+  }
+
+  /* When any item in the list has an icon, indent the ones without so labels line up. */
+  .ui-popup[data-has-icons] .ui-popup-item:not([data-has-icon]),
+  .ui-popup:has(.ui-popup-item-icon) .ui-popup-item:not(:has(.ui-popup-item-icon)) {
+    padding-inline-start: calc(var(--ui-space-2) + var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
+  }
+
+  .ui-popup-item-description {
+    flex-shrink: 0;
+    max-inline-size: 50%;
+    overflow: hidden;
+    color: var(--ui-text-subtle);
+    font-size: var(--ui-font-size-caption-1);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-popup-item-shortcut {
+    margin-inline-start: var(--ui-gap-md);
+    color: var(--ui-text-subtle);
+    font: inherit;
+    font-size: var(--ui-font-size-caption-1);
+    letter-spacing: var(--ui-tracking-caption-1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * Keep shortcuts in one column: once a list has a selected item (whose
+   * check sits after its shortcut), other items' shortcuts reserve the
+   * check's width. The indicator only mounts when selected, so an unselected
+   * item's shortcut is its last child.
+   */
+  .ui-popup:has(.ui-popup-item[data-selected]) .ui-popup-item:not([data-selected]) > .ui-popup-item-shortcut:last-child {
+    margin-inline-end: calc(var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
+  }
+
+  .ui-popup-item[data-disabled] :is(.ui-popup-item-icon, .ui-popup-item-description, .ui-popup-item-shortcut) {
+    color: var(--ui-text-disabled);
+  }
+
+  .ui-popup-item-indicator {
+    display: grid;
+    color: var(--ui-accent);
+  }
+
+  .ui-popup-item-indicator .ui-icon {
+    stroke-width: 2;
+  }
+
+  .ui-popup-empty {
+    padding: var(--ui-space-1) var(--ui-space-2);
+    color: var(--ui-text-muted);
+  }
+
+  /* Hidden by UI SDK while items match; keep it out of the layout then. */
+  .ui-popup-empty:not([data-empty], [data-loading]) {
+    display: none;
+  }
+
+  .ui-popup-separator {
+    block-size: 1px;
+    margin: var(--ui-space-1) calc(var(--ui-popup-inset) * -1);
+    background: var(--ui-border);
+  }
+
+  .ui-popup-group {
+    display: grid;
+  }
+
+  .ui-popup-group-label {
+    padding: var(--ui-space-1) var(--ui-space-2) var(--ui-space-1);
+    color: var(--ui-text-subtle);
+    font-size: var(--ui-font-size-caption-1);
+  }
+
+  /* Panels (popover) ------------------------------------------------------ */
+  .ui-popup-panel {
+    display: grid;
+    gap: var(--ui-gap-sm);
+    inline-size: max-content;
+    max-inline-size: min(20rem, var(--available-width, 20rem));
+    padding: var(--ui-space-4);
+  }
+
+  .ui-popup-title {
+    margin: 0;
+    font-size: inherit;
+    font-weight: var(--ui-weight-semibold);
+  }
+
+  .ui-popup-description {
+    margin: 0;
+    color: var(--ui-text-muted);
+  }
+
+  .ui-popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--ui-gap-sm);
+    margin-block-start: var(--ui-space-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-popup {
+      transition: none;
+    }
   }
 }

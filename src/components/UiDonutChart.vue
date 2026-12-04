@@ -15,6 +15,9 @@ import {
   type ChartRow,
 } from "./chart"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/chart.css"
+import "../css/components/tooltip.css"
 
 /*
  * A donut (Unovis Donut): parts of a whole, one segment per row, split by

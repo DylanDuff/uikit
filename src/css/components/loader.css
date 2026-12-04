@@ -9,459 +9,461 @@
  * people who ask for less motion see. Staggered shapes read their place
  * from --ui-loader-index (set inline).
  */
-.ui-loader {
-  --ui-loader-size: var(--ui-space-6);
-  --ui-loader-stroke: 2.5;
-  /* Motion preset: spin by default; variants pick pulse or shimmer. */
-  --ui-loader-duration: var(--ui-motion-spin-duration);
-  --ui-loader-ease: var(--ui-motion-spin-ease);
+@layer uikit.components {
+  .ui-loader {
+    --ui-loader-size: var(--ui-space-6);
+    --ui-loader-stroke: 2.5;
+    /* Motion preset: spin by default; variants pick pulse or shimmer. */
+    --ui-loader-duration: var(--ui-motion-spin-duration);
+    --ui-loader-ease: var(--ui-motion-spin-ease);
 
-  display: inline-block;
-  flex-shrink: 0;
-  inline-size: var(--ui-loader-size);
-  block-size: var(--ui-loader-size);
-  color: var(--ui-loader-color, currentColor);
-  stroke-width: var(--ui-loader-stroke);
-  overflow: visible;
-}
-
-/*
- * Results (ring, arc, spokes; UiLoader `state`). Knobs on the root:
- * --ui-loader-{success,warning,error}-color (status tokens; set them to
- * currentColor where the loader should keep its colour, as on a solid
- * button), --ui-loader-close (closing into a ring: the morph preset, a
- * spring) and --ui-loader-mark (each stroke of the mark drawing in:
- * reveal), --ui-loader-mark-stagger between strokes.
- */
-.ui-loader {
-  --ui-loader-success-color: var(--ui-success);
-  --ui-loader-warning-color: var(--ui-warning);
-  --ui-loader-error-color: var(--ui-danger-text);
-  --ui-loader-close-duration: var(--ui-motion-morph-duration);
-  --ui-loader-close-ease: var(--ui-motion-morph-ease);
-  --ui-loader-mark-duration: var(--ui-motion-reveal-duration);
-  --ui-loader-mark-ease: var(--ui-motion-reveal-ease);
-  --ui-loader-mark-stagger: var(--ui-motion-reveal-stagger);
-
-  transition:
-    color var(--ui-loader-close-duration) var(--ui-motion-toggle-ease),
-    stroke-width var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
-}
-
-.ui-loader[data-size="sm"] {
-  --ui-loader-size: var(--ui-space-4);
-}
-
-.ui-loader[data-size="lg"] {
-  --ui-loader-size: var(--ui-space-8);
-  --ui-loader-stroke: 2;
-}
-
-.ui-loader[data-tone="accent"] {
-  --ui-loader-color: var(--ui-accent);
-}
-
-.ui-loader[data-tone="muted"] {
-  --ui-loader-color: var(--ui-text-muted);
-}
-
-/* Rotating shapes turn about the middle of the grid. */
-.ui-loader-spin {
-  transform-box: view-box;
-  transform-origin: center;
-  animation: ui-loader-rotate var(--ui-loader-duration) var(--ui-motion-spin-ease) infinite;
-}
-
-/* Ring: a quarter arc running round a faint track. */
-.ui-loader-track {
-  opacity: 0.2;
-}
-
-/* Arc: one stroke that grows and shrinks as it turns. */
-.ui-loader[data-variant="arc"] {
-  --ui-loader-duration: calc(2 * var(--ui-motion-spin-duration));
-}
-
-.ui-loader-arc {
-  stroke-dasharray: 30 100;
-  animation: ui-loader-dash var(--ui-motion-shimmer);
-  animation-iteration-count: infinite;
-}
-
-/* Spokes: eight strokes, each fading as the bright one passes. */
-.ui-loader-spoke {
-  opacity: calc(1 - var(--ui-loader-index) * 0.11);
-  animation: ui-loader-fade var(--ui-loader-duration) var(--ui-motion-spin-ease) infinite;
-  animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 8 - var(--ui-loader-duration));
-}
-
-/*
- * Resolving: the spinner closes into a full ring (the ring's arc grows
- * round, turning on unseen; arc and spokes hand over to a ring that draws
- * round from the top), then the state's mark draws in and the loader pops
- * (success), shakes (error) or, for a warning, the "!" tips like a struck
- * bell. Marks are strokes with pathLength
- * 1 and a dash of 1 then a gap of 2: an offset of 1.1 hides one, round
- * caps and all, 0 shows it.
- */
-.ui-loader:is([data-state="success"], [data-state="warning"], [data-state="error"]) {
-  /* The mark starts as the ring settles (the spring's tail), not after it. */
-  --ui-loader-mark-delay: calc(var(--ui-loader-close-duration) * 0.75);
-  /* Settles to the icon set's weight: resolved, it is the matching icon (check-circle…). */
-  --ui-loader-stroke: var(--ui-icon-stroke, 1.5);
-}
-
-.ui-loader[data-state="success"] {
-  color: var(--ui-loader-success-color);
-}
-
-.ui-loader[data-state="warning"] {
-  color: var(--ui-loader-warning-color);
-}
-
-.ui-loader[data-state="error"] {
-  color: var(--ui-loader-error-color);
-}
-
-.ui-loader[data-state="success"] {
-  animation: ui-loader-pop var(--ui-motion-morph-duration) var(--ui-ease-out) var(--ui-loader-close-duration);
-}
-
-.ui-loader[data-state="error"] {
-  animation: ui-loader-shake var(--ui-motion-morph-duration) var(--ui-ease-out) var(--ui-loader-close-duration);
-}
-
-/* Ring: the arc grows round to meet itself as the track fades. */
-.ui-loader[data-variant="ring"] .ui-loader-spin {
-  transition: stroke-dasharray var(--ui-loader-close-duration) var(--ui-loader-close-ease);
-}
-
-.ui-loader[data-variant="ring"] .ui-loader-track {
-  transition: opacity var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
-}
-
-.ui-loader[data-variant="ring"]:not([data-state="loading"]) {
-  & .ui-loader-spin {
-    stroke-dasharray: 101 0;
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: var(--ui-loader-size);
+    block-size: var(--ui-loader-size);
+    color: var(--ui-loader-color, currentColor);
+    stroke-width: var(--ui-loader-stroke);
+    overflow: visible;
   }
 
-  & .ui-loader-track {
+  /*
+   * Results (ring, arc, spokes; UiLoader `state`). Knobs on the root:
+   * --ui-loader-{success,warning,error}-color (status tokens; set them to
+   * currentColor where the loader should keep its colour, as on a solid
+   * button), --ui-loader-close (closing into a ring: the morph preset, a
+   * spring) and --ui-loader-mark (each stroke of the mark drawing in:
+   * reveal), --ui-loader-mark-stagger between strokes.
+   */
+  .ui-loader {
+    --ui-loader-success-color: var(--ui-success);
+    --ui-loader-warning-color: var(--ui-warning);
+    --ui-loader-error-color: var(--ui-danger-text);
+    --ui-loader-close-duration: var(--ui-motion-morph-duration);
+    --ui-loader-close-ease: var(--ui-motion-morph-ease);
+    --ui-loader-mark-duration: var(--ui-motion-reveal-duration);
+    --ui-loader-mark-ease: var(--ui-motion-reveal-ease);
+    --ui-loader-mark-stagger: var(--ui-motion-reveal-stagger);
+
+    transition:
+      color var(--ui-loader-close-duration) var(--ui-motion-toggle-ease),
+      stroke-width var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
+  }
+
+  .ui-loader[data-size="sm"] {
+    --ui-loader-size: var(--ui-space-4);
+  }
+
+  .ui-loader[data-size="lg"] {
+    --ui-loader-size: var(--ui-space-8);
+    --ui-loader-stroke: 2;
+  }
+
+  .ui-loader[data-tone="accent"] {
+    --ui-loader-color: var(--ui-accent);
+  }
+
+  .ui-loader[data-tone="muted"] {
+    --ui-loader-color: var(--ui-text-muted);
+  }
+
+  /* Rotating shapes turn about the middle of the grid. */
+  .ui-loader-spin {
+    transform-box: view-box;
+    transform-origin: center;
+    animation: ui-loader-rotate var(--ui-loader-duration) var(--ui-motion-spin-ease) infinite;
+  }
+
+  /* Ring: a quarter arc running round a faint track. */
+  .ui-loader-track {
+    opacity: 0.2;
+  }
+
+  /* Arc: one stroke that grows and shrinks as it turns. */
+  .ui-loader[data-variant="arc"] {
+    --ui-loader-duration: calc(2 * var(--ui-motion-spin-duration));
+  }
+
+  .ui-loader-arc {
+    stroke-dasharray: 30 100;
+    animation: ui-loader-dash var(--ui-motion-shimmer);
+    animation-iteration-count: infinite;
+  }
+
+  /* Spokes: eight strokes, each fading as the bright one passes. */
+  .ui-loader-spoke {
+    opacity: calc(1 - var(--ui-loader-index) * 0.11);
+    animation: ui-loader-fade var(--ui-loader-duration) var(--ui-motion-spin-ease) infinite;
+    animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 8 - var(--ui-loader-duration));
+  }
+
+  /*
+   * Resolving: the spinner closes into a full ring (the ring's arc grows
+   * round, turning on unseen; arc and spokes hand over to a ring that draws
+   * round from the top), then the state's mark draws in and the loader pops
+   * (success), shakes (error) or, for a warning, the "!" tips like a struck
+   * bell. Marks are strokes with pathLength
+   * 1 and a dash of 1 then a gap of 2: an offset of 1.1 hides one, round
+   * caps and all, 0 shows it.
+   */
+  .ui-loader:is([data-state="success"], [data-state="warning"], [data-state="error"]) {
+    /* The mark starts as the ring settles (the spring's tail), not after it. */
+    --ui-loader-mark-delay: calc(var(--ui-loader-close-duration) * 0.75);
+    /* Settles to the icon set's weight: resolved, it is the matching icon (check-circle…). */
+    --ui-loader-stroke: var(--ui-icon-stroke, 1.5);
+  }
+
+  .ui-loader[data-state="success"] {
+    color: var(--ui-loader-success-color);
+  }
+
+  .ui-loader[data-state="warning"] {
+    color: var(--ui-loader-warning-color);
+  }
+
+  .ui-loader[data-state="error"] {
+    color: var(--ui-loader-error-color);
+  }
+
+  .ui-loader[data-state="success"] {
+    animation: ui-loader-pop var(--ui-motion-morph-duration) var(--ui-ease-out) var(--ui-loader-close-duration);
+  }
+
+  .ui-loader[data-state="error"] {
+    animation: ui-loader-shake var(--ui-motion-morph-duration) var(--ui-ease-out) var(--ui-loader-close-duration);
+  }
+
+  /* Ring: the arc grows round to meet itself as the track fades. */
+  .ui-loader[data-variant="ring"] .ui-loader-spin {
+    transition: stroke-dasharray var(--ui-loader-close-duration) var(--ui-loader-close-ease);
+  }
+
+  .ui-loader[data-variant="ring"] .ui-loader-track {
+    transition: opacity var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
+  }
+
+  .ui-loader[data-variant="ring"]:not([data-state="loading"]) {
+    & .ui-loader-spin {
+      stroke-dasharray: 101 0;
+    }
+
+    & .ui-loader-track {
+      opacity: 0;
+    }
+  }
+
+  /*
+   * Arc: a transition can't start from where its grow-and-shrink animation
+   * is, so the arc fades as a full ring draws round from the top over it.
+   */
+  .ui-loader-arc {
+    transition: opacity var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
+  }
+
+  .ui-loader[data-variant="arc"]:not([data-state="loading"]) .ui-loader-arc {
     opacity: 0;
   }
-}
 
-/*
- * Arc: a transition can't start from where its grow-and-shrink animation
- * is, so the arc fades as a full ring draws round from the top over it.
- */
-.ui-loader-arc {
-  transition: opacity var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
-}
-
-.ui-loader[data-variant="arc"]:not([data-state="loading"]) .ui-loader-arc {
-  opacity: 0;
-}
-
-/*
- * Spokes: gather into the middle one after another while a ring draws
- * round them. Each spoke is turned into place with `rotate` (inline), so
- * `scale` shrinks it along its own line towards the centre.
- */
-.ui-loader-spoke {
-  transform-box: view-box;
-  transform-origin: center;
-  transition:
-    scale var(--ui-loader-close-duration) var(--ui-motion-toggle-ease),
-    opacity var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
-  transition-delay: calc(var(--ui-loader-index) * var(--ui-motion-morph-stagger));
-}
-
-.ui-loader[data-variant="spokes"]:not([data-state="loading"]) .ui-loader-spoke {
-  animation: none;
-  scale: 0.2;
-  opacity: 0;
-}
-
-.ui-loader-result-ring {
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1.1;
-  rotate: -90deg;
-  transform-box: view-box;
-  transform-origin: center;
-  transition: stroke-dashoffset var(--ui-loader-close-duration) var(--ui-loader-close-ease);
-}
-
-.ui-loader:is([data-variant="arc"], [data-variant="spokes"]):not([data-state="loading"]) .ui-loader-result-ring {
-  stroke-dashoffset: 0;
-}
-
-/* Marks: hidden while loading (and leaving quickly); the state's own draws in. */
-.ui-loader-mark-stroke {
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1.1;
-  transition: stroke-dashoffset var(--ui-motion-toggle);
-}
-
-.ui-loader-mark-dot {
-  transform-box: fill-box;
-  transform-origin: center;
-  scale: 0;
-  transition: scale var(--ui-motion-toggle);
-}
-
-:is(
-    .ui-loader[data-state="success"] [data-mark="success"],
-    .ui-loader[data-state="warning"] [data-mark="warning"],
-    .ui-loader[data-state="error"] [data-mark="error"]
-  ) {
-  & .ui-loader-mark-stroke {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset var(--ui-loader-mark-duration) var(--ui-loader-mark-ease);
-    transition-delay: calc(var(--ui-loader-mark-delay) + var(--ui-loader-index) * var(--ui-loader-mark-stagger));
+  /*
+   * Spokes: gather into the middle one after another while a ring draws
+   * round them. Each spoke is turned into place with `rotate` (inline), so
+   * `scale` shrinks it along its own line towards the centre.
+   */
+  .ui-loader-spoke {
+    transform-box: view-box;
+    transform-origin: center;
+    transition:
+      scale var(--ui-loader-close-duration) var(--ui-motion-toggle-ease),
+      opacity var(--ui-loader-close-duration) var(--ui-motion-toggle-ease);
+    transition-delay: calc(var(--ui-loader-index) * var(--ui-motion-morph-stagger));
   }
 
-}
-
-/*
- * Warning: the "!" reads as one gesture. Its stroke draws down quickly,
- * the dot lands as the stroke nears it (overlapping, not after) on a
- * smooth spring, then the whole mark tips once about the centre and
- * settles, instead of the loader popping.
- */
-.ui-loader[data-state="warning"] [data-mark="warning"] {
-  --ui-loader-mark-duration: var(--ui-motion-toggle-duration);
-
-  transform-box: view-box;
-  transform-origin: center;
-  animation: ui-loader-tip var(--ui-motion-morph-duration) var(--ui-ease-out)
-    calc(var(--ui-loader-mark-delay) + var(--ui-motion-toggle-duration));
-
-  & .ui-loader-mark-stroke {
-    transition-timing-function: var(--ui-motion-toggle-ease);
+  .ui-loader[data-variant="spokes"]:not([data-state="loading"]) .ui-loader-spoke {
+    animation: none;
+    scale: 0.2;
+    opacity: 0;
   }
 
-  & .ui-loader-mark-dot {
-    scale: 1;
-    transition: scale var(--ui-motion-morph-duration) var(--ui-ease-spring-smooth);
-    transition-delay: calc(var(--ui-loader-mark-delay) + var(--ui-motion-toggle-duration) * 0.4);
+  .ui-loader-result-ring {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.1;
+    rotate: -90deg;
+    transform-box: view-box;
+    transform-origin: center;
+    transition: stroke-dashoffset var(--ui-loader-close-duration) var(--ui-loader-close-ease);
   }
-}
 
-/* Dots: three dots that hop in turn. */
-.ui-loader[data-variant="dots"] {
-  --ui-loader-duration: var(--ui-motion-shimmer-duration);
-  --ui-loader-ease: var(--ui-motion-shimmer-ease);
-}
-
-.ui-loader-dot {
-  animation: ui-loader-hop var(--ui-loader-duration) var(--ui-loader-ease) infinite;
-  animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 6);
-}
-
-/* Bars: an equaliser, each bar stretching from its middle. */
-.ui-loader[data-variant="bars"] {
-  --ui-loader-duration: calc(var(--ui-motion-shimmer-duration) * 0.7);
-  --ui-loader-ease: var(--ui-motion-shimmer-ease);
-}
-
-.ui-loader-bar {
-  transform-box: fill-box;
-  transform-origin: center;
-  scale: 1 0.6;
-  animation: ui-loader-stretch var(--ui-loader-duration) var(--ui-loader-ease) infinite;
-  animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 6 - var(--ui-loader-duration));
-}
-
-/* Pulse: a dot sending out two rings, half a cycle apart. */
-.ui-loader[data-variant="pulse"] {
-  --ui-loader-duration: var(--ui-motion-pulse-duration);
-  --ui-loader-ease: var(--ui-motion-pulse-ease);
-}
-
-.ui-loader-wave {
-  transform-box: view-box;
-  transform-origin: center;
-  opacity: 0.3;
-  animation: ui-loader-wave var(--ui-loader-duration) var(--ui-loader-ease) infinite;
-  animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 2);
-}
-
-.ui-loader-wave + .ui-loader-wave {
-  opacity: 0;
-}
-
-/*
- * Dot matrix: nine dots on a 3 × 3 grid.
- * matrix and spiral: each dot flashes on its step (--ui-loader-index,
- * from UiLoader) and fades over the next few, so lit dots trail behind.
- * --ui-loader-step is the time between steps; a cycle longer than the
- * steps (spiral) rests before starting again. matrix runs its five
- * diagonals back to back, a continuous wave. Still frame: brightest on
- * the first step, fading along the sequence.
- */
-.ui-loader:is([data-variant="matrix"], [data-variant="spiral"]) {
-  --ui-loader-dim: 0.15;
-}
-
-.ui-loader[data-variant="matrix"] {
-  --ui-loader-step: 0.12s;
-  --ui-loader-duration: calc(5 * var(--ui-loader-step));
-}
-
-.ui-loader[data-variant="spiral"] {
-  --ui-loader-duration: var(--ui-motion-shimmer-duration);
-  --ui-loader-step: 0.08s;
-}
-
-.ui-loader-cell {
-  opacity: max(var(--ui-loader-dim), 1 - var(--ui-loader-index) * 0.25);
-  animation: ui-loader-flash var(--ui-loader-duration) var(--ui-motion-spin-ease) infinite;
-  animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-step) - var(--ui-loader-duration));
-}
-
-/*
- * sweep: the dots dim, with a lit copy masked to a hard-edged bar lying
- * along the anti-diagonal; the bar glides corner to corner and back.
- * Still frame: the bar across the middle diagonal.
- */
-.ui-loader[data-variant="sweep"] {
-  /* One way; alternate brings it back. */
-  --ui-loader-duration: calc(var(--ui-motion-shimmer-duration) / 2);
-  --ui-loader-ease: var(--ui-motion-shimmer-ease);
-}
-
-.ui-loader-grid-dim {
-  opacity: 0.15;
-}
-
-.ui-loader-band {
-  animation: ui-loader-glide var(--ui-loader-duration) var(--ui-loader-ease) infinite alternate;
-}
-
-@keyframes ui-loader-rotate {
-  to {
-    rotate: 1turn;
-  }
-}
-
-@keyframes ui-loader-dash {
-  0% {
-    stroke-dasharray: 1 100;
+  .ui-loader:is([data-variant="arc"], [data-variant="spokes"]):not([data-state="loading"]) .ui-loader-result-ring {
     stroke-dashoffset: 0;
   }
-  50% {
-    stroke-dasharray: 60 100;
-    stroke-dashoffset: -15;
-  }
-  100% {
-    stroke-dasharray: 60 100;
-    stroke-dashoffset: -99;
-  }
-}
 
-@keyframes ui-loader-fade {
-  from {
-    opacity: 1;
+  /* Marks: hidden while loading (and leaving quickly); the state's own draws in. */
+  .ui-loader-mark-stroke {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.1;
+    transition: stroke-dashoffset var(--ui-motion-toggle);
   }
-  to {
+
+  .ui-loader-mark-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    scale: 0;
+    transition: scale var(--ui-motion-toggle);
+  }
+
+  :is(
+      .ui-loader[data-state="success"] [data-mark="success"],
+      .ui-loader[data-state="warning"] [data-mark="warning"],
+      .ui-loader[data-state="error"] [data-mark="error"]
+    ) {
+    & .ui-loader-mark-stroke {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset var(--ui-loader-mark-duration) var(--ui-loader-mark-ease);
+      transition-delay: calc(var(--ui-loader-mark-delay) + var(--ui-loader-index) * var(--ui-loader-mark-stagger));
+    }
+
+  }
+
+  /*
+   * Warning: the "!" reads as one gesture. Its stroke draws down quickly,
+   * the dot lands as the stroke nears it (overlapping, not after) on a
+   * smooth spring, then the whole mark tips once about the centre and
+   * settles, instead of the loader popping.
+   */
+  .ui-loader[data-state="warning"] [data-mark="warning"] {
+    --ui-loader-mark-duration: var(--ui-motion-toggle-duration);
+
+    transform-box: view-box;
+    transform-origin: center;
+    animation: ui-loader-tip var(--ui-motion-morph-duration) var(--ui-ease-out)
+      calc(var(--ui-loader-mark-delay) + var(--ui-motion-toggle-duration));
+
+    & .ui-loader-mark-stroke {
+      transition-timing-function: var(--ui-motion-toggle-ease);
+    }
+
+    & .ui-loader-mark-dot {
+      scale: 1;
+      transition: scale var(--ui-motion-morph-duration) var(--ui-ease-spring-smooth);
+      transition-delay: calc(var(--ui-loader-mark-delay) + var(--ui-motion-toggle-duration) * 0.4);
+    }
+  }
+
+  /* Dots: three dots that hop in turn. */
+  .ui-loader[data-variant="dots"] {
+    --ui-loader-duration: var(--ui-motion-shimmer-duration);
+    --ui-loader-ease: var(--ui-motion-shimmer-ease);
+  }
+
+  .ui-loader-dot {
+    animation: ui-loader-hop var(--ui-loader-duration) var(--ui-loader-ease) infinite;
+    animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 6);
+  }
+
+  /* Bars: an equaliser, each bar stretching from its middle. */
+  .ui-loader[data-variant="bars"] {
+    --ui-loader-duration: calc(var(--ui-motion-shimmer-duration) * 0.7);
+    --ui-loader-ease: var(--ui-motion-shimmer-ease);
+  }
+
+  .ui-loader-bar {
+    transform-box: fill-box;
+    transform-origin: center;
+    scale: 1 0.6;
+    animation: ui-loader-stretch var(--ui-loader-duration) var(--ui-loader-ease) infinite;
+    animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 6 - var(--ui-loader-duration));
+  }
+
+  /* Pulse: a dot sending out two rings, half a cycle apart. */
+  .ui-loader[data-variant="pulse"] {
+    --ui-loader-duration: var(--ui-motion-pulse-duration);
+    --ui-loader-ease: var(--ui-motion-pulse-ease);
+  }
+
+  .ui-loader-wave {
+    transform-box: view-box;
+    transform-origin: center;
+    opacity: 0.3;
+    animation: ui-loader-wave var(--ui-loader-duration) var(--ui-loader-ease) infinite;
+    animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-duration) / 2);
+  }
+
+  .ui-loader-wave + .ui-loader-wave {
+    opacity: 0;
+  }
+
+  /*
+   * Dot matrix: nine dots on a 3 × 3 grid.
+   * matrix and spiral: each dot flashes on its step (--ui-loader-index,
+   * from UiLoader) and fades over the next few, so lit dots trail behind.
+   * --ui-loader-step is the time between steps; a cycle longer than the
+   * steps (spiral) rests before starting again. matrix runs its five
+   * diagonals back to back, a continuous wave. Still frame: brightest on
+   * the first step, fading along the sequence.
+   */
+  .ui-loader:is([data-variant="matrix"], [data-variant="spiral"]) {
+    --ui-loader-dim: 0.15;
+  }
+
+  .ui-loader[data-variant="matrix"] {
+    --ui-loader-step: 0.12s;
+    --ui-loader-duration: calc(5 * var(--ui-loader-step));
+  }
+
+  .ui-loader[data-variant="spiral"] {
+    --ui-loader-duration: var(--ui-motion-shimmer-duration);
+    --ui-loader-step: 0.08s;
+  }
+
+  .ui-loader-cell {
+    opacity: max(var(--ui-loader-dim), 1 - var(--ui-loader-index) * 0.25);
+    animation: ui-loader-flash var(--ui-loader-duration) var(--ui-motion-spin-ease) infinite;
+    animation-delay: calc(var(--ui-loader-index) * var(--ui-loader-step) - var(--ui-loader-duration));
+  }
+
+  /*
+   * sweep: the dots dim, with a lit copy masked to a hard-edged bar lying
+   * along the anti-diagonal; the bar glides corner to corner and back.
+   * Still frame: the bar across the middle diagonal.
+   */
+  .ui-loader[data-variant="sweep"] {
+    /* One way; alternate brings it back. */
+    --ui-loader-duration: calc(var(--ui-motion-shimmer-duration) / 2);
+    --ui-loader-ease: var(--ui-motion-shimmer-ease);
+  }
+
+  .ui-loader-grid-dim {
     opacity: 0.15;
   }
-}
 
-@keyframes ui-loader-hop {
-  0%,
-  60%,
-  100% {
-    translate: 0 0;
-    opacity: 1;
-  }
-  30% {
-    translate: 0 -4px;
-    opacity: 0.5;
-  }
-}
-
-@keyframes ui-loader-stretch {
-  0%,
-  100% {
-    scale: 1 0.35;
-  }
-  50% {
-    scale: 1 1;
-  }
-}
-
-@keyframes ui-loader-wave {
-  from {
-    scale: 0.33;
-    opacity: 0.8;
-  }
-  to {
-    scale: 1;
-    opacity: 0;
-  }
-}
-
-@keyframes ui-loader-flash {
-  0% {
-    opacity: var(--ui-loader-dim);
-  }
-  6% {
-    opacity: 1;
-  }
-  40%,
-  100% {
-    opacity: var(--ui-loader-dim);
-  }
-}
-
-/* Across the anti-diagonal (the band's own y): from beyond the top left corner to beyond the bottom right. */
-@keyframes ui-loader-glide {
-  from {
-    translate: 0 -12px;
-  }
-  to {
-    translate: 0 12px;
-  }
-}
-
-/* Reduced motion: a result shows at once (the reset zeroes durations, these zero the waits). */
-@media (prefers-reduced-motion: reduce) {
-  .ui-loader {
-    --ui-loader-close-duration: 0s;
-    --ui-loader-mark-duration: 0s;
-    --ui-loader-mark-stagger: 0s;
+  .ui-loader-band {
+    animation: ui-loader-glide var(--ui-loader-duration) var(--ui-loader-ease) infinite alternate;
   }
 
-  .ui-loader-spoke,
-  .ui-loader[data-state="warning"] [data-mark="warning"] .ui-loader-mark-dot {
-    transition-delay: 0s;
+  @keyframes ui-loader-rotate {
+    to {
+      rotate: 1turn;
+    }
   }
-}
 
-/* A resolved loader's beat: success pops, warning tips, error shakes its head. */
-@keyframes ui-loader-pop {
-  50% {
-    scale: 1.12;
+  @keyframes ui-loader-dash {
+    0% {
+      stroke-dasharray: 1 100;
+      stroke-dashoffset: 0;
+    }
+    50% {
+      stroke-dasharray: 60 100;
+      stroke-dashoffset: -15;
+    }
+    100% {
+      stroke-dasharray: 60 100;
+      stroke-dashoffset: -99;
+    }
   }
-}
 
-@keyframes ui-loader-tip {
-  35% {
-    rotate: -9deg;
+  @keyframes ui-loader-fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.15;
+    }
   }
-  70% {
-    rotate: 4deg;
-  }
-}
 
-@keyframes ui-loader-shake {
-  20%,
-  60% {
-    translate: -1.5px 0;
+  @keyframes ui-loader-hop {
+    0%,
+    60%,
+    100% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    30% {
+      translate: 0 -4px;
+      opacity: 0.5;
+    }
   }
-  40%,
-  80% {
-    translate: 1.5px 0;
+
+  @keyframes ui-loader-stretch {
+    0%,
+    100% {
+      scale: 1 0.35;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+
+  @keyframes ui-loader-wave {
+    from {
+      scale: 0.33;
+      opacity: 0.8;
+    }
+    to {
+      scale: 1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes ui-loader-flash {
+    0% {
+      opacity: var(--ui-loader-dim);
+    }
+    6% {
+      opacity: 1;
+    }
+    40%,
+    100% {
+      opacity: var(--ui-loader-dim);
+    }
+  }
+
+  /* Across the anti-diagonal (the band's own y): from beyond the top left corner to beyond the bottom right. */
+  @keyframes ui-loader-glide {
+    from {
+      translate: 0 -12px;
+    }
+    to {
+      translate: 0 12px;
+    }
+  }
+
+  /* Reduced motion: a result shows at once (the reset zeroes durations, these zero the waits). */
+  @media (prefers-reduced-motion: reduce) {
+    .ui-loader {
+      --ui-loader-close-duration: 0s;
+      --ui-loader-mark-duration: 0s;
+      --ui-loader-mark-stagger: 0s;
+    }
+
+    .ui-loader-spoke,
+    .ui-loader[data-state="warning"] [data-mark="warning"] .ui-loader-mark-dot {
+      transition-delay: 0s;
+    }
+  }
+
+  /* A resolved loader's beat: success pops, warning tips, error shakes its head. */
+  @keyframes ui-loader-pop {
+    50% {
+      scale: 1.12;
+    }
+  }
+
+  @keyframes ui-loader-tip {
+    35% {
+      rotate: -9deg;
+    }
+    70% {
+      rotate: 4deg;
+    }
+  }
+
+  @keyframes ui-loader-shake {
+    20%,
+    60% {
+      translate: -1.5px 0;
+    }
+    40%,
+    80% {
+      translate: 1.5px 0;
+    }
   }
 }

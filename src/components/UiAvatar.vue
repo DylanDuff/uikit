@@ -5,6 +5,8 @@ import { avatarColorFor, avatarMeta, initialsOf, type AvatarSize, type AvatarVar
 import type { StatusDotVariant } from "./status-dot.meta"
 import UiStatusDot from "./UiStatusDot.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/avatar.css"
 
 /*
  * A person or team: UI SDK's Avatar (image with an initials fallback while

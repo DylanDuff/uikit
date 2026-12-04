@@ -9,6 +9,11 @@ import type { NavLink } from "./navigation"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/button.css"
+import "../css/components/menu-toggle.css"
+import "../css/components/offcanvas.css"
+import "../css/components/scrollbar.css"
 
 /*
  * A desktop off-canvas menu: a trigger button that slides a full-height

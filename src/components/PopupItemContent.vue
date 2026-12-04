@@ -2,6 +2,8 @@
 import type { Component } from "vue"
 import type { NormalizedOption } from "./options"
 import UiIcon from "./UiIcon.vue"
+import "../css/layers.css"
+import "../css/components/popup.css"
 
 /*
  * The inside of a popup list item, shared by every list (select, combobox,

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from "vue"
+import "../css/layers.css"
+import "../css/components/tooltip.css"
 
 /*
  * A tooltip's plain-text label that animates when the text changes

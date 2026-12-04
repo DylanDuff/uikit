@@ -6,6 +6,8 @@ import type { StatusDotVariant } from "./status-dot.meta"
 import UiIcon from "./UiIcon.vue"
 import UiStatusDot from "./UiStatusDot.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/chip.css"
 
 /*
  * A coloured label chip, as BoardUI's: a tint with same-hue text, for

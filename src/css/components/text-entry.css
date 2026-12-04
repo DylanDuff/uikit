@@ -10,24 +10,26 @@
  * beats each component's single-class rule (`.ui-control-input`,
  * `.ui-otp-input`, … all `font: inherit` or a size knob).
  */
-@media (max-width: 48rem) {
-  :is(input, textarea, select, [contenteditable]):not(
-      [type="checkbox"],
-      [type="radio"],
-      [type="range"],
-      [type="color"],
-      [type="file"],
-      [type="button"],
-      [type="submit"],
-      [type="reset"],
-      [type="image"],
-      [type="hidden"],
-      [contenteditable="false"]
-    ) {
-    font-size: max(1rem, 1em);
-  }
+@layer uikit.components {
+  @media (max-width: 48rem) {
+    :is(input, textarea, select, [contenteditable]):not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="color"],
+        [type="file"],
+        [type="button"],
+        [type="submit"],
+        [type="reset"],
+        [type="image"],
+        [type="hidden"],
+        [contenteditable="false"]
+      ) {
+      font-size: max(1rem, 1em);
+    }
 
-  .ui-number-field {
-    font-size: max(1rem, 1em);
+    .ui-number-field {
+      font-size: max(1rem, 1em);
+    }
   }
 }

@@ -7,6 +7,10 @@ import { inputMeta, type InputSize, type InputVariant } from "./input.meta"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/control.css"
 
 /*
  * Wraps UI SDK's Input (a native <input>) in a Field with label,

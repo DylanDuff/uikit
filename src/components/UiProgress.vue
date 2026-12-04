@@ -11,6 +11,8 @@ import {
 import UiNumber from "./UiNumber.vue"
 import { progressMeta, type ProgressSize, type ProgressVariant } from "./progress.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/progress.css"
 
 /*
  * A labelled bar in two modes on one look (progress.css):

@@ -5,6 +5,10 @@ import { Radio, RadioGroup } from "@ui-sdk/vue/radio"
 import UiTooltip from "./UiTooltip.vue"
 import { inkwellMeta, type InkwellShape, type InkwellSize, type InkwellVariant } from "./inkwell.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/inkwell.css"
 
 export interface InkwellOption {
   value: string

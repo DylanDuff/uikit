@@ -28,560 +28,562 @@
  * --ui-prose-anchor-offset (heading scroll margin), and per role
  * --ui-prose-{role}-{size,leading,tracking}.
  */
-.ui-prose {
-  --ui-prose-measure: 65ch;
-  --ui-prose-flow: var(--ui-space-5);
-  --ui-prose-color: var(--ui-text);
-  --ui-prose-heading: var(--ui-text);
-  --ui-prose-muted: var(--ui-text-muted);
-  --ui-prose-rule: var(--ui-border);
-  --ui-prose-anchor-offset: var(--ui-space-6);
+@layer uikit.components {
+  .ui-prose {
+    --ui-prose-measure: 65ch;
+    --ui-prose-flow: var(--ui-space-5);
+    --ui-prose-color: var(--ui-text);
+    --ui-prose-heading: var(--ui-text);
+    --ui-prose-muted: var(--ui-text-muted);
+    --ui-prose-rule: var(--ui-border);
+    --ui-prose-anchor-offset: var(--ui-space-6);
 
-  /* md: body text in headline, headings up the scale to display-4. */
-  --ui-prose-small-size: var(--ui-font-size-body);
-  --ui-prose-small-leading: var(--ui-line-height-body);
-  --ui-prose-small-tracking: var(--ui-tracking-body);
-  --ui-prose-base-size: var(--ui-font-size-headline);
-  --ui-prose-base-leading: 1.625rem;
-  --ui-prose-base-tracking: var(--ui-tracking-headline);
-  --ui-prose-lead-size: var(--ui-font-size-title-3);
-  --ui-prose-lead-leading: 1.75rem;
-  --ui-prose-lead-tracking: var(--ui-tracking-title-3);
-  --ui-prose-h3-size: var(--ui-font-size-title-2);
-  --ui-prose-h3-leading: var(--ui-line-height-title-2);
-  --ui-prose-h3-tracking: var(--ui-tracking-title-2);
-  --ui-prose-h2-size: var(--ui-font-size-title-1);
-  --ui-prose-h2-leading: var(--ui-line-height-title-1);
-  --ui-prose-h2-tracking: var(--ui-tracking-title-1);
-  --ui-prose-h1-size: var(--ui-font-size-display-4);
-  --ui-prose-h1-leading: var(--ui-line-height-display-4);
-  --ui-prose-h1-tracking: var(--ui-tracking-display-4);
+    /* md: body text in headline, headings up the scale to display-4. */
+    --ui-prose-small-size: var(--ui-font-size-body);
+    --ui-prose-small-leading: var(--ui-line-height-body);
+    --ui-prose-small-tracking: var(--ui-tracking-body);
+    --ui-prose-base-size: var(--ui-font-size-headline);
+    --ui-prose-base-leading: 1.625rem;
+    --ui-prose-base-tracking: var(--ui-tracking-headline);
+    --ui-prose-lead-size: var(--ui-font-size-title-3);
+    --ui-prose-lead-leading: 1.75rem;
+    --ui-prose-lead-tracking: var(--ui-tracking-title-3);
+    --ui-prose-h3-size: var(--ui-font-size-title-2);
+    --ui-prose-h3-leading: var(--ui-line-height-title-2);
+    --ui-prose-h3-tracking: var(--ui-tracking-title-2);
+    --ui-prose-h2-size: var(--ui-font-size-title-1);
+    --ui-prose-h2-leading: var(--ui-line-height-title-1);
+    --ui-prose-h2-tracking: var(--ui-tracking-title-1);
+    --ui-prose-h1-size: var(--ui-font-size-display-4);
+    --ui-prose-h1-leading: var(--ui-line-height-display-4);
+    --ui-prose-h1-tracking: var(--ui-tracking-display-4);
 
-  /* The role this element is set in; elements below pick another. */
-  --ui-prose-size: var(--ui-prose-base-size);
-  --ui-prose-leading: var(--ui-prose-base-leading);
-  --ui-prose-tracking: var(--ui-prose-base-tracking);
+    /* The role this element is set in; elements below pick another. */
+    --ui-prose-size: var(--ui-prose-base-size);
+    --ui-prose-leading: var(--ui-prose-base-leading);
+    --ui-prose-tracking: var(--ui-prose-base-tracking);
 
-  max-inline-size: var(--ui-prose-measure);
-  color: var(--ui-prose-color);
-  overflow-wrap: break-word;
-}
-
-/*
- * Sizes. Running text gets more leading than the UI styles (reading, not
- * scanning), on the 2px grid; headings keep their styles' own leading.
- */
-.ui-prose[data-size="sm"] {
-  --ui-prose-flow: var(--ui-space-4);
-  --ui-prose-small-size: var(--ui-font-size-body-2);
-  --ui-prose-small-leading: var(--ui-line-height-body-2);
-  --ui-prose-small-tracking: var(--ui-tracking-body-2);
-  --ui-prose-base-size: var(--ui-font-size-body);
-  --ui-prose-base-leading: 1.375rem;
-  --ui-prose-base-tracking: var(--ui-tracking-body);
-  --ui-prose-lead-size: var(--ui-font-size-headline);
-  --ui-prose-lead-leading: 1.5rem;
-  --ui-prose-lead-tracking: var(--ui-tracking-headline);
-  --ui-prose-h3-size: var(--ui-font-size-title-3);
-  --ui-prose-h3-leading: var(--ui-line-height-title-3);
-  --ui-prose-h3-tracking: var(--ui-tracking-title-3);
-  --ui-prose-h2-size: var(--ui-font-size-title-2);
-  --ui-prose-h2-leading: var(--ui-line-height-title-2);
-  --ui-prose-h2-tracking: var(--ui-tracking-title-2);
-  --ui-prose-h1-size: var(--ui-font-size-title-1);
-  --ui-prose-h1-leading: var(--ui-line-height-title-1);
-  --ui-prose-h1-tracking: var(--ui-tracking-title-1);
-}
-
-.ui-prose[data-size="lg"] {
-  --ui-prose-flow: var(--ui-space-6);
-  --ui-prose-small-size: var(--ui-font-size-headline);
-  --ui-prose-small-leading: var(--ui-line-height-headline);
-  --ui-prose-small-tracking: var(--ui-tracking-headline);
-  --ui-prose-base-size: var(--ui-font-size-title-3);
-  --ui-prose-base-leading: 1.875rem;
-  --ui-prose-base-tracking: var(--ui-tracking-title-3);
-  --ui-prose-lead-size: var(--ui-font-size-title-2);
-  --ui-prose-lead-leading: 2rem;
-  --ui-prose-lead-tracking: var(--ui-tracking-title-2);
-  --ui-prose-h3-size: var(--ui-font-size-title-1);
-  --ui-prose-h3-leading: var(--ui-line-height-title-1);
-  --ui-prose-h3-tracking: var(--ui-tracking-title-1);
-  --ui-prose-h2-size: var(--ui-font-size-display-4);
-  --ui-prose-h2-leading: var(--ui-line-height-display-4);
-  --ui-prose-h2-tracking: var(--ui-tracking-display-4);
-  --ui-prose-h1-size: var(--ui-font-size-display-3);
-  --ui-prose-h1-leading: var(--ui-line-height-display-3);
-  --ui-prose-h1-tracking: var(--ui-tracking-display-3);
-}
-
-/* Roles ------------------------------------------------------------------ */
-.ui-prose :where(h1:not([class])) {
-  --ui-prose-size: var(--ui-prose-h1-size);
-  --ui-prose-leading: var(--ui-prose-h1-leading);
-  --ui-prose-tracking: var(--ui-prose-h1-tracking);
-}
-
-.ui-prose :where(h2:not([class])) {
-  --ui-prose-size: var(--ui-prose-h2-size);
-  --ui-prose-leading: var(--ui-prose-h2-leading);
-  --ui-prose-tracking: var(--ui-prose-h2-tracking);
-}
-
-.ui-prose :where(h3:not([class])) {
-  --ui-prose-size: var(--ui-prose-h3-size);
-  --ui-prose-leading: var(--ui-prose-h3-leading);
-  --ui-prose-tracking: var(--ui-prose-h3-tracking);
-}
-
-.ui-prose :where(h4:not([class]), .ui-prose-lead) {
-  --ui-prose-size: var(--ui-prose-lead-size);
-  --ui-prose-leading: var(--ui-prose-lead-leading);
-  --ui-prose-tracking: var(--ui-prose-lead-tracking);
-}
-
-.ui-prose :where(h5:not([class]), h6:not([class])) {
-  --ui-prose-size: var(--ui-prose-base-size);
-  --ui-prose-leading: var(--ui-prose-base-leading);
-  --ui-prose-tracking: var(--ui-prose-base-tracking);
-}
-
-.ui-prose :where(small, figcaption:not([class]), table:not([class]), [data-footnotes]) {
-  --ui-prose-size: var(--ui-prose-small-size);
-  --ui-prose-leading: var(--ui-prose-small-leading);
-  --ui-prose-tracking: var(--ui-prose-small-tracking);
-}
-
-/* Each role's metrics, once. Tracking follows the face (.ui-font-*). */
-.ui-prose,
-.ui-prose
-  :where(
-    h1:not([class]),
-    h2:not([class]),
-    h3:not([class]),
-    h4:not([class]),
-    h5:not([class]),
-    h6:not([class]),
-    .ui-prose-lead,
-    small,
-    figcaption:not([class]),
-    table:not([class]),
-    [data-footnotes]
-  ) {
-  font-size: var(--ui-prose-size);
-  line-height: var(--ui-prose-leading);
-  letter-spacing: calc(
-    var(--ui-prose-tracking) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
-      var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
-  );
-}
-
-/* Vertical rhythm -------------------------------------------------------- */
-/*
- * Every block sits one flow gap below the last: the prose's children
- * (components included) and the children of its plain containers. The
- * reset already zeroes margins; inside a component, its own CSS spaces.
- */
-:where(.ui-prose, .ui-prose :is(li, blockquote, dd, figure, details):not([class]), .ui-prose [data-footnotes])
-  > :where(* + *) {
-  margin-block-start: var(--ui-prose-flow);
-}
-
-/* Headings open a bigger gap above (by rank) and hold close to what follows. */
-.ui-prose > :where(* + :is(h2, h3)) {
-  margin-block-start: calc(var(--ui-prose-flow) * 2);
-}
-
-.ui-prose > :where(* + :is(h4, h5, h6)) {
-  margin-block-start: calc(var(--ui-prose-flow) * 1.5);
-}
-
-.ui-prose > :where(:is(h1, h2, h3, h4, h5, h6) + *) {
-  margin-block-start: calc(var(--ui-prose-flow) / 2);
-}
-
-/* Headings --------------------------------------------------------------- */
-.ui-prose :where(h1, h2, h3, h4, h5, h6):where(:not([class])) {
-  color: var(--ui-prose-heading);
-  font-weight: var(--ui-weight-semibold);
-  text-wrap: balance;
-  /* Jumps (anchors, the table of contents) land with room above. */
-  scroll-margin-block-start: var(--ui-prose-anchor-offset);
-}
-
-.ui-prose :where(h1:not([class])) {
-  font-weight: var(--ui-weight-bold);
-}
-
-.ui-prose :where(h6:not([class])) {
-  color: var(--ui-prose-muted);
-}
-
-/* Shown on hover or focus, after the text so it never hangs outside a frame. */
-.ui-prose-anchor {
-  display: inline-flex;
-  vertical-align: middle;
-  margin-inline-start: 0.3em;
-  padding: 0.1em;
-  border-radius: var(--ui-radius-xs);
-  color: var(--ui-text-subtle);
-  font-size: max(0.6em, 1rem);
-  opacity: 0;
-  transition:
-    opacity var(--ui-motion-hover),
-    color var(--ui-motion-hover);
-}
-
-:where(:hover, :focus-within) > .ui-prose-anchor,
-.ui-prose-anchor:focus-visible {
-  opacity: 1;
-}
-
-@media (hover: hover) {
-  .ui-prose-anchor:hover {
-    color: var(--ui-link);
+    max-inline-size: var(--ui-prose-measure);
+    color: var(--ui-prose-color);
+    overflow-wrap: break-word;
   }
-}
 
-@media (hover: none) {
+  /*
+   * Sizes. Running text gets more leading than the UI styles (reading, not
+   * scanning), on the 2px grid; headings keep their styles' own leading.
+   */
+  .ui-prose[data-size="sm"] {
+    --ui-prose-flow: var(--ui-space-4);
+    --ui-prose-small-size: var(--ui-font-size-body-2);
+    --ui-prose-small-leading: var(--ui-line-height-body-2);
+    --ui-prose-small-tracking: var(--ui-tracking-body-2);
+    --ui-prose-base-size: var(--ui-font-size-body);
+    --ui-prose-base-leading: 1.375rem;
+    --ui-prose-base-tracking: var(--ui-tracking-body);
+    --ui-prose-lead-size: var(--ui-font-size-headline);
+    --ui-prose-lead-leading: 1.5rem;
+    --ui-prose-lead-tracking: var(--ui-tracking-headline);
+    --ui-prose-h3-size: var(--ui-font-size-title-3);
+    --ui-prose-h3-leading: var(--ui-line-height-title-3);
+    --ui-prose-h3-tracking: var(--ui-tracking-title-3);
+    --ui-prose-h2-size: var(--ui-font-size-title-2);
+    --ui-prose-h2-leading: var(--ui-line-height-title-2);
+    --ui-prose-h2-tracking: var(--ui-tracking-title-2);
+    --ui-prose-h1-size: var(--ui-font-size-title-1);
+    --ui-prose-h1-leading: var(--ui-line-height-title-1);
+    --ui-prose-h1-tracking: var(--ui-tracking-title-1);
+  }
+
+  .ui-prose[data-size="lg"] {
+    --ui-prose-flow: var(--ui-space-6);
+    --ui-prose-small-size: var(--ui-font-size-headline);
+    --ui-prose-small-leading: var(--ui-line-height-headline);
+    --ui-prose-small-tracking: var(--ui-tracking-headline);
+    --ui-prose-base-size: var(--ui-font-size-title-3);
+    --ui-prose-base-leading: 1.875rem;
+    --ui-prose-base-tracking: var(--ui-tracking-title-3);
+    --ui-prose-lead-size: var(--ui-font-size-title-2);
+    --ui-prose-lead-leading: 2rem;
+    --ui-prose-lead-tracking: var(--ui-tracking-title-2);
+    --ui-prose-h3-size: var(--ui-font-size-title-1);
+    --ui-prose-h3-leading: var(--ui-line-height-title-1);
+    --ui-prose-h3-tracking: var(--ui-tracking-title-1);
+    --ui-prose-h2-size: var(--ui-font-size-display-4);
+    --ui-prose-h2-leading: var(--ui-line-height-display-4);
+    --ui-prose-h2-tracking: var(--ui-tracking-display-4);
+    --ui-prose-h1-size: var(--ui-font-size-display-3);
+    --ui-prose-h1-leading: var(--ui-line-height-display-3);
+    --ui-prose-h1-tracking: var(--ui-tracking-display-3);
+  }
+
+  /* Roles ------------------------------------------------------------------ */
+  .ui-prose :where(h1:not([class])) {
+    --ui-prose-size: var(--ui-prose-h1-size);
+    --ui-prose-leading: var(--ui-prose-h1-leading);
+    --ui-prose-tracking: var(--ui-prose-h1-tracking);
+  }
+
+  .ui-prose :where(h2:not([class])) {
+    --ui-prose-size: var(--ui-prose-h2-size);
+    --ui-prose-leading: var(--ui-prose-h2-leading);
+    --ui-prose-tracking: var(--ui-prose-h2-tracking);
+  }
+
+  .ui-prose :where(h3:not([class])) {
+    --ui-prose-size: var(--ui-prose-h3-size);
+    --ui-prose-leading: var(--ui-prose-h3-leading);
+    --ui-prose-tracking: var(--ui-prose-h3-tracking);
+  }
+
+  .ui-prose :where(h4:not([class]), .ui-prose-lead) {
+    --ui-prose-size: var(--ui-prose-lead-size);
+    --ui-prose-leading: var(--ui-prose-lead-leading);
+    --ui-prose-tracking: var(--ui-prose-lead-tracking);
+  }
+
+  .ui-prose :where(h5:not([class]), h6:not([class])) {
+    --ui-prose-size: var(--ui-prose-base-size);
+    --ui-prose-leading: var(--ui-prose-base-leading);
+    --ui-prose-tracking: var(--ui-prose-base-tracking);
+  }
+
+  .ui-prose :where(small, figcaption:not([class]), table:not([class]), [data-footnotes]) {
+    --ui-prose-size: var(--ui-prose-small-size);
+    --ui-prose-leading: var(--ui-prose-small-leading);
+    --ui-prose-tracking: var(--ui-prose-small-tracking);
+  }
+
+  /* Each role's metrics, once. Tracking follows the face (.ui-font-*). */
+  .ui-prose,
+  .ui-prose
+    :where(
+      h1:not([class]),
+      h2:not([class]),
+      h3:not([class]),
+      h4:not([class]),
+      h5:not([class]),
+      h6:not([class]),
+      .ui-prose-lead,
+      small,
+      figcaption:not([class]),
+      table:not([class]),
+      [data-footnotes]
+    ) {
+    font-size: var(--ui-prose-size);
+    line-height: var(--ui-prose-leading);
+    letter-spacing: calc(
+      var(--ui-prose-tracking) * var(--ui-font-tracking-scale, var(--ui-font-sans-tracking-scale)) +
+        var(--ui-font-tracking-offset, var(--ui-font-sans-tracking-offset))
+    );
+  }
+
+  /* Vertical rhythm -------------------------------------------------------- */
+  /*
+   * Every block sits one flow gap below the last: the prose's children
+   * (components included) and the children of its plain containers. The
+   * reset already zeroes margins; inside a component, its own CSS spaces.
+   */
+  :where(.ui-prose, .ui-prose :is(li, blockquote, dd, figure, details):not([class]), .ui-prose [data-footnotes])
+    > :where(* + *) {
+    margin-block-start: var(--ui-prose-flow);
+  }
+
+  /* Headings open a bigger gap above (by rank) and hold close to what follows. */
+  .ui-prose > :where(* + :is(h2, h3)) {
+    margin-block-start: calc(var(--ui-prose-flow) * 2);
+  }
+
+  .ui-prose > :where(* + :is(h4, h5, h6)) {
+    margin-block-start: calc(var(--ui-prose-flow) * 1.5);
+  }
+
+  .ui-prose > :where(:is(h1, h2, h3, h4, h5, h6) + *) {
+    margin-block-start: calc(var(--ui-prose-flow) / 2);
+  }
+
+  /* Headings --------------------------------------------------------------- */
+  .ui-prose :where(h1, h2, h3, h4, h5, h6):where(:not([class])) {
+    color: var(--ui-prose-heading);
+    font-weight: var(--ui-weight-semibold);
+    text-wrap: balance;
+    /* Jumps (anchors, the table of contents) land with room above. */
+    scroll-margin-block-start: var(--ui-prose-anchor-offset);
+  }
+
+  .ui-prose :where(h1:not([class])) {
+    font-weight: var(--ui-weight-bold);
+  }
+
+  .ui-prose :where(h6:not([class])) {
+    color: var(--ui-prose-muted);
+  }
+
+  /* Shown on hover or focus, after the text so it never hangs outside a frame. */
   .ui-prose-anchor {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-inline-start: 0.3em;
+    padding: 0.1em;
+    border-radius: var(--ui-radius-xs);
+    color: var(--ui-text-subtle);
+    font-size: max(0.6em, 1rem);
+    opacity: 0;
+    transition:
+      opacity var(--ui-motion-hover),
+      color var(--ui-motion-hover);
+  }
+
+  :where(:hover, :focus-within) > .ui-prose-anchor,
+  .ui-prose-anchor:focus-visible {
     opacity: 1;
   }
-}
 
-.ui-prose-anchor:focus-visible {
-  outline: none;
-  box-shadow: var(--ui-shadow-focus);
-}
-
-/* Text ------------------------------------------------------------------- */
-.ui-prose :where(p, li, dd, td, blockquote):where(:not([class])) {
-  text-wrap: pretty;
-}
-
-.ui-prose-lead {
-  color: var(--ui-prose-muted);
-}
-
-.ui-prose :where(strong, b) {
-  color: var(--ui-prose-heading);
-  font-weight: var(--ui-weight-semibold);
-}
-
-.ui-prose :where(small) {
-  color: var(--ui-prose-muted);
-}
-
-.ui-prose :where(mark) {
-  padding-inline: 0.15em;
-  border-radius: var(--ui-radius-xs);
-  background: var(--ui-warning-surface);
-  color: inherit;
-}
-
-.ui-prose :where(del) {
-  color: var(--ui-prose-muted);
-}
-
-.ui-prose :where(abbr[title]) {
-  text-decoration: underline dotted;
-  text-underline-offset: 0.2em;
-  cursor: help;
-}
-
-.ui-prose :where(sub, sup) {
-  line-height: 0;
-}
-
-/* Footnote references: the number is the link, without an underline. */
-.ui-prose :where(sup) > :where(a) {
-  padding-inline: 0.1em;
-  text-decoration-line: none;
-}
-
-/* Inline code and keys --------------------------------------------------- */
-.ui-prose :where(:not(pre) > code, kbd) {
-  padding: 0.1em 0.35em;
-  border: 1px solid var(--ui-prose-rule);
-  border-radius: var(--ui-radius-xs);
-  background: var(--ui-code-bg);
-  font-family: var(--ui-font-mono);
-  font-size: 0.875em;
-  line-height: inherit;
-  letter-spacing: var(--ui-font-mono-tracking-offset);
-}
-
-/* A key is pressed in: a heavier lower edge. */
-.ui-prose :where(kbd) {
-  border-block-end-width: 2px;
-  background: var(--ui-surface-raised);
-  white-space: nowrap;
-}
-
-/* Code in a link or heading keeps that colour. */
-.ui-prose :where(a, h1, h2, h3, h4, h5, h6) :where(code) {
-  color: inherit;
-}
-
-/* Code blocks: a bare <pre> takes UiCodeBlock's frame (code.css). */
-.ui-prose :where(pre:not([class])) {
-  padding-inline: var(--ui-code-inset);
-}
-
-.ui-prose :where(pre) > :where(code) {
-  font: inherit;
-  letter-spacing: inherit;
-}
-
-/* Lists ------------------------------------------------------------------ */
-.ui-prose :where(ul, ol):where(:not([class]), .contains-task-list) {
-  padding-inline-start: 1.5em;
-}
-
-.ui-prose :where(li) + :where(li),
-.ui-prose :where(li) > :where(* + :is(ul, ol, p)) {
-  margin-block-start: calc(var(--ui-prose-flow) / 3);
-}
-
-.ui-prose :where(li)::marker {
-  color: var(--ui-text-subtle);
-}
-
-.ui-prose :where(ol)::marker,
-.ui-prose :where(ol) > :where(li)::marker {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Task lists: the checkbox replaces the bullet, hung where the bullet was. */
-.ui-prose :where(li:has(> input[type="checkbox"]:first-child)) {
-  list-style: none;
-}
-
-/*
- * Drawn like UiCheckbox (choice.css): a recessed box, an accent fill with
- * the registry's tick (--ui-prose-check, set by UiProse) once checked.
- * Markdown task boxes are disabled because they're read-only, not
- * unavailable, so they keep full strength.
- */
-.ui-prose :where(li) > :where(input[type="checkbox"]:first-child) {
-  appearance: none;
-  inline-size: 1em;
-  block-size: 1em;
-  margin: 0 0.5em 0 -1.5em;
-  vertical-align: -0.125em;
-  border: 1px solid var(--ui-border-strong);
-  border-radius: var(--ui-radius-xs);
-  background: var(--ui-surface-raised);
-  background-clip: padding-box;
-  box-shadow: var(--ui-shadow-well);
-}
-
-.ui-prose :where(li) > :where(input[type="checkbox"]:first-child:checked) {
-  border-color: color-mix(in oklab, var(--ui-accent), var(--ui-shade) 15%);
-  background: var(--ui-prose-check, none) center / 85% no-repeat, var(--ui-accent);
-  background-clip: padding-box;
-}
-
-.ui-prose :where(dt) {
-  color: var(--ui-prose-heading);
-  font-weight: var(--ui-weight-semibold);
-}
-
-.ui-prose :where(dd + dt) {
-  margin-block-start: calc(var(--ui-prose-flow) / 2);
-}
-
-.ui-prose :where(dt + dd) {
-  margin-block-start: calc(var(--ui-prose-flow) / 4);
-}
-
-.ui-prose :where(dd) {
-  margin-inline-start: 1.5em;
-  color: var(--ui-prose-muted);
-}
-
-/* Quotes and rules ------------------------------------------------------- */
-.ui-prose :where(blockquote:not([class])) {
-  margin-inline: 0;
-  padding-inline-start: 1em;
-  border-inline-start: 3px solid var(--ui-border-strong);
-  color: var(--ui-prose-muted);
-}
-
-.ui-prose :where(blockquote) :where(cite, footer) {
-  display: block;
-  font-style: normal;
-  font-size: var(--ui-prose-small-size);
-}
-
-.ui-prose :where(blockquote) > :where(* + footer) {
-  margin-block-start: calc(var(--ui-prose-flow) / 2);
-}
-
-.ui-prose :where(hr:not([class])) {
-  block-size: 0;
-  margin-block: calc(var(--ui-prose-flow) * 2);
-  border: 0;
-  border-block-start: 1px solid var(--ui-prose-rule);
-}
-
-/* Media ------------------------------------------------------------------ */
-.ui-prose :where(img, video, svg, iframe):where(:not([class])) {
-  display: block;
-  max-inline-size: 100%;
-  block-size: auto;
-}
-
-.ui-prose :where(img, video, iframe):where(:not([class])) {
-  border-radius: var(--ui-radius-card);
-}
-
-.ui-prose :where(figure:not([class])) {
-  margin-inline: 0;
-}
-
-.ui-prose :where(figcaption:not([class])) {
-  margin-block-start: var(--ui-space-2);
-  color: var(--ui-prose-muted);
-}
-
-/* Tables: UiTable's plain rules (table.css); cells wrap, as prose does. */
-.ui-prose :where(table:not([class])) {
-  display: block;
-  inline-size: max-content;
-  max-inline-size: 100%;
-  overflow-x: auto;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
-.ui-prose :where(table:not([class])) :where(th, td) {
-  padding: var(--ui-space-2) var(--ui-table-inset);
-  text-align: start;
-  vertical-align: top;
-}
-
-.ui-prose :where(table:not([class])) :where(th, td):first-child {
-  padding-inline-start: 0;
-}
-
-.ui-prose :where(table:not([class])) :where(th, td):last-child {
-  padding-inline-end: 0;
-}
-
-.ui-prose :where(table:not([class])) :where(td) {
-  color: var(--ui-prose-muted);
-}
-
-.ui-prose :where(table:not([class])) :where(td:first-child, tbody th) {
-  color: var(--ui-prose-color);
-}
-
-/* Disclosure ------------------------------------------------------------- */
-.ui-prose :where(details:not([class])) {
-  padding-inline: var(--ui-inset-card);
-  border: 1px solid var(--ui-prose-rule);
-  border-radius: var(--ui-radius-card);
-  background: var(--ui-surface-raised);
-}
-
-.ui-prose :where(summary) {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ui-gap-md);
-  margin-inline: calc(var(--ui-inset-card) * -1);
-  padding: var(--ui-space-3) var(--ui-inset-card);
-  border-radius: calc(var(--ui-radius-card) - 1px);
-  color: var(--ui-prose-heading);
-  font-weight: var(--ui-weight-medium);
-  list-style: none;
-  cursor: pointer;
-}
-
-.ui-prose :where(summary)::-webkit-details-marker {
-  display: none;
-}
-
-/* The registry's chevron, set by UiProse; nothing shows without it. */
-.ui-prose :where(summary)::after {
-  content: "";
-  flex-shrink: 0;
-  inline-size: var(--ui-icon-size-text);
-  block-size: var(--ui-icon-size-text);
-  background: var(--ui-text-subtle);
-  mask: var(--ui-prose-chevron, linear-gradient(transparent, transparent)) center / contain no-repeat;
-  transition: rotate var(--ui-motion-toggle);
-}
-
-.ui-prose :where(details[open]) > :where(summary)::after {
-  rotate: 180deg;
-}
-
-.ui-prose :where(summary):focus-visible {
-  outline: none;
-  box-shadow: var(--ui-shadow-focus-inset);
-}
-
-.ui-prose :where(details[open]) > :where(summary) + * {
-  margin-block-start: 0;
-}
-
-.ui-prose :where(details[open]) > :last-child {
-  margin-block-end: var(--ui-inset-card);
-}
-
-/* Opens by height where the browser can animate to auto; elsewhere it snaps. */
-@supports (interpolate-size: allow-keywords) {
-  .ui-prose :where(details:not([class])) {
-    interpolate-size: allow-keywords;
+  @media (hover: hover) {
+    .ui-prose-anchor:hover {
+      color: var(--ui-link);
+    }
   }
 
-  .ui-prose :where(details:not([class]))::details-content {
+  @media (hover: none) {
+    .ui-prose-anchor {
+      opacity: 1;
+    }
+  }
+
+  .ui-prose-anchor:focus-visible {
+    outline: none;
+    box-shadow: var(--ui-shadow-focus);
+  }
+
+  /* Text ------------------------------------------------------------------- */
+  .ui-prose :where(p, li, dd, td, blockquote):where(:not([class])) {
+    text-wrap: pretty;
+  }
+
+  .ui-prose-lead {
+    color: var(--ui-prose-muted);
+  }
+
+  .ui-prose :where(strong, b) {
+    color: var(--ui-prose-heading);
+    font-weight: var(--ui-weight-semibold);
+  }
+
+  .ui-prose :where(small) {
+    color: var(--ui-prose-muted);
+  }
+
+  .ui-prose :where(mark) {
+    padding-inline: 0.15em;
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-warning-surface);
+    color: inherit;
+  }
+
+  .ui-prose :where(del) {
+    color: var(--ui-prose-muted);
+  }
+
+  .ui-prose :where(abbr[title]) {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+  }
+
+  .ui-prose :where(sub, sup) {
+    line-height: 0;
+  }
+
+  /* Footnote references: the number is the link, without an underline. */
+  .ui-prose :where(sup) > :where(a) {
+    padding-inline: 0.1em;
+    text-decoration-line: none;
+  }
+
+  /* Inline code and keys --------------------------------------------------- */
+  .ui-prose :where(:not(pre) > code, kbd) {
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--ui-prose-rule);
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-code-bg);
+    font-family: var(--ui-font-mono);
+    font-size: 0.875em;
+    line-height: inherit;
+    letter-spacing: var(--ui-font-mono-tracking-offset);
+  }
+
+  /* A key is pressed in: a heavier lower edge. */
+  .ui-prose :where(kbd) {
+    border-block-end-width: 2px;
+    background: var(--ui-surface-raised);
+    white-space: nowrap;
+  }
+
+  /* Code in a link or heading keeps that colour. */
+  .ui-prose :where(a, h1, h2, h3, h4, h5, h6) :where(code) {
+    color: inherit;
+  }
+
+  /* Code blocks: a bare <pre> takes UiCodeBlock's frame (code.css). */
+  .ui-prose :where(pre:not([class])) {
+    padding-inline: var(--ui-code-inset);
+  }
+
+  .ui-prose :where(pre) > :where(code) {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  /* Lists ------------------------------------------------------------------ */
+  .ui-prose :where(ul, ol):where(:not([class]), .contains-task-list) {
+    padding-inline-start: 1.5em;
+  }
+
+  .ui-prose :where(li) + :where(li),
+  .ui-prose :where(li) > :where(* + :is(ul, ol, p)) {
+    margin-block-start: calc(var(--ui-prose-flow) / 3);
+  }
+
+  .ui-prose :where(li)::marker {
+    color: var(--ui-text-subtle);
+  }
+
+  .ui-prose :where(ol)::marker,
+  .ui-prose :where(ol) > :where(li)::marker {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Task lists: the checkbox replaces the bullet, hung where the bullet was. */
+  .ui-prose :where(li:has(> input[type="checkbox"]:first-child)) {
+    list-style: none;
+  }
+
+  /*
+   * Drawn like UiCheckbox (choice.css): a recessed box, an accent fill with
+   * the registry's tick (--ui-prose-check, set by UiProse) once checked.
+   * Markdown task boxes are disabled because they're read-only, not
+   * unavailable, so they keep full strength.
+   */
+  .ui-prose :where(li) > :where(input[type="checkbox"]:first-child) {
+    appearance: none;
+    inline-size: 1em;
+    block-size: 1em;
+    margin: 0 0.5em 0 -1.5em;
+    vertical-align: -0.125em;
+    border: 1px solid var(--ui-border-strong);
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-surface-raised);
+    background-clip: padding-box;
+    box-shadow: var(--ui-shadow-well);
+  }
+
+  .ui-prose :where(li) > :where(input[type="checkbox"]:first-child:checked) {
+    border-color: color-mix(in oklab, var(--ui-accent), var(--ui-shade) 15%);
+    background: var(--ui-prose-check, none) center / 85% no-repeat, var(--ui-accent);
+    background-clip: padding-box;
+  }
+
+  .ui-prose :where(dt) {
+    color: var(--ui-prose-heading);
+    font-weight: var(--ui-weight-semibold);
+  }
+
+  .ui-prose :where(dd + dt) {
+    margin-block-start: calc(var(--ui-prose-flow) / 2);
+  }
+
+  .ui-prose :where(dt + dd) {
+    margin-block-start: calc(var(--ui-prose-flow) / 4);
+  }
+
+  .ui-prose :where(dd) {
+    margin-inline-start: 1.5em;
+    color: var(--ui-prose-muted);
+  }
+
+  /* Quotes and rules ------------------------------------------------------- */
+  .ui-prose :where(blockquote:not([class])) {
+    margin-inline: 0;
+    padding-inline-start: 1em;
+    border-inline-start: 3px solid var(--ui-border-strong);
+    color: var(--ui-prose-muted);
+  }
+
+  .ui-prose :where(blockquote) :where(cite, footer) {
+    display: block;
+    font-style: normal;
+    font-size: var(--ui-prose-small-size);
+  }
+
+  .ui-prose :where(blockquote) > :where(* + footer) {
+    margin-block-start: calc(var(--ui-prose-flow) / 2);
+  }
+
+  .ui-prose :where(hr:not([class])) {
     block-size: 0;
-    overflow: clip;
-    transition:
-      block-size var(--ui-motion-expand),
-      content-visibility var(--ui-motion-expand) allow-discrete;
+    margin-block: calc(var(--ui-prose-flow) * 2);
+    border: 0;
+    border-block-start: 1px solid var(--ui-prose-rule);
   }
 
-  .ui-prose :where(details[open]:not([class]))::details-content {
+  /* Media ------------------------------------------------------------------ */
+  .ui-prose :where(img, video, svg, iframe):where(:not([class])) {
+    display: block;
+    max-inline-size: 100%;
     block-size: auto;
   }
-}
 
-/* Footnotes (GitHub-flavoured Markdown) ---------------------------------- */
-.ui-prose :where([data-footnotes]) {
-  margin-block-start: calc(var(--ui-prose-flow) * 2);
-  padding-block-start: var(--ui-prose-flow);
-  border-block-start: 1px solid var(--ui-prose-rule);
-  color: var(--ui-prose-muted);
-}
+  .ui-prose :where(img, video, iframe):where(:not([class])) {
+    border-radius: var(--ui-radius-card);
+  }
 
-/* GFM's footnotes heading is visually hidden. */
-.ui-prose :where([data-footnotes]) > :where(h2.sr-only, .sr-only) {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+  .ui-prose :where(figure:not([class])) {
+    margin-inline: 0;
+  }
 
-.ui-prose :where([data-footnotes]) > :where(.sr-only + *) {
-  margin-block-start: 0;
-}
+  .ui-prose :where(figcaption:not([class])) {
+    margin-block-start: var(--ui-space-2);
+    color: var(--ui-prose-muted);
+  }
 
-.ui-prose :where([data-footnotes]) :where(li) {
-  scroll-margin-block-start: var(--ui-prose-anchor-offset);
-}
+  /* Tables: UiTable's plain rules (table.css); cells wrap, as prose does. */
+  .ui-prose :where(table:not([class])) {
+    display: block;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
 
-.ui-prose :where([data-footnote-backref]) {
-  margin-inline-start: 0.25em;
-  text-decoration-line: none;
-}
+  .ui-prose :where(table:not([class])) :where(th, td) {
+    padding: var(--ui-space-2) var(--ui-table-inset);
+    text-align: start;
+    vertical-align: top;
+  }
 
-/* A UiLink at its default size takes the prose's size, like a plain link. */
-.ui-prose :where(.ui-link[data-size="md"]) {
-  --ui-link-font-size: 1em;
+  .ui-prose :where(table:not([class])) :where(th, td):first-child {
+    padding-inline-start: 0;
+  }
+
+  .ui-prose :where(table:not([class])) :where(th, td):last-child {
+    padding-inline-end: 0;
+  }
+
+  .ui-prose :where(table:not([class])) :where(td) {
+    color: var(--ui-prose-muted);
+  }
+
+  .ui-prose :where(table:not([class])) :where(td:first-child, tbody th) {
+    color: var(--ui-prose-color);
+  }
+
+  /* Disclosure ------------------------------------------------------------- */
+  .ui-prose :where(details:not([class])) {
+    padding-inline: var(--ui-inset-card);
+    border: 1px solid var(--ui-prose-rule);
+    border-radius: var(--ui-radius-card);
+    background: var(--ui-surface-raised);
+  }
+
+  .ui-prose :where(summary) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-gap-md);
+    margin-inline: calc(var(--ui-inset-card) * -1);
+    padding: var(--ui-space-3) var(--ui-inset-card);
+    border-radius: calc(var(--ui-radius-card) - 1px);
+    color: var(--ui-prose-heading);
+    font-weight: var(--ui-weight-medium);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .ui-prose :where(summary)::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The registry's chevron, set by UiProse; nothing shows without it. */
+  .ui-prose :where(summary)::after {
+    content: "";
+    flex-shrink: 0;
+    inline-size: var(--ui-icon-size-text);
+    block-size: var(--ui-icon-size-text);
+    background: var(--ui-text-subtle);
+    mask: var(--ui-prose-chevron, linear-gradient(transparent, transparent)) center / contain no-repeat;
+    transition: rotate var(--ui-motion-toggle);
+  }
+
+  .ui-prose :where(details[open]) > :where(summary)::after {
+    rotate: 180deg;
+  }
+
+  .ui-prose :where(summary):focus-visible {
+    outline: none;
+    box-shadow: var(--ui-shadow-focus-inset);
+  }
+
+  .ui-prose :where(details[open]) > :where(summary) + * {
+    margin-block-start: 0;
+  }
+
+  .ui-prose :where(details[open]) > :last-child {
+    margin-block-end: var(--ui-inset-card);
+  }
+
+  /* Opens by height where the browser can animate to auto; elsewhere it snaps. */
+  @supports (interpolate-size: allow-keywords) {
+    .ui-prose :where(details:not([class])) {
+      interpolate-size: allow-keywords;
+    }
+
+    .ui-prose :where(details:not([class]))::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--ui-motion-expand),
+        content-visibility var(--ui-motion-expand) allow-discrete;
+    }
+
+    .ui-prose :where(details[open]:not([class]))::details-content {
+      block-size: auto;
+    }
+  }
+
+  /* Footnotes (GitHub-flavoured Markdown) ---------------------------------- */
+  .ui-prose :where([data-footnotes]) {
+    margin-block-start: calc(var(--ui-prose-flow) * 2);
+    padding-block-start: var(--ui-prose-flow);
+    border-block-start: 1px solid var(--ui-prose-rule);
+    color: var(--ui-prose-muted);
+  }
+
+  /* GFM's footnotes heading is visually hidden. */
+  .ui-prose :where([data-footnotes]) > :where(h2.sr-only, .sr-only) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ui-prose :where([data-footnotes]) > :where(.sr-only + *) {
+    margin-block-start: 0;
+  }
+
+  .ui-prose :where([data-footnotes]) :where(li) {
+    scroll-margin-block-start: var(--ui-prose-anchor-offset);
+  }
+
+  .ui-prose :where([data-footnote-backref]) {
+    margin-inline-start: 0.25em;
+    text-decoration-line: none;
+  }
+
+  /* A UiLink at its default size takes the prose's size, like a plain link. */
+  .ui-prose :where(.ui-link[data-size="md"]) {
+    --ui-link-font-size: 1em;
+  }
 }

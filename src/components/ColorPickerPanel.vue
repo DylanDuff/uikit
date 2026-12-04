@@ -15,6 +15,10 @@ import ColorPickerFields from "./ColorPickerFields.vue"
 import type { InkwellShape } from "./inkwell.meta"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
+import "../css/layers.css"
+import "../css/components/color-picker.css"
+import "../css/components/control.css"
+import "../css/components/inkwell.css"
 
 /*
  * The body of a Figma-style picker: the saturation/brightness area, an

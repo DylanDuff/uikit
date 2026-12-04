@@ -19,6 +19,12 @@ import PopupItemContent from "./PopupItemContent.vue"
 import { selectMeta, type SelectSize, type SelectVariant } from "./select.meta"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/control.css"
+import "../css/components/popup.css"
+import "../css/components/scrollbar.css"
 
 const parts = { icon: SelectItemIcon, text: SelectItemText, indicator: SelectItemIndicator }
 

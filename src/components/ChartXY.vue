@@ -17,6 +17,9 @@ import {
   type ChartNumberFormat,
   type ChartRow,
 } from "./chart"
+import "../css/layers.css"
+import "../css/components/chart.css"
+import "../css/components/tooltip.css"
 
 /*
  * The XY plot shared by line, area, bar and sparkline charts: Unovis's

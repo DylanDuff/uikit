@@ -15,6 +15,8 @@ import {
   type ChartRow,
 } from "./chart"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/chart.css"
 
 /*
  * A sparkline: one series as a small line over a faint area, with no

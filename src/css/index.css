@@ -1,71 +1,57 @@
 /*
- * Entry point. Layer order is declared once here so consumers can always
- * override kit styles by writing unlayered CSS or a later layer.
+ * Everything: core (layer order, tokens, fonts, base) plus every component
+ * stylesheet. To load only the components a page uses, import `core.css`
+ * instead and let each Ui*.vue import its own stylesheet.
  *
- * `ui-sdk` must come first: UI SDK injects a little behavioural CSS
- * (hiding closed popups etc.) into that layer at runtime.
+ * Component stylesheets wrap themselves in `@layer uikit.components`, so
+ * they are imported here without `layer()`. Within that layer, later files
+ * win ties of equal specificity, and this is the order the playground
+ * shows. A page that loads only some components gets them in its own
+ * import order, so a cross-component override must win on specificity
+ * (`.ui-command .ui-popup-item`), never on file order.
  */
-@layer ui-sdk, uikit.tokens, uikit.base, uikit.components;
-
-@import "./tokens/palette.css" layer(uikit.tokens);
-@import "./tokens/scales.css" layer(uikit.tokens);
-@import "./tokens/motion.css" layer(uikit.tokens);
-@import "./tokens/primitives.css" layer(uikit.tokens);
-@import "./tokens/semantic.css" layer(uikit.tokens);
-@import "./fonts.css";
-@import "./base/reset.css" layer(uikit.base);
-@import "./base/typography.css" layer(uikit.base);
-@import "./components/icon.css" layer(uikit.components);
-@import "./components/scrollbar.css" layer(uikit.components);
-@import "./components/field.css" layer(uikit.components);
-@import "./components/button.css" layer(uikit.components);
-@import "./components/menu-toggle.css" layer(uikit.components);
-@import "./components/loader.css" layer(uikit.components);
-@import "./components/link.css" layer(uikit.components);
-@import "./components/breadcrumb.css" layer(uikit.components);
-@import "./components/toc.css" layer(uikit.components);
-@import "./components/slider.css" layer(uikit.components);
-@import "./components/switch.css" layer(uikit.components);
-@import "./components/choice.css" layer(uikit.components);
-@import "./components/control.css" layer(uikit.components);
-@import "./components/number.css" layer(uikit.components);
-@import "./components/otp.css" layer(uikit.components);
-@import "./components/slider-input.css" layer(uikit.components);
-@import "./components/segments.css" layer(uikit.components);
-@import "./components/inkwell.css" layer(uikit.components);
-@import "./components/chip.css" layer(uikit.components);
-@import "./components/progress.css" layer(uikit.components);
-@import "./components/avatar.css" layer(uikit.components);
-@import "./components/table.css" layer(uikit.components);
-@import "./components/token-input.css" layer(uikit.components);
-@import "./components/command.css" layer(uikit.components);
-@import "./components/dialog.css" layer(uikit.components);
-@import "./components/accordion.css" layer(uikit.components);
-@import "./components/code.css" layer(uikit.components);
-@import "./components/chart.css" layer(uikit.components);
-@import "./components/sidebar.css" layer(uikit.components);
-@import "./components/browser.css" layer(uikit.components);
-@import "./components/carousel.css" layer(uikit.components);
-@import "./components/color-picker.css" layer(uikit.components);
-@import "./components/calendar.css" layer(uikit.components);
-@import "./components/wheel.css" layer(uikit.components);
-@import "./components/app-shell.css" layer(uikit.components);
-@import "./components/site-header.css" layer(uikit.components);
-@import "./components/offcanvas.css" layer(uikit.components);
-@import "./components/morph-menu.css" layer(uikit.components);
-@import "./components/editor.css" layer(uikit.components);
-@import "./components/popup.css" layer(uikit.components);
-@import "./components/tooltip.css" layer(uikit.components);
-@import "./components/toast.css" layer(uikit.components);
-@import "./components/text-entry.css" layer(uikit.components);
-@import "./components/prose.css" layer(uikit.components);
-
-/*
- * UI SDK only injects its CSS after hydration; this keeps closed content
- * hidden in server-rendered HTML until then. Copied from UI SDK's docs.
- */
-@layer ui-sdk {
-  :where([data-slot][hidden]:not([hidden="until-found"])) {
-    display: none !important;
-  }
-}
+@import "./core.css";
+@import "./components/icon.css";
+@import "./components/scrollbar.css";
+@import "./components/field.css";
+@import "./components/button.css";
+@import "./components/menu-toggle.css";
+@import "./components/loader.css";
+@import "./components/link.css";
+@import "./components/breadcrumb.css";
+@import "./components/toc.css";
+@import "./components/slider.css";
+@import "./components/switch.css";
+@import "./components/choice.css";
+@import "./components/control.css";
+@import "./components/number.css";
+@import "./components/otp.css";
+@import "./components/slider-input.css";
+@import "./components/segments.css";
+@import "./components/inkwell.css";
+@import "./components/chip.css";
+@import "./components/progress.css";
+@import "./components/avatar.css";
+@import "./components/table.css";
+@import "./components/token-input.css";
+@import "./components/command.css";
+@import "./components/dialog.css";
+@import "./components/accordion.css";
+@import "./components/code.css";
+@import "./components/chart.css";
+@import "./components/sidebar.css";
+@import "./components/browser.css";
+@import "./components/carousel.css";
+@import "./components/color-picker.css";
+@import "./components/calendar.css";
+@import "./components/wheel.css";
+@import "./components/app-shell.css";
+@import "./components/site-header.css";
+@import "./components/offcanvas.css";
+@import "./components/morph-menu.css";
+@import "./components/editor.css";
+@import "./components/popup.css";
+@import "./components/tooltip.css";
+@import "./components/toast.css";
+@import "./components/text-entry.css";
+@import "./components/prose.css";

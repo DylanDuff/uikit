@@ -5,6 +5,9 @@ import type { ButtonVariant } from "./button.meta"
 import MenuToggleIcon from "./MenuToggleIcon.vue"
 import { menuToggleMeta, type MenuToggleSize, type MenuToggleVariant } from "./menu-toggle.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/button.css"
+import "../css/components/menu-toggle.css"
 
 /*
  * A square menu button whose three lines animate into a close mark (or a

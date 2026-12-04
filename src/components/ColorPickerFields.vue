@@ -4,6 +4,10 @@ import { ColorPicker, ColorPickerInput, type ColorFormat } from "@ui-sdk/vue/col
 import ColorChannelField from "./ColorChannelField.vue"
 import { colorFieldFormats, type ColorFieldFormatName, type ColorPickerSize } from "./color-picker.meta"
 import UiSelect from "./UiSelect.vue"
+import "../css/layers.css"
+import "../css/components/color-picker.css"
+import "../css/components/control.css"
+import "../css/components/text-entry.css"
 
 /*
  * The panel's number fields, with a format dropdown (Hex / RGB / HSL /

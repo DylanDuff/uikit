@@ -8,347 +8,349 @@
  * [data-filled] / [data-placeholder]. Variants: outline (default), filled.
  * Sizes use the shared --ui-control-height-* and type styles.
  */
-.ui-control {
-  /* Nested radius: edge buttons sit space-1 inside the 1px rim. */
-  --ui-control-nested-radius: calc(var(--ui-radius-control) - var(--ui-space-1) - 1px);
-  --ui-control-bg: var(--ui-surface-raised);
-  --ui-control-rim: var(--ui-border);
-  --ui-control-rim-hover: var(--ui-border-strong);
-  --ui-control-shadow: var(--ui-shadow-resting);
-  --ui-control-ring: 0 0 transparent;
-  --ui-control-height: var(--ui-control-height-md);
-  --ui-control-font-size: var(--ui-font-size-body);
+@layer uikit.components {
+  .ui-control {
+    /* Nested radius: edge buttons sit space-1 inside the 1px rim. */
+    --ui-control-nested-radius: calc(var(--ui-radius-control) - var(--ui-space-1) - 1px);
+    --ui-control-bg: var(--ui-surface-raised);
+    --ui-control-rim: var(--ui-border);
+    --ui-control-rim-hover: var(--ui-border-strong);
+    --ui-control-shadow: var(--ui-shadow-resting);
+    --ui-control-ring: 0 0 transparent;
+    --ui-control-height: var(--ui-control-height-md);
+    --ui-control-font-size: var(--ui-font-size-body);
 
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: var(--ui-gap-sm);
-  inline-size: 100%;
-  min-inline-size: 12rem;
-  block-size: var(--ui-control-height);
-  margin: 0;
-  padding-inline: var(--ui-inset-control);
-  border: 1px solid var(--ui-control-rim);
-  border-radius: var(--ui-radius-control);
-  background: var(--ui-control-bg);
-  background-clip: padding-box;
-  color: var(--ui-text);
-  font: inherit;
-  font-size: var(--ui-control-font-size);
-  text-align: start;
-  box-shadow: var(--ui-control-shadow), var(--ui-control-ring);
-  outline: none;
-  transition:
-    background-color var(--ui-motion-hover),
-    border-color var(--ui-motion-hover),
-    box-shadow var(--ui-motion-hover),
-    var(--ui-scrollbar-transition); /* textareas scroll */
-}
-
-.ui-select-trigger[data-placeholder] .ui-select-value {
-  color: var(--ui-text-placeholder);
-}
-
-@media (hover: hover) {
-  .ui-control:hover:not([data-disabled], [data-readonly], :focus-visible, [data-open], :has(> :focus-visible, > [data-open], .ui-control-surface:focus)) {
-    --ui-control-rim: var(--ui-control-rim-hover);
-  }
-}
-
-.ui-control:focus-visible,
-.ui-control[data-open],
-.ui-control:has(> :focus-visible, > [data-open], .ui-control-surface:focus) {
-  --ui-control-rim: var(--ui-focus-ring);
-  --ui-control-ring: var(--ui-shadow-focus-halo);
-}
-
-.ui-control:is([aria-invalid="true"], [data-invalid]),
-.ui-control:has(> [aria-invalid="true"]) {
-  --ui-control-rim: var(--ui-danger);
-  --ui-control-ring: 0 0 0 3px
-    light-dark(
-      color-mix(in oklch, var(--ui-danger) 20%, transparent),
-      color-mix(in oklch, var(--ui-danger) 40%, transparent)
-    );
-}
-
-.ui-control[data-disabled],
-.ui-control:has(> [data-disabled]) {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.ui-control[data-readonly] {
-  --ui-control-bg: var(--ui-surface-muted);
-}
-
-/* Variants */
-.ui-control[data-variant="filled"] {
-  --ui-control-bg: var(--ui-surface-muted);
-  --ui-control-rim: transparent;
-  --ui-control-rim-hover: var(--ui-border);
-  /* Sits flush in its surface: no lift. */
-  --ui-control-shadow: var(--ui-shadow-none);
-}
-
-/* Sizes */
-.ui-control[data-size="sm"] {
-  --ui-control-height: var(--ui-control-height-sm);
-  --ui-control-font-size: var(--ui-font-size-caption-1);
-}
-
-.ui-control[data-size="lg"] {
-  --ui-control-height: var(--ui-control-height-lg);
-  --ui-control-font-size: var(--ui-font-size-headline);
-}
-
-/* Textarea --------------------------------------------------------------
- * The control surface at any height. It resizes vertically only, by the
- * kit's grip (.ui-textarea-grip: round-capped diagonals, like the native
- * handle) rather than the browser's. With [data-auto-resize] it grows with
- * its text between the min and max heights, then scrolls; no grip.
- * Knobs: --ui-textarea-min-height, --ui-textarea-max-height.
- */
-.ui-textarea-frame {
-  position: relative;
-}
-
-.ui-textarea {
-  --ui-textarea-min-height: 5.5rem;
-  --ui-textarea-max-height: 15rem;
-
-  display: block;
-  block-size: auto;
-  min-block-size: var(--ui-textarea-min-height);
-  padding-block: var(--ui-space-2);
-  line-height: var(--ui-line-height-body);
-  resize: none;
-}
-
-.ui-textarea[data-auto-resize] {
-  max-block-size: var(--ui-textarea-max-height);
-}
-
-.ui-textarea::placeholder {
-  color: var(--ui-text-placeholder);
-}
-
-.ui-textarea[data-size="sm"] {
-  --ui-textarea-min-height: 4.5rem;
-
-  padding-block: var(--ui-space-1);
-  line-height: var(--ui-line-height-caption-1);
-}
-
-.ui-textarea[data-size="lg"] {
-  --ui-textarea-min-height: 7rem;
-
-  padding-block: var(--ui-space-3);
-  line-height: var(--ui-line-height-headline);
-}
-
-/* The grip sits in the corner, inside the rim; vertical drag only. */
-/* Drawn in the rim's colour, as part of the frame. */
-.ui-textarea-grip {
-  position: absolute;
-  inset-block-end: 2px;
-  inset-inline-end: 2px;
-  display: grid;
-  place-items: center;
-  inline-size: 0.875rem;
-  block-size: 0.875rem;
-  color: var(--ui-border);
-  cursor: ns-resize;
-  touch-action: none;
-  transition: color var(--ui-motion-hover);
-}
-
-.ui-textarea-grip .ui-icon {
-  --ui-icon-size: 0.625rem;
-}
-
-@media (hover: hover) {
-  .ui-textarea-grip:hover {
-    color: var(--ui-border-strong);
-  }
-}
-
-/* No resizing while it can't change. */
-.ui-textarea-frame:has(.ui-textarea:is([data-disabled], [data-readonly])) .ui-textarea-grip {
-  display: none;
-}
-
-/* RTL: the grip follows the inline end, so mirror its diagonals. */
-.ui-textarea-grip:dir(rtl) .ui-icon {
-  scale: -1 1;
-}
-
-/* Select trigger ------------------------------------------------------- */
-.ui-select-trigger {
-  justify-content: space-between;
-  cursor: pointer;
-}
-
-.ui-select-value {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ui-select-chevron {
-  color: var(--ui-text-muted);
-  transition: rotate var(--ui-motion-popover);
-}
-
-.ui-select-trigger[data-open] .ui-select-chevron {
-  rotate: 180deg;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ui-select-chevron {
-    transition: none;
-  }
-}
-
-/*
- * Composite controls: a bare input and small icon buttons inside one
- * .ui-control frame (combobox, number input). The frame takes focus,
- * invalid and disabled states from its children (see :has() above).
- *   .ui-control-input   the bare text input; fills the free space
- *   .ui-control-button  a square icon button sized to the frame
- */
-/* Zero base width: the input's intrinsic width (its `size`, ~20 characters)
-   would otherwise push the frame wider than its field. */
-.ui-control-input {
-  flex: 1;
-  inline-size: 0;
-  min-inline-size: 0;
-  block-size: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  outline: none;
-}
-
-.ui-control-input::placeholder {
-  color: var(--ui-text-placeholder);
-}
-
-.ui-control-button {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  inline-size: calc(var(--ui-control-height) - var(--ui-space-2) - 2px);
-  block-size: calc(var(--ui-control-height) - var(--ui-space-2) - 2px);
-  padding: 0;
-  border: 0;
-  border-radius: var(--ui-control-nested-radius);
-  background: none;
-  color: var(--ui-text-muted);
-  cursor: pointer;
-  transition: background-color var(--ui-motion-hover);
-}
-
-@media (hover: hover) {
-  .ui-control-button:hover:not([data-disabled]) {
-    background: var(--ui-surface-hover);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--ui-gap-sm);
+    inline-size: 100%;
+    min-inline-size: 12rem;
+    block-size: var(--ui-control-height);
+    margin: 0;
+    padding-inline: var(--ui-inset-control);
+    border: 1px solid var(--ui-control-rim);
+    border-radius: var(--ui-radius-control);
+    background: var(--ui-control-bg);
+    background-clip: padding-box;
     color: var(--ui-text);
+    font: inherit;
+    font-size: var(--ui-control-font-size);
+    text-align: start;
+    box-shadow: var(--ui-control-shadow), var(--ui-control-ring);
+    outline: none;
+    transition:
+      background-color var(--ui-motion-hover),
+      border-color var(--ui-motion-hover),
+      box-shadow var(--ui-motion-hover),
+      var(--ui-scrollbar-transition); /* textareas scroll */
   }
-}
 
-.ui-control-button:active:not([data-disabled]) {
-  background: var(--ui-surface-active);
-}
+  .ui-select-trigger[data-placeholder] .ui-select-value {
+    color: var(--ui-text-placeholder);
+  }
 
-/* A stepper at its bound (or a disabled field) can't act. */
-.ui-control-button[data-disabled] {
-  color: var(--ui-text-disabled);
-  cursor: not-allowed;
-}
+  @media (hover: hover) {
+    .ui-control:hover:not([data-disabled], [data-readonly], :focus-visible, [data-open], :has(> :focus-visible, > [data-open], .ui-control-surface:focus)) {
+      --ui-control-rim: var(--ui-control-rim-hover);
+    }
+  }
 
-/* An icon button at either edge sits a small inset from the rim (it has
-   its own hit area), instead of the frame's text inset. */
-.ui-control:has(> .ui-control-button:first-child) {
-  padding-inline-start: var(--ui-space-1);
-}
+  .ui-control:focus-visible,
+  .ui-control[data-open],
+  .ui-control:has(> :focus-visible, > [data-open], .ui-control-surface:focus) {
+    --ui-control-rim: var(--ui-focus-ring);
+    --ui-control-ring: var(--ui-shadow-focus-halo);
+  }
 
-.ui-control:has(> .ui-control-button:last-child) {
-  padding-inline-end: var(--ui-space-1);
-}
+  .ui-control:is([aria-invalid="true"], [data-invalid]),
+  .ui-control:has(> [aria-invalid="true"]) {
+    --ui-control-rim: var(--ui-danger);
+    --ui-control-ring: 0 0 0 3px
+      light-dark(
+        color-mix(in oklch, var(--ui-danger) 20%, transparent),
+        color-mix(in oklch, var(--ui-danger) 40%, transparent)
+      );
+  }
 
-/* Input pieces: prefix icon, clear button, text affixes (#start/#end). */
-.ui-input {
-  cursor: text;
-}
+  .ui-control[data-disabled],
+  .ui-control:has(> [data-disabled]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 
-.ui-input-icon,
-.ui-input-affix {
-  flex-shrink: 0;
-  color: var(--ui-text-muted);
-}
+  .ui-control[data-readonly] {
+    --ui-control-bg: var(--ui-surface-muted);
+  }
 
-.ui-input-affix {
-  white-space: nowrap;
-}
+  /* Variants */
+  .ui-control[data-variant="filled"] {
+    --ui-control-bg: var(--ui-surface-muted);
+    --ui-control-rim: transparent;
+    --ui-control-rim-hover: var(--ui-border);
+    /* Sits flush in its surface: no lift. */
+    --ui-control-shadow: var(--ui-shadow-none);
+  }
 
-/* Combobox: input + chevron. */
+  /* Sizes */
+  .ui-control[data-size="sm"] {
+    --ui-control-height: var(--ui-control-height-sm);
+    --ui-control-font-size: var(--ui-font-size-caption-1);
+  }
 
-.ui-combobox-trigger .ui-icon {
-  transition: rotate var(--ui-motion-popover);
-}
+  .ui-control[data-size="lg"] {
+    --ui-control-height: var(--ui-control-height-lg);
+    --ui-control-font-size: var(--ui-font-size-headline);
+  }
 
-.ui-combobox-trigger[data-open] .ui-icon {
-  rotate: 180deg;
-}
+  /* Textarea --------------------------------------------------------------
+   * The control surface at any height. It resizes vertically only, by the
+   * kit's grip (.ui-textarea-grip: round-capped diagonals, like the native
+   * handle) rather than the browser's. With [data-auto-resize] it grows with
+   * its text between the min and max heights, then scrolls; no grip.
+   * Knobs: --ui-textarea-min-height, --ui-textarea-max-height.
+   */
+  .ui-textarea-frame {
+    position: relative;
+  }
 
-/* Number input ---------------------------------------------------------- */
-/* The steppers sit together after the value (DOM order: − then +). */
-.ui-number-steppers {
-  display: flex;
-  flex-shrink: 0;
-}
+  .ui-textarea {
+    --ui-textarea-min-height: 5.5rem;
+    --ui-textarea-max-height: 15rem;
 
-/* Inline: − + side by side at the right edge. */
-.ui-number-control[data-steppers="inline"] {
-  padding-inline-end: var(--ui-space-1);
-}
+    display: block;
+    block-size: auto;
+    min-block-size: var(--ui-textarea-min-height);
+    padding-block: var(--ui-space-2);
+    line-height: var(--ui-line-height-body);
+    resize: none;
+  }
 
-/* Stacked: up over down chevrons, flush against the right edge. */
-.ui-number-control[data-steppers="stacked"] {
-  padding-inline-end: 0;
-}
+  .ui-textarea[data-auto-resize] {
+    max-block-size: var(--ui-textarea-max-height);
+  }
 
-.ui-number-control[data-steppers="stacked"] .ui-number-steppers {
-  flex-direction: column-reverse;
-  align-self: stretch;
-  border-inline-start: 1px solid var(--ui-control-rim);
-}
+  .ui-textarea::placeholder {
+    color: var(--ui-text-placeholder);
+  }
 
-.ui-number-control[data-steppers="stacked"] .ui-control-button {
-  flex: 1;
-  inline-size: calc(var(--ui-control-height) * 0.75);
-  block-size: auto;
-  border-radius: 0;
-}
+  .ui-textarea[data-size="sm"] {
+    --ui-textarea-min-height: 4.5rem;
 
-/* + renders on top, so its lower edge divides the pair. */
-.ui-number-control[data-steppers="stacked"] .ui-control-button + .ui-control-button {
-  border-block-end: 1px solid var(--ui-control-rim);
-}
+    padding-block: var(--ui-space-1);
+    line-height: var(--ui-line-height-caption-1);
+  }
 
-.ui-number-control[data-steppers="stacked"] .ui-icon {
-  --ui-icon-size: var(--ui-icon-size-compact);
-}
+  .ui-textarea[data-size="lg"] {
+    --ui-textarea-min-height: 7rem;
 
-.ui-number-control .ui-control-input {
-  font-variant-numeric: tabular-nums;
-}
+    padding-block: var(--ui-space-3);
+    line-height: var(--ui-line-height-headline);
+  }
 
-/* Drag-to-scrub label. */
-.ui-number-scrub {
-  cursor: ew-resize;
-  user-select: none;
-  touch-action: none;
+  /* The grip sits in the corner, inside the rim; vertical drag only. */
+  /* Drawn in the rim's colour, as part of the frame. */
+  .ui-textarea-grip {
+    position: absolute;
+    inset-block-end: 2px;
+    inset-inline-end: 2px;
+    display: grid;
+    place-items: center;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    color: var(--ui-border);
+    cursor: ns-resize;
+    touch-action: none;
+    transition: color var(--ui-motion-hover);
+  }
+
+  .ui-textarea-grip .ui-icon {
+    --ui-icon-size: 0.625rem;
+  }
+
+  @media (hover: hover) {
+    .ui-textarea-grip:hover {
+      color: var(--ui-border-strong);
+    }
+  }
+
+  /* No resizing while it can't change. */
+  .ui-textarea-frame:has(.ui-textarea:is([data-disabled], [data-readonly])) .ui-textarea-grip {
+    display: none;
+  }
+
+  /* RTL: the grip follows the inline end, so mirror its diagonals. */
+  .ui-textarea-grip:dir(rtl) .ui-icon {
+    scale: -1 1;
+  }
+
+  /* Select trigger ------------------------------------------------------- */
+  .ui-select-trigger {
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .ui-select-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-select-chevron {
+    color: var(--ui-text-muted);
+    transition: rotate var(--ui-motion-popover);
+  }
+
+  .ui-select-trigger[data-open] .ui-select-chevron {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-select-chevron {
+      transition: none;
+    }
+  }
+
+  /*
+   * Composite controls: a bare input and small icon buttons inside one
+   * .ui-control frame (combobox, number input). The frame takes focus,
+   * invalid and disabled states from its children (see :has() above).
+   *   .ui-control-input   the bare text input; fills the free space
+   *   .ui-control-button  a square icon button sized to the frame
+   */
+  /* Zero base width: the input's intrinsic width (its `size`, ~20 characters)
+     would otherwise push the frame wider than its field. */
+  .ui-control-input {
+    flex: 1;
+    inline-size: 0;
+    min-inline-size: 0;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    outline: none;
+  }
+
+  .ui-control-input::placeholder {
+    color: var(--ui-text-placeholder);
+  }
+
+  .ui-control-button {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--ui-control-height) - var(--ui-space-2) - 2px);
+    block-size: calc(var(--ui-control-height) - var(--ui-space-2) - 2px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-control-nested-radius);
+    background: none;
+    color: var(--ui-text-muted);
+    cursor: pointer;
+    transition: background-color var(--ui-motion-hover);
+  }
+
+  @media (hover: hover) {
+    .ui-control-button:hover:not([data-disabled]) {
+      background: var(--ui-surface-hover);
+      color: var(--ui-text);
+    }
+  }
+
+  .ui-control-button:active:not([data-disabled]) {
+    background: var(--ui-surface-active);
+  }
+
+  /* A stepper at its bound (or a disabled field) can't act. */
+  .ui-control-button[data-disabled] {
+    color: var(--ui-text-disabled);
+    cursor: not-allowed;
+  }
+
+  /* An icon button at either edge sits a small inset from the rim (it has
+     its own hit area), instead of the frame's text inset. */
+  .ui-control:has(> .ui-control-button:first-child) {
+    padding-inline-start: var(--ui-space-1);
+  }
+
+  .ui-control:has(> .ui-control-button:last-child) {
+    padding-inline-end: var(--ui-space-1);
+  }
+
+  /* Input pieces: prefix icon, clear button, text affixes (#start/#end). */
+  .ui-input {
+    cursor: text;
+  }
+
+  .ui-input-icon,
+  .ui-input-affix {
+    flex-shrink: 0;
+    color: var(--ui-text-muted);
+  }
+
+  .ui-input-affix {
+    white-space: nowrap;
+  }
+
+  /* Combobox: input + chevron. */
+
+  .ui-combobox-trigger .ui-icon {
+    transition: rotate var(--ui-motion-popover);
+  }
+
+  .ui-combobox-trigger[data-open] .ui-icon {
+    rotate: 180deg;
+  }
+
+  /* Number input ---------------------------------------------------------- */
+  /* The steppers sit together after the value (DOM order: − then +). */
+  .ui-number-steppers {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  /* Inline: − + side by side at the right edge. */
+  .ui-number-control[data-steppers="inline"] {
+    padding-inline-end: var(--ui-space-1);
+  }
+
+  /* Stacked: up over down chevrons, flush against the right edge. */
+  .ui-number-control[data-steppers="stacked"] {
+    padding-inline-end: 0;
+  }
+
+  .ui-number-control[data-steppers="stacked"] .ui-number-steppers {
+    flex-direction: column-reverse;
+    align-self: stretch;
+    border-inline-start: 1px solid var(--ui-control-rim);
+  }
+
+  .ui-number-control[data-steppers="stacked"] .ui-control-button {
+    flex: 1;
+    inline-size: calc(var(--ui-control-height) * 0.75);
+    block-size: auto;
+    border-radius: 0;
+  }
+
+  /* + renders on top, so its lower edge divides the pair. */
+  .ui-number-control[data-steppers="stacked"] .ui-control-button + .ui-control-button {
+    border-block-end: 1px solid var(--ui-control-rim);
+  }
+
+  .ui-number-control[data-steppers="stacked"] .ui-icon {
+    --ui-icon-size: var(--ui-icon-size-compact);
+  }
+
+  .ui-number-control .ui-control-input {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Drag-to-scrub label. */
+  .ui-number-scrub {
+    cursor: ew-resize;
+    user-select: none;
+    touch-action: none;
+  }
 }

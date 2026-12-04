@@ -5,6 +5,11 @@ import { Textarea } from "@ui-sdk/vue/textarea"
 import { textareaMeta, type TextareaSize, type TextareaVariant } from "./textarea.meta"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/control.css"
+import "../css/components/scrollbar.css"
 
 /*
  * UI SDK's Textarea (a native <textarea>) in a Field with label,

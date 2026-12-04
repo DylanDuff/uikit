@@ -4,6 +4,8 @@ import CountText from "./CountText.vue"
 import IconLabel from "./IconLabel.vue"
 import type { NormalizedOption } from "./options"
 import UiChip from "./UiChip.vue"
+import "../css/layers.css"
+import "../css/components/segments.css"
 
 /*
  * Inside a segment (segmented control item or tab): icon and label through

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import type { PropType } from "vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/app-shell.css"
+import "../css/components/scrollbar.css"
 
 /*
  * An app layout: a sidebar beside the page, which has an optional header

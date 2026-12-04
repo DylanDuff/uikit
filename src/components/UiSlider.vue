@@ -13,6 +13,11 @@ import UiNumber from "./UiNumber.vue"
 import { sliderMeta, type SliderSize, type SliderVariant } from "./slider.meta"
 import { useSway } from "./sway"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/slider.css"
+import "../css/components/tooltip.css"
 
 /*
  * Wraps UI SDK's Slider parts into one component. Pass a number for one

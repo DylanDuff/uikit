@@ -3,6 +3,8 @@ import { onBeforeUnmount, onMounted, useTemplateRef, type PropType } from "vue"
 import { bindScrollPicker } from "@ui-sdk/core"
 import { Listbox, ListboxItem } from "@ui-sdk/vue/listbox"
 import { useWheelProjection, type WheelProjection } from "./wheel"
+import "../css/layers.css"
+import "../css/components/wheel.css"
 
 export interface WheelOption {
   value: string

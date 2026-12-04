@@ -6,6 +6,8 @@ import { buttonHooks } from "./button"
 import { dialogParts, dialogPresentationKey } from "./dialog"
 import { iconLabelProps } from "./icons"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/button.css"
 
 /*
  * A kit button that closes the enclosing UiDialog: its Dialog's or

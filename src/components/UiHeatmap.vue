@@ -8,6 +8,10 @@ import type { HeatmapCellDatum } from "@unovis/ts/components/heatmap/types"
 import ChartFrame from "./ChartFrame.vue"
 import { chartColor, formatNumber, tooltipHtml, type ChartNumberFormat, type ChartRow } from "./chart"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/chart.css"
+import "../css/components/tooltip.css"
+import "../css/components/scrollbar.css"
 
 /*
  * A calendar heatmap (Unovis Heatmap): one rounded square per day in

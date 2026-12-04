@@ -5,6 +5,11 @@ import { OTPInput, OTPInputGroup, OTPInputSeparator, OTPInputSlot } from "@ui-sd
 import { otpInputMeta, type OtpInputSize, type OtpInputVariant } from "./otp-input.meta"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/control.css"
+import "../css/components/otp.css"
 
 /*
  * A one-time code: UI SDK's OTPInput (one native input with

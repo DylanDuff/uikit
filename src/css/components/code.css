@@ -13,161 +13,163 @@
  * A plain <pre> in prose (.ui-prose pre without a class) takes the frame
  * and the scroller's metrics below; prose.css adds its inline padding.
  */
-.ui-code,
-.ui-prose :where(pre:not([class])) {
-  --ui-code-max-height: 28rem;
-  --ui-code-font-size: var(--ui-font-size-body-2);
-  --ui-code-line-height: 1.25rem;
-  --ui-code-inset: var(--ui-space-4);
+@layer uikit.components {
+  .ui-code,
+  .ui-prose :where(pre:not([class])) {
+    --ui-code-max-height: 28rem;
+    --ui-code-font-size: var(--ui-font-size-body-2);
+    --ui-code-line-height: 1.25rem;
+    --ui-code-inset: var(--ui-space-4);
 
-  display: grid;
-  min-inline-size: 0;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-card);
-  background: var(--ui-code-bg);
-  color: var(--ui-text);
-}
-
-.ui-code-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ui-gap-sm);
-  min-block-size: 2.25rem;
-  padding-inline: var(--ui-code-inset) var(--ui-space-1);
-  border-block-end: 1px solid var(--ui-border);
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-size-caption-1);
-  line-height: var(--ui-line-height-caption-1);
-}
-
-/* Top-end corner: nests in the card's (header end padding and block gap are space-1, plus the rim). */
-.ui-code-copy {
-  display: grid;
-  place-items: center;
-  inline-size: 1.75rem;
-  block-size: 1.75rem;
-  margin-inline-start: auto;
-  padding: 0;
-  border: 0;
-  border-radius: calc(var(--ui-radius-card) - var(--ui-space-1) - 1px);
-  background: none;
-  color: var(--ui-text-muted);
-  cursor: pointer;
-  transition: background-color var(--ui-motion-hover);
-}
-
-@media (hover: hover) {
-  .ui-code-copy:hover {
-    background: var(--ui-surface-hover);
+    display: grid;
+    min-inline-size: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius-card);
+    background: var(--ui-code-bg);
     color: var(--ui-text);
   }
-}
 
-.ui-code-copy:focus-visible {
-  outline: none;
-  box-shadow: var(--ui-shadow-focus);
-}
+  .ui-code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-gap-sm);
+    min-block-size: 2.25rem;
+    padding-inline: var(--ui-code-inset) var(--ui-space-1);
+    border-block-end: 1px solid var(--ui-border);
+    color: var(--ui-text-muted);
+    font-size: var(--ui-font-size-caption-1);
+    line-height: var(--ui-line-height-caption-1);
+  }
 
-.ui-code-copy[data-copied] {
-  color: var(--ui-success);
-}
+  /* Top-end corner: nests in the card's (header end padding and block gap are space-1, plus the rim). */
+  .ui-code-copy {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--ui-radius-card) - var(--ui-space-1) - 1px);
+    background: none;
+    color: var(--ui-text-muted);
+    cursor: pointer;
+    transition: background-color var(--ui-motion-hover);
+  }
 
-.ui-code-pre,
-.ui-prose :where(pre:not([class])) {
-  max-block-size: var(--ui-code-max-height);
-  margin: 0;
-  overflow: auto;
-  padding-block: var(--ui-space-3);
-  font-family: var(--ui-font-mono);
-  font-size: var(--ui-code-font-size);
-  line-height: var(--ui-code-line-height);
-  tab-size: 2;
-  outline: none;
-}
+  @media (hover: hover) {
+    .ui-code-copy:hover {
+      background: var(--ui-surface-hover);
+      color: var(--ui-text);
+    }
+  }
 
-.ui-code-pre:focus-visible,
-.ui-prose :where(pre:not([class])):focus-visible {
-  box-shadow: var(--ui-shadow-focus-inset);
-}
+  .ui-code-copy:focus-visible {
+    outline: none;
+    box-shadow: var(--ui-shadow-focus);
+  }
 
-/* Lines stretch to the widest one, so highlights run the full width when scrolled. */
-.ui-code-body {
-  display: grid;
-  min-inline-size: max-content;
-  font: inherit;
-}
+  .ui-code-copy[data-copied] {
+    color: var(--ui-success);
+  }
 
-.ui-code-line {
-  display: flex;
-  min-block-size: var(--ui-code-line-height);
-  padding-inline: var(--ui-code-inset);
-}
+  .ui-code-pre,
+  .ui-prose :where(pre:not([class])) {
+    max-block-size: var(--ui-code-max-height);
+    margin: 0;
+    overflow: auto;
+    padding-block: var(--ui-space-3);
+    font-family: var(--ui-font-mono);
+    font-size: var(--ui-code-font-size);
+    line-height: var(--ui-code-line-height);
+    tab-size: 2;
+    outline: none;
+  }
 
-.ui-code-line[data-highlighted] {
-  background: color-mix(in oklab, var(--ui-accent) 10%, transparent);
-  box-shadow: inset 2px 0 var(--ui-accent);
-}
+  .ui-code-pre:focus-visible,
+  .ui-prose :where(pre:not([class])):focus-visible {
+    box-shadow: var(--ui-shadow-focus-inset);
+  }
 
-.ui-code-gutter {
-  flex-shrink: 0;
-  min-inline-size: 2ch;
-  margin-inline-end: var(--ui-space-4);
-  color: var(--ui-text-subtle);
-  text-align: end;
-  user-select: none;
-}
+  /* Lines stretch to the widest one, so highlights run the full width when scrolled. */
+  .ui-code-body {
+    display: grid;
+    min-inline-size: max-content;
+    font: inherit;
+  }
 
-.ui-code-text {
-  white-space: pre;
-}
+  .ui-code-line {
+    display: flex;
+    min-block-size: var(--ui-code-line-height);
+    padding-inline: var(--ui-code-inset);
+  }
 
-.ui-code[data-wrap] .ui-code-body {
-  min-inline-size: 0;
-}
+  .ui-code-line[data-highlighted] {
+    background: color-mix(in oklab, var(--ui-accent) 10%, transparent);
+    box-shadow: inset 2px 0 var(--ui-accent);
+  }
 
-.ui-code[data-wrap] .ui-code-text {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
+  .ui-code-gutter {
+    flex-shrink: 0;
+    min-inline-size: 2ch;
+    margin-inline-end: var(--ui-space-4);
+    color: var(--ui-text-subtle);
+    text-align: end;
+    user-select: none;
+  }
 
-/* Syntax ----------------------------------------------------------------- */
-.ui-code-keyword {
-  color: var(--ui-code-keyword);
-}
+  .ui-code-text {
+    white-space: pre;
+  }
 
-.ui-code-string {
-  color: var(--ui-code-string);
-}
+  .ui-code[data-wrap] .ui-code-body {
+    min-inline-size: 0;
+  }
 
-.ui-code-literal {
-  color: var(--ui-code-literal);
-}
+  .ui-code[data-wrap] .ui-code-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 
-.ui-code-function {
-  color: var(--ui-code-function);
-}
+  /* Syntax ----------------------------------------------------------------- */
+  .ui-code-keyword {
+    color: var(--ui-code-keyword);
+  }
 
-.ui-code-type {
-  color: var(--ui-code-type);
-}
+  .ui-code-string {
+    color: var(--ui-code-string);
+  }
 
-.ui-code-property {
-  color: var(--ui-code-property);
-}
+  .ui-code-literal {
+    color: var(--ui-code-literal);
+  }
 
-.ui-code-comment {
-  color: var(--ui-code-comment);
-  font-style: italic;
-}
+  .ui-code-function {
+    color: var(--ui-code-function);
+  }
 
-.ui-code-punctuation {
-  color: var(--ui-code-punctuation);
-}
+  .ui-code-type {
+    color: var(--ui-code-type);
+  }
 
-.ui-code-invalid {
-  color: var(--ui-danger-text);
-  text-decoration: underline wavy;
+  .ui-code-property {
+    color: var(--ui-code-property);
+  }
+
+  .ui-code-comment {
+    color: var(--ui-code-comment);
+    font-style: italic;
+  }
+
+  .ui-code-punctuation {
+    color: var(--ui-code-punctuation);
+  }
+
+  .ui-code-invalid {
+    color: var(--ui-danger-text);
+    text-decoration: underline wavy;
+  }
 }

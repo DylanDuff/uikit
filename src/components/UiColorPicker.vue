@@ -18,6 +18,10 @@ import ColorChannelField from "./ColorChannelField.vue"
 import ColorPickerPanel from "./ColorPickerPanel.vue"
 import type { InkwellShape } from "./inkwell.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/color-picker.css"
+import "../css/components/popup.css"
+import "../css/components/control.css"
 
 /*
  * A Figma-style colour picker on UI SDK's ColorPicker. `popover` is a

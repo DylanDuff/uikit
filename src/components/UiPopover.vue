@@ -3,6 +3,9 @@ import type { PropType } from "vue"
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@ui-sdk/vue/popover"
 import type { ButtonSize, ButtonVariant } from "./button.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/button.css"
+import "../css/components/popup.css"
 
 /*
  * UI SDK's Popover: a non-modal dialog anchored to its trigger. The trigger

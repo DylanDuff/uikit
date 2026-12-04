@@ -11,6 +11,10 @@ import { segmentsMeta, type SegmentSize, type SegmentVariant } from "./segments.
 import SegmentContent from "./SegmentContent.vue"
 import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/segments.css"
 
 /*
  * Pick one of a few options: UI SDK's SegmentedControl, styled by the

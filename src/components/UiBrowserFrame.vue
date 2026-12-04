@@ -2,6 +2,9 @@
 import { computed } from "vue"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/browser.css"
+import "../css/components/scrollbar.css"
 
 /*
  * A browser window drawn around content, for showing pages in docs and

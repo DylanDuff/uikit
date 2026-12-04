@@ -6,6 +6,8 @@ import UiTooltip from "./UiTooltip.vue"
 import type { BreadcrumbItem } from "./breadcrumb"
 import type { BreadcrumbSize } from "./breadcrumb.meta"
 import { useTruncated } from "./truncation"
+import "../css/layers.css"
+import "../css/components/breadcrumb.css"
 
 /*
  * One crumb of UiBreadcrumb: a muted UiLink when it has `href`, otherwise
