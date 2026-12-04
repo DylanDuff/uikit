@@ -9,7 +9,7 @@
  * Knobs: --ui-token-input-max-height, --ui-token-bg, --ui-token-text.
  */
 @layer uikit.components {
-  .ui-token-input {
+  .ui-control.ui-token-input {
     --ui-token-input-max-height: 10rem;
 
     display: block;

@@ -112,7 +112,7 @@
   /* Status: a solid dot (no halo), about a third of the avatar, ringed in
      the surface so it cuts cleanly into the edge. Two classes, to outrank
      the dot's colour rule (chip.css). */
-  .ui-avatar > .ui-avatar-status {
+  .ui-avatar > .ui-status-dot.ui-avatar-status {
     --ui-badge-tint: var(--ui-badge-solid);
     --ui-status-dot-size: max(0.375rem, calc(var(--ui-avatar-size) * 0.3));
 

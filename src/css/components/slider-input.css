@@ -83,7 +83,7 @@
     --ui-slider-input-fill-rim: var(--ui-control-rim);
   }
 
-  .ui-slider-input .ui-slider-input-label {
+  .ui-field .ui-slider-input .ui-slider-input-label {
     flex-shrink: 0;
     color: var(--ui-slider-input-fill-text, var(--ui-text-muted));
     cursor: inherit;
@@ -97,7 +97,7 @@
   }
 
   /* The real label and value sit under the fill in their normal colours. */
-  .ui-slider-input > .ui-slider-input-label {
+  .ui-field .ui-slider-input > .ui-slider-input-label {
     color: var(--ui-text-muted);
   }
 

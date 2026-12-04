@@ -27,7 +27,6 @@
 
     display: grid;
     inline-size: min(var(--ui-command-width), 100%);
-    padding: 0;
     overflow: hidden;
   }
 
@@ -96,7 +95,6 @@
   }
 
   .ui-command-empty {
-    padding: var(--ui-space-8) var(--ui-space-3);
     text-align: center;
   }
 
@@ -173,7 +171,7 @@
   }
 
   /* Trigger: a secondary button with a search icon and its shortcut. */
-  .ui-command-trigger {
+  .ui-button.ui-command-trigger {
     gap: var(--ui-gap-sm);
     min-inline-size: 14rem;
     justify-content: flex-start;

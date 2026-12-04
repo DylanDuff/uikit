@@ -12,7 +12,7 @@
  */
 @layer uikit.components {
   /* Field layout and text come from field.css; the switch sits at the row's end. */
-  .ui-switch-row {
+  .ui-field-row.ui-switch-row {
     align-items: center;
     justify-content: space-between;
     gap: var(--ui-gap-md);

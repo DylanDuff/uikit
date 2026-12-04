@@ -144,7 +144,7 @@
     padding-inline-end: var(--ui-space-2);
   }
 
-  .ui-color-picker-values {
+  .ui-control.ui-color-picker-values {
     flex: 1;
     min-inline-size: 0;
     gap: 0;
@@ -208,14 +208,14 @@
     margin-inline: -0.25rem;
   }
 
-  .ui-color-picker-panel .ui-inkwell {
+  .ui-color-picker-panel .ui-inkwell-group .ui-inkwell {
     flex: 1 1 0;
     inline-size: auto;
     block-size: auto;
     aspect-ratio: 1;
   }
 
-  .ui-color-picker-panel .ui-inkwell::before {
+  .ui-color-picker-panel .ui-inkwell-group .ui-inkwell::before {
     inline-size: calc(100% - (var(--ui-inkwell-target) - var(--ui-inkwell-size)));
     block-size: auto;
     aspect-ratio: 1;
@@ -226,7 +226,7 @@
   }
 
   /* Field row (popover variant) --------------------------------------------- */
-  .ui-color-picker-trigger {
+  .ui-control.ui-color-picker-trigger {
     min-inline-size: 13rem;
     padding-inline-start: var(--ui-space-1);
   }

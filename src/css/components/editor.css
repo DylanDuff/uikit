@@ -23,7 +23,7 @@
  * (then it scrolls), --ui-editor-tool-size.
  */
 @layer uikit.components {
-  .ui-editor {
+  .ui-control.ui-editor {
     --ui-editor-min-height: 9rem;
     --ui-editor-max-height: 28rem;
     --ui-editor-tool-size: var(--ui-control-height-sm);
@@ -39,13 +39,13 @@
     cursor: text;
   }
 
-  .ui-editor[data-size="sm"] {
+  .ui-control.ui-editor[data-size="sm"] {
     --ui-editor-min-height: 7rem;
     --ui-editor-tool-size: 1.5rem;
     --ui-editor-padding-block: var(--ui-space-2);
   }
 
-  .ui-editor[data-size="lg"] {
+  .ui-control.ui-editor[data-size="lg"] {
     --ui-editor-min-height: 11rem;
     --ui-editor-tool-size: var(--ui-control-height-md);
     --ui-editor-padding-block: var(--ui-space-4);
@@ -53,7 +53,7 @@
 
   /* Fingers get the md control height whatever the size. */
   @media (pointer: coarse) {
-    .ui-editor {
+    .ui-control.ui-editor {
       --ui-editor-tool-size: var(--ui-control-height-md);
     }
   }
