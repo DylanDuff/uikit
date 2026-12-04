@@ -25,7 +25,7 @@ See `src/components/UiButton.vue` for the pattern.
 
 ## Cascade layers
 
-`src/css/index.css` declares:
+`src/css/layers.css` declares the order, and nothing else:
 
 ```css
 @layer ui-sdk, uikit.tokens, uikit.base, uikit.components;
@@ -33,7 +33,21 @@ See `src/components/UiButton.vue` for the pattern.
 
 `ui-sdk` comes first because UI SDK injects behavioural CSS (hiding closed popups, removing native popover chrome) into that layer at runtime. Consuming apps can override anything with unlayered CSS, or with their own layer declared after these.
 
-`index.css` also includes UI SDK's recommended rule that hides `[data-slot][hidden]` content in server-rendered HTML until hydration.
+`core.css` imports it first, and every `Ui*.vue` imports it before its own stylesheet, so the order is declared before any layered rule whichever file a bundle loads first (a layer that appears before its declaration would otherwise jump ahead of `ui-sdk`).
+
+`core.css` also includes UI SDK's recommended rule that hides `[data-slot][hidden]` content in server-rendered HTML until hydration.
+
+## CSS entry points
+
+| File | Contents |
+| --- | --- |
+| `src/css/core.css` | layer order, tokens, fonts, reset, typography. No component styles |
+| `src/css/components/<name>.css` | one component; wraps itself in `@layer uikit.components` |
+| `src/css/index.css` | core plus every component stylesheet |
+
+Each `Ui*.vue` (and each internal part, e.g. `ButtonContent.vue`) imports `layers.css` and the stylesheets for the classes in its own template, so an app that imports `core.css` once gets only the component CSS for the components it renders. Shared sheets are imported by every component that uses their classes (`field.css`, `control.css`, `popup.css`, `scrollbar.css`, …); bundlers load each file once. See [Using the kit in a project](usage.md).
+
+Within `uikit.components`, the load order of component files now depends on which components a page imports, and in which order. So **a rule that overrides another component's rule must win on specificity, never on file order**: write `.ui-control.ui-color-picker-trigger`, not `.ui-color-picker-trigger`, to beat `.ui-control`. `index.css` lists the files in the order the playground used before per-component loading, and the kit was checked to render identically in that order, its reverse and alphabetical order.
 
 ## Theming
 
@@ -52,7 +66,7 @@ Subtree themes need **native** `light-dark()`. A build that targets browsers wit
 
 1. Read `node_modules/@ui-sdk/vue/docs/components/<name>.md`, especially its Data Attributes section.
 2. Declare variants, sizes and previewable states in `src/components/<name>.meta.ts` with `defineMeta`, then create `src/components/Ui<Name>.vue` that wraps the UI SDK component and types its props from the meta (see above). Only write a `definePrimitive` behaviour in `src/behaviours/` if UI SDK has nothing suitable.
-3. Style it in `src/css/components/<name>.css` with semantic tokens and local `--ui-<name>-*` knobs; import it in `src/css/index.css` with `layer(uikit.components)`.
+3. Style it in `src/css/components/<name>.css` with semantic tokens and local `--ui-<name>-*` knobs, inside `@layer uikit.components { … }`. Add it to `src/css/index.css` (no `layer()`: the file layers itself), and import `../css/layers.css` plus the stylesheets for every kit class in its template from the `.vue` file. Overrides of other components' rules win on specificity (see Cascade layers).
 4. Add `componentSection("Name", UiName, nameMeta, x, y)` to the Components page in `playground/pages.ts`.
 
 Form controls wrap their UI SDK `Field` (or `FieldSet`) in `.ui-field` with `data-size`, and reuse the shared styles: `field.css` for label, description and error; `control.css` for text-like controls; `choice.css` for checkbox and radio. Icons come from `UiIcon`.

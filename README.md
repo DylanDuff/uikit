@@ -7,11 +7,13 @@ src/
   tokens/tokens.json   generated token data (palette, type, space, radius, motion)
   fonts/geist/         self-hosted Geist Sans, Serif, Mono (OFL)
   css/
-    index.css          entry: layer order + imports
+    layers.css         layer order (imported by core and every component)
+    core.css           entry: layer order, tokens, fonts, base
+    index.css          entry: core + every component stylesheet
     tokens/            palette.css + scales.css + motion.css (generated), primitives.css, semantic.css
     base/              reset.css, typography.css (generated .ui-text-{style}-{weight})
     components/        one .css file per component
-  components/          Ui*.vue: wrappers over UI SDK components, unstyled
+  components/          Ui*.vue: wrappers over UI SDK components; no <style>, each imports its own stylesheet
   behaviours/          custom definePrimitive() behaviours (only where UI SDK has none)
 scripts/               token generator + contrast check (no deps)
 playground/            pan/zoom canvas previewing tokens and components
@@ -34,16 +36,27 @@ pnpm check:contrast  # WCAG check of colour pairs in all three themes (light, da
 ## Use in a project
 
 ```bash
-pnpm add github:DylanDuff/uikit
+pnpm add github:DylanDuff/uikit#v0.1.0
 ```
 
-```css
-@import "uikit/css";
+```ts
+// main.ts: tokens, fonts and base styles, once
+import "uikit/css/core"
 ```
+
+```vue
+<script setup lang="ts">
+// each component brings only its own CSS
+import UiButton from "uikit/components/UiButton.vue"
+</script>
+```
+
+Peer dependencies, optional peers (editor, charts, code highlighting), Vite setup and every entry point: [Using the kit in a project](docs/usage.md).
 
 ## Documentation
 
-- [Architecture](docs/architecture.md): layers, wrapping UI SDK components, cascade layers, theming, adding a component
+- [Using the kit in a project](docs/usage.md): install, peers, CSS entry points, overriding styles
+- [Architecture](docs/architecture.md): layers, wrapping UI SDK components, cascade layers, CSS entry points, theming, adding a component
 - [Tokens](docs/tokens.md): token reference (colour, type, spacing, radius, [motion](docs/tokens.md#motion))
 - [Playground](docs/playground.md): canvas controls and adding sections
 - [Touch and mobile](docs/touch.md): tap highlight, double-tap zoom, iOS focus-zoom floor for inputs
