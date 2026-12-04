@@ -18,223 +18,225 @@
  * picked from, so its list inset, rows, headings and search get more air.
  * The popup's nested-radius formula follows the larger inset.
  */
-.ui-command {
-  --ui-command-width: 32rem;
-  --ui-command-max-height: 24rem;
-  --ui-command-item-padding: var(--ui-space-2) var(--ui-space-3);
-  --ui-popup-inset: calc(var(--ui-space-1) * 1.5);
+@layer uikit.components {
+  .ui-command {
+    --ui-command-width: 32rem;
+    --ui-command-max-height: 24rem;
+    --ui-command-item-padding: var(--ui-space-2) var(--ui-space-3);
+    --ui-popup-inset: calc(var(--ui-space-1) * 1.5);
 
-  display: grid;
-  inline-size: min(var(--ui-command-width), 100%);
-  padding: 0;
-  overflow: hidden;
-}
+    display: grid;
+    inline-size: min(var(--ui-command-width), 100%);
+    padding: 0;
+    overflow: hidden;
+  }
 
-.ui-command-search {
-  display: flex;
-  align-items: center;
-  gap: var(--ui-gap-md);
-  /* The search icon lines up with the row icons: list inset + row padding. */
-  padding-inline: calc(var(--ui-popup-inset) + var(--ui-space-3));
-  padding-block: var(--ui-space-1);
-  border-block-end: 1px solid var(--ui-popup-border);
-  color: var(--ui-text-muted);
-}
+  .ui-command-search {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-gap-md);
+    /* The search icon lines up with the row icons: list inset + row padding. */
+    padding-inline: calc(var(--ui-popup-inset) + var(--ui-space-3));
+    padding-block: var(--ui-space-1);
+    border-block-end: 1px solid var(--ui-popup-border);
+    color: var(--ui-text-muted);
+  }
 
-.ui-command-input {
-  flex: 1;
-  min-inline-size: 0;
-  block-size: var(--ui-control-height-lg);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ui-text);
-  font: inherit;
-  outline: none;
-}
+  .ui-command-input {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: var(--ui-control-height-lg);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ui-text);
+    font: inherit;
+    outline: none;
+  }
 
-.ui-command-input::placeholder {
-  color: var(--ui-text-placeholder);
-}
+  .ui-command-input::placeholder {
+    color: var(--ui-text-placeholder);
+  }
 
-.ui-command-list {
-  max-block-size: var(--ui-command-max-height);
-  overflow-y: auto;
-  padding: var(--ui-popup-inset);
-  scroll-padding-block: var(--ui-popup-inset);
-}
+  .ui-command-list {
+    max-block-size: var(--ui-command-max-height);
+    overflow-y: auto;
+    padding: var(--ui-popup-inset);
+    scroll-padding-block: var(--ui-popup-inset);
+  }
 
-/* Back from a nested page: the search icon's slot, as a small ghost button. */
-.ui-command-back {
-  display: grid;
-  place-items: center;
-  margin-inline: calc(var(--ui-space-1) * -1);
-  padding: var(--ui-space-1);
-  border: 0;
-  border-radius: var(--ui-radius-control);
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  transition: background-color var(--ui-motion-hover), color var(--ui-motion-hover);
-}
+  /* Back from a nested page: the search icon's slot, as a small ghost button. */
+  .ui-command-back {
+    display: grid;
+    place-items: center;
+    margin-inline: calc(var(--ui-space-1) * -1);
+    padding: var(--ui-space-1);
+    border: 0;
+    border-radius: var(--ui-radius-control);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color var(--ui-motion-hover), color var(--ui-motion-hover);
+  }
 
-.ui-command-back:hover {
-  background: var(--ui-popup-item-highlight);
-  color: var(--ui-text);
-}
+  .ui-command-back:hover {
+    background: var(--ui-popup-item-highlight);
+    color: var(--ui-text);
+  }
 
-.ui-command-item-chevron {
-  margin-inline-start: auto;
-  color: var(--ui-text-subtle);
-  --ui-icon-size: var(--ui-icon-size-compact);
-}
+  .ui-command-item-chevron {
+    margin-inline-start: auto;
+    color: var(--ui-text-subtle);
+    --ui-icon-size: var(--ui-icon-size-compact);
+  }
 
-/* An empty list holds nothing; don't leave its padding behind. */
-.ui-command-list:not(:has(.ui-popup-item)) {
-  padding: 0;
-}
+  /* An empty list holds nothing; don't leave its padding behind. */
+  .ui-command-list:not(:has(.ui-popup-item)) {
+    padding: 0;
+  }
 
-.ui-command-empty {
-  padding: var(--ui-space-8) var(--ui-space-3);
-  text-align: center;
-}
+  .ui-command-empty {
+    padding: var(--ui-space-8) var(--ui-space-3);
+    text-align: center;
+  }
 
-/* Rows, headings and dividers: more air than the shared popup list. */
-.ui-command .ui-popup-item {
-  --ui-popup-item-gap: var(--ui-gap-md);
+  /* Rows, headings and dividers: more air than the shared popup list. */
+  .ui-command .ui-popup-item {
+    --ui-popup-item-gap: var(--ui-gap-md);
 
-  padding: var(--ui-command-item-padding);
-}
+    padding: var(--ui-command-item-padding);
+  }
 
-/* Icon-less rows line up with labels after an icon (popup.css), at this padding. */
-.ui-command.ui-popup:has(.ui-popup-item-icon) .ui-popup-item:not(:has(.ui-popup-item-icon)) {
-  padding-inline-start: calc(var(--ui-space-3) + var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
-}
+  /* Icon-less rows line up with labels after an icon (popup.css), at this padding. */
+  .ui-command.ui-popup:has(.ui-popup-item-icon) .ui-popup-item:not(:has(.ui-popup-item-icon)) {
+    padding-inline-start: calc(var(--ui-space-3) + var(--ui-popup-icon-size) + var(--ui-popup-item-gap));
+  }
 
-.ui-command .ui-popup-group-label {
-  padding: var(--ui-space-2) var(--ui-space-3) var(--ui-space-1);
-}
+  .ui-command .ui-popup-group-label {
+    padding: var(--ui-space-2) var(--ui-space-3) var(--ui-space-1);
+  }
 
-.ui-command .ui-popup-group:first-child .ui-popup-group-label {
-  padding-block-start: var(--ui-space-1);
-}
+  .ui-command .ui-popup-group:first-child .ui-popup-group-label {
+    padding-block-start: var(--ui-space-1);
+  }
 
-.ui-command .ui-popup-separator {
-  margin-block: var(--ui-space-2);
-}
+  .ui-command .ui-popup-separator {
+    margin-block: var(--ui-space-2);
+  }
 
-/* Matched letters (fuzzy search) are marked by CommandItemText. */
-.ui-command mark {
-  background: none;
-  color: inherit;
-  font-weight: var(--ui-weight-semibold);
-}
+  /* Matched letters (fuzzy search) are marked by CommandItemText. */
+  .ui-command mark {
+    background: none;
+    color: inherit;
+    font-weight: var(--ui-weight-semibold);
+  }
 
-/* Pending: a command whose action is still running. */
-.ui-command .ui-popup-item[data-pending] {
-  opacity: 0.6;
-}
+  /* Pending: a command whose action is still running. */
+  .ui-command .ui-popup-item[data-pending] {
+    opacity: 0.6;
+  }
 
-/*
- * Palette ----------------------------------------------------------------
- * No open or close animation: a palette is opened from the keyboard many
- * times a day, so it appears and disappears instantly.
- */
-.ui-command-dialog {
-  position: fixed;
-  inset-block-start: 15vh;
-  inset-inline-start: 50%;
-  translate: -50% 0;
-  inline-size: min(32rem, calc(100vw - 2rem));
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.ui-command-dialog .ui-command {
-  inline-size: 100%;
   /*
-   * Over the dim backdrop the hairline border muddies the edge; the
-   * shadow and the surface against the dim define it. Transparent (not
-   * removed) keeps the 1px the nested radius counts. Inline lists keep it.
+   * Palette ----------------------------------------------------------------
+   * No open or close animation: a palette is opened from the keyboard many
+   * times a day, so it appears and disappears instantly.
    */
-  border-color: transparent;
-}
+  .ui-command-dialog {
+    position: fixed;
+    inset-block-start: 15vh;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    inline-size: min(32rem, calc(100vw - 2rem));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
 
-.ui-command-dialog-title {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+  .ui-command-dialog .ui-command {
+    inline-size: 100%;
+    /*
+     * Over the dim backdrop the hairline border muddies the edge; the
+     * shadow and the surface against the dim define it. Transparent (not
+     * removed) keeps the 1px the nested radius counts. Inline lists keep it.
+     */
+    border-color: transparent;
+  }
 
-/* Trigger: a secondary button with a search icon and its shortcut. */
-.ui-command-trigger {
-  gap: var(--ui-gap-sm);
-  min-inline-size: 14rem;
-  justify-content: flex-start;
-  color: var(--ui-text-muted);
-}
+  .ui-command-dialog-title {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 
-.ui-command-trigger-text {
-  flex: 1;
-  text-align: start;
-}
+  /* Trigger: a secondary button with a search icon and its shortcut. */
+  .ui-command-trigger {
+    gap: var(--ui-gap-sm);
+    min-inline-size: 14rem;
+    justify-content: flex-start;
+    color: var(--ui-text-muted);
+  }
 
-.ui-command-trigger-shortcut {
-  color: var(--ui-text-subtle);
-  font-size: var(--ui-font-size-caption-1);
-  font-variant-numeric: tabular-nums;
-}
+  .ui-command-trigger-text {
+    flex: 1;
+    text-align: start;
+  }
 
-/*
- * Preview pane ------------------------------------------------------------
- * With a #preview slot the surface becomes two panes: search across the
- * top, results on the left, the highlighted command's preview on the
- * right. The list keeps its full height so the pane doesn't jump as
- * filtering shortens it. Below 48rem (compactQuery) the pane hides and
- * the palette is the list alone.
- */
-.ui-command[data-preview] {
-  --ui-command-width: 56rem;
-  --ui-command-preview-width: 60%;
+  .ui-command-trigger-shortcut {
+    color: var(--ui-text-subtle);
+    font-size: var(--ui-font-size-caption-1);
+    font-variant-numeric: tabular-nums;
+  }
 
-  grid-template:
-    "search search" auto
-    "list preview" var(--ui-command-max-height)
-    / minmax(0, 1fr) var(--ui-command-preview-width);
-}
-
-.ui-command[data-preview] .ui-command-search {
-  grid-area: search;
-}
-
-.ui-command[data-preview] :is(.ui-command-list, .ui-command-empty) {
-  grid-area: list;
-}
-
-.ui-command-preview {
-  grid-area: preview;
-  display: flex;
-  flex-direction: column;
-  min-inline-size: 0;
-  min-block-size: 0;
-  border-inline-start: 1px solid var(--ui-popup-border);
-}
-
-.ui-command-dialog:has(.ui-command[data-preview]) {
-  inline-size: min(56rem, calc(100vw - 2rem));
-}
-
-@media (max-width: 48rem) {
+  /*
+   * Preview pane ------------------------------------------------------------
+   * With a #preview slot the surface becomes two panes: search across the
+   * top, results on the left, the highlighted command's preview on the
+   * right. The list keeps its full height so the pane doesn't jump as
+   * filtering shortens it. Below 48rem (compactQuery) the pane hides and
+   * the palette is the list alone.
+   */
   .ui-command[data-preview] {
-    grid-template: "search" auto "list" auto / minmax(0, 1fr);
+    --ui-command-width: 56rem;
+    --ui-command-preview-width: 60%;
+
+    grid-template:
+      "search search" auto
+      "list preview" var(--ui-command-max-height)
+      / minmax(0, 1fr) var(--ui-command-preview-width);
+  }
+
+  .ui-command[data-preview] .ui-command-search {
+    grid-area: search;
+  }
+
+  .ui-command[data-preview] :is(.ui-command-list, .ui-command-empty) {
+    grid-area: list;
   }
 
   .ui-command-preview {
-    display: none;
+    grid-area: preview;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    min-block-size: 0;
+    border-inline-start: 1px solid var(--ui-popup-border);
+  }
+
+  .ui-command-dialog:has(.ui-command[data-preview]) {
+    inline-size: min(56rem, calc(100vw - 2rem));
+  }
+
+  @media (max-width: 48rem) {
+    .ui-command[data-preview] {
+      grid-template: "search" auto "list" auto / minmax(0, 1fr);
+    }
+
+    .ui-command-preview {
+      display: none;
+    }
   }
 }

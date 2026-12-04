@@ -28,181 +28,183 @@
  * Sizes: rows are --ui-control-height-{sm,md,lg}; text body / title-3 /
  * title-2 (larger than other controls' sizes, like iOS wheels).
  */
-.ui-wheel-list {
-  /* Options' offsetTop is measured from the list (WheelColumn centres the value on mount). */
-  --ui-wheel-row: var(--ui-control-height-md);
-  --ui-wheel-rows: 5;
-  /* Degrees each row turns the drum. */
-  --ui-wheel-step: 20;
-  --ui-wheel-depth: calc(var(--ui-wheel-row) * 180 / (var(--ui-wheel-step) * pi));
+@layer uikit.components {
+  .ui-wheel-list {
+    /* Options' offsetTop is measured from the list (WheelColumn centres the value on mount). */
+    --ui-wheel-row: var(--ui-control-height-md);
+    --ui-wheel-rows: 5;
+    /* Degrees each row turns the drum. */
+    --ui-wheel-step: 20;
+    --ui-wheel-depth: calc(var(--ui-wheel-row) * 180 / (var(--ui-wheel-step) * pi));
 
-  position: relative;
-  box-sizing: border-box;
-  block-size: calc(var(--ui-wheel-row) * var(--ui-wheel-rows));
-  min-inline-size: max-content;
-  margin: 0;
-  /* Room for the first and last options to reach the centre. */
-  padding-block: calc(var(--ui-wheel-row) * (var(--ui-wheel-rows) - 1) / 2);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scroll-snap-type: y mandatory;
-  scrollbar-width: none;
-  touch-action: pan-y;
-  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-  outline: none;
-  cursor: grab;
+    position: relative;
+    box-sizing: border-box;
+    block-size: calc(var(--ui-wheel-row) * var(--ui-wheel-rows));
+    min-inline-size: max-content;
+    margin: 0;
+    /* Room for the first and last options to reach the centre. */
+    padding-block: calc(var(--ui-wheel-row) * (var(--ui-wheel-rows) - 1) / 2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    touch-action: pan-y;
+    mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+    outline: none;
+    cursor: grab;
 
-  &::-webkit-scrollbar {
-    display: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:is([data-disabled], [data-readonly]) {
+      overflow: hidden;
+      cursor: default;
+    }
+
+    &[data-disabled] {
+      pointer-events: none;
+    }
   }
 
-  &:active {
-    cursor: grabbing;
-  }
-
-  &:is([data-disabled], [data-readonly]) {
-    overflow: hidden;
-    cursor: default;
-  }
-
-  &[data-disabled] {
-    pointer-events: none;
-  }
-}
-
-.ui-wheel-item {
-  --ui-wheel-offset: var(--picker-offset, 0);
-  --ui-wheel-turn: calc(var(--ui-wheel-offset) * var(--ui-wheel-step) * 1deg);
-  /* flat: perspective shrink of the turned row, seen from 4R (see the top). */
-  --ui-wheel-shrink: calc(4 / (5 - cos(var(--ui-wheel-turn))));
-
-  display: grid;
-  place-items: center;
-  block-size: var(--ui-wheel-row);
-  padding-inline: var(--ui-space-3);
-  border-radius: var(--ui-radius-control);
-  scroll-snap-align: center;
-  color: var(--ui-text);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  outline: none;
-  /* 3d: each option looks at the drum from the list's centre line. */
-  perspective: calc(var(--ui-wheel-depth) * 4);
-  perspective-origin: 50% calc(50% - var(--ui-wheel-offset) * var(--ui-wheel-row));
-  user-select: none;
-
-  &[data-disabled] {
-    color: var(--ui-text-disabled);
-  }
-
-  &:focus-visible {
-    box-shadow: var(--ui-shadow-focus-inset);
-  }
-}
-
-.ui-wheel-label {
-  display: block;
-  /* Fades out before the drum turns edge-on (90°). On the label, with the
-     transform: split across the option and label it doubles the layers. */
-  opacity: clamp(0, 1 - max(var(--ui-wheel-offset), var(--ui-wheel-offset) * -1) * var(--ui-wheel-step) / 100, 1);
-  backface-visibility: hidden;
-  transform: translateY(calc(var(--ui-wheel-depth) * sin(var(--ui-wheel-turn)) - var(--ui-wheel-offset) * var(--ui-wheel-row)))
-    translateZ(calc(var(--ui-wheel-depth) * (cos(var(--ui-wheel-turn)) - 1))) rotateX(calc(var(--ui-wheel-turn) * -1));
-}
-
-.ui-wheel[data-projection="flat"] {
   .ui-wheel-item {
-    perspective: none;
+    --ui-wheel-offset: var(--picker-offset, 0);
+    --ui-wheel-turn: calc(var(--ui-wheel-offset) * var(--ui-wheel-step) * 1deg);
+    /* flat: perspective shrink of the turned row, seen from 4R (see the top). */
+    --ui-wheel-shrink: calc(4 / (5 - cos(var(--ui-wheel-turn))));
+
+    display: grid;
+    place-items: center;
+    block-size: var(--ui-wheel-row);
+    padding-inline: var(--ui-space-3);
+    border-radius: var(--ui-radius-control);
+    scroll-snap-align: center;
+    color: var(--ui-text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    outline: none;
+    /* 3d: each option looks at the drum from the list's centre line. */
+    perspective: calc(var(--ui-wheel-depth) * 4);
+    perspective-origin: 50% calc(50% - var(--ui-wheel-offset) * var(--ui-wheel-row));
+    user-select: none;
+
+    &[data-disabled] {
+      color: var(--ui-text-disabled);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--ui-shadow-focus-inset);
+    }
   }
 
   .ui-wheel-label {
-    backface-visibility: visible;
-    transform: translateY(
-        calc(var(--ui-wheel-depth) * sin(var(--ui-wheel-turn)) * var(--ui-wheel-shrink) - var(--ui-wheel-offset) * var(--ui-wheel-row))
-      )
-      scale(var(--ui-wheel-shrink), calc(max(cos(var(--ui-wheel-turn)), 0) * var(--ui-wheel-shrink)));
-  }
-}
-
-/* Date wheel --------------------------------------------------------------- */
-.ui-date-wheel {
-  --ui-date-wheel-row: var(--ui-control-height-md);
-  --ui-date-wheel-font-size: var(--ui-font-size-title-3);
-  --ui-date-wheel-inset: var(--ui-inset-control);
-  /* The band: the control radius. */
-  --ui-date-wheel-nested-radius: var(--ui-radius-control);
-  /* Nested radius: the frame wraps the band (inner + inset + rim). */
-  --ui-date-wheel-radius: calc(var(--ui-date-wheel-nested-radius) + var(--ui-date-wheel-inset) + 1px);
-  --ui-date-wheel-bg: var(--ui-surface-raised);
-  --ui-date-wheel-rim: var(--ui-border);
-  --ui-date-wheel-shadow: var(--ui-shadow-resting);
-  /* A translucent fill of the text colour, like iOS: reads on any surface, both themes. */
-  --ui-date-wheel-band: color-mix(in oklch, var(--ui-text) 7%, transparent);
-
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  justify-content: center;
-  inline-size: max-content;
-  min-inline-size: 16rem;
-  padding: var(--ui-date-wheel-inset);
-  border: 1px solid var(--ui-date-wheel-rim);
-  border-radius: var(--ui-date-wheel-radius);
-  background: var(--ui-date-wheel-bg);
-  background-clip: padding-box;
-  box-shadow: var(--ui-date-wheel-shadow);
-  font-size: var(--ui-date-wheel-font-size);
-
-  /* The centre band, behind every drum. */
-  &::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset-inline: var(--ui-date-wheel-inset);
-    inset-block-start: calc(50% - var(--ui-date-wheel-row) / 2);
-    block-size: var(--ui-date-wheel-row);
-    border-radius: var(--ui-date-wheel-nested-radius);
-    background: var(--ui-date-wheel-band);
+    display: block;
+    /* Fades out before the drum turns edge-on (90°). On the label, with the
+       transform: split across the option and label it doubles the layers. */
+    opacity: clamp(0, 1 - max(var(--ui-wheel-offset), var(--ui-wheel-offset) * -1) * var(--ui-wheel-step) / 100, 1);
+    backface-visibility: hidden;
+    transform: translateY(calc(var(--ui-wheel-depth) * sin(var(--ui-wheel-turn)) - var(--ui-wheel-offset) * var(--ui-wheel-row)))
+      translateZ(calc(var(--ui-wheel-depth) * (cos(var(--ui-wheel-turn)) - 1))) rotateX(calc(var(--ui-wheel-turn) * -1));
   }
 
-  .ui-wheel-list {
-    --ui-wheel-row: var(--ui-date-wheel-row);
+  .ui-wheel[data-projection="flat"] {
+    .ui-wheel-item {
+      perspective: none;
+    }
+
+    .ui-wheel-label {
+      backface-visibility: visible;
+      transform: translateY(
+          calc(var(--ui-wheel-depth) * sin(var(--ui-wheel-turn)) * var(--ui-wheel-shrink) - var(--ui-wheel-offset) * var(--ui-wheel-row))
+        )
+        scale(var(--ui-wheel-shrink), calc(max(cos(var(--ui-wheel-turn)), 0) * var(--ui-wheel-shrink)));
+    }
   }
 
-  /* Drums share the width: the month gets the most, the day the least. */
-  .ui-wheel {
-    flex: 1.4 1 auto;
+  /* Date wheel --------------------------------------------------------------- */
+  .ui-date-wheel {
+    --ui-date-wheel-row: var(--ui-control-height-md);
+    --ui-date-wheel-font-size: var(--ui-font-size-title-3);
+    --ui-date-wheel-inset: var(--ui-inset-control);
+    /* The band: the control radius. */
+    --ui-date-wheel-nested-radius: var(--ui-radius-control);
+    /* Nested radius: the frame wraps the band (inner + inset + rim). */
+    --ui-date-wheel-radius: calc(var(--ui-date-wheel-nested-radius) + var(--ui-date-wheel-inset) + 1px);
+    --ui-date-wheel-bg: var(--ui-surface-raised);
+    --ui-date-wheel-rim: var(--ui-border);
+    --ui-date-wheel-shadow: var(--ui-shadow-resting);
+    /* A translucent fill of the text colour, like iOS: reads on any surface, both themes. */
+    --ui-date-wheel-band: color-mix(in oklch, var(--ui-text) 7%, transparent);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    inline-size: max-content;
+    min-inline-size: 16rem;
+    padding: var(--ui-date-wheel-inset);
+    border: 1px solid var(--ui-date-wheel-rim);
+    border-radius: var(--ui-date-wheel-radius);
+    background: var(--ui-date-wheel-bg);
+    background-clip: padding-box;
+    box-shadow: var(--ui-date-wheel-shadow);
+    font-size: var(--ui-date-wheel-font-size);
+
+    /* The centre band, behind every drum. */
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset-inline: var(--ui-date-wheel-inset);
+      inset-block-start: calc(50% - var(--ui-date-wheel-row) / 2);
+      block-size: var(--ui-date-wheel-row);
+      border-radius: var(--ui-date-wheel-nested-radius);
+      background: var(--ui-date-wheel-band);
+    }
+
+    .ui-wheel-list {
+      --ui-wheel-row: var(--ui-date-wheel-row);
+    }
+
+    /* Drums share the width: the month gets the most, the day the least. */
+    .ui-wheel {
+      flex: 1.4 1 auto;
+    }
+
+    .ui-wheel:has(> [data-column="month"]) {
+      flex-grow: 2;
+    }
+
+    .ui-wheel:has(> [data-column="day"]) {
+      flex-grow: 1;
+    }
   }
 
-  .ui-wheel:has(> [data-column="month"]) {
-    flex-grow: 2;
+  .ui-date-wheel[data-variant="plain"] {
+    --ui-date-wheel-inset: 0px;
+    --ui-date-wheel-bg: transparent;
+    --ui-date-wheel-rim: transparent;
+    --ui-date-wheel-shadow: var(--ui-shadow-none);
   }
 
-  .ui-wheel:has(> [data-column="day"]) {
-    flex-grow: 1;
+  .ui-date-wheel[data-size="sm"] {
+    --ui-date-wheel-row: var(--ui-control-height-sm);
+    --ui-date-wheel-font-size: var(--ui-font-size-body);
+    min-inline-size: 13rem;
   }
-}
 
-.ui-date-wheel[data-variant="plain"] {
-  --ui-date-wheel-inset: 0px;
-  --ui-date-wheel-bg: transparent;
-  --ui-date-wheel-rim: transparent;
-  --ui-date-wheel-shadow: var(--ui-shadow-none);
-}
+  .ui-date-wheel[data-size="lg"] {
+    --ui-date-wheel-row: var(--ui-control-height-lg);
+    --ui-date-wheel-font-size: var(--ui-font-size-title-2);
+    min-inline-size: 19rem;
+  }
 
-.ui-date-wheel[data-size="sm"] {
-  --ui-date-wheel-row: var(--ui-control-height-sm);
-  --ui-date-wheel-font-size: var(--ui-font-size-body);
-  min-inline-size: 13rem;
-}
-
-.ui-date-wheel[data-size="lg"] {
-  --ui-date-wheel-row: var(--ui-control-height-lg);
-  --ui-date-wheel-font-size: var(--ui-font-size-title-2);
-  min-inline-size: 19rem;
-}
-
-.ui-date-wheel[data-disabled] {
-  opacity: 0.5;
-  cursor: not-allowed;
+  .ui-date-wheel[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }

@@ -1,0 +1,24 @@
+/*
+ * Core: layer order, tokens, fonts and base styles, without any component.
+ * Import it once in the app entry. Each Ui*.vue imports its own stylesheet
+ * (and layers.css); `index.css` is core plus every component stylesheet.
+ */
+@import "./layers.css";
+@import "./tokens/palette.css" layer(uikit.tokens);
+@import "./tokens/scales.css" layer(uikit.tokens);
+@import "./tokens/motion.css" layer(uikit.tokens);
+@import "./tokens/primitives.css" layer(uikit.tokens);
+@import "./tokens/semantic.css" layer(uikit.tokens);
+@import "./fonts.css";
+@import "./base/reset.css" layer(uikit.base);
+@import "./base/typography.css" layer(uikit.base);
+
+/*
+ * UI SDK only injects its CSS after hydration; this keeps closed content
+ * hidden in server-rendered HTML until then. Copied from UI SDK's docs.
+ */
+@layer ui-sdk {
+  :where([data-slot][hidden]:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}

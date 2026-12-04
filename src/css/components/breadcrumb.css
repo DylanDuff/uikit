@@ -13,156 +13,158 @@
  *   .ui-breadcrumb-menu             its menu, on the shared popup list (popup.css)
  * Links are UiLink's muted variant: muted text, underline and body text on hover.
  */
-.ui-breadcrumb {
-  --ui-breadcrumb-font-size: var(--ui-font-size-body);
-  --ui-breadcrumb-line-height: var(--ui-line-height-body);
-  --ui-breadcrumb-gap: var(--ui-gap-xs);
-  --ui-breadcrumb-text: var(--ui-text-muted);
-  --ui-breadcrumb-current: var(--ui-text);
-  --ui-breadcrumb-separator-color: var(--ui-text-subtle);
-  --ui-breadcrumb-separator-size: var(--ui-icon-size-compact);
-  --ui-breadcrumb-item-max: 14em;
-  --ui-breadcrumb-overflow-radius: var(--ui-radius-sm);
+@layer uikit.components {
+  .ui-breadcrumb {
+    --ui-breadcrumb-font-size: var(--ui-font-size-body);
+    --ui-breadcrumb-line-height: var(--ui-line-height-body);
+    --ui-breadcrumb-gap: var(--ui-gap-xs);
+    --ui-breadcrumb-text: var(--ui-text-muted);
+    --ui-breadcrumb-current: var(--ui-text);
+    --ui-breadcrumb-separator-color: var(--ui-text-subtle);
+    --ui-breadcrumb-separator-size: var(--ui-icon-size-compact);
+    --ui-breadcrumb-item-max: 14em;
+    --ui-breadcrumb-overflow-radius: var(--ui-radius-sm);
 
-  display: flex;
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  font-size: var(--ui-breadcrumb-font-size);
-  line-height: var(--ui-breadcrumb-line-height);
-}
+    display: flex;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font-size: var(--ui-breadcrumb-font-size);
+    line-height: var(--ui-breadcrumb-line-height);
+  }
 
-.ui-breadcrumb-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ui-space-1) var(--ui-breadcrumb-gap);
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  .ui-breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-1) var(--ui-breadcrumb-gap);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-.ui-breadcrumb-item {
-  display: inline-flex;
-  min-inline-size: 0;
-}
+  .ui-breadcrumb-item {
+    display: inline-flex;
+    min-inline-size: 0;
+  }
 
-/* Crumbs ---------------------------------------------------------------- */
-.ui-breadcrumb-link {
-  max-inline-size: var(--ui-breadcrumb-item-max);
-  min-inline-size: 0;
-}
+  /* Crumbs ---------------------------------------------------------------- */
+  .ui-breadcrumb-link {
+    max-inline-size: var(--ui-breadcrumb-item-max);
+    min-inline-size: 0;
+  }
 
-/* Plain-text crumbs match the link's box (link.css). */
-.ui-breadcrumb-link:not(.ui-link) {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-  color: var(--ui-breadcrumb-text);
-  font-weight: var(--ui-weight-medium);
-}
+  /* Plain-text crumbs match the link's box (link.css). */
+  .ui-breadcrumb-link:not(.ui-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    color: var(--ui-breadcrumb-text);
+    font-weight: var(--ui-weight-medium);
+  }
 
-.ui-breadcrumb-link > .ui-icon {
-  flex: none;
-}
+  .ui-breadcrumb-link > .ui-icon {
+    flex: none;
+  }
 
-.ui-breadcrumb-text {
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  .ui-breadcrumb-text {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
-.ui-breadcrumb [aria-current="page"] {
-  --ui-link-color: var(--ui-breadcrumb-current);
-  --ui-link-color-hover: var(--ui-breadcrumb-current);
-  --ui-link-underline: transparent;
-  color: var(--ui-breadcrumb-current);
-  cursor: default;
-}
+  .ui-breadcrumb [aria-current="page"] {
+    --ui-link-color: var(--ui-breadcrumb-current);
+    --ui-link-color-hover: var(--ui-breadcrumb-current);
+    --ui-link-underline: transparent;
+    color: var(--ui-breadcrumb-current);
+    cursor: default;
+  }
 
-/* Separators ------------------------------------------------------------ */
-.ui-breadcrumb-separator {
-  --ui-icon-size: var(--ui-breadcrumb-separator-size);
+  /* Separators ------------------------------------------------------------ */
+  .ui-breadcrumb-separator {
+    --ui-icon-size: var(--ui-breadcrumb-separator-size);
 
-  display: inline-flex;
-  flex: none;
-  color: var(--ui-breadcrumb-separator-color);
-  user-select: none;
-}
+    display: inline-flex;
+    flex: none;
+    color: var(--ui-breadcrumb-separator-color);
+    user-select: none;
+  }
 
-/* Directional drawings point the other way in right-to-left text. */
-.ui-breadcrumb-separator-icon:dir(rtl),
-.ui-breadcrumb[data-presentation="back"] .ui-icon:dir(rtl) {
-  scale: -1 1;
-}
+  /* Directional drawings point the other way in right-to-left text. */
+  .ui-breadcrumb-separator-icon:dir(rtl),
+  .ui-breadcrumb[data-presentation="back"] .ui-icon:dir(rtl) {
+    scale: -1 1;
+  }
 
-/* The slash and dot are as tall as the text, a step lighter than chevrons. */
-.ui-breadcrumb:is([data-variant="slash"], [data-variant="dot"]) {
-  --ui-breadcrumb-separator-size: var(--ui-icon-size-text);
-}
+  /* The slash and dot are as tall as the text, a step lighter than chevrons. */
+  .ui-breadcrumb:is([data-variant="slash"], [data-variant="dot"]) {
+    --ui-breadcrumb-separator-size: var(--ui-icon-size-text);
+  }
 
-/* Overflow -------------------------------------------------------------- */
-.ui-breadcrumb-overflow {
-  --ui-icon-size: var(--ui-icon-size-text);
+  /* Overflow -------------------------------------------------------------- */
+  .ui-breadcrumb-overflow {
+    --ui-icon-size: var(--ui-icon-size-text);
 
-  display: inline-grid;
-  place-items: center;
-  inline-size: 1.75em;
-  block-size: 1.5em;
-  padding: 0;
-  border: 0;
-  border-radius: var(--ui-breadcrumb-overflow-radius);
-  background: transparent;
-  color: var(--ui-breadcrumb-text);
-  cursor: pointer;
-  transition:
-    background-color var(--ui-motion-hover),
-    color var(--ui-motion-hover);
-}
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.75em;
+    block-size: 1.5em;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-breadcrumb-overflow-radius);
+    background: transparent;
+    color: var(--ui-breadcrumb-text);
+    cursor: pointer;
+    transition:
+      background-color var(--ui-motion-hover),
+      color var(--ui-motion-hover);
+  }
 
-@media (hover: hover) {
-  .ui-breadcrumb-overflow:hover {
+  @media (hover: hover) {
+    .ui-breadcrumb-overflow:hover {
+      background: var(--ui-surface-hover);
+      color: var(--ui-text);
+    }
+  }
+
+  .ui-breadcrumb-overflow[data-open] {
     background: var(--ui-surface-hover);
     color: var(--ui-text);
   }
-}
 
-.ui-breadcrumb-overflow[data-open] {
-  background: var(--ui-surface-hover);
-  color: var(--ui-text);
-}
+  /* A short list next to a small button: wider than the anchor. */
+  .ui-breadcrumb-menu {
+    --ui-popup-min-width: 10rem;
+  }
 
-/* A short list next to a small button: wider than the anchor. */
-.ui-breadcrumb-menu {
-  --ui-popup-min-width: 10rem;
-}
+  .ui-breadcrumb-menu a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-.ui-breadcrumb-menu a {
-  color: inherit;
-  text-decoration: none;
-}
+  /* Compact: one line; the current page gives way first. ------------------ */
+  .ui-breadcrumb[data-presentation="compact"] .ui-breadcrumb-list {
+    flex-wrap: nowrap;
+  }
 
-/* Compact: one line; the current page gives way first. ------------------ */
-.ui-breadcrumb[data-presentation="compact"] .ui-breadcrumb-list {
-  flex-wrap: nowrap;
-}
+  .ui-breadcrumb[data-presentation="compact"] .ui-breadcrumb-item {
+    flex: none;
+  }
 
-.ui-breadcrumb[data-presentation="compact"] .ui-breadcrumb-item {
-  flex: none;
-}
+  .ui-breadcrumb[data-presentation="compact"] .ui-breadcrumb-item:last-child {
+    flex: 0 1 auto;
+  }
 
-.ui-breadcrumb[data-presentation="compact"] .ui-breadcrumb-item:last-child {
-  flex: 0 1 auto;
-}
+  /* Sizes */
+  .ui-breadcrumb[data-size="sm"] {
+    --ui-breadcrumb-font-size: var(--ui-font-size-caption-1);
+    --ui-breadcrumb-line-height: var(--ui-line-height-caption-1);
+  }
 
-/* Sizes */
-.ui-breadcrumb[data-size="sm"] {
-  --ui-breadcrumb-font-size: var(--ui-font-size-caption-1);
-  --ui-breadcrumb-line-height: var(--ui-line-height-caption-1);
-}
-
-.ui-breadcrumb[data-size="lg"] {
-  --ui-breadcrumb-font-size: var(--ui-font-size-headline);
-  --ui-breadcrumb-line-height: var(--ui-line-height-headline);
+  .ui-breadcrumb[data-size="lg"] {
+    --ui-breadcrumb-font-size: var(--ui-font-size-headline);
+    --ui-breadcrumb-line-height: var(--ui-line-height-headline);
+  }
 }

@@ -7,69 +7,71 @@
  * Plain links in prose (.ui-prose a without a class) share the accent
  * look below, but stay inline so they wrap with the text and take its size.
  */
-.ui-link,
-.ui-prose :where(a:not([class])) {
-  --ui-link-color: var(--ui-link);
-  --ui-link-color-hover: var(--ui-link-hover);
-  --ui-link-underline: color-mix(in oklch, currentColor 35%, transparent);
+@layer uikit.components {
+  .ui-link,
+  .ui-prose :where(a:not([class])) {
+    --ui-link-color: var(--ui-link);
+    --ui-link-color-hover: var(--ui-link-hover);
+    --ui-link-underline: color-mix(in oklch, currentColor 35%, transparent);
 
-  color: var(--ui-link-color);
-  font-weight: var(--ui-weight-medium);
-  text-decoration-line: underline;
-  text-decoration-color: var(--ui-link-underline);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  border-radius: var(--ui-radius-xs);
-  cursor: pointer;
-  transition:
-    color var(--ui-motion-hover),
-    text-decoration-color var(--ui-motion-hover);
-}
-
-.ui-link {
-  --ui-link-font-size: var(--ui-font-size-body);
-
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-  font-size: var(--ui-link-font-size);
-}
-
-@media (hover: hover) {
-  .ui-link:hover:not([aria-disabled]),
-  .ui-prose :where(a:not([class])):hover {
-    --ui-link-underline: currentColor;
-    color: var(--ui-link-color-hover);
+    color: var(--ui-link-color);
+    font-weight: var(--ui-weight-medium);
+    text-decoration-line: underline;
+    text-decoration-color: var(--ui-link-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    border-radius: var(--ui-radius-xs);
+    cursor: pointer;
+    transition:
+      color var(--ui-motion-hover),
+      text-decoration-color var(--ui-motion-hover);
   }
-}
 
-.ui-link[aria-disabled] {
-  --ui-link-color: var(--ui-text-disabled);
-  cursor: not-allowed;
-}
+  .ui-link {
+    --ui-link-font-size: var(--ui-font-size-body);
 
-/* Icon-only: no underline to hang under nothing. */
-.ui-link[data-icon-only] {
-  text-decoration-line: none;
-}
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    font-size: var(--ui-link-font-size);
+  }
 
-/* Variants */
-.ui-link[data-variant="neutral"] {
-  --ui-link-color: var(--ui-text);
-  --ui-link-color-hover: var(--ui-text);
-}
+  @media (hover: hover) {
+    .ui-link:hover:not([aria-disabled]),
+    .ui-prose :where(a:not([class])):hover {
+      --ui-link-underline: currentColor;
+      color: var(--ui-link-color-hover);
+    }
+  }
 
-.ui-link[data-variant="muted"] {
-  --ui-link-color: var(--ui-text-muted);
-  --ui-link-color-hover: var(--ui-text);
-  --ui-link-underline: transparent;
-}
+  .ui-link[aria-disabled] {
+    --ui-link-color: var(--ui-text-disabled);
+    cursor: not-allowed;
+  }
 
-/* Sizes */
-.ui-link[data-size="sm"] {
-  --ui-link-font-size: var(--ui-font-size-caption-1);
-}
+  /* Icon-only: no underline to hang under nothing. */
+  .ui-link[data-icon-only] {
+    text-decoration-line: none;
+  }
 
-.ui-link[data-size="lg"] {
-  --ui-link-font-size: var(--ui-font-size-headline);
+  /* Variants */
+  .ui-link[data-variant="neutral"] {
+    --ui-link-color: var(--ui-text);
+    --ui-link-color-hover: var(--ui-text);
+  }
+
+  .ui-link[data-variant="muted"] {
+    --ui-link-color: var(--ui-text-muted);
+    --ui-link-color-hover: var(--ui-text);
+    --ui-link-underline: transparent;
+  }
+
+  /* Sizes */
+  .ui-link[data-size="sm"] {
+    --ui-link-font-size: var(--ui-font-size-caption-1);
+  }
+
+  .ui-link[data-size="lg"] {
+    --ui-link-font-size: var(--ui-font-size-headline);
+  }
 }

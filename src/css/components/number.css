@@ -7,63 +7,65 @@
  * here. Knobs (NumberFlow's own): --number-flow-mask-height and
  * --number-flow-mask-width, the soft fade at the edges of rolling digits.
  */
-.ui-number {
-  font-variant-numeric: tabular-nums;
-}
+@layer uikit.components {
+  .ui-number {
+    font-variant-numeric: tabular-nums;
+  }
 
-/*
- * The field: one grid cell holding the input and the animated copy, so
- * the copy sits exactly on the input's text. It takes the input's place
- * in a .ui-control frame (fills the free space). [data-align] sets both
- * the input's text-align and the copy's position.
- * State: [data-value] when there's a number to show, [data-editing]
- * while the user types (the plain input shows, the copy hides).
- */
-.ui-number-field {
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  flex: 1;
-  align-items: center;
-  justify-items: start;
-  inline-size: 0;
-  min-inline-size: 0;
-  block-size: 100%;
-}
+  /*
+   * The field: one grid cell holding the input and the animated copy, so
+   * the copy sits exactly on the input's text. It takes the input's place
+   * in a .ui-control frame (fills the free space). [data-align] sets both
+   * the input's text-align and the copy's position.
+   * State: [data-value] when there's a number to show, [data-editing]
+   * while the user types (the plain input shows, the copy hides).
+   */
+  .ui-number-field {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    flex: 1;
+    align-items: center;
+    justify-items: start;
+    inline-size: 0;
+    min-inline-size: 0;
+    block-size: 100%;
+  }
 
-.ui-number-field > * {
-  grid-area: 1 / 1;
-}
+  .ui-number-field > * {
+    grid-area: 1 / 1;
+  }
 
-.ui-number-field > .ui-control-input {
-  justify-self: stretch;
-  inline-size: 100%;
-}
+  .ui-number-field > .ui-control-input {
+    justify-self: stretch;
+    inline-size: 100%;
+  }
 
-.ui-number-field[data-align="center"] {
-  justify-items: center;
-  text-align: center;
-}
+  .ui-number-field[data-align="center"] {
+    justify-items: center;
+    text-align: center;
+  }
 
-.ui-number-field[data-align="end"] {
-  justify-items: end;
-  text-align: end;
-}
+  .ui-number-field[data-align="end"] {
+    justify-items: end;
+    text-align: end;
+  }
 
-.ui-number-field > .ui-control-input {
-  text-align: inherit;
-}
+  .ui-number-field > .ui-control-input {
+    text-align: inherit;
+  }
 
-.ui-number-field-display {
-  pointer-events: none;
-  user-select: none;
-}
+  .ui-number-field-display {
+    pointer-events: none;
+    user-select: none;
+  }
 
-/* Showing the copy: the input keeps its box, caret and selection, but its own text steps back. */
-.ui-number-field[data-value]:not([data-editing]) > .ui-control-input {
-  color: transparent;
-  caret-color: transparent;
-}
+  /* Showing the copy: the input keeps its box, caret and selection, but its own text steps back. */
+  .ui-number-field[data-value]:not([data-editing]) > .ui-control-input {
+    color: transparent;
+    caret-color: transparent;
+  }
 
-.ui-number-field[data-editing] > .ui-number-field-display {
-  visibility: hidden;
+  .ui-number-field[data-editing] > .ui-number-field-display {
+    visibility: hidden;
+  }
 }

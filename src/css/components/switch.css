@@ -10,123 +10,125 @@
  * with a rim one shade darker when on. The thumb keeps a lifted shadow
  * (--ui-shadow-control-subtle) and stretches slightly while pressed.
  */
-/* Field layout and text come from field.css; the switch sits at the row's end. */
-.ui-switch-row {
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ui-gap-md);
-}
-
-.ui-switch {
-  --ui-switch-thumb-size: 1rem;
-  --ui-switch-inset: 2px;
-  --ui-switch-on: var(--ui-accent);
-  --ui-switch-off: var(--ui-surface-tertiary);
-  --ui-switch-thumb: var(--ui-handle);
-  --ui-switch-track: var(--ui-switch-off);
-  --ui-switch-rim: var(--ui-border-strong);
-  --ui-switch-shadow: var(--ui-shadow-well);
-  --ui-switch-ring: 0 0 transparent;
-  /* Distance the thumb travels: track width minus thumb and both insets. */
-  --ui-switch-travel: calc(var(--ui-switch-thumb-size) * 0.9);
-
-  position: relative;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  inline-size: calc(var(--ui-switch-thumb-size) * 1.9 + var(--ui-switch-inset) * 2 + 2px);
-  block-size: calc(var(--ui-switch-thumb-size) + var(--ui-switch-inset) * 2 + 2px);
-  padding: var(--ui-switch-inset);
-  border: 1px solid var(--ui-switch-rim);
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-switch-track);
-  background-clip: padding-box;
-  box-shadow: var(--ui-switch-shadow), var(--ui-switch-ring);
-  cursor: pointer;
-  transition:
-    background-color var(--ui-motion-toggle),
-    border-color var(--ui-motion-toggle),
-    box-shadow var(--ui-motion-hover);
-}
-
-.ui-switch[data-checked] {
-  --ui-switch-track: var(--ui-switch-on);
-  --ui-switch-rim: color-mix(in oklab, var(--ui-switch-on), var(--ui-shade) 15%);
-}
-
-.ui-switch [data-slot="switch-thumb"] {
-  display: block;
-  inline-size: var(--ui-switch-thumb-size);
-  block-size: var(--ui-switch-thumb-size);
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-switch-thumb);
-  box-shadow: var(--ui-shadow-control-subtle);
-  transition:
-    translate var(--ui-motion-toggle),
-    inline-size var(--ui-motion-press);
-}
-
-.ui-switch [data-slot="switch-thumb"][data-checked] {
-  translate: var(--ui-switch-travel) 0;
-}
-
-/* Press: the thumb stretches toward the side it will move to. */
-.ui-switch:active:not([data-disabled], [data-readonly]) [data-slot="switch-thumb"] {
-  inline-size: calc(var(--ui-switch-thumb-size) * 1.2);
-}
-
-.ui-switch:active:not([data-disabled], [data-readonly]) [data-slot="switch-thumb"][data-checked] {
-  translate: calc(var(--ui-switch-travel) - var(--ui-switch-thumb-size) * 0.2) 0;
-}
-
-:dir(rtl) .ui-switch [data-slot="switch-thumb"][data-checked] {
-  translate: calc(var(--ui-switch-travel) * -1) 0;
-}
-
-@media (hover: hover) {
-  .ui-switch:hover:not([data-disabled], [data-readonly], [data-checked]) {
-    --ui-switch-rim: var(--ui-border-hover);
+@layer uikit.components {
+  /* Field layout and text come from field.css; the switch sits at the row's end. */
+  .ui-switch-row {
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-gap-md);
   }
-}
 
-.ui-switch:focus-visible {
-  outline: none;
-  --ui-switch-ring: var(--ui-shadow-focus-halo);
-}
+  .ui-switch {
+    --ui-switch-thumb-size: 1rem;
+    --ui-switch-inset: 2px;
+    --ui-switch-on: var(--ui-accent);
+    --ui-switch-off: var(--ui-surface-tertiary);
+    --ui-switch-thumb: var(--ui-handle);
+    --ui-switch-track: var(--ui-switch-off);
+    --ui-switch-rim: var(--ui-border-strong);
+    --ui-switch-shadow: var(--ui-shadow-well);
+    --ui-switch-ring: 0 0 transparent;
+    /* Distance the thumb travels: track width minus thumb and both insets. */
+    --ui-switch-travel: calc(var(--ui-switch-thumb-size) * 0.9);
 
-.ui-switch[data-invalid] {
-  --ui-switch-rim: var(--ui-danger);
-  --ui-switch-ring: 0 0 0 3px
-    light-dark(
-      color-mix(in oklch, var(--ui-danger) 20%, transparent),
-      color-mix(in oklch, var(--ui-danger) 40%, transparent)
-    );
-}
+    position: relative;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    inline-size: calc(var(--ui-switch-thumb-size) * 1.9 + var(--ui-switch-inset) * 2 + 2px);
+    block-size: calc(var(--ui-switch-thumb-size) + var(--ui-switch-inset) * 2 + 2px);
+    padding: var(--ui-switch-inset);
+    border: 1px solid var(--ui-switch-rim);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-switch-track);
+    background-clip: padding-box;
+    box-shadow: var(--ui-switch-shadow), var(--ui-switch-ring);
+    cursor: pointer;
+    transition:
+      background-color var(--ui-motion-toggle),
+      border-color var(--ui-motion-toggle),
+      box-shadow var(--ui-motion-hover);
+  }
 
-.ui-switch[data-disabled] {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+  .ui-switch[data-checked] {
+    --ui-switch-track: var(--ui-switch-on);
+    --ui-switch-rim: color-mix(in oklab, var(--ui-switch-on), var(--ui-shade) 15%);
+  }
 
-.ui-switch[data-readonly] {
-  cursor: default;
-}
+  .ui-switch [data-slot="switch-thumb"] {
+    display: block;
+    inline-size: var(--ui-switch-thumb-size);
+    block-size: var(--ui-switch-thumb-size);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-switch-thumb);
+    box-shadow: var(--ui-shadow-control-subtle);
+    transition:
+      translate var(--ui-motion-toggle),
+      inline-size var(--ui-motion-press);
+  }
 
-/* Variants */
-.ui-switch[data-variant="neutral"] {
-  --ui-switch-on: var(--ui-text);
-}
+  .ui-switch [data-slot="switch-thumb"][data-checked] {
+    translate: var(--ui-switch-travel) 0;
+  }
 
-/* On a text-coloured track the light handle would vanish in dark mode. */
-.ui-switch[data-variant="neutral"][data-checked] {
-  --ui-switch-thumb: var(--ui-surface-solid);
-}
+  /* Press: the thumb stretches toward the side it will move to. */
+  .ui-switch:active:not([data-disabled], [data-readonly]) [data-slot="switch-thumb"] {
+    inline-size: calc(var(--ui-switch-thumb-size) * 1.2);
+  }
 
-/* Sizes */
-.ui-switch[data-size="sm"] {
-  --ui-switch-thumb-size: 0.75rem;
-}
+  .ui-switch:active:not([data-disabled], [data-readonly]) [data-slot="switch-thumb"][data-checked] {
+    translate: calc(var(--ui-switch-travel) - var(--ui-switch-thumb-size) * 0.2) 0;
+  }
 
-.ui-switch[data-size="lg"] {
-  --ui-switch-thumb-size: 1.25rem;
+  :dir(rtl) .ui-switch [data-slot="switch-thumb"][data-checked] {
+    translate: calc(var(--ui-switch-travel) * -1) 0;
+  }
+
+  @media (hover: hover) {
+    .ui-switch:hover:not([data-disabled], [data-readonly], [data-checked]) {
+      --ui-switch-rim: var(--ui-border-hover);
+    }
+  }
+
+  .ui-switch:focus-visible {
+    outline: none;
+    --ui-switch-ring: var(--ui-shadow-focus-halo);
+  }
+
+  .ui-switch[data-invalid] {
+    --ui-switch-rim: var(--ui-danger);
+    --ui-switch-ring: 0 0 0 3px
+      light-dark(
+        color-mix(in oklch, var(--ui-danger) 20%, transparent),
+        color-mix(in oklch, var(--ui-danger) 40%, transparent)
+      );
+  }
+
+  .ui-switch[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ui-switch[data-readonly] {
+    cursor: default;
+  }
+
+  /* Variants */
+  .ui-switch[data-variant="neutral"] {
+    --ui-switch-on: var(--ui-text);
+  }
+
+  /* On a text-coloured track the light handle would vanish in dark mode. */
+  .ui-switch[data-variant="neutral"][data-checked] {
+    --ui-switch-thumb: var(--ui-surface-solid);
+  }
+
+  /* Sizes */
+  .ui-switch[data-size="sm"] {
+    --ui-switch-thumb-size: 0.75rem;
+  }
+
+  .ui-switch[data-size="lg"] {
+    --ui-switch-thumb-size: 1.25rem;
+  }
 }

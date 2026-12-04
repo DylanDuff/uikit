@@ -12,170 +12,172 @@
  * border so the rim stays crisp). Pressing drops the button 1px and
  * flattens its shadow. Focus adds a 3px soft ring.
  */
-.ui-button {
-  --ui-button-bg: var(--ui-accent);
-  --ui-button-bg-hover: var(--ui-accent-hover);
-  --ui-button-text: var(--ui-text-on-accent);
-  /* Rim: the fill, one shade darker. */
-  --ui-button-border: color-mix(in oklab, var(--ui-button-bg), var(--ui-shade) 15%);
-  --ui-button-border-hover: var(--ui-button-border);
-  --ui-button-shadow: var(--ui-shadow-control);
-  --ui-button-shadow-pressed: var(--ui-shadow-control-pressed);
-  /* Outer ring for focus / invalid; a transparent no-op otherwise. */
-  --ui-button-ring: 0 0 transparent;
-  --ui-button-height: var(--ui-control-height-md);
-  --ui-button-padding: var(--ui-space-4);
-  --ui-button-font-size: var(--ui-font-size-body);
+@layer uikit.components {
+  .ui-button {
+    --ui-button-bg: var(--ui-accent);
+    --ui-button-bg-hover: var(--ui-accent-hover);
+    --ui-button-text: var(--ui-text-on-accent);
+    /* Rim: the fill, one shade darker. */
+    --ui-button-border: color-mix(in oklab, var(--ui-button-bg), var(--ui-shade) 15%);
+    --ui-button-border-hover: var(--ui-button-border);
+    --ui-button-shadow: var(--ui-shadow-control);
+    --ui-button-shadow-pressed: var(--ui-shadow-control-pressed);
+    /* Outer ring for focus / invalid; a transparent no-op otherwise. */
+    --ui-button-ring: 0 0 transparent;
+    --ui-button-height: var(--ui-control-height-md);
+    --ui-button-padding: var(--ui-space-4);
+    --ui-button-font-size: var(--ui-font-size-body);
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ui-gap-sm);
-  height: var(--ui-button-height);
-  padding-inline: var(--ui-button-padding);
-  border: 1px solid var(--ui-button-border);
-  border-radius: var(--ui-button-radius, var(--ui-radius-control));
-  background: var(--ui-button-bg);
-  background-clip: padding-box;
-  box-shadow: var(--ui-button-shadow), var(--ui-button-ring);
-  color: var(--ui-button-text);
-  font-size: var(--ui-button-font-size);
-  font-weight: var(--ui-weight-medium);
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-  transition:
-    background-color var(--ui-motion-hover),
-    border-color var(--ui-motion-hover),
-    box-shadow var(--ui-motion-hover),
-    translate var(--ui-motion-press);
-}
-
-@media (hover: hover) {
-  .ui-button:hover:not([data-disabled], [data-pending]) {
-    background: var(--ui-button-bg-hover);
-    border-color: var(--ui-button-border-hover);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-gap-sm);
+    height: var(--ui-button-height);
+    padding-inline: var(--ui-button-padding);
+    border: 1px solid var(--ui-button-border);
+    border-radius: var(--ui-button-radius, var(--ui-radius-control));
+    background: var(--ui-button-bg);
+    background-clip: padding-box;
+    box-shadow: var(--ui-button-shadow), var(--ui-button-ring);
+    color: var(--ui-button-text);
+    font-size: var(--ui-button-font-size);
+    font-weight: var(--ui-weight-medium);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--ui-motion-hover),
+      border-color var(--ui-motion-hover),
+      box-shadow var(--ui-motion-hover),
+      translate var(--ui-motion-press);
   }
-}
 
-/* Press: sink 1px and flatten. Not for menu triggers, which open instead. */
-.ui-button:active:not([data-disabled], [data-pending], [aria-haspopup]) {
-  --ui-button-shadow: var(--ui-button-shadow-pressed);
-  translate: 0 1px;
-}
+  @media (hover: hover) {
+    .ui-button:hover:not([data-disabled], [data-pending]) {
+      background: var(--ui-button-bg-hover);
+      border-color: var(--ui-button-border-hover);
+    }
+  }
 
-.ui-button:focus-visible {
-  outline: none;
-  border-color: var(--ui-focus-ring);
-  --ui-button-ring: var(--ui-shadow-focus-halo);
-}
+  /* Press: sink 1px and flatten. Not for menu triggers, which open instead. */
+  .ui-button:active:not([data-disabled], [data-pending], [aria-haspopup]) {
+    --ui-button-shadow: var(--ui-button-shadow-pressed);
+    translate: 0 1px;
+  }
 
-.ui-button[aria-invalid="true"] {
-  border-color: light-dark(var(--ui-danger), color-mix(in oklch, var(--ui-danger) 50%, transparent));
-  --ui-button-ring: 0 0 0 3px
-    light-dark(
-      color-mix(in oklch, var(--ui-danger) 20%, transparent),
-      color-mix(in oklch, var(--ui-danger) 40%, transparent)
-    );
-}
+  .ui-button:focus-visible {
+    outline: none;
+    border-color: var(--ui-focus-ring);
+    --ui-button-ring: var(--ui-shadow-focus-halo);
+  }
 
-.ui-button[data-disabled] {
-  --ui-button-shadow: var(--ui-shadow-control-none);
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+  .ui-button[aria-invalid="true"] {
+    border-color: light-dark(var(--ui-danger), color-mix(in oklch, var(--ui-danger) 50%, transparent));
+    --ui-button-ring: 0 0 0 3px
+      light-dark(
+        color-mix(in oklch, var(--ui-danger) 20%, transparent),
+        color-mix(in oklch, var(--ui-danger) 40%, transparent)
+      );
+  }
 
-.ui-button[data-pending] {
-  cursor: progress;
-}
+  .ui-button[data-disabled] {
+    --ui-button-shadow: var(--ui-shadow-control-none);
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 
-/* Variants */
-.ui-button[data-variant="secondary"] {
-  --ui-button-bg: var(--ui-surface-raised);
-  --ui-button-bg-hover: var(--ui-surface-hover);
-  --ui-button-text: var(--ui-text);
-  --ui-button-border: var(--ui-border);
-  --ui-button-border-hover: var(--ui-border-hover);
-  /* No lighting: the same clean drop shadow as inputs; pressing flattens it. */
-  --ui-button-shadow: var(--ui-shadow-resting);
-  --ui-button-shadow-pressed: var(--ui-shadow-none);
-}
+  .ui-button[data-pending] {
+    cursor: progress;
+  }
 
-.ui-button[data-variant="ghost"] {
-  --ui-button-bg: transparent;
-  --ui-button-bg-hover: var(--ui-surface-hover);
-  --ui-button-text: var(--ui-text);
-  --ui-button-border: transparent;
-  --ui-button-shadow: var(--ui-shadow-control-none);
-  --ui-button-shadow-pressed: var(--ui-shadow-control-none);
-}
+  /* Variants */
+  .ui-button[data-variant="secondary"] {
+    --ui-button-bg: var(--ui-surface-raised);
+    --ui-button-bg-hover: var(--ui-surface-hover);
+    --ui-button-text: var(--ui-text);
+    --ui-button-border: var(--ui-border);
+    --ui-button-border-hover: var(--ui-border-hover);
+    /* No lighting: the same clean drop shadow as inputs; pressing flattens it. */
+    --ui-button-shadow: var(--ui-shadow-resting);
+    --ui-button-shadow-pressed: var(--ui-shadow-none);
+  }
 
-.ui-button[data-variant="danger"] {
-  --ui-button-bg: var(--ui-danger);
-  --ui-button-text: var(--ui-text-on-danger);
-  --ui-button-bg-hover: var(--ui-danger-hover);
-}
+  .ui-button[data-variant="ghost"] {
+    --ui-button-bg: transparent;
+    --ui-button-bg-hover: var(--ui-surface-hover);
+    --ui-button-text: var(--ui-text);
+    --ui-button-border: transparent;
+    --ui-button-shadow: var(--ui-shadow-control-none);
+    --ui-button-shadow-pressed: var(--ui-shadow-control-none);
+  }
 
-/* Sizes */
-.ui-button[data-size="sm"] {
-  --ui-button-height: var(--ui-control-height-sm);
-  --ui-button-padding: var(--ui-space-3);
-  --ui-button-font-size: var(--ui-font-size-caption-1);
-}
+  .ui-button[data-variant="danger"] {
+    --ui-button-bg: var(--ui-danger);
+    --ui-button-text: var(--ui-text-on-danger);
+    --ui-button-bg-hover: var(--ui-danger-hover);
+  }
 
-.ui-button[data-size="lg"] {
-  --ui-button-height: var(--ui-control-height-lg);
-  --ui-button-padding: var(--ui-space-5);
-  --ui-button-font-size: var(--ui-font-size-headline);
-}
+  /* Sizes */
+  .ui-button[data-size="sm"] {
+    --ui-button-height: var(--ui-control-height-sm);
+    --ui-button-padding: var(--ui-space-3);
+    --ui-button-font-size: var(--ui-font-size-caption-1);
+  }
 
-/*
- * Optical balance: an icon reads lighter than a word and the icon's own
- * grid has built-in padding, so equal padding makes the icon side look
- * wider. Trim the icon side to three quarters.
- */
-.ui-button[data-icon-start] {
-  padding-inline-start: calc(var(--ui-button-padding) * 0.75);
-}
+  .ui-button[data-size="lg"] {
+    --ui-button-height: var(--ui-control-height-lg);
+    --ui-button-padding: var(--ui-space-5);
+    --ui-button-font-size: var(--ui-font-size-headline);
+  }
 
-.ui-button[data-icon-end] {
-  padding-inline-end: calc(var(--ui-button-padding) * 0.75);
-}
+  /*
+   * Optical balance: an icon reads lighter than a word and the icon's own
+   * grid has built-in padding, so equal padding makes the icon side look
+   * wider. Trim the icon side to three quarters.
+   */
+  .ui-button[data-icon-start] {
+    padding-inline-start: calc(var(--ui-button-padding) * 0.75);
+  }
 
-/*
- * Icons are the --ui-icon-size-text role (1.25em of the label), and sit a
- * step closer to the label to make up for Solar's built-in padding.
- */
-.ui-button:is([data-icon-start], [data-icon-end]) {
-  gap: var(--ui-gap-xs);
-}
+  .ui-button[data-icon-end] {
+    padding-inline-end: calc(var(--ui-button-padding) * 0.75);
+  }
 
-/* Icon-only: a square of the button's height; the spinner replaces the icon. */
-.ui-button[data-icon-only] {
-  --ui-button-padding: 0;
-  inline-size: var(--ui-button-height);
-}
+  /*
+   * Icons are the --ui-icon-size-text role (1.25em of the label), and sit a
+   * step closer to the label to make up for Solar's built-in padding.
+   */
+  .ui-button:is([data-icon-start], [data-icon-end]) {
+    gap: var(--ui-gap-xs);
+  }
 
-.ui-button[data-icon-only][data-pending] > .ui-icon {
-  display: none;
-}
+  /* Icon-only: a square of the button's height; the spinner replaces the icon. */
+  .ui-button[data-icon-only] {
+    --ui-button-padding: 0;
+    inline-size: var(--ui-button-height);
+  }
 
-/* Pending content: [data-show] swaps idle/pending content (UI SDK convention) */
-.ui-button:not([data-pending]) [data-show="pending"],
-.ui-button[data-pending] [data-show="idle"] {
-  display: none;
-}
+  .ui-button[data-icon-only][data-pending] > .ui-icon {
+    display: none;
+  }
 
-/* Pending: the kit's arc loader, at the button's icon size, in its text colour. */
-.ui-button .ui-button-loader {
-  --ui-loader-size: var(--ui-icon-size, var(--ui-icon-size-text));
-}
+  /* Pending content: [data-show] swaps idle/pending content (UI SDK convention) */
+  .ui-button:not([data-pending]) [data-show="pending"],
+  .ui-button[data-pending] [data-show="idle"] {
+    display: none;
+  }
 
-/* Feedback results keep the text colour on solid fills, where a status colour would clash. */
-.ui-button:is([data-variant="primary"], [data-variant="danger"]) .ui-button-loader {
-  --ui-loader-success-color: currentColor;
-  --ui-loader-warning-color: currentColor;
-  --ui-loader-error-color: currentColor;
+  /* Pending: the kit's arc loader, at the button's icon size, in its text colour. */
+  .ui-button .ui-button-loader {
+    --ui-loader-size: var(--ui-icon-size, var(--ui-icon-size-text));
+  }
+
+  /* Feedback results keep the text colour on solid fills, where a status colour would clash. */
+  .ui-button:is([data-variant="primary"], [data-variant="danger"]) .ui-button-loader {
+    --ui-loader-success-color: currentColor;
+    --ui-loader-warning-color: currentColor;
+    --ui-loader-error-color: currentColor;
+  }
 }

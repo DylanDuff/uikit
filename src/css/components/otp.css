@@ -5,82 +5,84 @@
  *   OTPInput [data-complete] [data-filled] [data-focused] [data-disabled]
  *   slot     [data-filled] [data-active] (where typing goes) [data-fake-caret]
  */
-.ui-otp {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--ui-gap-sm);
-}
-
-.ui-otp-group {
-  display: flex;
-  gap: var(--ui-gap-xs);
-}
-
-.ui-otp-separator {
-  display: grid;
-  color: var(--ui-text-subtle);
-}
-
-.ui-control.ui-otp-slot {
-  --ui-otp-font-size: var(--ui-font-size-headline);
-
-  position: relative;
-  justify-content: center;
-  inline-size: var(--ui-control-height);
-  min-inline-size: 0;
-  padding: 0;
-  font-size: var(--ui-otp-font-size);
-  font-weight: var(--ui-weight-medium);
-  font-variant-numeric: tabular-nums;
-}
-
-.ui-control.ui-otp-slot[data-size="sm"] {
-  --ui-otp-font-size: var(--ui-font-size-body);
-}
-
-.ui-control.ui-otp-slot[data-size="lg"] {
-  --ui-otp-font-size: var(--ui-font-size-title-2);
-}
-
-/* The slot typing goes to gets the focus treatment. */
-.ui-otp-slot[data-active] {
-  --ui-control-rim: var(--ui-focus-ring);
-  --ui-control-ring: var(--ui-shadow-focus-halo);
-  z-index: 1;
-}
-
-.ui-field[data-invalid] .ui-otp-slot {
-  --ui-control-rim: var(--ui-danger);
-}
-
-.ui-field[data-invalid] .ui-otp-slot[data-active] {
-  --ui-control-ring: 0 0 0 3px
-    light-dark(
-      color-mix(in oklch, var(--ui-danger) 20%, transparent),
-      color-mix(in oklch, var(--ui-danger) 40%, transparent)
-    );
-}
-
-/* The native input's caret is hidden; draw one in an empty active slot. */
-.ui-otp-slot[data-fake-caret]::after {
-  content: "";
-  position: absolute;
-  inset-block: 28%;
-  inset-inline-start: 50%;
-  inline-size: 1px;
-  background: var(--ui-text);
-  animation: ui-otp-caret 1.1s step-end infinite;
-}
-
-@keyframes ui-otp-caret {
-  50% {
-    opacity: 0;
+@layer uikit.components {
+  .ui-otp {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--ui-gap-sm);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
+  .ui-otp-group {
+    display: flex;
+    gap: var(--ui-gap-xs);
+  }
+
+  .ui-otp-separator {
+    display: grid;
+    color: var(--ui-text-subtle);
+  }
+
+  .ui-control.ui-otp-slot {
+    --ui-otp-font-size: var(--ui-font-size-headline);
+
+    position: relative;
+    justify-content: center;
+    inline-size: var(--ui-control-height);
+    min-inline-size: 0;
+    padding: 0;
+    font-size: var(--ui-otp-font-size);
+    font-weight: var(--ui-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-control.ui-otp-slot[data-size="sm"] {
+    --ui-otp-font-size: var(--ui-font-size-body);
+  }
+
+  .ui-control.ui-otp-slot[data-size="lg"] {
+    --ui-otp-font-size: var(--ui-font-size-title-2);
+  }
+
+  /* The slot typing goes to gets the focus treatment. */
+  .ui-otp-slot[data-active] {
+    --ui-control-rim: var(--ui-focus-ring);
+    --ui-control-ring: var(--ui-shadow-focus-halo);
+    z-index: 1;
+  }
+
+  .ui-field[data-invalid] .ui-otp-slot {
+    --ui-control-rim: var(--ui-danger);
+  }
+
+  .ui-field[data-invalid] .ui-otp-slot[data-active] {
+    --ui-control-ring: 0 0 0 3px
+      light-dark(
+        color-mix(in oklch, var(--ui-danger) 20%, transparent),
+        color-mix(in oklch, var(--ui-danger) 40%, transparent)
+      );
+  }
+
+  /* The native input's caret is hidden; draw one in an empty active slot. */
   .ui-otp-slot[data-fake-caret]::after {
-    animation: none;
+    content: "";
+    position: absolute;
+    inset-block: 28%;
+    inset-inline-start: 50%;
+    inline-size: 1px;
+    background: var(--ui-text);
+    animation: ui-otp-caret 1.1s step-end infinite;
+  }
+
+  @keyframes ui-otp-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-otp-slot[data-fake-caret]::after {
+      animation: none;
+    }
   }
 }

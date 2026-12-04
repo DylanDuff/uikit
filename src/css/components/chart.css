@@ -20,330 +20,332 @@
  * Knobs: --ui-chart-surface (what gaps and rings are cut from),
  * --ui-chart-inset, --ui-chart-area-opacity.
  */
-.ui-chart {
-  --ui-chart-surface: var(--ui-surface);
-  --ui-chart-inset: 0px;
-  --ui-chart-area-opacity: 0.14;
+@layer uikit.components {
+  .ui-chart {
+    --ui-chart-surface: var(--ui-surface);
+    --ui-chart-inset: 0px;
+    --ui-chart-area-opacity: 0.14;
 
-  /* Type: caption ticks in the surrounding typeface, tabular figures. */
-  --vis-font-family: var(--ui-font-family, var(--ui-font-sans));
-  --vis-axis-font-family: var(--vis-font-family);
-  --vis-legend-font-family: var(--vis-font-family);
-  --vis-axis-tick-label-font-size: var(--ui-font-size-caption-1);
-  --vis-axis-label-font-size: var(--ui-font-size-caption-1);
+    /* Type: caption ticks in the surrounding typeface, tabular figures. */
+    --vis-font-family: var(--ui-font-family, var(--ui-font-sans));
+    --vis-axis-font-family: var(--vis-font-family);
+    --vis-legend-font-family: var(--vis-font-family);
+    --vis-axis-tick-label-font-size: var(--ui-font-size-caption-1);
+    --vis-axis-label-font-size: var(--ui-font-size-caption-1);
 
-  /* Axes: a recessive grid, a baseline, muted ticks. */
-  --vis-axis-grid-color: var(--ui-chart-grid);
-  --vis-axis-domain-color: var(--ui-chart-baseline);
-  --vis-axis-tick-color: var(--ui-chart-baseline);
-  --vis-axis-tick-label-color: var(--ui-chart-tick);
-  --vis-axis-label-color: var(--ui-chart-tick);
-  --vis-axis-grid-line-width: 1px;
-  --vis-axis-grid-transition: none;
-  --vis-dark-axis-grid-color: var(--vis-axis-grid-color);
-  --vis-dark-axis-domain-color: var(--vis-axis-domain-color);
-  --vis-dark-axis-tick-color: var(--vis-axis-tick-color);
-  --vis-dark-axis-tick-label-color: var(--vis-axis-tick-label-color);
-  --vis-dark-axis-label-color: var(--vis-axis-label-color);
+    /* Axes: a recessive grid, a baseline, muted ticks. */
+    --vis-axis-grid-color: var(--ui-chart-grid);
+    --vis-axis-domain-color: var(--ui-chart-baseline);
+    --vis-axis-tick-color: var(--ui-chart-baseline);
+    --vis-axis-tick-label-color: var(--ui-chart-tick);
+    --vis-axis-label-color: var(--ui-chart-tick);
+    --vis-axis-grid-line-width: 1px;
+    --vis-axis-grid-transition: none;
+    --vis-dark-axis-grid-color: var(--vis-axis-grid-color);
+    --vis-dark-axis-domain-color: var(--vis-axis-domain-color);
+    --vis-dark-axis-tick-color: var(--vis-axis-tick-color);
+    --vis-dark-axis-tick-label-color: var(--vis-axis-tick-label-color);
+    --vis-dark-axis-label-color: var(--vis-axis-label-color);
 
-  /* Crosshair: a baseline-coloured rule; dots ringed in the surface. */
-  --vis-crosshair-line-stroke-color: var(--ui-chart-baseline);
-  --vis-crosshair-line-stroke-width: 1px;
-  --vis-crosshair-circle-stroke-color: var(--ui-chart-surface);
-  --vis-crosshair-circle-stroke-width: 2px;
+    /* Crosshair: a baseline-coloured rule; dots ringed in the surface. */
+    --vis-crosshair-line-stroke-color: var(--ui-chart-baseline);
+    --vis-crosshair-line-stroke-width: 1px;
+    --vis-crosshair-circle-stroke-color: var(--ui-chart-surface);
+    --vis-crosshair-circle-stroke-width: 2px;
 
-  /* Areas: a faint band under the line (stacked bands are opaque). */
-  --vis-area-fill-opacity: var(--ui-chart-area-opacity);
-  --vis-area-hover-fill-opacity: var(--ui-chart-area-opacity);
+    /* Areas: a faint band under the line (stacked bands are opaque). */
+    --vis-area-fill-opacity: var(--ui-chart-area-opacity);
+    --vis-area-hover-fill-opacity: var(--ui-chart-area-opacity);
 
-  /* Bars and donut segments: a 2px surface gap between neighbours. */
-  --vis-stacked-bar-stroke-color: var(--ui-chart-surface);
-  --vis-stacked-bar-stroke-width: 2px;
-  --vis-stacked-bar-hover-stroke-color: var(--ui-chart-surface);
-  --vis-stacked-bar-hover-stroke-width: 2px;
-  --vis-dark-stacked-bar-stroke-color: var(--ui-chart-surface);
-  --vis-grouped-bar-stroke-color: none;
-  --vis-grouped-bar-hover-stroke-color: none;
-  --vis-dark-grouped-bar-stroke-color: none;
-  --vis-donut-segment-stroke-color: var(--ui-chart-surface);
-  --vis-donut-segment-stroke-width: 2px;
-  --vis-donut-background-color: var(--ui-surface-muted);
-  --vis-dark-donut-background-color: var(--vis-donut-background-color);
+    /* Bars and donut segments: a 2px surface gap between neighbours. */
+    --vis-stacked-bar-stroke-color: var(--ui-chart-surface);
+    --vis-stacked-bar-stroke-width: 2px;
+    --vis-stacked-bar-hover-stroke-color: var(--ui-chart-surface);
+    --vis-stacked-bar-hover-stroke-width: 2px;
+    --vis-dark-stacked-bar-stroke-color: var(--ui-chart-surface);
+    --vis-grouped-bar-stroke-color: none;
+    --vis-grouped-bar-hover-stroke-color: none;
+    --vis-dark-grouped-bar-stroke-color: none;
+    --vis-donut-segment-stroke-color: var(--ui-chart-surface);
+    --vis-donut-segment-stroke-width: 2px;
+    --vis-donut-background-color: var(--ui-surface-muted);
+    --vis-dark-donut-background-color: var(--vis-donut-background-color);
 
-  /* Donut centre: the total as a title, its label as a muted caption. */
-  --vis-donut-central-label-font-family: var(--vis-font-family);
-  --vis-donut-central-label-font-size: var(--ui-font-size-title-2);
-  --vis-donut-central-label-font-weight: var(--ui-weight-semibold);
-  --vis-donut-central-label-text-color: var(--ui-text);
-  --vis-donut-central-sub-label-font-family: var(--vis-font-family);
-  --vis-donut-central-sub-label-font-size: var(--ui-font-size-caption-1);
-  --vis-donut-central-sub-label-font-weight: var(--ui-weight-regular);
-  --vis-donut-central-sub-label-text-color: var(--ui-text-muted);
-  --vis-dark-donut-central-label-text-color: var(--vis-donut-central-label-text-color);
-  --vis-dark-donut-central-sub-label-text-color: var(--vis-donut-central-sub-label-text-color);
+    /* Donut centre: the total as a title, its label as a muted caption. */
+    --vis-donut-central-label-font-family: var(--vis-font-family);
+    --vis-donut-central-label-font-size: var(--ui-font-size-title-2);
+    --vis-donut-central-label-font-weight: var(--ui-weight-semibold);
+    --vis-donut-central-label-text-color: var(--ui-text);
+    --vis-donut-central-sub-label-font-family: var(--vis-font-family);
+    --vis-donut-central-sub-label-font-size: var(--ui-font-size-caption-1);
+    --vis-donut-central-sub-label-font-weight: var(--ui-weight-regular);
+    --vis-donut-central-sub-label-text-color: var(--ui-text-muted);
+    --vis-dark-donut-central-label-text-color: var(--vis-donut-central-label-text-color);
+    --vis-dark-donut-central-sub-label-text-color: var(--vis-donut-central-sub-label-text-color);
 
-  /* Tooltip: UiTooltip's surface (--ui-tooltip-* tokens, tooltip.css), fading on the tooltip preset. */
-  --vis-tooltip-background-color: var(--ui-tooltip-bg);
-  --vis-tooltip-border-color: var(--ui-tooltip-border);
-  --vis-tooltip-text-color: var(--ui-tooltip-text);
-  --vis-tooltip-border-radius: var(--ui-tooltip-radius);
-  --vis-tooltip-box-shadow: var(--ui-tooltip-shadow);
-  --vis-tooltip-padding: var(--ui-tooltip-rich-padding);
-  --vis-tooltip-transition-duration: var(--ui-motion-tooltip-duration);
-  --vis-dark-tooltip-background-color: var(--vis-tooltip-background-color);
-  --vis-dark-tooltip-border-color: var(--vis-tooltip-border-color);
-  --vis-dark-tooltip-text-color: var(--vis-tooltip-text-color);
+    /* Tooltip: UiTooltip's surface (--ui-tooltip-* tokens, tooltip.css), fading on the tooltip preset. */
+    --vis-tooltip-background-color: var(--ui-tooltip-bg);
+    --vis-tooltip-border-color: var(--ui-tooltip-border);
+    --vis-tooltip-text-color: var(--ui-tooltip-text);
+    --vis-tooltip-border-radius: var(--ui-tooltip-radius);
+    --vis-tooltip-box-shadow: var(--ui-tooltip-shadow);
+    --vis-tooltip-padding: var(--ui-tooltip-rich-padding);
+    --vis-tooltip-transition-duration: var(--ui-motion-tooltip-duration);
+    --vis-dark-tooltip-background-color: var(--vis-tooltip-background-color);
+    --vis-dark-tooltip-border-color: var(--vis-tooltip-border-color);
+    --vis-dark-tooltip-text-color: var(--vis-tooltip-text-color);
 
-  display: grid;
-  gap: var(--ui-gap-lg);
-  min-inline-size: 0;
-  margin: 0;
-  color: var(--ui-text);
-  font-size: var(--ui-font-size-body);
-  line-height: var(--ui-line-height-body);
-}
+    display: grid;
+    gap: var(--ui-gap-lg);
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--ui-text);
+    font-size: var(--ui-font-size-body);
+    line-height: var(--ui-line-height-body);
+  }
 
-.ui-chart[data-variant="card"] {
-  --ui-chart-surface: var(--ui-surface-raised);
-  --ui-chart-inset: var(--ui-inset-card);
+  .ui-chart[data-variant="card"] {
+    --ui-chart-surface: var(--ui-surface-raised);
+    --ui-chart-inset: var(--ui-inset-card);
 
-  padding: var(--ui-chart-inset);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-card);
-  background: var(--ui-chart-surface);
-}
+    padding: var(--ui-chart-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius-card);
+    background: var(--ui-chart-surface);
+  }
 
-.ui-chart[data-chart="area"][data-stacked] {
-  --ui-chart-area-opacity: 0.85;
-}
+  .ui-chart[data-chart="area"][data-stacked] {
+    --ui-chart-area-opacity: 0.85;
+  }
 
-/* Header ------------------------------------------------------------------ */
-.ui-chart-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  justify-content: space-between;
-  gap: var(--ui-gap-sm) var(--ui-gap-md);
-}
+  /* Header ------------------------------------------------------------------ */
+  .ui-chart-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--ui-gap-sm) var(--ui-gap-md);
+  }
 
-.ui-chart-heading {
-  display: grid;
-  gap: var(--ui-gap-xs);
-}
+  .ui-chart-heading {
+    display: grid;
+    gap: var(--ui-gap-xs);
+  }
 
-.ui-chart-title {
-  font: var(--ui-type-headline-medium);
-  letter-spacing: var(--ui-tracking-headline);
-}
+  .ui-chart-title {
+    font: var(--ui-type-headline-medium);
+    letter-spacing: var(--ui-tracking-headline);
+  }
 
-.ui-chart-description {
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-size-caption-1);
-  line-height: var(--ui-line-height-caption-1);
-}
+  .ui-chart-description {
+    color: var(--ui-text-muted);
+    font-size: var(--ui-font-size-caption-1);
+    line-height: var(--ui-line-height-caption-1);
+  }
 
-.ui-chart-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ui-gap-sm);
-  margin-inline-start: auto;
-}
+  .ui-chart-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-gap-sm);
+    margin-inline-start: auto;
+  }
 
-/* Plot -------------------------------------------------------------------- */
-.ui-chart-plot {
-  position: relative;
-  min-inline-size: 0;
-  /* Sideways drags scrub (useTouchScrub); vertical ones still scroll. */
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
+  /* Plot -------------------------------------------------------------------- */
+  .ui-chart-plot {
+    position: relative;
+    min-inline-size: 0;
+    /* Sideways drags scrub (useTouchScrub); vertical ones still scroll. */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
 
-.ui-chart-plot :is(text, svg) {
-  font-variant-numeric: tabular-nums;
-}
+  .ui-chart-plot :is(text, svg) {
+    font-variant-numeric: tabular-nums;
+  }
 
-/* Legend ------------------------------------------------------------------ */
-.ui-chart-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ui-gap-xs) var(--ui-gap-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  /* Legend ------------------------------------------------------------------ */
+  .ui-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-gap-xs) var(--ui-gap-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-.ui-chart-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ui-gap-sm);
-  min-block-size: var(--ui-control-height-sm);
-  margin-inline: calc(var(--ui-space-2) * -1);
-  padding-inline: var(--ui-space-2);
-  border: 0;
-  border-radius: var(--ui-radius-chip);
-  background: transparent;
-  color: var(--ui-text);
-  font: inherit;
-  font-size: var(--ui-font-size-caption-1);
-  line-height: var(--ui-line-height-caption-1);
-  cursor: pointer;
-  transition:
-    background-color var(--ui-motion-hover),
-    opacity var(--ui-motion-toggle);
-}
+  .ui-chart-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-gap-sm);
+    min-block-size: var(--ui-control-height-sm);
+    margin-inline: calc(var(--ui-space-2) * -1);
+    padding-inline: var(--ui-space-2);
+    border: 0;
+    border-radius: var(--ui-radius-chip);
+    background: transparent;
+    color: var(--ui-text);
+    font: inherit;
+    font-size: var(--ui-font-size-caption-1);
+    line-height: var(--ui-line-height-caption-1);
+    cursor: pointer;
+    transition:
+      background-color var(--ui-motion-hover),
+      opacity var(--ui-motion-toggle);
+  }
 
-.ui-chart-legend-item:hover {
-  background: var(--ui-surface-hover);
-}
+  .ui-chart-legend-item:hover {
+    background: var(--ui-surface-hover);
+  }
 
-.ui-chart-legend-item:focus-visible {
-  outline: 2px solid var(--ui-focus-ring);
-  outline-offset: 2px;
-}
+  .ui-chart-legend-item:focus-visible {
+    outline: 2px solid var(--ui-focus-ring);
+    outline-offset: 2px;
+  }
 
-/* A switched-off series: hollow swatch, muted name. */
-.ui-chart-legend-item[aria-pressed="false"] {
-  color: var(--ui-text-subtle);
-}
+  /* A switched-off series: hollow swatch, muted name. */
+  .ui-chart-legend-item[aria-pressed="false"] {
+    color: var(--ui-text-subtle);
+  }
 
-.ui-chart-legend-item[aria-pressed="false"] .ui-chart-swatch {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--ui-chart-swatch);
-}
+  .ui-chart-legend-item[aria-pressed="false"] .ui-chart-swatch {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--ui-chart-swatch);
+  }
 
-.ui-chart-legend-value {
-  color: var(--ui-text-muted);
-  font-variant-numeric: tabular-nums;
-}
+  .ui-chart-legend-value {
+    color: var(--ui-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
 
-.ui-chart-swatch {
-  flex: none;
-  inline-size: 0.625rem;
-  block-size: 0.625rem;
-  border-radius: 3px;
-  background: var(--ui-chart-swatch);
-  transition:
-    background-color var(--ui-motion-toggle),
-    box-shadow var(--ui-motion-toggle);
-}
+  .ui-chart-swatch {
+    flex: none;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 3px;
+    background: var(--ui-chart-swatch);
+    transition:
+      background-color var(--ui-motion-toggle),
+      box-shadow var(--ui-motion-toggle);
+  }
 
-/* Tooltip ----------------------------------------------------------------- */
-/* Rich UiTooltip type: caption text, a medium .ui-tooltip-title, muted labels. */
-.ui-chart-tooltip {
-  font: var(--ui-type-caption-1-regular);
-  letter-spacing: var(--ui-tracking-caption-1);
-  backdrop-filter: var(--ui-backdrop);
-}
+  /* Tooltip ----------------------------------------------------------------- */
+  /* Rich UiTooltip type: caption text, a medium .ui-tooltip-title, muted labels. */
+  .ui-chart-tooltip {
+    font: var(--ui-type-caption-1-regular);
+    letter-spacing: var(--ui-tracking-caption-1);
+    backdrop-filter: var(--ui-backdrop);
+  }
 
-/* Unovis owns the tooltip box (unlayered); the layout is on its content. */
-.ui-chart-tooltip-body {
-  display: grid;
-  gap: var(--ui-gap-xs);
-  min-inline-size: 8rem;
-}
+  /* Unovis owns the tooltip box (unlayered); the layout is on its content. */
+  .ui-chart-tooltip-body {
+    display: grid;
+    gap: var(--ui-gap-xs);
+    min-inline-size: 8rem;
+  }
 
-.ui-chart-tooltip-row {
-  display: flex;
-  align-items: center;
-  gap: var(--ui-gap-sm);
-}
+  .ui-chart-tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-gap-sm);
+  }
 
-.ui-chart-tooltip-label {
-  flex: 1;
-  color: var(--ui-tooltip-muted);
-}
+  .ui-chart-tooltip-label {
+    flex: 1;
+    color: var(--ui-tooltip-muted);
+  }
 
-.ui-chart-tooltip-value {
-  font-weight: var(--ui-weight-medium);
-  font-variant-numeric: tabular-nums;
-}
+  .ui-chart-tooltip-value {
+    font-weight: var(--ui-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
 
-/* Heatmap ----------------------------------------------------------------- */
-/*
- * Sequential steps of one hue (--ui-heatmap-color, set by UiHeatmap) mixed
- * into the empty cell, so lightness runs one way from "none" to "most" in
- * both themes: towards the ink on light, towards the bright solid on dark.
- * The grid scrolls sideways when it doesn't fit; the tooltip sits on
- * .ui-heatmap-frame, outside the scroller, so it isn't clipped.
- */
-.ui-heatmap {
-  --ui-heatmap-color: var(--ui-chart-1);
-  --ui-heatmap-empty: var(--ui-surface-tertiary);
-  --ui-heatmap-level-1: color-mix(in oklab, var(--ui-heatmap-color) 30%, var(--ui-heatmap-empty));
-  --ui-heatmap-level-2: color-mix(in oklab, var(--ui-heatmap-color) 55%, var(--ui-heatmap-empty));
-  --ui-heatmap-level-3: color-mix(in oklab, var(--ui-heatmap-color) 80%, var(--ui-heatmap-empty));
-  --ui-heatmap-level-4: var(--ui-heatmap-color);
-  --vis-heatmap-cell-fill-color: var(--ui-heatmap-empty);
-  --vis-heatmap-label-color: var(--ui-chart-tick);
+  /* Heatmap ----------------------------------------------------------------- */
   /*
-   * caption-1 (0.75rem) in px: Unovis reads this value to size the weekday
-   * column and converts rem against the element's font size, not the root's.
+   * Sequential steps of one hue (--ui-heatmap-color, set by UiHeatmap) mixed
+   * into the empty cell, so lightness runs one way from "none" to "most" in
+   * both themes: towards the ink on light, towards the bright solid on dark.
+   * The grid scrolls sideways when it doesn't fit; the tooltip sits on
+   * .ui-heatmap-frame, outside the scroller, so it isn't clipped.
    */
-  --vis-heatmap-label-font-size: 12px;
-  --vis-heatmap-label-font-weight: var(--ui-weight-regular);
-  --vis-dark-heatmap-cell-fill-color: var(--vis-heatmap-cell-fill-color);
-  --vis-dark-heatmap-label-color: var(--vis-heatmap-label-color);
-}
+  .ui-heatmap {
+    --ui-heatmap-color: var(--ui-chart-1);
+    --ui-heatmap-empty: var(--ui-surface-tertiary);
+    --ui-heatmap-level-1: color-mix(in oklab, var(--ui-heatmap-color) 30%, var(--ui-heatmap-empty));
+    --ui-heatmap-level-2: color-mix(in oklab, var(--ui-heatmap-color) 55%, var(--ui-heatmap-empty));
+    --ui-heatmap-level-3: color-mix(in oklab, var(--ui-heatmap-color) 80%, var(--ui-heatmap-empty));
+    --ui-heatmap-level-4: var(--ui-heatmap-color);
+    --vis-heatmap-cell-fill-color: var(--ui-heatmap-empty);
+    --vis-heatmap-label-color: var(--ui-chart-tick);
+    /*
+     * caption-1 (0.75rem) in px: Unovis reads this value to size the weekday
+     * column and converts rem against the element's font size, not the root's.
+     */
+    --vis-heatmap-label-font-size: 12px;
+    --vis-heatmap-label-font-weight: var(--ui-weight-regular);
+    --vis-dark-heatmap-cell-fill-color: var(--vis-heatmap-cell-fill-color);
+    --vis-dark-heatmap-label-color: var(--vis-heatmap-label-color);
+  }
 
-.ui-heatmap-frame {
-  position: relative;
-}
+  .ui-heatmap-frame {
+    position: relative;
+  }
 
-.ui-heatmap-scroll {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  /* Sideways drags scroll the year; a tap still pins a tooltip. */
-  touch-action: pan-x pan-y;
-}
+  .ui-heatmap-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* Sideways drags scroll the year; a tap still pins a tooltip. */
+    touch-action: pan-x pan-y;
+  }
 
-/* Unovis sizes the svg to the grid; the base rule would shrink it to fit instead. */
-.ui-heatmap-scroll svg {
-  max-inline-size: none;
-}
+  /* Unovis sizes the svg to the grid; the base rule would shrink it to fit instead. */
+  .ui-heatmap-scroll svg {
+    max-inline-size: none;
+  }
 
-/* A ring on the hovered day (Unovis's unlayered cell rule reads these knobs). */
-.ui-heatmap-scroll path:hover {
-  --vis-heatmap-cell-stroke-color: var(--ui-text);
-  --vis-heatmap-cell-stroke-width: 1px;
-}
+  /* A ring on the hovered day (Unovis's unlayered cell rule reads these knobs). */
+  .ui-heatmap-scroll path:hover {
+    --vis-heatmap-cell-stroke-color: var(--ui-text);
+    --vis-heatmap-cell-stroke-width: 1px;
+  }
 
-.ui-heatmap-scale {
-  display: flex;
-  align-items: center;
-  justify-content: end;
-  gap: var(--ui-space-1);
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-size-caption-1);
-  line-height: var(--ui-line-height-caption-1);
-}
+  .ui-heatmap-scale {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: var(--ui-space-1);
+    color: var(--ui-text-muted);
+    font-size: var(--ui-font-size-caption-1);
+    line-height: var(--ui-line-height-caption-1);
+  }
 
-.ui-heatmap-scale > :first-child {
-  margin-inline-end: var(--ui-space-1);
-}
+  .ui-heatmap-scale > :first-child {
+    margin-inline-end: var(--ui-space-1);
+  }
 
-.ui-heatmap-scale > :last-child {
-  margin-inline-start: var(--ui-space-1);
-}
+  .ui-heatmap-scale > :last-child {
+    margin-inline-start: var(--ui-space-1);
+  }
 
-.ui-heatmap-swatch {
-  inline-size: 12px;
-  block-size: 12px;
-  border-radius: 3px;
-}
+  .ui-heatmap-swatch {
+    inline-size: 12px;
+    block-size: 12px;
+    border-radius: 3px;
+  }
 
-/* Sparkline --------------------------------------------------------------- */
-/*
- * The band is mixed opaque into --ui-chart-surface (UiSparkline), so it
- * can sit over a card's border. The surface follows --ui-sparkline-surface
- * when an ancestor sets it (e.g. a tile on --ui-surface-raised).
- */
-.ui-sparkline {
-  --ui-chart-surface: var(--ui-sparkline-surface, var(--ui-surface));
-  --vis-area-fill-opacity: 1;
-  --vis-area-hover-fill-opacity: 1;
+  /* Sparkline --------------------------------------------------------------- */
+  /*
+   * The band is mixed opaque into --ui-chart-surface (UiSparkline), so it
+   * can sit over a card's border. The surface follows --ui-sparkline-surface
+   * when an ancestor sets it (e.g. a tile on --ui-surface-raised).
+   */
+  .ui-sparkline {
+    --ui-chart-surface: var(--ui-sparkline-surface, var(--ui-surface));
+    --vis-area-fill-opacity: 1;
+    --vis-area-hover-fill-opacity: 1;
 
-  display: block;
-  inline-size: 100%;
+    display: block;
+    inline-size: 100%;
+  }
 }

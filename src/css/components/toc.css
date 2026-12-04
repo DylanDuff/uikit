@@ -17,172 +17,174 @@
  *   [data-variant]  rail (hairline + accent bar), highlight (muted pill)
  *   [data-size]     sm caption-1, md body
  */
-.ui-toc {
-  /* Where it sticks, and how tall it may grow before scrolling itself. */
-  --ui-toc-top: var(--ui-inset-section);
-  --ui-toc-max-height: none;
-  --ui-toc-font-size: var(--ui-font-size-body);
-  --ui-toc-line-height: var(--ui-line-height-body);
-  --ui-toc-gap: var(--ui-gap-sm);
-  --ui-toc-link-padding-block: var(--ui-space-1);
-  --ui-toc-link-padding-inline: var(--ui-space-3);
-  --ui-toc-indent: var(--ui-space-3);
-  --ui-toc-rail: var(--ui-border);
-  --ui-toc-rail-width: 1px;
-  --ui-toc-indicator-bg: var(--ui-accent);
-  --ui-toc-indicator-width: 2px;
-  --ui-toc-indicator-radius: var(--ui-radius-pill);
-  --ui-toc-text: var(--ui-text-muted);
-  --ui-toc-text-hover: var(--ui-text);
-  --ui-toc-text-active: var(--ui-text);
-  --ui-toc-link-radius: 0px;
+@layer uikit.components {
+  .ui-toc {
+    /* Where it sticks, and how tall it may grow before scrolling itself. */
+    --ui-toc-top: var(--ui-inset-section);
+    --ui-toc-max-height: none;
+    --ui-toc-font-size: var(--ui-font-size-body);
+    --ui-toc-line-height: var(--ui-line-height-body);
+    --ui-toc-gap: var(--ui-gap-sm);
+    --ui-toc-link-padding-block: var(--ui-space-1);
+    --ui-toc-link-padding-inline: var(--ui-space-3);
+    --ui-toc-indent: var(--ui-space-3);
+    --ui-toc-rail: var(--ui-border);
+    --ui-toc-rail-width: 1px;
+    --ui-toc-indicator-bg: var(--ui-accent);
+    --ui-toc-indicator-width: 2px;
+    --ui-toc-indicator-radius: var(--ui-radius-pill);
+    --ui-toc-text: var(--ui-text-muted);
+    --ui-toc-text-hover: var(--ui-text);
+    --ui-toc-text-active: var(--ui-text);
+    --ui-toc-link-radius: 0px;
 
-  position: sticky;
-  inset-block-start: var(--ui-toc-top);
-  display: flex;
-  flex-direction: column;
-  gap: var(--ui-toc-gap);
-  max-block-size: var(--ui-toc-max-height);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  font-size: var(--ui-toc-font-size);
-}
-
-.ui-toc[data-size="sm"] {
-  --ui-toc-font-size: var(--ui-font-size-caption-1);
-  --ui-toc-line-height: var(--ui-line-height-caption-1);
-  --ui-toc-link-padding-block: 2px;
-  --ui-toc-link-padding-inline: var(--ui-space-2);
-}
-
-.ui-toc[data-variant="highlight"] {
-  --ui-toc-rail: transparent;
-  --ui-toc-indicator-bg: var(--ui-surface-selected);
-  --ui-toc-link-radius: var(--ui-radius-control);
-  --ui-toc-indicator-radius: var(--ui-toc-link-radius);
-}
-
-.ui-toc-title {
-  margin: 0;
-  padding-inline: var(--ui-toc-link-padding-inline);
-  color: var(--ui-text);
-  font-size: var(--ui-toc-font-size);
-  font-weight: var(--ui-weight-semibold);
-}
-
-.ui-toc-body {
-  position: relative;
-  isolation: isolate;
-  box-shadow: inset var(--ui-toc-rail-width) 0 0 var(--ui-toc-rail);
-}
-
-.ui-toc-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* A sub-list that opens and closes: grid rows animate to its content height. */
-.ui-toc-group {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition:
-    grid-template-rows var(--ui-motion-expand),
-    opacity var(--ui-motion-expand);
-}
-
-.ui-toc-group > .ui-toc-list {
-  min-block-size: 0;
-  overflow: hidden;
-}
-
-.ui-toc-group[data-collapsed] {
-  grid-template-rows: 0fr;
-  opacity: 0;
-}
-
-.ui-toc-link {
-  display: block;
-  padding-block: var(--ui-toc-link-padding-block);
-  padding-inline: calc(var(--ui-toc-link-padding-inline) + var(--ui-toc-indent) * (var(--ui-toc-depth, 1) - 1))
-    var(--ui-toc-link-padding-inline);
-  border-radius: var(--ui-toc-link-radius);
-  color: var(--ui-toc-text);
-  line-height: var(--ui-toc-line-height);
-  text-decoration: none;
-  outline: none;
-  transition: color var(--ui-motion-hover);
-}
-
-@media (hover: hover) {
-  .ui-toc-link:hover:not([data-active]) {
-    color: var(--ui-toc-text-hover);
+    position: sticky;
+    inset-block-start: var(--ui-toc-top);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-toc-gap);
+    max-block-size: var(--ui-toc-max-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: var(--ui-toc-font-size);
   }
-}
 
-.ui-toc-link[data-active] {
-  color: var(--ui-toc-text-active);
-}
+  .ui-toc[data-size="sm"] {
+    --ui-toc-font-size: var(--ui-font-size-caption-1);
+    --ui-toc-line-height: var(--ui-line-height-caption-1);
+    --ui-toc-link-padding-block: 2px;
+    --ui-toc-link-padding-inline: var(--ui-space-2);
+  }
 
-.ui-toc-link:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--ui-focus-ring);
-}
+  .ui-toc[data-variant="highlight"] {
+    --ui-toc-rail: transparent;
+    --ui-toc-indicator-bg: var(--ui-surface-selected);
+    --ui-toc-link-radius: var(--ui-radius-control);
+    --ui-toc-indicator-radius: var(--ui-toc-link-radius);
+  }
 
-/*
- * The indicator slides by a progress number, not its box: it's drawn at
- * from + (to - from) × progress, where to is the current link (re-measured
- * as lists open and close) and from where it was when the entry changed.
- * Transitioning the box itself would aim at a moving target and overshoot.
- */
-@property --toc-indicator-progress {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
+  .ui-toc-title {
+    margin: 0;
+    padding-inline: var(--ui-toc-link-padding-inline);
+    color: var(--ui-text);
+    font-size: var(--ui-toc-font-size);
+    font-weight: var(--ui-weight-semibold);
+  }
 
-/* Rail: a bar on the hairline, as tall as the current link. */
-.ui-toc-indicator {
-  --ui-toc-indicator-y: calc(
-    var(--toc-indicator-from-top, 0px) +
-      (var(--toc-indicator-top, 0px) - var(--toc-indicator-from-top, 0px)) * var(--toc-indicator-progress)
-  );
-  --ui-toc-indicator-x: calc(
-    var(--toc-indicator-from-left, 0px) +
-      (var(--toc-indicator-left, 0px) - var(--toc-indicator-from-left, 0px)) * var(--toc-indicator-progress)
-  );
+  .ui-toc-body {
+    position: relative;
+    isolation: isolate;
+    box-shadow: inset var(--ui-toc-rail-width) 0 0 var(--ui-toc-rail);
+  }
 
-  position: absolute;
-  z-index: -1;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inline-size: var(--ui-toc-indicator-width);
-  block-size: calc(
-    var(--toc-indicator-from-height, 0px) +
-      (var(--toc-indicator-height, 0px) - var(--toc-indicator-from-height, 0px)) * var(--toc-indicator-progress)
-  );
-  border-radius: var(--ui-toc-indicator-radius);
-  background: var(--ui-toc-indicator-bg);
-  translate: 0 var(--ui-toc-indicator-y);
-  pointer-events: none;
-  transition:
-    --toc-indicator-progress var(--ui-motion-move),
-    opacity var(--ui-motion-hover);
-}
+  .ui-toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-/* Highlight: a pill behind the current link's whole box. */
-.ui-toc[data-variant="highlight"] .ui-toc-indicator {
-  inline-size: calc(
-    var(--toc-indicator-from-width, 0px) +
-      (var(--toc-indicator-width, 0px) - var(--toc-indicator-from-width, 0px)) * var(--toc-indicator-progress)
-  );
-  translate: var(--ui-toc-indicator-x) var(--ui-toc-indicator-y);
-}
+  /* A sub-list that opens and closes: grid rows animate to its content height. */
+  .ui-toc-group {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--ui-motion-expand),
+      opacity var(--ui-motion-expand);
+  }
 
-.ui-toc-indicator[data-hidden] {
-  opacity: 0;
-}
+  .ui-toc-group > .ui-toc-list {
+    min-block-size: 0;
+    overflow: hidden;
+  }
 
-/* Resets progress to 0 without animating it, before the slide to 1. */
-.ui-toc-indicator[data-placing] {
-  transition: none;
+  .ui-toc-group[data-collapsed] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  .ui-toc-link {
+    display: block;
+    padding-block: var(--ui-toc-link-padding-block);
+    padding-inline: calc(var(--ui-toc-link-padding-inline) + var(--ui-toc-indent) * (var(--ui-toc-depth, 1) - 1))
+      var(--ui-toc-link-padding-inline);
+    border-radius: var(--ui-toc-link-radius);
+    color: var(--ui-toc-text);
+    line-height: var(--ui-toc-line-height);
+    text-decoration: none;
+    outline: none;
+    transition: color var(--ui-motion-hover);
+  }
+
+  @media (hover: hover) {
+    .ui-toc-link:hover:not([data-active]) {
+      color: var(--ui-toc-text-hover);
+    }
+  }
+
+  .ui-toc-link[data-active] {
+    color: var(--ui-toc-text-active);
+  }
+
+  .ui-toc-link:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--ui-focus-ring);
+  }
+
+  /*
+   * The indicator slides by a progress number, not its box: it's drawn at
+   * from + (to - from) × progress, where to is the current link (re-measured
+   * as lists open and close) and from where it was when the entry changed.
+   * Transitioning the box itself would aim at a moving target and overshoot.
+   */
+  @property --toc-indicator-progress {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+  }
+
+  /* Rail: a bar on the hairline, as tall as the current link. */
+  .ui-toc-indicator {
+    --ui-toc-indicator-y: calc(
+      var(--toc-indicator-from-top, 0px) +
+        (var(--toc-indicator-top, 0px) - var(--toc-indicator-from-top, 0px)) * var(--toc-indicator-progress)
+    );
+    --ui-toc-indicator-x: calc(
+      var(--toc-indicator-from-left, 0px) +
+        (var(--toc-indicator-left, 0px) - var(--toc-indicator-from-left, 0px)) * var(--toc-indicator-progress)
+    );
+
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--ui-toc-indicator-width);
+    block-size: calc(
+      var(--toc-indicator-from-height, 0px) +
+        (var(--toc-indicator-height, 0px) - var(--toc-indicator-from-height, 0px)) * var(--toc-indicator-progress)
+    );
+    border-radius: var(--ui-toc-indicator-radius);
+    background: var(--ui-toc-indicator-bg);
+    translate: 0 var(--ui-toc-indicator-y);
+    pointer-events: none;
+    transition:
+      --toc-indicator-progress var(--ui-motion-move),
+      opacity var(--ui-motion-hover);
+  }
+
+  /* Highlight: a pill behind the current link's whole box. */
+  .ui-toc[data-variant="highlight"] .ui-toc-indicator {
+    inline-size: calc(
+      var(--toc-indicator-from-width, 0px) +
+        (var(--toc-indicator-width, 0px) - var(--toc-indicator-from-width, 0px)) * var(--toc-indicator-progress)
+    );
+    translate: var(--ui-toc-indicator-x) var(--ui-toc-indicator-y);
+  }
+
+  .ui-toc-indicator[data-hidden] {
+    opacity: 0;
+  }
+
+  /* Resets progress to 0 without animating it, before the slide to 1. */
+  .ui-toc-indicator[data-placing] {
+    transition: none;
+  }
 }

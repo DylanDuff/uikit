@@ -20,221 +20,223 @@
  * plain variant's knobs, column headers and row rules; prose.css lets its
  * cells wrap.
  */
-.ui-table-wrap,
-.ui-prose :where(table:not([class])) {
-  --ui-table-row-height: 2.75rem;
-  --ui-table-inset: var(--ui-space-3);
-  --ui-table-rule: var(--ui-border);
-  --ui-table-head-bg: transparent;
-  --ui-table-stripe: var(--ui-surface-muted);
-  /* Half-strength hover: a hint, lighter than the stripe. */
-  --ui-table-hover: color-mix(in oklab, var(--ui-surface-hover) 50%, transparent);
-  --ui-table-selected: color-mix(in oklab, var(--ui-accent) 8%, transparent);
+@layer uikit.components {
+  .ui-table-wrap,
+  .ui-prose :where(table:not([class])) {
+    --ui-table-row-height: 2.75rem;
+    --ui-table-inset: var(--ui-space-3);
+    --ui-table-rule: var(--ui-border);
+    --ui-table-head-bg: transparent;
+    --ui-table-stripe: var(--ui-surface-muted);
+    /* Half-strength hover: a hint, lighter than the stripe. */
+    --ui-table-hover: color-mix(in oklab, var(--ui-surface-hover) 50%, transparent);
+    --ui-table-selected: color-mix(in oklab, var(--ui-accent) 8%, transparent);
 
-  max-inline-size: 100%;
-}
+    max-inline-size: 100%;
+  }
 
-.ui-table-scroll {
-  overflow-x: auto;
-}
+  .ui-table-scroll {
+    overflow-x: auto;
+  }
 
-/* Header bar ------------------------------------------------------------- */
-.ui-table-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ui-gap-sm) var(--ui-gap-md);
-  padding-block-end: var(--ui-space-3);
-}
+  /* Header bar ------------------------------------------------------------- */
+  .ui-table-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-gap-sm) var(--ui-gap-md);
+    padding-block-end: var(--ui-space-3);
+  }
 
-.ui-table-title {
-  color: var(--ui-text);
-  font-weight: var(--ui-weight-medium);
-}
+  .ui-table-title {
+    color: var(--ui-text);
+    font-weight: var(--ui-weight-medium);
+  }
 
-.ui-table-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ui-gap-sm);
-  margin-inline-start: auto;
-}
+  .ui-table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-gap-sm);
+    margin-inline-start: auto;
+  }
 
-/* Toolbar fields size to their content rather than filling the bar. */
-.ui-table-toolbar > :is(.ui-field, .ui-control-field) {
-  inline-size: auto;
-}
+  /* Toolbar fields size to their content rather than filling the bar. */
+  .ui-table-toolbar > :is(.ui-field, .ui-control-field) {
+    inline-size: auto;
+  }
 
-/* Table ------------------------------------------------------------------ */
-.ui-table {
-  inline-size: 100%;
-  border-collapse: collapse;
-  color: var(--ui-text);
-  font-size: var(--ui-font-size-body);
-  line-height: var(--ui-line-height-body);
-  font-variant-numeric: tabular-nums;
-}
+  /* Table ------------------------------------------------------------------ */
+  .ui-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    color: var(--ui-text);
+    font-size: var(--ui-font-size-body);
+    line-height: var(--ui-line-height-body);
+    font-variant-numeric: tabular-nums;
+  }
 
-.ui-table th,
-.ui-table td {
-  block-size: var(--ui-table-row-height);
-  padding-block: 0;
-  padding-inline: var(--ui-table-inset);
-  text-align: start;
-  vertical-align: middle;
-  white-space: nowrap;
-}
+  .ui-table th,
+  .ui-table td {
+    block-size: var(--ui-table-row-height);
+    padding-block: 0;
+    padding-inline: var(--ui-table-inset);
+    text-align: start;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
 
-.ui-table thead th,
-.ui-prose :where(table:not([class])) :where(thead th) {
-  block-size: calc(var(--ui-table-row-height) * 0.8);
-  border-block-end: 1px solid var(--ui-table-rule);
-  background: var(--ui-table-head-bg);
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-size-caption-1);
-  font-weight: var(--ui-weight-medium);
-  line-height: var(--ui-line-height-caption-1);
-}
+  .ui-table thead th,
+  .ui-prose :where(table:not([class])) :where(thead th) {
+    block-size: calc(var(--ui-table-row-height) * 0.8);
+    border-block-end: 1px solid var(--ui-table-rule);
+    background: var(--ui-table-head-bg);
+    color: var(--ui-text-muted);
+    font-size: var(--ui-font-size-caption-1);
+    font-weight: var(--ui-weight-medium);
+    line-height: var(--ui-line-height-caption-1);
+  }
 
-.ui-table tbody tr + tr td,
-.ui-prose :where(table:not([class])) :where(tbody tr + tr) > :where(td, th) {
-  border-block-start: 1px solid var(--ui-table-rule);
-}
+  .ui-table tbody tr + tr td,
+  .ui-prose :where(table:not([class])) :where(tbody tr + tr) > :where(td, th) {
+    border-block-start: 1px solid var(--ui-table-rule);
+  }
 
-.ui-table :is(th, td)[data-align="center"] {
-  text-align: center;
-}
+  .ui-table :is(th, td)[data-align="center"] {
+    text-align: center;
+  }
 
-.ui-table :is(th, td)[data-align="end"] {
-  text-align: end;
-}
+  .ui-table :is(th, td)[data-align="end"] {
+    text-align: end;
+  }
 
-/* A hidden header keeps its column and is still read; only the text hides. */
-.ui-table thead th.ui-table-hidden-label {
-  color: transparent;
-}
+  /* A hidden header keeps its column and is still read; only the text hides. */
+  .ui-table thead th.ui-table-hidden-label {
+    color: transparent;
+  }
 
-/* Sort buttons: the header text itself, with a direction icon. */
-.ui-table-sort {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ui-gap-xs);
-  margin-inline: calc(var(--ui-space-1) * -1);
-  padding: var(--ui-space-1);
-  border: 0;
-  border-radius: var(--ui-radius-chip);
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
+  /* Sort buttons: the header text itself, with a direction icon. */
+  .ui-table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-gap-xs);
+    margin-inline: calc(var(--ui-space-1) * -1);
+    padding: var(--ui-space-1);
+    border: 0;
+    border-radius: var(--ui-radius-chip);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
 
-.ui-table-sort .ui-icon {
-  --ui-icon-size: var(--ui-icon-size-compact);
+  .ui-table-sort .ui-icon {
+    --ui-icon-size: var(--ui-icon-size-compact);
 
-  color: var(--ui-text-subtle);
-}
+    color: var(--ui-text-subtle);
+  }
 
-@media (hover: hover) {
-  .ui-table-sort:hover {
+  @media (hover: hover) {
+    .ui-table-sort:hover {
+      color: var(--ui-text);
+    }
+  }
+
+  .ui-table-sort[data-sorted],
+  .ui-table-sort[data-sorted] .ui-icon {
     color: var(--ui-text);
   }
-}
 
-.ui-table-sort[data-sorted],
-.ui-table-sort[data-sorted] .ui-icon {
-  color: var(--ui-text);
-}
-
-.ui-table-sort:focus-visible {
-  outline: none;
-  box-shadow: var(--ui-shadow-focus);
-}
-
-/* Rows */
-.ui-table[data-striped] tbody tr:nth-child(even) {
-  background: var(--ui-table-stripe);
-}
-
-@media (hover: hover) {
-  .ui-table tbody tr:not(.ui-table-empty):hover {
-    background: var(--ui-table-hover);
+  .ui-table-sort:focus-visible {
+    outline: none;
+    box-shadow: var(--ui-shadow-focus);
   }
-}
 
-/* Matches the stripe's specificity (and follows it), so selection shows on striped rows. */
-.ui-table tbody tr[data-selected]:nth-child(n) {
-  background: var(--ui-table-selected);
-}
+  /* Rows */
+  .ui-table[data-striped] tbody tr:nth-child(even) {
+    background: var(--ui-table-stripe);
+  }
 
-.ui-table-empty td {
-  block-size: calc(var(--ui-table-row-height) * 2);
-  color: var(--ui-text-muted);
-  text-align: center;
-}
+  @media (hover: hover) {
+    .ui-table tbody tr:not(.ui-table-empty):hover {
+      background: var(--ui-table-hover);
+    }
+  }
 
-/* Variants --------------------------------------------------------------- */
-.ui-table-wrap[data-variant="card"] {
-  /* Muted in light; one step up in dark, where muted = raised. */
-  --ui-table-head-bg: var(--ui-surface-hover);
-  --ui-table-inset: var(--ui-space-4);
+  /* Matches the stripe's specificity (and follows it), so selection shows on striped rows. */
+  .ui-table tbody tr[data-selected]:nth-child(n) {
+    background: var(--ui-table-selected);
+  }
 
-  overflow: hidden;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-card);
-  background: var(--ui-surface-raised);
-}
+  .ui-table-empty td {
+    block-size: calc(var(--ui-table-row-height) * 2);
+    color: var(--ui-text-muted);
+    text-align: center;
+  }
 
-/* In a card, the header bar sits inside the panel, inset like the cells. */
-.ui-table-wrap[data-variant="card"] .ui-table-header {
-  padding: var(--ui-space-3) var(--ui-table-inset);
-}
+  /* Variants --------------------------------------------------------------- */
+  .ui-table-wrap[data-variant="card"] {
+    /* Muted in light; one step up in dark, where muted = raised. */
+    --ui-table-head-bg: var(--ui-surface-hover);
+    --ui-table-inset: var(--ui-space-4);
 
-/* Density ---------------------------------------------------------------- */
-.ui-table-wrap[data-density="compact"] {
-  --ui-table-row-height: 2.25rem;
-  --ui-table-inset: var(--ui-space-2);
-}
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius-card);
+    background: var(--ui-surface-raised);
+  }
 
-.ui-table-wrap[data-density="comfortable"] {
-  --ui-table-row-height: 3.5rem;
-}
+  /* In a card, the header bar sits inside the panel, inset like the cells. */
+  .ui-table-wrap[data-variant="card"] .ui-table-header {
+    padding: var(--ui-space-3) var(--ui-table-inset);
+  }
 
-/* Cell helpers ----------------------------------------------------------- */
-/* A person: avatar + name over a muted second line. */
-.ui-table-person {
-  display: flex;
-  align-items: center;
-  gap: var(--ui-gap-sm);
-}
+  /* Density ---------------------------------------------------------------- */
+  .ui-table-wrap[data-density="compact"] {
+    --ui-table-row-height: 2.25rem;
+    --ui-table-inset: var(--ui-space-2);
+  }
 
-.ui-table-person-text {
-  display: grid;
-}
+  .ui-table-wrap[data-density="comfortable"] {
+    --ui-table-row-height: 3.5rem;
+  }
 
-.ui-table-muted {
-  color: var(--ui-text-muted);
-}
+  /* Cell helpers ----------------------------------------------------------- */
+  /* A person: avatar + name over a muted second line. */
+  .ui-table-person {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-gap-sm);
+  }
 
-.ui-table-secondary {
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-size-caption-1);
-  line-height: var(--ui-line-height-caption-1);
-}
+  .ui-table-person-text {
+    display: grid;
+  }
 
-/* Inline status: a dot and its word. */
-.ui-table-status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ui-gap-xs);
-}
+  .ui-table-muted {
+    color: var(--ui-text-muted);
+  }
 
-/* Controls inside cells shouldn't carry field spacing or min widths. */
-.ui-table td :is(.ui-field, .ui-progress) {
-  min-inline-size: 0;
-}
+  .ui-table-secondary {
+    color: var(--ui-text-muted);
+    font-size: var(--ui-font-size-caption-1);
+    line-height: var(--ui-line-height-caption-1);
+  }
 
-.ui-table td .ui-choice-field {
-  display: inline-flex;
+  /* Inline status: a dot and its word. */
+  .ui-table-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-gap-xs);
+  }
+
+  /* Controls inside cells shouldn't carry field spacing or min widths. */
+  .ui-table td :is(.ui-field, .ui-progress) {
+    min-inline-size: 0;
+  }
+
+  .ui-table td .ui-choice-field {
+    display: inline-flex;
+  }
 }

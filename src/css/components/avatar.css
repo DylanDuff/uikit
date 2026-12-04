@@ -11,132 +11,134 @@
  * Knobs: --ui-avatar-size, --ui-avatar-bg, --ui-avatar-text,
  * --ui-avatar-ring (set it to the surface the avatars sit on).
  */
-.ui-avatar {
-  --ui-avatar-size: 2rem;
-  --ui-avatar-bg: var(--ui-neutral-200);
-  --ui-avatar-text: var(--ui-neutral-700);
-  --ui-avatar-ring: var(--ui-surface-raised);
+@layer uikit.components {
+  .ui-avatar {
+    --ui-avatar-size: 2rem;
+    --ui-avatar-bg: var(--ui-neutral-200);
+    --ui-avatar-text: var(--ui-neutral-700);
+    --ui-avatar-ring: var(--ui-surface-raised);
 
-  position: relative;
-  display: inline-grid;
-  flex-shrink: 0;
-  place-items: center;
-  inline-size: var(--ui-avatar-size);
-  block-size: var(--ui-avatar-size);
-  border-radius: 50%;
-  background: var(--ui-avatar-bg);
-  color: var(--ui-avatar-text);
-  /* Two initials at 40% of the size; one (xs, sm) at half, as BoardUI. */
-  font-size: calc(var(--ui-avatar-size) * 0.4);
-  font-weight: var(--ui-weight-semibold);
-  line-height: 1;
-  user-select: none;
-  vertical-align: middle;
-}
+    position: relative;
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: var(--ui-avatar-size);
+    block-size: var(--ui-avatar-size);
+    border-radius: 50%;
+    background: var(--ui-avatar-bg);
+    color: var(--ui-avatar-text);
+    /* Two initials at 40% of the size; one (xs, sm) at half, as BoardUI. */
+    font-size: calc(var(--ui-avatar-size) * 0.4);
+    font-weight: var(--ui-weight-semibold);
+    line-height: 1;
+    user-select: none;
+    vertical-align: middle;
+  }
 
-/* The media (UI SDK's Avatar) fills the avatar; image and fallback share
-   its one cell, the image covering the initials once loaded. */
-.ui-avatar-media {
-  display: grid;
-  place-items: center;
-  inline-size: 100%;
-  block-size: 100%;
-  border-radius: inherit;
-}
+  /* The media (UI SDK's Avatar) fills the avatar; image and fallback share
+     its one cell, the image covering the initials once loaded. */
+  .ui-avatar-media {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+  }
 
-.ui-avatar-image,
-.ui-avatar-fallback {
-  grid-area: 1 / 1;
-}
+  .ui-avatar-image,
+  .ui-avatar-fallback {
+    grid-area: 1 / 1;
+  }
 
-.ui-avatar-image {
-  inline-size: 100%;
-  block-size: 100%;
-  border-radius: inherit;
-  object-fit: cover;
-}
+  .ui-avatar-image {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
 
-.ui-avatar-media[data-loading-status="loaded"] .ui-avatar-fallback {
-  visibility: hidden;
-}
+  .ui-avatar-media[data-loading-status="loaded"] .ui-avatar-fallback {
+    visibility: hidden;
+  }
 
-/* Tints */
-.ui-avatar[data-variant="lime"] {
-  --ui-avatar-bg: var(--ui-lime-200);
-  --ui-avatar-text: var(--ui-lime-800);
-}
+  /* Tints */
+  .ui-avatar[data-variant="lime"] {
+    --ui-avatar-bg: var(--ui-lime-200);
+    --ui-avatar-text: var(--ui-lime-800);
+  }
 
-.ui-avatar[data-variant="rose"] {
-  --ui-avatar-bg: var(--ui-rose-200);
-  --ui-avatar-text: var(--ui-rose-800);
-}
+  .ui-avatar[data-variant="rose"] {
+    --ui-avatar-bg: var(--ui-rose-200);
+    --ui-avatar-text: var(--ui-rose-800);
+  }
 
-.ui-avatar[data-variant="yellow"] {
-  --ui-avatar-bg: var(--ui-yellow-200);
-  --ui-avatar-text: var(--ui-yellow-800);
-}
+  .ui-avatar[data-variant="yellow"] {
+    --ui-avatar-bg: var(--ui-yellow-200);
+    --ui-avatar-text: var(--ui-yellow-800);
+  }
 
-.ui-avatar[data-variant="cyan"] {
-  --ui-avatar-bg: var(--ui-cyan-200);
-  --ui-avatar-text: var(--ui-cyan-800);
-}
+  .ui-avatar[data-variant="cyan"] {
+    --ui-avatar-bg: var(--ui-cyan-200);
+    --ui-avatar-text: var(--ui-cyan-800);
+  }
 
-.ui-avatar[data-variant="blue"] {
-  --ui-avatar-bg: var(--ui-blue-200);
-  --ui-avatar-text: var(--ui-blue-800);
-}
+  .ui-avatar[data-variant="blue"] {
+    --ui-avatar-bg: var(--ui-blue-200);
+    --ui-avatar-text: var(--ui-blue-800);
+  }
 
-.ui-avatar[data-variant="red"] {
-  --ui-avatar-bg: var(--ui-red-200);
-  --ui-avatar-text: var(--ui-red-800);
-}
+  .ui-avatar[data-variant="red"] {
+    --ui-avatar-bg: var(--ui-red-200);
+    --ui-avatar-text: var(--ui-red-800);
+  }
 
-/* Sizes */
-.ui-avatar[data-size="xs"] {
-  --ui-avatar-size: 1.25rem;
+  /* Sizes */
+  .ui-avatar[data-size="xs"] {
+    --ui-avatar-size: 1.25rem;
 
-  font-size: calc(var(--ui-avatar-size) / 2);
-}
+    font-size: calc(var(--ui-avatar-size) / 2);
+  }
 
-.ui-avatar[data-size="sm"] {
-  --ui-avatar-size: 1.5rem;
+  .ui-avatar[data-size="sm"] {
+    --ui-avatar-size: 1.5rem;
 
-  font-size: calc(var(--ui-avatar-size) / 2);
-}
+    font-size: calc(var(--ui-avatar-size) / 2);
+  }
 
-.ui-avatar[data-size="lg"] {
-  --ui-avatar-size: 2.25rem;
-}
+  .ui-avatar[data-size="lg"] {
+    --ui-avatar-size: 2.25rem;
+  }
 
-/* Status: a solid dot (no halo), about a third of the avatar, ringed in
-   the surface so it cuts cleanly into the edge. Two classes, to outrank
-   the dot's colour rule (chip.css). */
-.ui-avatar > .ui-avatar-status {
-  --ui-badge-tint: var(--ui-badge-solid);
-  --ui-status-dot-size: max(0.375rem, calc(var(--ui-avatar-size) * 0.3));
+  /* Status: a solid dot (no halo), about a third of the avatar, ringed in
+     the surface so it cuts cleanly into the edge. Two classes, to outrank
+     the dot's colour rule (chip.css). */
+  .ui-avatar > .ui-avatar-status {
+    --ui-badge-tint: var(--ui-badge-solid);
+    --ui-status-dot-size: max(0.375rem, calc(var(--ui-avatar-size) * 0.3));
 
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  box-shadow: 0 0 0 2px var(--ui-avatar-ring);
-}
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    box-shadow: 0 0 0 2px var(--ui-avatar-ring);
+  }
 
-/* Stack ------------------------------------------------------------------ */
-.ui-avatar-stack {
-  display: inline-flex;
-  align-items: center;
-}
+  /* Stack ------------------------------------------------------------------ */
+  .ui-avatar-stack {
+    display: inline-flex;
+    align-items: center;
+  }
 
-.ui-avatar-stack > .ui-avatar {
-  box-shadow: 0 0 0 2px var(--ui-avatar-ring);
-}
+  .ui-avatar-stack > .ui-avatar {
+    box-shadow: 0 0 0 2px var(--ui-avatar-ring);
+  }
 
-/* `~`, not `+`: each avatar's (hidden) tooltip content sits between them. */
-.ui-avatar-stack > .ui-avatar ~ .ui-avatar {
-  margin-inline-start: calc(var(--ui-avatar-size) * -0.25);
-}
+  /* `~`, not `+`: each avatar's (hidden) tooltip content sits between them. */
+  .ui-avatar-stack > .ui-avatar ~ .ui-avatar {
+    margin-inline-start: calc(var(--ui-avatar-size) * -0.25);
+  }
 
-.ui-avatar-overflow {
-  font-size: calc(var(--ui-avatar-size) * 0.38);
-  font-variant-numeric: tabular-nums;
+  .ui-avatar-overflow {
+    font-size: calc(var(--ui-avatar-size) * 0.38);
+    font-variant-numeric: tabular-nums;
+  }
 }

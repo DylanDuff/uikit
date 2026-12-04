@@ -9,144 +9,146 @@
  * is a flat fill with a rim one shade darker and a white mark (no button
  * lighting, like the switch track).
  */
-.ui-checkbox,
-.ui-radio {
-  --ui-choice-size: 1rem;
-  --ui-choice-on: var(--ui-accent);
-  --ui-choice-mark: var(--ui-text-on-accent);
-  --ui-choice-rim: var(--ui-border-strong);
-  --ui-choice-bg: var(--ui-surface-raised);
-  --ui-choice-ring: 0 0 transparent;
-  /* Line height of the label beside it, so the box centres on its first line. */
-  --ui-choice-line: var(--ui-line-height-body);
+@layer uikit.components {
+  .ui-checkbox,
+  .ui-radio {
+    --ui-choice-size: 1rem;
+    --ui-choice-on: var(--ui-accent);
+    --ui-choice-mark: var(--ui-text-on-accent);
+    --ui-choice-rim: var(--ui-border-strong);
+    --ui-choice-bg: var(--ui-surface-raised);
+    --ui-choice-ring: 0 0 transparent;
+    /* Line height of the label beside it, so the box centres on its first line. */
+    --ui-choice-line: var(--ui-line-height-body);
 
-  position: relative;
-  flex-shrink: 0;
-  display: inline-grid;
-  place-items: center;
-  inline-size: var(--ui-choice-size);
-  block-size: var(--ui-choice-size);
-  margin-block: calc((var(--ui-choice-line) - var(--ui-choice-size)) / 2);
-  padding: 0;
-  border: 1px solid var(--ui-choice-rim);
-  background: var(--ui-choice-bg);
-  background-clip: padding-box;
-  color: var(--ui-choice-mark);
-  box-shadow:
-    var(--ui-shadow-well),
-    var(--ui-choice-ring);
-  cursor: pointer;
-  transition:
-    background-color var(--ui-motion-toggle),
-    border-color var(--ui-motion-toggle),
-    box-shadow var(--ui-motion-toggle);
-}
-
-.ui-checkbox {
-  border-radius: var(--ui-radius-xs);
-}
-
-.ui-radio {
-  border-radius: var(--ui-radius-pill);
-}
-
-.ui-checkbox:is([data-checked], [data-indeterminate]),
-.ui-radio[data-checked] {
-  --ui-choice-bg: var(--ui-choice-on);
-  --ui-choice-rim: color-mix(in oklab, var(--ui-choice-on), var(--ui-shade) 15%);
-}
-
-@media (hover: hover) {
-  .ui-checkbox:hover:not([data-checked], [data-indeterminate], [data-disabled], [data-readonly]),
-  .ui-radio:hover:not([data-checked], [data-disabled], [data-readonly]) {
-    --ui-choice-rim: var(--ui-border-hover);
+    position: relative;
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--ui-choice-size);
+    block-size: var(--ui-choice-size);
+    margin-block: calc((var(--ui-choice-line) - var(--ui-choice-size)) / 2);
+    padding: 0;
+    border: 1px solid var(--ui-choice-rim);
+    background: var(--ui-choice-bg);
+    background-clip: padding-box;
+    color: var(--ui-choice-mark);
+    box-shadow:
+      var(--ui-shadow-well),
+      var(--ui-choice-ring);
+    cursor: pointer;
+    transition:
+      background-color var(--ui-motion-toggle),
+      border-color var(--ui-motion-toggle),
+      box-shadow var(--ui-motion-toggle);
   }
-}
 
-.ui-checkbox:focus-visible,
-.ui-radio:focus-visible {
-  outline: none;
-  --ui-choice-ring: var(--ui-shadow-focus-halo);
-}
+  .ui-checkbox {
+    border-radius: var(--ui-radius-xs);
+  }
 
-.ui-field[data-invalid] :is(.ui-checkbox, .ui-radio),
-:is(.ui-checkbox, .ui-radio)[data-invalid] {
-  --ui-choice-rim: var(--ui-danger);
-  --ui-choice-ring: 0 0 0 3px
-    light-dark(
-      color-mix(in oklch, var(--ui-danger) 20%, transparent),
-      color-mix(in oklch, var(--ui-danger) 40%, transparent)
-    );
-}
+  .ui-radio {
+    border-radius: var(--ui-radius-pill);
+  }
 
-:is(.ui-checkbox, .ui-radio)[data-disabled] {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+  .ui-checkbox:is([data-checked], [data-indeterminate]),
+  .ui-radio[data-checked] {
+    --ui-choice-bg: var(--ui-choice-on);
+    --ui-choice-rim: color-mix(in oklab, var(--ui-choice-on), var(--ui-shade) 15%);
+  }
 
-:is(.ui-checkbox, .ui-radio)[data-readonly] {
-  cursor: default;
-}
+  @media (hover: hover) {
+    .ui-checkbox:hover:not([data-checked], [data-indeterminate], [data-disabled], [data-readonly]),
+    .ui-radio:hover:not([data-checked], [data-disabled], [data-readonly]) {
+      --ui-choice-rim: var(--ui-border-hover);
+    }
+  }
 
-/* Mark: the checkbox's tick/dash, the radio's dot. Pops in on check. */
-.ui-choice-indicator {
-  display: grid;
-  place-items: center;
-  transition:
-    scale var(--ui-motion-toggle),
-    opacity var(--ui-motion-toggle);
-}
+  .ui-checkbox:focus-visible,
+  .ui-radio:focus-visible {
+    outline: none;
+    --ui-choice-ring: var(--ui-shadow-focus-halo);
+  }
 
-.ui-choice-indicator:is([data-starting-style], [data-ending-style]) {
-  scale: 0.5;
-  opacity: 0;
-}
+  .ui-field[data-invalid] :is(.ui-checkbox, .ui-radio),
+  :is(.ui-checkbox, .ui-radio)[data-invalid] {
+    --ui-choice-rim: var(--ui-danger);
+    --ui-choice-ring: 0 0 0 3px
+      light-dark(
+        color-mix(in oklch, var(--ui-danger) 20%, transparent),
+        color-mix(in oklch, var(--ui-danger) 40%, transparent)
+      );
+  }
 
-.ui-checkbox .ui-icon {
-  --ui-icon-size: calc(var(--ui-choice-size) * 0.8);
-  stroke-width: 2.25;
-}
+  :is(.ui-checkbox, .ui-radio)[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 
-.ui-radio .ui-choice-indicator {
-  inline-size: calc(var(--ui-choice-size) * 0.4);
-  block-size: calc(var(--ui-choice-size) * 0.4);
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-choice-mark);
-}
+  :is(.ui-checkbox, .ui-radio)[data-readonly] {
+    cursor: default;
+  }
 
-/* Variants */
-:is(.ui-checkbox, .ui-radio)[data-variant="neutral"] {
-  --ui-choice-on: var(--ui-text);
-  --ui-choice-mark: var(--ui-surface-solid);
-}
+  /* Mark: the checkbox's tick/dash, the radio's dot. Pops in on check. */
+  .ui-choice-indicator {
+    display: grid;
+    place-items: center;
+    transition:
+      scale var(--ui-motion-toggle),
+      opacity var(--ui-motion-toggle);
+  }
 
-/* Sizes (box + the label line it aligns to) */
-:is(.ui-checkbox, .ui-radio)[data-size="sm"] {
-  --ui-choice-size: 0.875rem;
-  --ui-choice-line: var(--ui-line-height-caption-1);
-}
+  .ui-choice-indicator:is([data-starting-style], [data-ending-style]) {
+    scale: 0.5;
+    opacity: 0;
+  }
 
-:is(.ui-checkbox, .ui-radio)[data-size="lg"] {
-  --ui-choice-size: 1.25rem;
-  --ui-choice-line: var(--ui-line-height-headline);
-}
+  .ui-checkbox .ui-icon {
+    --ui-icon-size: calc(var(--ui-choice-size) * 0.8);
+    stroke-width: 2.25;
+  }
 
-/* Radio group layout */
-.ui-radio-group {
-  display: grid;
-  gap: var(--ui-gap-sm);
-}
+  .ui-radio .ui-choice-indicator {
+    inline-size: calc(var(--ui-choice-size) * 0.4);
+    block-size: calc(var(--ui-choice-size) * 0.4);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-choice-mark);
+  }
 
-.ui-choice-option {
-  cursor: pointer;
-}
+  /* Variants */
+  :is(.ui-checkbox, .ui-radio)[data-variant="neutral"] {
+    --ui-choice-on: var(--ui-text);
+    --ui-choice-mark: var(--ui-surface-solid);
+  }
 
-.ui-choice-label {
-  color: var(--ui-text);
-  font-size: var(--ui-field-label-size);
-}
+  /* Sizes (box + the label line it aligns to) */
+  :is(.ui-checkbox, .ui-radio)[data-size="sm"] {
+    --ui-choice-size: 0.875rem;
+    --ui-choice-line: var(--ui-line-height-caption-1);
+  }
 
-.ui-choice-field[data-disabled] .ui-choice-label,
-.ui-radio-group[data-disabled] .ui-choice-label {
-  opacity: 0.5;
+  :is(.ui-checkbox, .ui-radio)[data-size="lg"] {
+    --ui-choice-size: 1.25rem;
+    --ui-choice-line: var(--ui-line-height-headline);
+  }
+
+  /* Radio group layout */
+  .ui-radio-group {
+    display: grid;
+    gap: var(--ui-gap-sm);
+  }
+
+  .ui-choice-option {
+    cursor: pointer;
+  }
+
+  .ui-choice-label {
+    color: var(--ui-text);
+    font-size: var(--ui-field-label-size);
+  }
+
+  .ui-choice-field[data-disabled] .ui-choice-label,
+  .ui-radio-group[data-disabled] .ui-choice-label {
+    opacity: 0.5;
+  }
 }

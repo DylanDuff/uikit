@@ -8,110 +8,112 @@
  * 8px; caption-1 / body / headline text, as field labels).
  * Knobs: --ui-progress-fill, --ui-progress-track, --ui-progress-height.
  */
-.ui-progress {
-  --ui-progress-fill: var(--ui-accent);
-  --ui-progress-track: var(--ui-surface-tertiary);
-  --ui-progress-height: 0.375rem;
-  --ui-progress-font-size: var(--ui-font-size-body);
+@layer uikit.components {
+  .ui-progress {
+    --ui-progress-fill: var(--ui-accent);
+    --ui-progress-track: var(--ui-surface-tertiary);
+    --ui-progress-height: 0.375rem;
+    --ui-progress-font-size: var(--ui-font-size-body);
 
-  display: grid;
-  gap: var(--ui-gap-sm);
-  inline-size: 100%;
-  min-inline-size: 12rem;
-  font-size: var(--ui-progress-font-size);
-}
-
-.ui-progress-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--ui-gap-md);
-}
-
-.ui-progress-label {
-  color: var(--ui-text);
-}
-
-.ui-progress-value {
-  margin-inline-start: auto;
-  color: var(--ui-text-muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.ui-progress-track {
-  position: relative;
-  overflow: hidden;
-  block-size: var(--ui-progress-height);
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-progress-track);
-}
-
-.ui-progress-indicator {
-  block-size: 100%;
-  border-radius: inherit;
-  background: var(--ui-progress-fill);
-  transition:
-    inline-size var(--ui-motion-move),
-    background-color var(--ui-motion-move);
-}
-
-.ui-progress-description {
-  margin: 0;
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-size-caption-1);
-  line-height: var(--ui-line-height-caption-1);
-}
-
-/* Variants and levels */
-.ui-progress[data-variant="neutral"] {
-  --ui-progress-fill: var(--ui-text);
-}
-
-.ui-progress[data-level="warning"] {
-  --ui-progress-fill: var(--ui-warning-solid);
-}
-
-.ui-progress[data-level="critical"] {
-  --ui-progress-fill: var(--ui-danger);
-}
-
-/* Indeterminate: no width from UI SDK, so a short fill sweeps across. */
-.ui-progress-indicator[data-indeterminate] {
-  inline-size: 40%;
-  animation: ui-progress-sweep var(--ui-motion-shimmer) infinite;
-}
-
-@keyframes ui-progress-sweep {
-  from {
-    translate: -100% 0;
-  }
-
-  to {
-    translate: 250% 0;
-  }
-}
-
-/* Sizes */
-.ui-progress[data-size="sm"] {
-  --ui-progress-height: 0.25rem;
-  --ui-progress-font-size: var(--ui-font-size-caption-1);
-}
-
-.ui-progress[data-size="lg"] {
-  --ui-progress-height: 0.5rem;
-  --ui-progress-font-size: var(--ui-font-size-headline);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ui-progress-indicator {
-    transition: none;
-  }
-
-  /* Still: a full, faded fill says "working" without motion. */
-  .ui-progress-indicator[data-indeterminate] {
+    display: grid;
+    gap: var(--ui-gap-sm);
     inline-size: 100%;
-    opacity: 0.4;
-    animation: none;
+    min-inline-size: 12rem;
+    font-size: var(--ui-progress-font-size);
+  }
+
+  .ui-progress-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ui-gap-md);
+  }
+
+  .ui-progress-label {
+    color: var(--ui-text);
+  }
+
+  .ui-progress-value {
+    margin-inline-start: auto;
+    color: var(--ui-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-progress-track {
+    position: relative;
+    overflow: hidden;
+    block-size: var(--ui-progress-height);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-progress-track);
+  }
+
+  .ui-progress-indicator {
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--ui-progress-fill);
+    transition:
+      inline-size var(--ui-motion-move),
+      background-color var(--ui-motion-move);
+  }
+
+  .ui-progress-description {
+    margin: 0;
+    color: var(--ui-text-muted);
+    font-size: var(--ui-font-size-caption-1);
+    line-height: var(--ui-line-height-caption-1);
+  }
+
+  /* Variants and levels */
+  .ui-progress[data-variant="neutral"] {
+    --ui-progress-fill: var(--ui-text);
+  }
+
+  .ui-progress[data-level="warning"] {
+    --ui-progress-fill: var(--ui-warning-solid);
+  }
+
+  .ui-progress[data-level="critical"] {
+    --ui-progress-fill: var(--ui-danger);
+  }
+
+  /* Indeterminate: no width from UI SDK, so a short fill sweeps across. */
+  .ui-progress-indicator[data-indeterminate] {
+    inline-size: 40%;
+    animation: ui-progress-sweep var(--ui-motion-shimmer) infinite;
+  }
+
+  @keyframes ui-progress-sweep {
+    from {
+      translate: -100% 0;
+    }
+
+    to {
+      translate: 250% 0;
+    }
+  }
+
+  /* Sizes */
+  .ui-progress[data-size="sm"] {
+    --ui-progress-height: 0.25rem;
+    --ui-progress-font-size: var(--ui-font-size-caption-1);
+  }
+
+  .ui-progress[data-size="lg"] {
+    --ui-progress-height: 0.5rem;
+    --ui-progress-font-size: var(--ui-font-size-headline);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-progress-indicator {
+      transition: none;
+    }
+
+    /* Still: a full, faded fill says "working" without motion. */
+    .ui-progress-indicator[data-indeterminate] {
+      inline-size: 100%;
+      opacity: 0.4;
+      animation: none;
+    }
   }
 }
