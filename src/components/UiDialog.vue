@@ -8,6 +8,10 @@ import { compactQuery, useMediaQuery } from "./media"
 import UiDialogClose from "./UiDialogClose.vue"
 import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/button.css"
+import "../css/components/dialog.css"
+import "../css/components/scrollbar.css"
 
 /*
  * An adaptive modal dialog: centred on wide screens, a bottom sheet below

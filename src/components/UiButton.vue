@@ -7,6 +7,8 @@ import { iconLabelProps } from "./icons"
 import { buttonMeta, type ButtonSize, type ButtonVariant } from "./button.meta"
 import { loaderResultHold, type LoaderState } from "./loader.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/button.css"
 
 /*
  * Thin wrapper over UI SDK's Button. Behaviour (pending, disabled, link

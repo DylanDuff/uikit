@@ -16,6 +16,10 @@ import { dateWheelMeta, type DateWheelSize, type DateWheelVariant } from "./date
 import WheelColumn, { type WheelOption } from "./WheelColumn.vue"
 import type { WheelProjection } from "./wheel"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/wheel.css"
 
 /*
  * An iOS-style date picker: month, day and year drums (WheelColumn, a

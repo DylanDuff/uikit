@@ -2,6 +2,8 @@
 import type { PropType } from "vue"
 import { DrawerOutlet, type DrawerController } from "@ui-sdk/vue/drawer"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/dialog.css"
 
 /*
  * The page behind a sheet, stepping back as the sheet rises (iOS style):

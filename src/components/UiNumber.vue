@@ -2,6 +2,8 @@
 import { computed, onMounted, ref, shallowRef, type PropType } from "vue"
 import NumberFlow, { type Format, type Trend } from "@number-flow/vue"
 import { readMotionTiming } from "./motion"
+import "../css/layers.css"
+import "../css/components/number.css"
 
 /*
  * An animated number: NumberFlow's rolling digits, timed by a motion

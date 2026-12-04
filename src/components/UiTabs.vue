@@ -6,6 +6,8 @@ import { segmentsMeta, type SegmentSize, type SegmentVariant } from "./segments.
 import SegmentContent from "./SegmentContent.vue"
 import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/segments.css"
 
 /*
  * A tab bar with optional panels: UI SDK's Tabs, styled by the shared

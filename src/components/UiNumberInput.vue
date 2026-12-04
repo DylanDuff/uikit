@@ -13,6 +13,10 @@ import { numberInputMeta, type NumberInputSize, type NumberInputVariant } from "
 import AnimatedNumberField from "./AnimatedNumberField.vue"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/control.css"
 
 /*
  * A number field with steppers: UI SDK's NumberInput in a Field. The input

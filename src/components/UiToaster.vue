@@ -9,6 +9,9 @@ import { buttonHooks } from "./button"
 import { toastIcons, type ToastData } from "./toast"
 import type { LoaderState } from "./loader.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/toast.css"
+import "../css/components/button.css"
 
 /*
  * Where toasts show: a thin wrapper over UI SDK's ToastRegion, which owns

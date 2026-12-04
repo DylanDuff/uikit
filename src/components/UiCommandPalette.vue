@@ -13,6 +13,10 @@ import type { ListEntry } from "./options"
 import UiCommand from "./UiCommand.vue"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/button.css"
+import "../css/components/command.css"
+import "../css/components/dialog.css"
 
 /*
  * A command palette: UiCommand in UI SDK's Dialog. The trigger is a

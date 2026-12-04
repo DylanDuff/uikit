@@ -10,6 +10,9 @@ import UiIcon from "./UiIcon.vue"
 import UiInput from "./UiInput.vue"
 import UiTooltip from "./UiTooltip.vue"
 import type { Theme } from "./theme"
+import "../css/layers.css"
+import "../css/components/editor.css"
+import "../css/components/popup.css"
 
 /*
  * The link editor: a toolbar button (pressed inside a link) opening UI

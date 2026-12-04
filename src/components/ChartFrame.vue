@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, type PropType } from "vue"
 import { useChartDuration, useTouchScrub, type ChartKey } from "./chart"
+import "../css/layers.css"
+import "../css/components/chart.css"
 
 export interface ChartTable {
   columns: string[]

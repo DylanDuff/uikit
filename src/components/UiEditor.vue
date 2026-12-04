@@ -5,6 +5,16 @@ import { editorExtensions } from "./editor"
 import { editorMeta, type EditorSize, type EditorVariant } from "./editor.meta"
 import EditorToolbar from "./EditorToolbar.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/control.css"
+import "../css/components/scrollbar.css"
+import "../css/components/prose.css"
+import "../css/components/link.css"
+import "../css/components/code.css"
+import "../css/components/table.css"
+import "../css/components/editor.css"
 
 /*
  * A rich-text (WYSIWYG) field: Tiptap (ProseMirror) edits the document,

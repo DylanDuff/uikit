@@ -16,6 +16,9 @@ import {
 import { calendarMeta, type CalendarSize, type CalendarVariant } from "./calendar.meta"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/calendar.css"
+import "../css/components/button.css"
 
 /*
  * A month grid: UI SDK's Calendar (keyboard grid, today, min/max,

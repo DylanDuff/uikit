@@ -6,6 +6,8 @@ import type { MenuToggleVariant } from "./menu-toggle.meta"
 import type { NavLink } from "./navigation"
 import UiMenuToggle from "./UiMenuToggle.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/morph-menu.css"
 
 /*
  * A floating pill (a dock of round buttons ending in a menu toggle) that

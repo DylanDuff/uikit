@@ -2,6 +2,9 @@
 import { computed, useId, type PropType } from "vue"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/table.css"
+import "../css/components/scrollbar.css"
 
 export interface TableColumn {
   /** The row field this column shows, and its cell slot: `#cell-<key>`. */

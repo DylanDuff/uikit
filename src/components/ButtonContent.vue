@@ -4,6 +4,8 @@ import IconLabel from "./IconLabel.vue"
 import UiLoader from "./UiLoader.vue"
 import { iconLabelProps } from "./icons"
 import type { LoaderState } from "./loader.meta"
+import "../css/layers.css"
+import "../css/components/button.css"
 
 /*
  * Inside a `.ui-button`: the pending arc (shown while an async action

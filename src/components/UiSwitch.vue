@@ -4,6 +4,10 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/vue/fie
 import { Switch, SwitchThumb } from "@ui-sdk/vue/switch"
 import { switchMeta, type SwitchSize, type SwitchVariant } from "./switch.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/switch.css"
 
 /*
  * Wraps UI SDK's Switch in a Field. The default slot is the label (it names

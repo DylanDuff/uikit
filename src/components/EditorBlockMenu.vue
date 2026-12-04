@@ -17,6 +17,9 @@ import PopupItemContent from "./PopupItemContent.vue"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
 import type { Theme } from "./theme"
+import "../css/layers.css"
+import "../css/components/editor.css"
+import "../css/components/popup.css"
 
 /*
  * The text block picker (Text, Heading 1 to 3, Code block): UI SDK's

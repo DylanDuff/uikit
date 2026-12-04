@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, watch, type PropType } from "vue"
 import UiNumber from "./UiNumber.vue"
+import "../css/layers.css"
+import "../css/components/number.css"
 
 /*
  * Pairs a real number <input> (the default slot, a .ui-control-input)

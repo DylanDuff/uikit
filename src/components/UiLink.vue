@@ -4,6 +4,8 @@ import IconLabel from "./IconLabel.vue"
 import { iconLabelProps } from "./icons"
 import { linkMeta, type LinkSize, type LinkVariant } from "./link.meta"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/link.css"
 
 /*
  * Inline text link: a plain <a> (UI SDK has no link component and an

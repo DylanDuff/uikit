@@ -8,6 +8,9 @@ import LinkOrButton from "./LinkOrButton.vue"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/sidebar.css"
+import "../css/components/scrollbar.css"
 
 /** A navigation item: a link (`href`) or a button; `items` nest a collapsible sub-list. */
 export interface SidebarItem {

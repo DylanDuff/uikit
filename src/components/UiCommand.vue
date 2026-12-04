@@ -18,6 +18,10 @@ import { isSeparatorSegment, toSegments, type ListEntry, type ListSegment } from
 import PopupItemContent from "./PopupItemContent.vue"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/popup.css"
+import "../css/components/command.css"
+import "../css/components/scrollbar.css"
 
 /*
  * A searchable list of commands: UI SDK's Command, drawn with the shared

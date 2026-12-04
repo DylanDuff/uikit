@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { PropType } from "vue"
 import { TocLink, tocContains, type TocItem } from "./table-of-contents"
+import "../css/layers.css"
+import "../css/components/toc.css"
 
 /*
  * One level of UiTableOfContents: an ordered list of links, each nesting

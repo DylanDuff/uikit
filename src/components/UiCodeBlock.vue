@@ -4,6 +4,9 @@ import { highlightLines, type CodeLanguage } from "./code"
 import UiIcon from "./UiIcon.vue"
 import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/code.css"
+import "../css/components/scrollbar.css"
 
 /*
  * A read-only code block: a <pre><code> with static syntax highlighting

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { PropType } from "vue"
 import UiIcon from "./UiIcon.vue"
+import "../css/layers.css"
+import "../css/components/prose.css"
 
 /*
  * A prose heading that links to itself: <h{level} id> with a trailing

@@ -6,6 +6,8 @@ import UiAvatar from "./UiAvatar.vue"
 import UiNumber from "./UiNumber.vue"
 import UiTooltip from "./UiTooltip.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/avatar.css"
 
 export interface AvatarStackPerson {
   name: string

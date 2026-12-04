@@ -10,6 +10,8 @@ import {
 } from "@ui-sdk/vue/tooltip"
 import { AsChild } from "./AsChild"
 import TooltipLabel from "./TooltipLabel.vue"
+import "../css/layers.css"
+import "../css/components/tooltip.css"
 
 /*
  * A short hint for the control in the default slot: UI SDK's Tooltip,

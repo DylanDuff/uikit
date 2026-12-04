@@ -22,6 +22,12 @@ import { isSeparatorSegment, toSegments, type ListEntry, type ListSegment } from
 import PopupItemContent from "./PopupItemContent.vue"
 import UiIcon from "./UiIcon.vue"
 import { themeProps } from "./theme"
+import "../css/layers.css"
+import "../css/components/field.css"
+import "../css/components/text-entry.css"
+import "../css/components/control.css"
+import "../css/components/popup.css"
+import "../css/components/scrollbar.css"
 
 /*
  * A searchable dropdown: UI SDK's Combobox in a Field. A bare input and a

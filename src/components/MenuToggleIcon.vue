@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import type { PropType } from "vue"
 import type { MenuToggleVariant } from "./menu-toggle.meta"
+import "../css/layers.css"
+import "../css/components/icon.css"
+import "../css/components/menu-toggle.css"
 
 /*
  * The menu toggle's drawing: three lines (Solar's menu icon) that
