@@ -8,6 +8,10 @@ importers:
 
   .:
     dependencies:
+      '@number-flow/vue':
+        specifier: ^0.5.2
+        version: 0.5.2(vue@3.5.45(typescript@7.0.2))
+    devDependencies:
       '@codemirror/lang-css':
         specifier: ^6.3.1
         version: 6.3.1
@@ -23,9 +27,9 @@ importers:
       '@lezer/highlight':
         specifier: ^1.2.5
         version: 1.2.5
-      '@number-flow/vue':
-        specifier: ^0.5.2
-        version: 0.5.2(vue@3.5.45(typescript@7.0.2))
+      '@panzoom/panzoom':
+        specifier: ^4.6.2
+        version: 4.6.2
       '@tiptap/core':
         specifier: ^3.33.1
         version: 3.33.1(@tiptap/pm@3.33.1)
@@ -50,13 +54,6 @@ importers:
       '@unovis/vue':
         specifier: ^1.8.1
         version: 1.8.1(@unovis/ts@1.8.1)(vue@3.5.45(typescript@7.0.2))
-      vue:
-        specifier: ^3.5.45
-        version: 3.5.45(typescript@7.0.2)
-    devDependencies:
-      '@panzoom/panzoom':
-        specifier: ^4.6.2
-        version: 4.6.2
       '@vitejs/plugin-vue':
         specifier: ^6.0.10
         version: 6.0.10(vite@8.3.8)(vue@3.5.45(typescript@7.0.2))
@@ -69,6 +66,9 @@ importers:
       vite:
         specifier: ^8.3.8
         version: 8.3.8
+      vue:
+        specifier: ^3.5.45
+        version: 3.5.45(typescript@7.0.2)
 
 packages:
 
