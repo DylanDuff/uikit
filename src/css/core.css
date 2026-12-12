@@ -3,6 +3,12 @@
  * Import it once in the app entry. Each Ui*.vue imports its own stylesheet
  * (and layers.css); `index.css` is core plus every component stylesheet.
  */
+/*
+ * UI SDK's own pre-hydration rules (closed content stays `hidden`, native
+ * form inputs stay hidden under a strict CSP) in the `ui-sdk` layer. It
+ * declares only that layer, so layers.css still sets the full order.
+ */
+@import "@ui-sdk/core/layer.css";
 @import "./layers.css";
 @import "./tokens/palette.css" layer(uikit.tokens);
 @import "./tokens/scales.css" layer(uikit.tokens);
@@ -12,13 +18,3 @@
 @import "./fonts.css";
 @import "./base/reset.css" layer(uikit.base);
 @import "./base/typography.css" layer(uikit.base);
-
-/*
- * UI SDK only injects its CSS after hydration; this keeps closed content
- * hidden in server-rendered HTML until then. Copied from UI SDK's docs.
- */
-@layer ui-sdk {
-  :where([data-slot][hidden]:not([hidden="until-found"])) {
-    display: none !important;
-  }
-}

@@ -33,7 +33,7 @@ A personal **reference** UI kit that other projects install from GitHub as sourc
 - Nested radius: a rounded surface near a container's corner gets **inner = outer − gap** (padding + border); a frame around content gets outer = inner + gap. Each container writes the formula once from its own radius/inset knobs (`--ui-<name>-nested-radius`, `--ui-button-radius` for buttons it holds); table of pairs in `docs/tokens.md`. Never put a fixed radius on a corner-hugging child.
 - Control heights are `--ui-control-height-{sm,md,lg}` (28/36/44px); buttons, inputs and select triggers use them.
 - Solid controls get depth from `--ui-shadow-control*` (lit from above) and a rim of `color-mix(in oklab, <fill>, var(--ui-shade) 15%)` with `background-clip: padding-box`; press = `translate: 0 1px` + pressed shadow. Reuse these for new solid controls.
-- No `!important` except the reduced-motion reset and the UI SDK SSR `hidden` rule.
+- No `!important` except the reduced-motion reset. UI SDK's pre-hydration rules come from `@ui-sdk/core/layer.css`, imported by `core.css`.
 - No CSS preprocessors, utility frameworks, CSS-in-JS or CSS Modules.
 
 ## Dependencies
