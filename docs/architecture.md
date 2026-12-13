@@ -35,7 +35,7 @@ See `src/components/UiButton.vue` for the pattern.
 
 `core.css` imports it first, and every `Ui*.vue` imports it before its own stylesheet, so the order is declared before any layered rule whichever file a bundle loads first (a layer that appears before its declaration would otherwise jump ahead of `ui-sdk`).
 
-`core.css` also includes UI SDK's recommended rule that hides `[data-slot][hidden]` content in server-rendered HTML until hydration.
+`core.css` imports `@ui-sdk/core/layer.css` first: UI SDK's own rules for server-rendered HTML before hydration (closed `[data-slot][hidden]` content stays hidden, native form inputs stay hidden under a strict CSP), in the `ui-sdk` layer. It declares only that layer, so `layers.css` still sets the full order.
 
 ## CSS entry points
 
