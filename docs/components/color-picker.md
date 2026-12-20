@@ -72,7 +72,7 @@ Knobs on `.ui-color-picker` and `.ui-color-picker-panel` (a popover panel is in 
 | `--ui-color-picker-thumb-size` / `-thumb-stroke` | area and slider thumbs: a `--ui-handle` ring filled with the colour |
 | `--ui-color-picker-checker` | checkerboard behind translucent colours (opacity slider, trigger swatch) |
 
-UI SDK paints the gradients as `--color-area-background` and `--color-slider-background`, and exposes the colour as `--color-picker-color` on every part. State attributes on every part: `[data-disabled]`, `[data-readonly]`, `[data-out-of-gamut]`.
+UI SDK paints the gradients as `--color-area-background` and `--color-slider-background`; the hue slider uses `--color-slider-spectrum` instead (every hue at full saturation, so the track doesn't fade as the colour goes grey or dark), and exposes the colour as `--color-picker-color` on every part. State attributes on every part: `[data-disabled]`, `[data-readonly]`, `[data-out-of-gamut]`.
 
 **Animated digits:** the channel fields (RGB / HSL / HSB) and opacity % roll to their new digits as the colour changes elsewhere (area, sliders, presets, arrow keys); typing shows the plain input. `ColorChannelField.vue` wraps each channel input. See [Number](number.md).
 
