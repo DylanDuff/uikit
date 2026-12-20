@@ -3,6 +3,7 @@
  * the thumbs (inline styles) and paints the gradients as variables:
  *   --color-area-background    the area (saturation × brightness)
  *   --color-slider-background  a slider's channel
+ *   --color-slider-spectrum    the hue slider at full saturation
  *   --color-picker-color       the colour, on every part; a preset's own on items
  * State: [data-disabled] [data-readonly] [data-out-of-gamut] on every part,
  * [data-unsupported] on the eyedropper, [data-selected] on a preset.
@@ -100,6 +101,12 @@
     box-shadow: var(--ui-shadow-outline);
     cursor: pointer;
     touch-action: none;
+  }
+
+  /* Hue stays at full saturation, like Figma's, so it doesn't fade as the
+     colour goes grey or dark. */
+  .ui-color-picker-slider[data-channel="hue"] {
+    background: var(--color-slider-spectrum);
   }
 
   .ui-color-picker-slider[data-channel="alpha"] {
